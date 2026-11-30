@@ -725,6 +725,16 @@ html .lcdp-button:is(.lcdp-button-accueil-blue,.lcdp-button-compte--coach,.lcdp-
   --lcdp-button-texture-shadow: rgb(59 130 246 / 10%);
 }
 
+/* Boutons éditoriaux des espaces : palette métier et texture commune. */
+html .lcdp-button.lcdp-editorial-action-button.lcdp-button-compte--parc {
+  --lcdp-button-texture: linear-gradient(to bottom right, var(--lcdp-color-parc, #d64b68), color-mix(in srgb, var(--lcdp-color-parc, #d64b68) 78%, #000));
+  --lcdp-button-texture-shadow: color-mix(in srgb, var(--lcdp-color-parc, #d64b68) 10%, transparent);
+}
+html .lcdp-button.lcdp-editorial-action-button.lcdp-button-compte--coach {
+  --lcdp-button-texture: linear-gradient(to bottom right, var(--lcdp-color-coach, #8660c8), color-mix(in srgb, var(--lcdp-color-coach, #8660c8) 78%, #000));
+  --lcdp-button-texture-shadow: color-mix(in srgb, var(--lcdp-color-coach, #8660c8) 10%, transparent);
+}
+
 html .lcdp-fiche-parc__commande-detail .lcdp-button.lcdp-button-primary {
   --lcdp-button-texture: linear-gradient(to bottom right, #e59834, #cc8125);
   --lcdp-button-texture-shadow: rgb(245 158 11 / 10%);
@@ -5349,3 +5359,7 @@ body.lcdp-mes-acces-page .lcdp-app-wrapper > .lcdp-site-main > .lcdp-planning-vu
   min-height: 42px;
   margin: 0;
 }
+
+/* Teinte claire de la première ligne et de la flèche, selon le rôle. */
+html .lcdp-app-wrapper .lcdp-button.lcdp-button--deux-niveaux.lcdp-editorial-action-button.lcdp-button-compte--parc:has(> span > br) { --lcdp-button-fleche-color: #ffe4eb; }
+html .lcdp-app-wrapper .lcdp-button.lcdp-button--deux-niveaux.lcdp-editorial-action-button.lcdp-button-compte--coach:has(> span > br) { --lcdp-button-fleche-color: #eee5ff; }
