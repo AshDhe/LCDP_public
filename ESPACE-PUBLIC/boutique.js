@@ -216,6 +216,8 @@
     }
     fermerBouton.textContent = fermeture ? "Réouvrir" : impaye ? "Payer" : choix ? "Annuler" : "Fermer";
     if (confirmer) confirmer.textContent = contenu.action;
+    const inscription = dialogue.querySelector("[data-lcdp-dialogue-inscription]");
+    if (inscription && contenu.destination === "connexion") inscription.hidden = false;
     const etats = Array.from(wrapper.children).filter(element => element !== slot).map(element => [element, element.inert]);
     const fermer = () => {
       document.removeEventListener("keydown", gererClavier);
@@ -228,7 +230,9 @@
       if (event.key === "Escape") { event.preventDefault(); fermer(); }
       else if (event.key === "Tab") {
         event.preventDefault();
-        (confirmer && document.activeElement === fermerBouton ? confirmer : fermerBouton).focus();
+        const elements = [fermerBouton, confirmer, inscription && !inscription.hidden ? inscription : null].filter(Boolean);
+        const index = elements.indexOf(document.activeElement);
+        elements[index < 0 ? (event.shiftKey ? elements.length - 1 : 0) : (index + (event.shiftKey ? -1 : 1) + elements.length) % elements.length].focus();
       }
     };
     fermerBouton.addEventListener("click", () => {
