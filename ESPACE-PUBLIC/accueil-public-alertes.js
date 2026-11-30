@@ -64,6 +64,8 @@
       texte.textContent = String(message);
       titre.textContent = information ? 'Connexion nécessaire' : 'Erreur';
       validerBouton.textContent = information ? configuration.actionLibelle : 'Fermer';
+      const inscription = boite.querySelector('[data-lcdp-dialogue-inscription]');
+      if (inscription && information && new URL(configuration.destination, document.baseURI).pathname.endsWith('/connexion-membre.html')) inscription.hidden = false;
 
       const precedentFocus = document.activeElement;
       const ecouteurs = new AbortController();
@@ -76,7 +78,7 @@
       document.addEventListener('keydown', e => {
         if (e.key === 'Escape') fermer();
         if (e.key === 'Tab') {
-          const elements = [validerBouton];
+          const elements = [validerBouton, inscription && !inscription.hidden ? inscription : null].filter(Boolean);
           if (!elements.length) return;
           const index = elements.indexOf(document.activeElement);
           if (e.shiftKey && index <= 0) { e.preventDefault(); elements[elements.length - 1].focus(); }
