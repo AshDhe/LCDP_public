@@ -41,7 +41,8 @@
       }
       const marge=Math.max(maxX-minX,maxY-minY)*0.025;
       svg.setAttribute("viewBox",[minX-marge,minY-marge,maxX-minX+2*marge,maxY-minY+2*marge].join(" "));
-      svg.replaceChildren(fragment);svg.hidden=false;
+      svg.replaceChildren(fragment);
+      svg.removeAttribute("hidden");
       status.textContent="";
       status.hidden=true;
     } catch(error) {
