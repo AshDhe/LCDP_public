@@ -19,7 +19,7 @@
         name: "nommembre",
         label: "NOM",
         required: true,
-        placeholder: "Votre NOM en majuscule",
+        placeholder: "Votre NOM * en majuscule",
         autocomplete: "family-name",
         description: ""
       },
@@ -29,7 +29,7 @@
         name: "prenommembre",
         label: "Prénom",
         required: true,
-        placeholder: "Votre Prénom",
+        placeholder: "Votre Prénom *",
         autocomplete: "given-name",
         description: ""
       },
@@ -50,7 +50,7 @@
         name: "emailmembre",
         label: "Votre adresse e-mail personnelle",
         required: true,
-        placeholder: "Votre adresse e-mail personnelle",
+        placeholder: "Votre adresse e-mail personnelle *",
         autocomplete: "email",
         autocapitalize: "none",
         spellcheck: "false",
@@ -129,9 +129,23 @@
       FORMULAIRE_INSCRIPTION_MEMBRE_CONFIG
     );
 
+    masquerLibellesRedondants();
     associerConfirmationEmail();
     appliquerVarianteSousTitreFormulaireInscription();
     await initialiserFormulaireInscriptionMembre();
+  }
+
+  function masquerLibellesRedondants() {
+    for (const id of ["nommembre", "prenommembre", "emailmembre", "regleclub_v1", "regleapp_v1"]) {
+      const input = document.getElementById(id);
+      const zone = input?.closest(".lcdp-box-champ-formulaire")?.querySelector("[data-lcdp-champ-label-zone]");
+      if (!zone) continue;
+      if (input.type !== "checkbox") {
+        const label = zone.querySelector("label");
+        if (label) input.setAttribute("aria-label", label.textContent.trim());
+      }
+      zone.hidden = true;
+    }
   }
 
   // La confirmation appartient au champ e-mail : pas de bloc ni de titre séparé.
@@ -218,7 +232,7 @@
           if(!input||!lien)throw Error("Lien du règlement indisponible.");
           input.checked=false;
           lien.href=url+"/reglement-publication?id="+encodeURIComponent(p.idpublication);
-          lien.textContent += " ("+p.version+")";
+          lien.textContent += " ("+String(p.version).trim().replace(/^version\s+/i,"V.")+")";
           publications[doc]=p.idpublication;
         }
       }
