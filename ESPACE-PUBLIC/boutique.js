@@ -39,22 +39,19 @@
   }
 
   // Indisponibilité consultable : le clic reste disponible pour expliquer la connexion.
-  let revisionSessionAbonnement = 0;
-  function actualiserEtatAbonnement(session) {
-    if (!carteAbonnement) return;
-    if (session === "connexion") carteAbonnement.setAttribute("aria-disabled", "true");
-    else carteAbonnement.removeAttribute("aria-disabled");
+  const actionsReservees = new Set();
+  let revisionSessionBoutique = 0;
+  function actualiserEtatBoutique(session) {
+    for (const bouton of actionsReservees) {
+      if (session === "connexion") bouton.setAttribute("aria-disabled", "true");
+      else bouton.removeAttribute("aria-disabled");
+    }
   }
-  async function verifierEtatAbonnement() {
-    if (!carteAbonnement) return;
-    const revision = ++revisionSessionAbonnement;
+  async function verifierEtatBoutique() {
+    if (!actionsReservees.size) return;
+    const revision = ++revisionSessionBoutique;
     const session = await lireSessionBoutique();
-    if (revision === revisionSessionAbonnement) actualiserEtatAbonnement(session);
-  }
-  if (carteAbonnement) {
-    verifierEtatAbonnement();
-    window.addEventListener("pageshow", event => { if (event.persisted) verifierEtatAbonnement(); });
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) verifierEtatAbonnement(); });
+    if (revision === revisionSessionBoutique) actualiserEtatBoutique(session);
   }
 
   // DFA : réutiliser le voile SVG de la boutique, sans spinner dans le bouton.
@@ -69,6 +66,7 @@
   });
   function protegerActionBoutique(bouton, action, transitionDfa = false) {
     if (!bouton) return;
+    actionsReservees.add(bouton);
     bouton.addEventListener("click", async event => {
       event.preventDefault();
       if (controleBoutiqueEnCours || document.getElementById("lcdp-lightbox-slot")?.children.length) return;
@@ -81,9 +79,9 @@
         bouton.setAttribute("aria-label", "Vérification en cours");
       }
       try {
-        const revision = bouton === carteAbonnement ? ++revisionSessionAbonnement : null;
+        const revision = ++revisionSessionBoutique;
         const session = await lireSessionBoutique();
-        if (revision !== null && revision === revisionSessionAbonnement) actualiserEtatAbonnement(session);
+        if (revision === revisionSessionBoutique) actualiserEtatBoutique(session);
         if (session?.connected === true) navigationDfa = (await action(session)) === true && transitionDfa;
         else {
           await ouvrirDialogueBoutique({type: session === "connexion" ? "connexion" : "session-inconnue"});
@@ -472,5 +470,9 @@
   if (journee) protegerActionBoutique(journee, () => {
     window.location.assign(urlMembre("/ESPACE-MEMBRE/journee-benevole.html"));
   });
+
+  verifierEtatBoutique();
+  window.addEventListener("pageshow", event => { if (event.persisted) verifierEtatBoutique(); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) verifierEtatBoutique(); });
 
 })();
