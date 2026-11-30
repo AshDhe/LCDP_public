@@ -151,6 +151,8 @@
           titre.textContent = options.titre || "Information";
           texte.textContent = message;
           fermer.textContent = options.boutonOkLabel || "Fermer";
+          const inscription = dialogue.querySelector("[data-lcdp-dialogue-inscription]");
+          if (inscription && options.redirectionOk && new URL(options.redirectionOk, document.baseURI).pathname.endsWith("/connexion-membre.html")) inscription.hidden = false;
           const clore = (rediriger = false) => {
             slot.replaceChildren();
             if (rediriger && options.redirectionOk) window.location.href = options.redirectionOk;
