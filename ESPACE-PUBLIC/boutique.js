@@ -43,7 +43,8 @@
   let revisionSessionBoutique = 0;
   function actualiserEtatBoutique(session) {
     for (const bouton of actionsReservees) {
-      if (session === "connexion") bouton.setAttribute("aria-disabled", "true");
+      // Le bouton DFA reste interactif : hors connexion, il ouvre le dialogue standard.
+      if (session === "connexion" && bouton !== don) bouton.setAttribute("aria-disabled", "true");
       else bouton.removeAttribute("aria-disabled");
     }
   }
