@@ -24505,6 +24505,48 @@ html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-hom
   text-align: left;
   overflow-wrap: break-word;
 }
+/* Étapes éditoriales : numérotation inspirée des documents légaux. */
+:where(html[data-lcdp-css~="c085"]) .lcdp-app-wrapper .lcdp-editorial-copy > ol.lcdp-etapes-numerotees {
+  display: grid;
+  gap: 14px;
+  list-style: none;
+  counter-reset: lcdp-etape;
+  margin: 0;
+  padding: 0;
+}
+:where(html[data-lcdp-css~="c085"]) .lcdp-app-wrapper .lcdp-editorial-copy > .lcdp-etapes-numerotees > li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  column-gap: 10px;
+  row-gap: 4px;
+  counter-increment: lcdp-etape;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:where(html[data-lcdp-css~="c085"]) .lcdp-app-wrapper .lcdp-etapes-numerotees > li::before {
+  box-sizing: border-box;
+  content: counter(lcdp-etape);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #eef5eb;
+  color: #4e6838;
+  font: 800 11px/1 Arial, system-ui, sans-serif;
+  grid-row: 1 / span 2;
+  grid-column: 1;
+}
+:where(html[data-lcdp-css~="c085"]) .lcdp-app-wrapper .lcdp-etapes-numerotees__titre {
+  grid-column: 2;
+  font-weight: 750;
+  align-self: center;
+}
+:where(html[data-lcdp-css~="c085"]) .lcdp-app-wrapper .lcdp-etapes-numerotees > li > span {
+  grid-column: 2;
+}
 :where(html[data-lcdp-css~="c083"]) .lcdp-page-document-legal .lcdp-document-legal__content > .lcdp-legal-section--numerotation-auto .lcdp-boxtext__title::before {
   box-sizing: border-box;
   content: counter(lcdp-legal-section);
