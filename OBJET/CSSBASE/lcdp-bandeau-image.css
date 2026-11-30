@@ -10,6 +10,9 @@
 .lcdp-bandeau-image__commandes { display:flex; justify-content:flex-end; margin-top:4px; }
 @keyframes lcdp-bandeau-image-glisse { to { transform:translateX(-50%); } }
 @media(max-height:610px){ .lcdp-bandeau-image, .public-home__bandeau-reserve { --lcdp-bandeau-taille:clamp(32px,9vh,52px); } }
+/* Bandeaux des pages publiques hors accueil : dimensions majorées de 20 %. */
+body:not(.public-home) .lcdp-bandeau-image[data-lcdp-bandeau-image-public] { --lcdp-bandeau-taille:clamp(50.4px,14.4vw,86.4px); }
+@media(max-height:610px){ body:not(.public-home) .lcdp-bandeau-image[data-lcdp-bandeau-image-public] { --lcdp-bandeau-taille:clamp(38.4px,10.8vh,62.4px); } }
 .public-home__bandeau-reserve { --lcdp-bandeau-taille:clamp(42px,12vw,72px); min-height:calc(var(--lcdp-bandeau-taille) + 40px); }
 @media(max-height:610px){ .public-home__bandeau-reserve { --lcdp-bandeau-taille:clamp(32px,9vh,52px); } }
 @media(prefers-reduced-motion:reduce){ .lcdp-bandeau-image:not([data-mouvement="true"]) .lcdp-bandeau-image__piste { animation:none; will-change:auto; } .lcdp-bandeau-image:not([data-mouvement="true"]) .lcdp-bandeau-image__fenetre { overflow-x:auto; } .lcdp-bandeau-image:not([data-mouvement="true"]) .lcdp-bandeau-image__groupe[aria-hidden="true"] { display:none; } }
