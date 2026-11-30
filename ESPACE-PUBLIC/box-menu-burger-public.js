@@ -509,16 +509,16 @@
           action: "mon-compte"
         },
         {
-          label: "Être invité(e)",
-          href: "/ESPACE-PUBLIC/inscription.html"
+          label: "L’association",
+          href: "/ESPACE-PUBLIC/association.html"
         },
         {
           label: "Actualité",
           href: "/ESPACE-PUBLIC/actualite.html"
         },
         {
-          label: "L’association",
-          href: "/ESPACE-PUBLIC/association.html"
+          label: "Être invité(e)",
+          href: "/ESPACE-PUBLIC/inscription.html"
         },
         {
           label: "Galerie",
