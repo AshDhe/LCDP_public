@@ -216,8 +216,9 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__ferm
   box-shadow: var(--lcdp-ui-button-shadow-hover, 0 4px 6px -2px rgba(31, 42, 36, 0.10));
 }
 
-.lcdp-button:disabled,.lcdp-button[aria-disabled="true"] {
-  opacity: 0.55;
+.lcdp-button:disabled {
+  background: var(--lcdp-color-surface-soft, #f1f3f0) !important;
+  color: var(--lcdp-color-text-muted, #5f6861) !important;
   cursor: not-allowed;
   box-shadow: none;
   transform: none;
@@ -744,11 +745,11 @@ html .lcdp-button:is(.lcdp-button-orange,.lcdp-button-primary,.lcdp-button-accue
   background-image: var(--lcdp-button-texture) !important;
 }
 
-html .lcdp-button:is(.lcdp-button-orange,.lcdp-button-primary,.lcdp-button-accueil-blue,.lcdp-button-compte--parc,.lcdp-button-compte--coach,.lcdp-button-compte--membre,.lcdp-button-accueil-orange,.lcdp-button-accueil-green,.lcdp-button-accueil-coach):not(:disabled,[aria-disabled="true"],.is-disabled) {
+html .lcdp-button:is(.lcdp-button-orange,.lcdp-button-primary,.lcdp-button-accueil-blue,.lcdp-button-compte--parc,.lcdp-button-compte--coach,.lcdp-button-compte--membre,.lcdp-button-accueil-orange,.lcdp-button-accueil-green,.lcdp-button-accueil-coach):not(:disabled,.is-disabled) {
   box-shadow: 0 10px 15px -3px var(--lcdp-button-texture-shadow), 0 4px 6px -4px var(--lcdp-button-texture-shadow) !important;
 }
 
-html .lcdp-button:is(.lcdp-button-orange,.lcdp-button-primary,.lcdp-button-accueil-blue,.lcdp-button-compte--parc,.lcdp-button-compte--coach,.lcdp-button-compte--membre,.lcdp-button-accueil-orange,.lcdp-button-accueil-green,.lcdp-button-accueil-coach):not(:disabled,[aria-disabled="true"],.is-disabled):hover {
+html .lcdp-button:is(.lcdp-button-orange,.lcdp-button-primary,.lcdp-button-accueil-blue,.lcdp-button-compte--parc,.lcdp-button-compte--coach,.lcdp-button-compte--membre,.lcdp-button-accueil-orange,.lcdp-button-accueil-green,.lcdp-button-accueil-coach):not(:disabled,.is-disabled):hover {
   box-shadow: 0 20px 25px -5px var(--lcdp-button-texture-shadow), 0 8px 10px -6px var(--lcdp-button-texture-shadow) !important;
 }
 
@@ -2936,7 +2937,7 @@ body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot
 }
 
 :where(html[data-lcdp-css~="c004"]) .lcdp-mini-galerie-menu-centre-admin__button[aria-disabled="true"] {
-  opacity: 0.62;
+  
   cursor: default;
 }
 
@@ -3136,7 +3137,7 @@ body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot
 }
 
 :where(html[data-lcdp-css~="c001"]) .lcdp-mini-galerie-menu-centre-admin__button[aria-disabled="true"] {
-  opacity: 0.62;
+  
   cursor: default;
 }
 
@@ -3529,7 +3530,7 @@ body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot
 
 .lcdp-box-formulaire__actions button:disabled,
 .lcdp-box-formulaire__actions .lcdp-button[aria-disabled="true"] {
-  opacity: 0.6;
+  
   cursor: not-allowed;
   pointer-events: none;
 }
@@ -4812,7 +4813,7 @@ input[type="file"]::file-selector-button {min-height:36px;margin-right:var(--lcd
 [data-lcdp-duoactif-zone] .lcdp-duoactif-ligne .lcdp-button { min-width:84px;width:auto;max-width:100%;margin:0; }
 :is([data-lcdp-invitation-groupe],[data-lcdp-invitation-envoyer]) {width:100%;max-width:none;min-width:0;min-height:44px;margin:0;}
 [data-lcdp-invitation-envoyer] {display:inline-flex;align-items:center;justify-content:center;}
-[data-lcdp-invitation-ajouter][aria-disabled="true"] {opacity:.55;cursor:help;pointer-events:auto!important;}
+[data-lcdp-invitation-ajouter][aria-disabled="true"] {cursor:help;pointer-events:auto!important;}
 [data-lcdp-invitation-groupe] {opacity:.55;}
 .lcdp-planning-filtres__bascule {display:flex;align-items:center;justify-content:space-between;width:100%;padding:8px 12px;border:1px solid rgba(75,99,51,.20);border-radius:10px;background:#ecfdf5;color:#4b6333;font:inherit;font-weight:650;cursor:pointer;}
 .lcdp-planning-filtres__bascule > span[aria-hidden="true"] {font-size:22px;line-height:1;font-weight:500;}
@@ -5039,7 +5040,7 @@ html[data-lcdp-css~="c085"] .lcdp-boutique-services > .public-home__action {
       }
 
 #lcdp-planning-calendrier-slot .lcdp-planning-carte-visite .lcdp-planning-verso-action[aria-disabled="true"] {
-        opacity:.5;cursor:not-allowed;
+        cursor:not-allowed;
       }
 
 #lcdp-planning-calendrier-slot .lcdp-planning-carte-visite .lcdp-planning-verso-acces {
