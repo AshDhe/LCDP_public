@@ -210,7 +210,8 @@
     const impaye = situation.type === "impaye";
     const fermeture = situation.type === "compte-ferme";
     const type = fermeture ? "compte-ferme" : impaye ? "abonnement-impaye" : choix ? "information-actions" : "information";
-    const fragment = await chargerFragment("/OBJET/HTMLBASE/02-dialogue-reference-" + type + ".html");
+    const chemin = type === "information-actions" ? "02-dialogue-information-choix.html" : "02-dialogue-reference-" + type + ".html";
+    const fragment = await chargerFragment("/OBJET/HTMLBASE/" + chemin);
     if (slot.children.length) return;
     const dialogue = fragment.querySelector('[data-lcdp-dialogue-reference="' + type + '"]');
     const titre = dialogue?.querySelector("[data-lcdp-dialogue-titre]");
