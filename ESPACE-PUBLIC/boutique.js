@@ -2,7 +2,8 @@
   "use strict";
 
   const config = window.SITE_CONFIG || {};
-  const souscrire = document.getElementById("lcdp-demarrer-abonnement") || document.getElementById("lcdp-boutique-abonnement");
+  const carteAbonnement = document.getElementById("lcdp-boutique-souscrire-ouvrir");
+  const souscrire = carteAbonnement || document.getElementById("lcdp-demarrer-abonnement") || document.getElementById("lcdp-boutique-abonnement");
   const listes = Array.from(document.querySelectorAll("[data-lcdp-boutique-liste]"));
 
 
@@ -37,6 +38,25 @@
     return "inconnu";
   }
 
+  // Indisponibilité consultable : le clic reste disponible pour expliquer la connexion.
+  let revisionSessionAbonnement = 0;
+  function actualiserEtatAbonnement(session) {
+    if (!carteAbonnement) return;
+    if (session === "connexion") carteAbonnement.setAttribute("aria-disabled", "true");
+    else carteAbonnement.removeAttribute("aria-disabled");
+  }
+  async function verifierEtatAbonnement() {
+    if (!carteAbonnement) return;
+    const revision = ++revisionSessionAbonnement;
+    const session = await lireSessionBoutique();
+    if (revision === revisionSessionAbonnement) actualiserEtatAbonnement(session);
+  }
+  if (carteAbonnement) {
+    verifierEtatAbonnement();
+    window.addEventListener("pageshow", event => { if (event.persisted) verifierEtatAbonnement(); });
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) verifierEtatAbonnement(); });
+  }
+
   // DFA : réutiliser le voile SVG de la boutique, sans spinner dans le bouton.
   const voileDfa = document.getElementById("lcdp-attente-arrivee");
   let delaiNavigationDfa;
@@ -61,7 +81,9 @@
         bouton.setAttribute("aria-label", "Vérification en cours");
       }
       try {
+        const revision = bouton === carteAbonnement ? ++revisionSessionAbonnement : null;
         const session = await lireSessionBoutique();
+        if (revision !== null && revision === revisionSessionAbonnement) actualiserEtatAbonnement(session);
         if (session?.connected === true) navigationDfa = (await action(session)) === true && transitionDfa;
         else {
           await ouvrirDialogueBoutique({type: session === "connexion" ? "connexion" : "session-inconnue"});
@@ -277,7 +299,9 @@
   const boutonsSouscription = [souscrire, bienfaiteur].filter(Boolean);
   for (const bouton of boutonsSouscription) {
     try {
-      bouton.href = urlMembre("/ESPACE-MEMBRE/reserver-membre.html?mode=aboreza&origine=boutique&vue=" + (bouton === bienfaiteur ? "dfa" : "abonnement"));
+      const destination = urlMembre("/ESPACE-MEMBRE/reserver-membre.html?mode=aboreza&origine=boutique&vue=" + (bouton === bienfaiteur ? "dfa" : "abonnement"));
+      if (bouton === carteAbonnement) bouton.dataset.lcdpDestinationAbonnement = destination;
+      else bouton.href = destination;
     } catch (error) {
       console.error(error);
       bouton.removeAttribute("href");
@@ -327,8 +351,9 @@
       // Une divergence entre deux lectures n'est jamais présentée comme une DA en cours.
       if (situation.type === "encours" || situation.type === "validee") situation = { type: "inconnu" };
     }
-    if (situation.type === "validee" && bouton.hasAttribute("href")) {
-      window.location.assign(bouton.href);
+    const destination = bouton === carteAbonnement ? bouton.dataset.lcdpDestinationAbonnement : bouton.getAttribute("href") ? bouton.href : null;
+    if (situation.type === "validee" && destination) {
+      window.location.assign(destination);
       return true;
     }
     await ouvrirDialogueBoutique(situation.type === "validee" ? {type: "inconnu"} : situation);
@@ -389,12 +414,30 @@
     const retour = urlRetour.searchParams.get("retour");
     const cibleRetour = retour === "bienfaiteur" ? bienfaiteur : retour === "abonnement" ? souscrire : null;
     if (cibleRetour) {
-      urlRetour.hash = retour === "bienfaiteur" ? "dfa" : "abonnement";
+      urlRetour.hash = retour === "bienfaiteur" ? "dfa" : "boutique";
       urlRetour.searchParams.delete("retour");
       window.history.replaceState(window.history.state,"",urlRetour.href);
     }
-    window.addEventListener("hashchange", () => afficherVueBoutique());
+    // Les anciens liens #abonnement ouvrent directement le tunnel après montage du cadre.
+    function ouvrirAncienLienAbonnement() {
+      if (!carteAbonnement || window.location.hash !== "#abonnement") return;
+      const url = new URL(window.location.href);
+      url.hash = "boutique";
+      window.history.replaceState(window.history.state, "", url.href);
+      afficherVueBoutique(false);
+      if (!voileDfa || voileDfa.hidden) { carteAbonnement.click(); return; }
+      const observer = new MutationObserver(() => {
+        if (!voileDfa.hidden) return;
+        observer.disconnect();
+        window.clearTimeout(delai);
+        carteAbonnement.click();
+      });
+      observer.observe(voileDfa, {attributes:true, attributeFilter:["hidden"]});
+      const delai = window.setTimeout(() => observer.disconnect(), 16000);
+    }
+    window.addEventListener("hashchange", () => { afficherVueBoutique(); ouvrirAncienLienAbonnement(); });
     afficherVueBoutique(false);
+    ouvrirAncienLienAbonnement();
     if (cibleRetour) {
       // Ne pas présélectionner le bouton ; le rendre simplement visible.
       const repositionner = () => {
