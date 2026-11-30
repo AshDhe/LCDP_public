@@ -18,6 +18,8 @@
   <link rel="stylesheet" href="/OBJET/CSSBASE/lcdp-bandeau-image.css?v=20261130-taille-commune">
   <script src="../OBJET/JSBASE/bandeau-image.js?v=20261130-inventaire-frais" defer></script>
   <script src="./boutique.js?v=20261130-lien-inscription" defer></script>
+  <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-carte-presence.css?v=20261130">
+  <script src="../OBJET/JSBASE/carte-presence.js?v=20261130" defer></script>
 </head>
 
 <body data-lcdp-affichage-legal="nav-association" data-lcdp-affichage-legal-mode="auto" class="lcdp-app-page lcdp-typographie-editoriale-commune">
@@ -204,6 +206,20 @@
                   <figcaption class="lcdp-image-legend">Image IA - Une équipe de plein air | La Clé du Parc</figcaption>
                 </figure>
                 <p>Informations de recrutement, postes à pourvoir et candidatures via le <a href="https://www.linkedin.com/company/la-cl%C3%A9-du-parc" rel="noopener noreferrer" target="_blank"> <strong>LinkedIn</strong> </a> de l'association.</p>
+              </div>
+            </section>
+            <section class="lcdp-component lcdp-editorial-card" aria-labelledby="lcdp-presence-titre">
+              <h2 class="lcdp-boxtext__title lcdp-boxtext__title--center" data-lcdp-boxtext-title id="lcdp-presence-titre">La Clé du Parc dans votre département</h2>
+              <div class="lcdp-boxtext__content lcdp-editorial-copy" data-lcdp-boxtext-content>
+                <div class="lcdp-carte-presence" data-lcdp-carte-presence>
+                  <p class="lcdp-carte-presence__status" data-lcdp-presence-status role="status">Chargement de la carte…</p>
+                  <svg class="lcdp-carte-presence__svg" role="img" aria-label="Carte de présence de La Clé du Parc dans les départements de France métropolitaine et de Corse" hidden></svg>
+                  <div class="lcdp-carte-presence__legende">
+                    <span><i class="lcdp-carte-presence__pastille" data-presence="oui" aria-hidden="true"></i>Association présente</span>
+                    <span><i class="lcdp-carte-presence__pastille" data-presence="en cours" aria-hidden="true"></i>En cours de développement</span>
+                    <span><i class="lcdp-carte-presence__pastille" aria-hidden="true"></i>Présence non renseignée</span>
+                  </div>
+                </div>
               </div>
             </section>
           </div>
