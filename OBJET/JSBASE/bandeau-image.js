@@ -244,7 +244,8 @@
       const r=await fetch(objet(BASE+'bandeau-image.json'),{cache:'no-cache'});
       if(!r.ok)throw Error('Inventaire indisponible');
       const data=await r.json();if(data.schema!==1||!Array.isArray(data.images))throw Error('Inventaire invalide');
-      return data.images.map((im,i)=>({src:objet(BASE+'IMAG_'+(i+1)+'.webp'),alt:im.alt}));
+      const revision=encodeURIComponent(String(data.revision||''));
+      return data.images.map((im,i)=>({src:objet(BASE+'IMAG_'+(i+1)+'.webp')+'?v='+revision,alt:im.alt}));
     })().catch(e=>{inventaireEnCours=null;throw e;});
     return inventaireEnCours;
   }
