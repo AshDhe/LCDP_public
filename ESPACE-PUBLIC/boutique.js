@@ -193,7 +193,7 @@
           ? "Votre demande de DA n’a pas été accordée. Vous pouvez faire une nouvelle demande à partir du " + new Date(situation.date).toLocaleDateString("fr-FR", {timeZone: "Europe/Paris", day: "2-digit", month: "2-digit", year: "numeric"}) + "."
           : "Votre demande de DA n’a pas été accordée. Vous ne pouvez pas faire de nouvelle demande actuellement." };
       case "accessoires-indisponibles":
-        return { titre: "Information", message: "Les accessoires ne sont pas encore en vente." };
+        return { titre: "Information", message: "Les accessoires ne sont pas en vente actuellement." };
       case "connexion":
         return { titre: "Connexion nécessaire", message: "Vous devez vous connecter à votre compte pour continuer.", action: "Mon compte", destination: "connexion" };
       case "session-inconnue":
