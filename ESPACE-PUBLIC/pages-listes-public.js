@@ -252,6 +252,22 @@
       const terminer = () => { attente.hidden = true; };
       attente.hidden = false;
       if (attenteRendu) {
+        // Secours commun pour les pages dont le voile est présent dès le HTML.
+        const delaiRendu = window.setTimeout(() => {
+          if (attente.hidden) return;
+          const message = document.createElement("p");
+          message.textContent = "Impossible de charger la page. ";
+          const reessayer = document.createElement("a");
+          reessayer.href = window.location.href;
+          reessayer.textContent = "Réessayer";
+          message.appendChild(reessayer);
+          attente.replaceChildren(message);
+          attente.setAttribute("role", "alert");
+          attente.removeAttribute("aria-label");
+        }, 15000);
+        window.addEventListener("pageshow", event => {
+          if (event.persisted && attente.hidden) window.clearTimeout(delaiRendu);
+        });
         // La page reste voilée jusqu'au montage du cadre et au décodage des visuels.
         async function attendreRenduPage() {
           await initialiserPage();
@@ -265,6 +281,7 @@
           if (!document.querySelector("#lcdp-bandeau-slot [data-lcdp-burger-slot][data-lcdp-burger-initialise='true']") ||
               !document.querySelector("#lcdp-footer-slot .lcdp-box-footer")) return;
           window.clearTimeout(window.LCDP_delaiAttenteBenevolat);
+          window.clearTimeout(delaiRendu);
           terminer();
         }
         attendreRenduPage().catch(console.error);
