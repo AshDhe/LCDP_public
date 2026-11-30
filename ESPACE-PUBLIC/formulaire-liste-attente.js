@@ -92,7 +92,7 @@
     bouton: {
       id: "bouton-envoyer-liste-attente",
       type: "submit",
-      label: "Inscription 2027",
+      label: "Pré-inscription",
       style: "lcdp-button-orange lcdp-button--haut-etroit"
     },
     noteHtml: `
