@@ -209,7 +209,7 @@
     const choix = Boolean(contenu.action);
     const impaye = situation.type === "impaye";
     const fermeture = situation.type === "compte-ferme";
-    const type = fermeture ? "compte-ferme" : impaye ? "abonnement-impaye" : choix ? "choix" : "information";
+    const type = fermeture ? "compte-ferme" : impaye ? "abonnement-impaye" : choix ? "information-actions" : "information";
     const fragment = await chargerFragment("/OBJET/HTMLBASE/02-dialogue-reference-" + type + ".html");
     if (slot.children.length) return;
     const dialogue = fragment.querySelector('[data-lcdp-dialogue-reference="' + type + '"]');
