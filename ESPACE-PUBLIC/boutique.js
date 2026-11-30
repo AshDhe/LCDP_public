@@ -192,6 +192,8 @@
         return { titre: "Droit d’abonnement non accordé", message: situation.date !== null
           ? "Votre demande de DA n’a pas été accordée. Vous pouvez faire une nouvelle demande à partir du " + new Date(situation.date).toLocaleDateString("fr-FR", {timeZone: "Europe/Paris", day: "2-digit", month: "2-digit", year: "numeric"}) + "."
           : "Votre demande de DA n’a pas été accordée. Vous ne pouvez pas faire de nouvelle demande actuellement." };
+      case "accessoires-indisponibles":
+        return { titre: "Information", message: "Les accessoires ne sont pas encore en vente." };
       case "connexion":
         return { titre: "Connexion nécessaire", message: "Vous devez vous connecter à votre compte pour continuer.", action: "Mon compte", destination: "connexion" };
       case "session-inconnue":
@@ -359,20 +361,21 @@
     await ouvrirDialogueBoutique(situation.type === "validee" ? {type: "inconnu"} : situation);
   }, true);
 
-  const destinationsAccessoires = {
-    "lcdp-boutique-temoins": "/ESPACE-MEMBRE/accessoires-acces.html",
-    "lcdp-boutique-goodies": "/ESPACE-MEMBRE/accessoires-cadeau.html"
-  };
+  // Les accessoires ne sont pas encore commercialisés, quel que soit l'état de connexion.
   listes.forEach(lien => {
-    const destination = destinationsAccessoires[lien.dataset.lcdpBoutiqueListe];
-    if (!destination) return;
-    try {
-      lien.href = urlMembre(destination);
-    } catch (error) {
-      console.error("Destination accessoires :", error);
-    }
-    protegerActionBoutique(lien, () => {
-      window.location.assign(urlMembre(destination));
+    if (!["lcdp-boutique-temoins", "lcdp-boutique-goodies"].includes(lien.dataset.lcdpBoutiqueListe)) return;
+    lien.href = "#" + lien.dataset.lcdpBoutiqueListe;
+    lien.addEventListener("click", async event => {
+      event.preventDefault();
+      if (controleBoutiqueEnCours || document.getElementById("lcdp-lightbox-slot")?.children.length) return;
+      controleBoutiqueEnCours = true;
+      try {
+        await ouvrirDialogueBoutique({type: "accessoires-indisponibles"});
+      } catch (error) {
+        console.error("Information accessoires :", error);
+      } finally {
+        controleBoutiqueEnCours = false;
+      }
     });
   });
 
