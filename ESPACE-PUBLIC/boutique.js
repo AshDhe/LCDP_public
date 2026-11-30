@@ -64,12 +64,10 @@
         const session = await lireSessionBoutique();
         if (session?.connected === true) navigationDfa = (await action(session)) === true && transitionDfa;
         else {
-          if (transitionDfa) attenteDfa(false);
           await ouvrirDialogueBoutique({type: session === "connexion" ? "connexion" : "session-inconnue"});
         }
       } catch (error) {
         console.error("Contrôle boutique :", error);
-        if (transitionDfa) attenteDfa(false);
         await ouvrirDialogueBoutique({type: "session-inconnue"}).catch(console.error);
       } finally {
         if (ancienLabel === null) bouton.removeAttribute("aria-label");
@@ -250,6 +248,13 @@
       if (fermeture) window.location.assign(urlMembre("/ESPACE-MEMBRE/mes-informations.html?mode=rouvrir"));
     }, { once: true });
     confirmer?.addEventListener("click", () => {
+      if (contenu.destination === "connexion") {
+        confirmer.disabled = true;
+        confirmer.setAttribute("aria-busy", "true");
+        window.addEventListener("pageshow", event => { if (event.persisted) fermer(); }, { once: true });
+        window.location.assign(construireUrlSite("/ESPACE-PUBLIC/connexion-membre.html"));
+        return;
+      }
       fermer();
       if (contenu.destination === "da") {
         const lienDa = document.createElement("a");
@@ -258,11 +263,12 @@
         lienDa.rel = "noopener noreferrer";
         lienDa.click();
       }
-      else if (contenu.destination === "connexion") window.location.assign(construireUrlSite("/ESPACE-PUBLIC/connexion-membre.html"));
     }, { once: true });
     dialogue.addEventListener("click", event => { if (event.target === dialogue) fermer(); });
     slot.classList.add("lcdp-souscription-dialogue-actif");
     slot.appendChild(fragment);
+    // Le dialogue est monté avant de retirer le voile : aucun écran intermédiaire.
+    attenteDfa(false);
     etats.forEach(([element]) => { element.inert = true; });
     document.addEventListener("keydown", gererClavier);
     { const boiteFocus = fermerBouton?.closest('[data-lcdp-dialogue-reference], dialog, [role="dialog"], [role="alertdialog"], .lcdp-dialogue-ref'); if (boiteFocus) { const cibleFocus = boiteFocus.querySelector('[data-lcdp-dialogue-titre], h1, h2, h3') || boiteFocus; cibleFocus.tabIndex = -1; cibleFocus.focus({ preventScroll: true }); } }
@@ -325,7 +331,6 @@
       window.location.assign(bouton.href);
       return true;
     }
-    attenteDfa(false);
     await ouvrirDialogueBoutique(situation.type === "validee" ? {type: "inconnu"} : situation);
   }, true);
 
@@ -413,7 +418,6 @@
   if (don && etatDon) protegerActionBoutique(don, async () => {
     const situation = await lireSituationDaSouscription();
     if (situation.type !== "validee") {
-      attenteDfa(false);
       await ouvrirDialogueBoutique(situation);
       return;
     }
