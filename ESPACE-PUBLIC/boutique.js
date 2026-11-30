@@ -5,20 +5,6 @@
   const souscrire = document.getElementById("lcdp-demarrer-abonnement") || document.getElementById("lcdp-boutique-abonnement");
   const listes = Array.from(document.querySelectorAll("[data-lcdp-boutique-liste]"));
 
-  // Accordéon des accessoires : conserver les liens et leurs contrôles de session.
-  const questionsAccessoires = Array.from(document.querySelectorAll("[data-lcdp-boutique-accordeon] .lcdp-faq__question"));
-  function ouvrirAccessoires(question, ouvert) {
-    const panneau = document.getElementById(question.getAttribute("aria-controls"));
-    if (!panneau) return;
-    question.setAttribute("aria-expanded", String(ouvert));
-    panneau.hidden = !ouvert;
-    panneau.inert = !ouvert;
-    panneau.setAttribute("aria-hidden", String(!ouvert));
-  }
-  questionsAccessoires.forEach(question => question.addEventListener("click", () => {
-    const ouvert = question.getAttribute("aria-expanded") !== "true";
-    questionsAccessoires.forEach(autre => ouvrirAccessoires(autre, autre === question && ouvert));
-  }));
 
   const don = document.getElementById("lcdp-boutique-don");
   const etatDon = document.getElementById("lcdp-boutique-don-etat");
