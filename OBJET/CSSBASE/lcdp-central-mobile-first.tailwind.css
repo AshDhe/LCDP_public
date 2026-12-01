@@ -1686,23 +1686,9 @@ padding: var(--lcdp-space-2) var(--lcdp-space-2)
   }}
 @media  (max-width: 640px) {:where(html[data-lcdp-css~="c020"]) .lcdp-page-accueil-coach .lcdp-site-main .lcdp-page-container{ width: calc(100% - 32px); }
 :where(html[data-lcdp-css~="c020"]) .lcdp-page-accueil-coach .lcdp-accueil-coach-content{ padding: 30px 0 42px; }}
-/* LCDP_public/ESPACE-PUBLIC/codes-securite.css */
-:where(html[data-lcdp-css~="c023"]) .lcdp-code-groupe{
-  border: 0;
-  padding: 0;
-  margin: 0;
-  min-width: 0;
-}
-:where(html[data-lcdp-css~="c023"]) .lcdp-code-cases{
-  @apply grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--lcdp-space-2);
-}
-:where(html[data-lcdp-css~="c023"]) .lcdp-code-cases input{
-  min-width: 0;
-  padding-inline: 4px;
-  @apply text-center;
-}
+
+
+
 /* LCDP_public/ESPACE-PUBLIC/hello.css */
 
 /* LCDP_public/ESPACE-PUBLIC/faq-accordeon.css */
@@ -8553,16 +8539,8 @@ line-height: 1.35;
   margin: 0;
   min-width: 0;
 }
-:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire__code-cases{
-  @apply grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--lcdp-space-2);
-}
-:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire .lcdp-box-champ-formulaire__code-cases input{
-  min-width: 0;
-  padding-inline: 4px;
-  @apply text-center;
-}
+
+
 /* LCDP_public/OBJET/BOX/04-box-calendrier-an.css */
 :where(html[data-lcdp-css~="c043"]) .lcdp-box-calendrier-an{
   @apply fixed;
@@ -10038,16 +10016,15 @@ line-height: 1.35;
   color: #ffffff;
 }
 :where(html[data-lcdp-css~="c021"]) .lcdp-cle-dialogue-description{ margin: 0 0 16px; @apply text-center; }
-:where(html[data-lcdp-css~="c021"]) .lcdp-cle-code-quatre-cases{ @apply flex; @apply justify-center; gap: 12px; margin: 20px 0; }
-:where(html[data-lcdp-css~="c021"]) .lcdp-cle-code-quatre-cases input{ width: 52px; min-width: 0; height: 56px; padding: 8px; border: 1px solid var(--lcdp-color-border-strong); border-radius: var(--lcdp-radius-small); background: var(--lcdp-color-surface); color: var(--lcdp-color-text); font: 24px var(--lcdp-font-main); @apply text-center; }
-@media  (max-width: 359px) {:where(html[data-lcdp-css~="c021"]) .lcdp-cle-code-quatre-cases{ gap: 8px; }
-:where(html[data-lcdp-css~="c021"]) .lcdp-cle-code-quatre-cases input{ width: 44px; }}
+
+
+
 :where(html[data-lcdp-css~="c021"]) .lcdp-acces{ @apply relative; width: min(100%,520px); min-height: 650px; margin: 0 auto; padding: 28px 24px 24px; @apply flex; @apply flex-col; @apply items-center; background: var(--lcdp-color-surface); color: var(--lcdp-color-text); font: 17px/1.45 var(--lcdp-font-main); @apply box-border; }
 :where(html[data-lcdp-css~="c021"]) .lcdp-acces[hidden]{ display: none !important; }
 :where(html[data-lcdp-css~="c021"]) .lcdp-acces *{ @apply box-border; }
 :where(html[data-lcdp-css~="c021"]) .lcdp-acces-titre{ margin: 0 0 32px; font-size: 23px; font-weight: 600; line-height: 1.25; @apply text-center; }
 :where(html[data-lcdp-css~="c021"]) .lcdp-acces-form{ @apply w-full; @apply flex; @apply flex-col; @apply items-center; margin-top: 60px; gap: 20px; }
-:where(html[data-lcdp-css~="c021"]) .lcdp-acces-form .lcdp-cle-code-quatre-cases{ margin: 0; }
+
 :where(html[data-lcdp-css~="c021"]) .lcdp-acces-erreur:empty{ @apply hidden; }
 :where(html[data-lcdp-css~="c021"]) .lcdp-acces-erreur,:where(html[data-lcdp-css~="c021"]) .lcdp-acces-dernier-essai{ color: var(--lcdp-color-text); @apply text-center; margin: 0; }
 :where(html[data-lcdp-css~="c021"]) .lcdp-acces-reservation{ @apply w-full; @apply text-center; }
@@ -11757,13 +11734,9 @@ html:where([data-lcdp-css~="c085"] ),:where(html[data-lcdp-css~="c085"]) body{
       @apply w-full;
       min-width: 0;
     }
-/* INLINE LCDP_membre/ESPACE-MEMBRE/accueil-membre.html */
-:where(html[data-lcdp-css~="pd802b67dbe10"]) .lcdp-transfert-coda-cases{ @apply flex; @apply justify-center; gap: 10px; margin: 18px 0; }
-:where(html[data-lcdp-css~="pd802b67dbe10"]) .lcdp-transfert-coda-cases input{ @apply box-border; width: 48px; min-width: 0; height: 56px;
-      border: 1px solid var(--lcdp-color-border, #bac1b9); border-radius: 12px;
-      background: var(--lcdp-color-surface, #fff); color: var(--lcdp-color-text, #1f2a24);
-      font: inherit; font-size: 1.6rem; @apply text-center; }
-:where(html[data-lcdp-css~="pd802b67dbe10"]) .lcdp-transfert-coda-cases input:focus{ outline: 2px solid var(--lcdp-color-primary, #55733f); outline-offset: 3px; }
+
+
+
 /* INLINE LCDP_membre/ESPACE-MEMBRE/accueil-membre.html */
 :where(html[data-lcdp-css~="pd802b67dbe10"]) #lcdp-accueil-contenu[hidden],:where(html[data-lcdp-css~="pd802b67dbe10"]) #lcdp-accueil-erreur[hidden]{ display: none !important; }
 :where(html[data-lcdp-css~="pd802b67dbe10"]) #lcdp-accueil-attente{
@@ -11838,15 +11811,11 @@ html:where([data-lcdp-css~="p34e91f4dcc86"] ){font-family:system-ui,Arial,sans-s
         max-width: 440px;
       }}
 :where(html[data-lcdp-css~="pfe5923668e95"]) #formulaire-confirmation-mdp[hidden],:where(html[data-lcdp-css~="pfe5923668e95"]) #formulaire-mdp-membre[hidden]{ display: none !important; }
-:where(html[data-lcdp-css~="pfe5923668e95"]) .lcdp-coda-cases{ @apply flex; @apply justify-center; gap: 12px; margin: 18px 0; }
-:where(html[data-lcdp-css~="pfe5923668e95"]) .lcdp-coda-cases input{ @apply box-border; width: 52px; min-width: 0; height: 60px;
-      border: 1px solid var(--lcdp-color-border, #bac1b9); border-radius: 12px;
-      background: var(--lcdp-color-surface, #fff); color: var(--lcdp-color-text, #1f2a24);
-      font: inherit; font-size: 1.6rem; @apply text-center; }
-:where(html[data-lcdp-css~="pfe5923668e95"]) .lcdp-coda-cases input:focus{ outline: 2px solid var(--lcdp-color-primary, #55733f); outline-offset: 3px; }
-:where(html[data-lcdp-css~="pfe5923668e95"]) .lcdp-coda-mention{ @apply text-center; }
-@media  (max-width: 360px) {:where(html[data-lcdp-css~="pfe5923668e95"]) .lcdp-coda-cases{ gap: 8px; }
-:where(html[data-lcdp-css~="pfe5923668e95"]) .lcdp-coda-cases input{ width: 44px; height: 54px; }}
+
+
+
+
+
 /* INLINE LCDP_membre/ESPACE-MEMBRE/paiement-cb.html */
 :where(html[data-lcdp-css~="p46d7f39dd376"]) body{
       min-height: 100vh;
@@ -12132,8 +12101,8 @@ html:where([data-lcdp-css~="pb7e3b489417d"] ){font-family:system-ui,Arial,sans-s
 
 :where(html[data-lcdp-css~="pc7d2c1f1f705"]) #identification-actualisation label{ line-height: 1.5; }
 :where(html[data-lcdp-css~="pc7d2c1f1f705"]) #preparation-contenu #note-coda-actualisation{ line-height: 1.5; }
-:where(html[data-lcdp-css~="pc7d2c1f1f705"]) .geo-coda-cases{ @apply grid;grid-template-columns:repeat(4,minmax(0,54px));gap:12px;@apply justify-center; }
-:where(html[data-lcdp-css~="pc7d2c1f1f705"]) #identification-actualisation .geo-coda-cases input{ @apply w-full;min-width:0;height:54px;padding:8px;@apply text-center;font-size:1.4rem; }
+
+
 /* INLINE LCDP_public/ESPACE-PUBLIC/responsable-parc.html */
 
 :where(html[data-lcdp-css~="p155c9e29c5ec"]) .lcdp-page-contact-parc #formulaire-resparc-slot .lcdp-box-formulaire__title{
@@ -12331,8 +12300,8 @@ html.lcdp-controle-cle-en-cours body{visibility:hidden!important}html.lcdp-compt
 .lcdp-planning-alerte-urgence {@apply fixed;inset:0;z-index:12001;@apply flex;@apply items-center;@apply justify-center}
 .lcdp-dialogue-retrait {@apply hidden;opacity:0}
 .lcdp-mes-infos-bouton-masque {@apply hidden}
-.lcdp-mes-infos-code-groupe {@apply grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--lcdp-space-2,8px);max-width:340px}
-.lcdp-mes-infos-code-champ {min-width:0;@apply text-center;font-size:1.15rem;padding-inline:3px}
+
+
 .lcdp-fiche-card-visible {@apply block}
 .lcdp-fiche-slot-invisible {@apply invisible}
 .lcdp-actu-more-texte {text-decoration:none !important;border-bottom:0;box-shadow:none}
@@ -13210,25 +13179,10 @@ html.lcdp-controle-cle-en-cours body{visibility:hidden!important}html.lcdp-compt
   @apply block; margin:0 0 8px; color:#334155;
   font:700 12px/1.45 Arial,system-ui,sans-serif; letter-spacing:.04em;
 }
-:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--code .lcdp-box-champ-formulaire__code-cases {
-  @apply grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px;
-  @apply w-full; min-width:0;
-}
-:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--code .lcdp-box-champ-formulaire__code-cases > input {
-  @apply box-border; @apply block; @apply w-full; min-width:0;
-  height:54px; min-height:54px; margin:0; padding:8px 4px;
-  border:1px solid #e2e8f0; border-radius:12px;
-  background:#f8fafc; color:#1e293b;
-  font:700 20px/1.3 Arial,system-ui,sans-serif;
-  @apply text-center; letter-spacing:.025em;
-  transition:border-color .2s ease,background-color .2s ease;
-}
-:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--code .lcdp-box-champ-formulaire__code-cases > input[maxlength="4"] {
-  font-size:14px; letter-spacing:0;
-}
-:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--code .lcdp-box-champ-formulaire__code-cases > input:focus {
-  border-color:#4e6838; background:#fff; outline:2px solid #4e6838; outline-offset:1px;
-}
+
+
+
+
 :where(html[data-lcdp-css~="c041"]) .lcdp-box-formulaire__title > small {
   @apply block; margin-top:8px; color:#64748b;
   font:600 12px/1.5 Arial,system-ui,sans-serif;
@@ -13241,9 +13195,7 @@ html.lcdp-controle-cle-en-cours body{visibility:hidden!important}html.lcdp-compt
   font:400 12px/1.55 Arial,system-ui,sans-serif;
 }
 :where(html[data-lcdp-css~="c041"]) .lcdp-box-formulaire__note:is(ul,ol) > li + li {margin-top:4px;}
-@media (max-width:360px) {
-  :where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--code .lcdp-box-champ-formulaire__code-cases {gap:7px;}
-}
+
 
 /* c085 — Variantes de rôle réutilisables pour les formulaires d'accès. */
 :where(html[data-lcdp-css~="c085"]) .lcdp-app-page--role-parc {
@@ -13345,11 +13297,7 @@ html.lcdp-controle-cle-en-cours body{visibility:hidden!important}html.lcdp-compt
   border-radius: 12px;
   font-size: 14px;
 }
-:where(html[data-lcdp-css~="c040"]) .lcdp-setup-flow__identification .lcdp-box-champ-formulaire__code-cases {
-  grid-template-columns: repeat(4, minmax(0,54px));
-  gap: 12px;
-  @apply justify-center;
-}
+
 :where(html[data-lcdp-css~="c032"]) .lcdp-setup-flow__qr-panel[hidden],
 :where(html[data-lcdp-css~="c032"]) .lcdp-setup-flow__identification[hidden],
 :where(html[data-lcdp-css~="c032"]) .lcdp-setup-flow__phone-check[hidden] {
