@@ -484,3 +484,56 @@ html[data-lcdp-geo-loading] .lcdp-app-wrapper {visibility:hidden!important;}
 .lcdp-attente-plein-ecran:not([hidden]) .lcdp-loading-spinner__arc { animation: none; }
 
 }
+
+/* Accueil public autonome — règles historiques transférées du central, sans refonte graphique. */
+:where(html[data-lcdp-css~="c085"]) .public-home--loading .public-home__app {
+  visibility: hidden;
+}
+
+:where(html[data-lcdp-css~="c085"]) .public-home__loading {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 1rem;
+  background: #f8fafc;
+  font-family: Arial, sans-serif;
+}
+
+:where(html[data-lcdp-css~="c085"]) .public-home__loading-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  text-align: center;
+}
+
+:where(html[data-lcdp-css~="c085"]) .public-home__loading-copy {
+  display: grid;
+  gap: .25rem;
+}
+
+:where(html[data-lcdp-css~="c085"]) .public-home__loading-copy p {
+  margin: 0;
+}
+
+:where(html[data-lcdp-css~="c085"]) .public-home__loading-title {
+  font-size: .875rem;
+  font-weight: 800;
+  letter-spacing: -.025em;
+  line-height: 1.25rem;
+  color: #1e293b;
+}
+
+:where(html[data-lcdp-css~="c085"]) .public-home__loading-subtitle {
+  font-size: .75rem;
+  line-height: 1rem;
+  color: #94a3b8;
+}
+
+.lcdp-attente-image-non-chargee {
+  visibility: hidden;
+}
