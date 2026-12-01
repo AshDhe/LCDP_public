@@ -222,3 +222,54 @@ body.lcdp-mes-acces-page .lcdp-site-main > .lcdp-planning-vue-secondaire .lcdp-m
 
 /* ATTENTE : préparation de l’accès */
 html[data-lcdp-geo-loading] .lcdp-app-wrapper {visibility:hidden!important;}
+
+/* Tunnel inscription et états associés — règles transférées, mobile-first conservé. */
+.lcdp-setup-loading[hidden] { display: none !important; }
+.lcdp-setup-loading:not([hidden]) {
+  position: fixed; inset: 0; z-index: 99999;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 18px; background: rgba(255,255,255,.95);
+  color: #334155; font: 600 15px/1.35 Arial,system-ui,sans-serif;
+}
+.lcdp-setup-loading__spinner {
+  width: 48px; height: 48px; border: 5px solid #dae4d4;
+  border-top-color: #55733f; border-right-color: #e69c34;
+  border-radius: 50%; animation: lcdp-setup-attente-rotation .85s linear infinite;
+}
+@keyframes lcdp-setup-attente-rotation { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion:reduce) { .lcdp-setup-loading__spinner { animation-duration: 2s; } }
+
+.lcdp-verification-bouton-attente {
+  position: relative;
+}
+
+.lcdp-verification-spinner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  line-height: 0;
+  pointer-events: none;
+}
+
+.lcdp-verification-texte-masque {
+  visibility: hidden;
+}
+
+.lcdp-verification-envoi-attente {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  background: var(--lcdp-color-surface,#fff);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.lcdp-verification-envoi-actif {
+  display: flex;
+}
+
+.lcdp-verification-envoi-actif {
+  display: flex !important;
+}
