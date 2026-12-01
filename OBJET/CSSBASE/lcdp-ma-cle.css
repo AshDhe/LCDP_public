@@ -619,3 +619,11 @@ body.lcdp-page-cle-du-parc .lcdp-acces[data-screen^="codr_"] .lcdp-box-formulair
 }
 .lcdp-acces-appel-tableau td label:has(input:disabled) {cursor: default;}
 .lcdp-acces-appel-tableau td input[name="minorite"] {vertical-align: middle; margin: 0;}
+
+/* Appel : les majeurs attestés ou vérifiés précèdent les mineurs par défaut. */
+.lcdp-acces-appel-groupes { display: flex; flex-direction: column; gap: var(--lcdp-space-4, 16px); min-width: 0; }
+.lcdp-acces-appel-groupe { min-width: 0; }
+.lcdp-acces-appel-titre { margin: 0 0 .35rem; font-size: 1rem; font-weight: 600; text-align: left; }
+.lcdp-acces-appel-groupe .lcdp-box-formulaire__note { text-align: left; margin: 0 0 .5rem; }
+.lcdp-acces-appel-tableau td input[name="majorite"] { vertical-align: middle; margin: 0; }
+.lcdp-acces-appel-tableau td input[name="majorite"]:checked:disabled { opacity: 1; cursor: default; }
