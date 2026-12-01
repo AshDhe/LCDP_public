@@ -154,7 +154,7 @@ html[data-lcdp-editorial-page="club"] .lcdp-app-wrapper .lcdp-editorial-page-hea
 
 
 /* BOÎTE TEXTE : consignes de sécurité */
-:is(body.lcdp-security-tunnel, div.lcdp-security-tunnel) #formulaire-code-securite .lcdp-security-rules {
+:is(body.lcdp-security-tunnel, div.lcdp-security-tunnel, .lcdp-setup-flow) .lcdp-security-rules {
   display: grid;
   gap: 5px;
   padding: 12px;
@@ -169,13 +169,13 @@ html[data-lcdp-editorial-page="club"] .lcdp-app-wrapper .lcdp-editorial-page-hea
   text-align: left;
 }
 
-:is(body.lcdp-security-tunnel, div.lcdp-security-tunnel) .lcdp-security-rules > li {
+:is(body.lcdp-security-tunnel, div.lcdp-security-tunnel, .lcdp-setup-flow) .lcdp-security-rules > li {
   position: relative;
   margin: 0;
   padding: 0 0 0 14px;
 }
 
-:is(body.lcdp-security-tunnel, div.lcdp-security-tunnel) .lcdp-security-rules > li:not(.lcdp-security-rules__heading)::before {
+:is(body.lcdp-security-tunnel, div.lcdp-security-tunnel, .lcdp-setup-flow) .lcdp-security-rules > li:not(.lcdp-security-rules__heading)::before {
   content: "";
   position: absolute;
   top: .65em;
@@ -186,7 +186,7 @@ html[data-lcdp-editorial-page="club"] .lcdp-app-wrapper .lcdp-editorial-page-hea
   background: #e59834;
 }
 
-:is(body.lcdp-security-tunnel, div.lcdp-security-tunnel) .lcdp-security-rules > .lcdp-security-rules__heading {
+:is(body.lcdp-security-tunnel, div.lcdp-security-tunnel, .lcdp-setup-flow) .lcdp-security-rules > .lcdp-security-rules__heading {
   margin: 0 0 4px;
   padding: 0;
   color: #64748b;
@@ -196,7 +196,7 @@ html[data-lcdp-editorial-page="club"] .lcdp-app-wrapper .lcdp-editorial-page-hea
   text-transform: uppercase;
 }
 
-:is(body.lcdp-security-tunnel, div.lcdp-security-tunnel) .lcdp-security-rules__heading::before { content: "🛡️ "; }
+:is(body.lcdp-security-tunnel, div.lcdp-security-tunnel, .lcdp-setup-flow) .lcdp-security-rules__heading::before { content: "🛡️ "; }
 
 :is(body.lcdp-security-tunnel, div.lcdp-security-tunnel) #formulaire-code-securite > .lcdp-box-formulaire__note:not(.lcdp-security-rules) {
   margin: 0;
@@ -208,10 +208,6 @@ html[data-lcdp-editorial-page="club"] .lcdp-app-wrapper .lcdp-editorial-page-hea
 }
 
 body.lcdp-security-tunnel #preparation-contenu { text-align: left; }
-
-body.lcdp-security-tunnel #consigne-autorisation + #consigne-retour-connexion {
-  margin-top: 6px;
-}
 
 :is(body.lcdp-security-tunnel, div.lcdp-security-tunnel) .lcdp-setup-flow__note {
   padding: 13px 14px;

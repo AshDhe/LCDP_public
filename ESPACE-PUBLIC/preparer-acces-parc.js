@@ -1611,7 +1611,7 @@ module.exports = QRCode;
     return identite;
   }
 
-  document.getElementById("consigne-autorisation").hidden=panneauQr.hidden;
+  document.getElementById("consignes-qr").hidden=panneauQr.hidden;
   document.getElementById("consigne-retour-connexion").hidden=panneauQr.hidden||!flow||mobile;
   autoriser.disabled=false;
   terminerInitialisation();
