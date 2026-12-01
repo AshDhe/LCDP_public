@@ -261,7 +261,7 @@
   }
   function chargerCssGalerie(){
     // Les feuilles propriétaires sont déjà chargées sur les pages autonomes ou via leurs imports.
-    const feuilles=['lcdp-boite-dialogue.css','lcdp-objets-specifiques.css','lcdp-image.css'];
+    const feuilles=['lcdp-objets-specifiques.css','lcdp-image.css','lcdp-bouton-lien-picto.css'];
     const contient=(sheet,nom,visites=new Set())=>{
       if(!sheet||visites.has(sheet))return false;
       visites.add(sheet);
@@ -271,7 +271,7 @@
     };
     const charger=nom=>{
       if([...document.styleSheets].some(sheet=>contient(sheet,nom)))return Promise.resolve();
-      const href=new URL(objet('/CSSBASE/'+nom+'?v=20261201-rationalisation'),document.baseURI);
+      const href=new URL(objet('/CSSBASE/'+nom+'?v=20261201-galerie-proprietaire'),document.baseURI);
       return new Promise((resolve,reject)=>{
         const lien=el('link');lien.rel='stylesheet';lien.href=href.href;
         lien.onload=resolve;lien.onerror=()=>{lien.remove();reject(Error('Style de la galerie indisponible : '+nom));};
