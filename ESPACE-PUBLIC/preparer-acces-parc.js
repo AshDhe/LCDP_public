@@ -1474,7 +1474,7 @@ module.exports = QRCode;
     const email=document.getElementById("email-actualisation");
     email.remove();
     document.querySelector('label[for="email-actualisation"]')?.remove();
-    identification.querySelector("legend").textContent="Saisissez le CODA que vous venez de créer.";
+    identification.querySelector("legend").textContent="Saisissez votre code.";
     document.getElementById("texte-note-coda-actualisation").textContent="Vous disposez de deux essais pour cette validation. Après deux erreurs, patientez 30 minutes.";
     if(!mobile){
       identification.hidden=true;
