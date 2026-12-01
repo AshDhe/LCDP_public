@@ -1,5 +1,5 @@
 /* LCDP — objet commun BANDEAU NAV. Source du composant : HTMLBASE/02-bandeau-nav.html.
-   Base et variantes historiques conservées pendant la migration. Les tunnels restent
+   Base commune et variantes de contexte. Les tunnels restent
    propriétaires des états masquant plusieurs objets (impression, accès, sans navigation).
    Couleurs d'espace via le thème commun ; ne pas créer de CSS de bandeau par espace. */
 /* Variante de bandeau restreint : base commune, avant les variantes de contexte. */
@@ -29,22 +29,14 @@
   font-weight: 400;
 }
 
-/* Base historique : utilisée aussi par les pages sans c034. */
-#lcdp-bandeau-slot {
-  min-height: 64px;
-}
 
 .lcdp-box-bandeau-nav {
-  --lcdp-header-icon-size: 44px;
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 4000;
   width: 100%;
-  min-height: 64px;
-  background: var(--lcdp-color-logo-green);
-  border-bottom: none;
   overflow: visible;
 }
 
@@ -53,24 +45,13 @@
   z-index: 4001;
   width: 100%;
   max-width: var(--lcdp-page-width);
-  min-height: 64px;
   margin-inline: auto;
-  padding: 0 var(--lcdp-page-padding-mobile);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--lcdp-space-3);
   overflow: visible;
 }
 
-.lcdp-box-bandeau-nav__logo {
-  
-  
-  border-radius: 999px;
-  
-  
-  
-}
 
 .lcdp-box-bandeau-nav__space-label {
   color: #ffffff;
@@ -87,27 +68,6 @@
   align-items: center;
   justify-content: flex-end;
   overflow: visible;
-}
-
-@media (min-width: 768px) {
-  #lcdp-bandeau-slot {
-    min-height: 72px;
-  }
-
-  .lcdp-box-bandeau-nav {
-    min-height: 72px;
-  }
-
-  .lcdp-box-bandeau-nav__inner {
-    min-height: 72px;
-    padding-inline: var(--lcdp-page-padding-desktop);
-  }
-
-  .lcdp-box-bandeau-nav__logo {
-    width: var(--lcdp-header-icon-size, 44px);
-    height: var(--lcdp-header-icon-size, 44px);
-    flex-basis: var(--lcdp-header-icon-size, 44px);
-  }
 }
 
 
