@@ -80,18 +80,15 @@
     const slot = document.getElementById('lcdp-lightbox-slot');
     if (!slot) throw new Error('Emplacement de lightbox introuvable.');
     const mode = action ? 'choix' : profil === 'information' ? 'information' : 'erreur';
-    const href = urlObjet('/CSSBASE/lcdp-boite-dialogue.css');
-    if (![...document.querySelectorAll('link[rel="stylesheet"]')]
-      .some(lien => /\/(?:lcdp-central-mobile-first|cssbase|lcdp-boite-dialogue)\.css$/.test(new URL(lien.href,document.baseURI).pathname))) {
-      await new Promise((resolve,reject) => {
+    for (const nom of ['lcdp-bouton-lien-picto.css', 'lcdp-boite-dialogue.css']) {
+      const href = urlObjet('/CSSBASE/' + nom + '?v=20261201-css-proprietaires-v3');
+      if ([...document.querySelectorAll('link[rel="stylesheet"][href]')].some(lien => { const actuel = new URL(lien.href, document.baseURI); const cible = new URL(href, document.baseURI); return actuel.origin === cible.origin && (actuel.pathname === cible.pathname || actuel.pathname.endsWith('/lcdp-central-mobile-first.css')); })) continue;
+      await new Promise((resolve, reject) => {
         const lien = document.createElement('link');
         lien.rel = 'stylesheet';
         lien.href = href;
         lien.onload = resolve;
-        lien.onerror = () => {
-          lien.remove();
-          reject(new Error('CSS des dialogues indisponible.'));
-        };
+        lien.onerror = () => { lien.remove(); reject(new Error('CSS indisponible : ' + nom)); };
         document.head.appendChild(lien);
       });
     }
