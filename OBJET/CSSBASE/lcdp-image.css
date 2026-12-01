@@ -315,7 +315,7 @@ img.lcdp-box-galerie__image {
 
 
 /* Lecture compacte et composants associés — règles de référence. */
-:is(.lcdp-page-mon-compte :is(#zone-selfie, #zone-selfie-duoday), .lcdp-champ-portrait) .lcdp-selfie-control {
+.lcdp-page-mon-compte :is(#zone-selfie, #zone-selfie-duoday) .lcdp-selfie-control {
   position: relative;
   box-sizing: border-box;
   min-height: 64px;
@@ -327,50 +327,48 @@ img.lcdp-box-galerie__image {
   box-shadow: none;
 }
 
-:is(.lcdp-page-mon-compte :is(#zone-selfie, #zone-selfie-duoday), .lcdp-champ-portrait) .lcdp-selfie-contenu {
-  min-height: 64px;
+.lcdp-page-mon-compte :is(#zone-selfie, #zone-selfie-duoday) .lcdp-selfie-contenu {
   display: flex;
   align-items: center;
   gap: 9px;
   min-width: 0;
 }
 
-:is(.lcdp-page-mon-compte :is(#zone-selfie, #zone-selfie-duoday), .lcdp-champ-portrait) .lcdp-selfie-texte {
+.lcdp-page-mon-compte :is(#zone-selfie, #zone-selfie-duoday) .lcdp-selfie-texte {
   display: flex;
   flex-direction: column;
   gap: 2px;
   min-width: 0;
   overflow-wrap: anywhere;
-  font-size: 12px;
-  font-weight: 400;
-  color: var(--lcdp-lecture-texte-secondaire, #64748b);
+  font-size: .76rem;
+  color: var(--compte-texte-secondaire);
 }
 
-:is(.lcdp-page-mon-compte :is(#zone-selfie, #zone-selfie-duoday), .lcdp-champ-portrait) :is(#selfie-etat, #selfie-duoday-etat) {
+.lcdp-page-mon-compte :is(#zone-selfie, #zone-selfie-duoday) :is(#selfie-etat, #selfie-duoday-etat) {
   font-size: .86rem;
-  color: var(--lcdp-lecture-texte);
+  color: var(--compte-texte);
 }
 
-:is(.lcdp-page-mon-compte :is(#zone-selfie, #zone-selfie-duoday), .lcdp-champ-portrait) :is(#selfie-etat, #selfie-duoday-etat):empty {
+.lcdp-page-mon-compte :is(#zone-selfie, #zone-selfie-duoday) :is(#selfie-etat, #selfie-duoday-etat):empty {
   display: none;
 }
 
-:is(.lcdp-page-mon-compte :is(#zone-selfie, #zone-selfie-duoday), .lcdp-champ-portrait) :is(#selfie-photo, #selfie-duoday-photo) {
+.lcdp-page-mon-compte :is(#zone-selfie, #zone-selfie-duoday) :is(#selfie-photo, #selfie-duoday-photo) {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-:is(.lcdp-page-mon-compte :is(#zone-selfie, #zone-selfie-duoday), .lcdp-champ-portrait) :is(#selfie-photo, #selfie-duoday-photo)[hidden] {
+.lcdp-page-mon-compte :is(#zone-selfie, #zone-selfie-duoday) :is(#selfie-photo, #selfie-duoday-photo)[hidden] {
   display: none !important;
 }
 
-:is(.lcdp-page-mon-compte :is(#zone-selfie, #zone-selfie-duoday), .lcdp-champ-portrait) [data-selfie-silhouette][hidden] {
+.lcdp-page-mon-compte :is(#zone-selfie, #zone-selfie-duoday) [data-selfie-silhouette][hidden] {
   display: none !important;
 }
 
-:is(body.lcdp-page-mon-compte, body.lcdp-app-page--lecture-compacte) [data-lcdp-compte-parcours-contenu] :is(video, [data-selfie-apercu]) {
+body.lcdp-page-mon-compte [data-lcdp-compte-parcours-contenu] :is(video, [data-selfie-apercu]) {
   display: block;
   width: 100%;
   max-height: min(56dvh, 420px);
@@ -381,11 +379,25 @@ img.lcdp-box-galerie__image {
   transform: scaleX(-1);
 }
 
-:is(body.lcdp-page-mon-compte #form-mes-informations-membre, .lcdp-box-formulaire--lecture-compacte) :is(#zone-selfie, #zone-selfie-duoday) :is(#selfie-libelle, #selfie-duoday-libelle)[hidden] {
+body.lcdp-page-mon-compte #form-mes-informations-membre :is(#zone-selfie, #zone-selfie-duoday) .lcdp-selfie-texte {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+body.lcdp-page-mon-compte #form-mes-informations-membre :is(#zone-selfie, #zone-selfie-duoday) :is(#selfie-libelle, #selfie-duoday-libelle)[hidden] {
   display: none !important;
 }
 
-:is(body.lcdp-page-mon-compte #form-mes-informations-membre, .lcdp-box-formulaire--lecture-compacte) :is(.lcdp-compte-invitant__photo, .lcdp-carte-portrait__photo) {
+body.lcdp-page-mon-compte #form-mes-informations-membre :is(#zone-selfie, #zone-selfie-duoday) .lcdp-selfie-control {
+  min-height: 64px;
+  padding: 0;
+}
+
+body.lcdp-page-mon-compte #form-mes-informations-membre :is(#zone-selfie, #zone-selfie-duoday) .lcdp-selfie-contenu {
+  min-height: 64px;
+}
+
+body.lcdp-page-mon-compte #lcdp-compte-relations-invitant .lcdp-compte-invitant__photo {
   width: 56px;
   height: 56px;
   display: flex;
@@ -393,13 +405,13 @@ img.lcdp-box-galerie__image {
   justify-content: center;
   overflow: hidden;
   border-radius: 50%;
-  background: var(--lcdp-lecture-fond-ligne);
-  color: var(--lcdp-lecture-texte-secondaire);
+  background: var(--compte-fond-ligne);
+  color: var(--compte-texte-secondaire);
   font-size: 10px;
   text-align: center;
 }
 
-:is(body.lcdp-page-mon-compte #form-mes-informations-membre, .lcdp-box-formulaire--lecture-compacte) :is(.lcdp-compte-invitant__photo, .lcdp-carte-portrait__photo) img {
+body.lcdp-page-mon-compte #lcdp-compte-relations-invitant .lcdp-compte-invitant__photo img {
   display: block;
   width: 100%;
   height: 100%;
