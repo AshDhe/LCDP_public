@@ -13,7 +13,6 @@
     delete window.LCDP_CODE_TOKEN;
     const form = document.getElementById("formulaire-code-securite");
     const bouton = document.getElementById("bouton-valider-code");
-    const message = document.getElementById("message-code");
     const attente = document.createElement("div");
     attente.className = "lcdp-setup-loading lcdp-attente-plein-ecran lcdp-verification-envoi-attente";
     attente.hidden = true;
@@ -97,7 +96,7 @@
         const note=document.getElementById("note-creation-code");
         if (note) note.textContent="Gardez ce code personnel. Ce lien sert uniquement à la modification autorisée de votre "+(type==="coda"?"CODA.":"CODR.");
       }
-      autorise = true; etat(true); message.hidden = true; message.textContent = "";
+      autorise = true; etat(true);
     } catch { await afficherInformation("", "La vérification est indisponible. Rouvrez le lien reçu par e-mail pour réessayer.", "erreur"); }
     finally { if (!redirectionEnCours) afficherAttente(false); }
     form.addEventListener("submit", async event => {
