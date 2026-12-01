@@ -31,6 +31,9 @@
   <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-attente.css?v=20261201-tunnel-autonome-v2" data-site-href="/OBJET/CSSBASE/lcdp-attente.css?v=20261201-tunnel-autonome-v2">
 </head>
 <body data-lcdp-affichage-legal="insc-coda" data-lcdp-affichage-legal-mode="auto" class="lcdp-app-page lcdp-security-tunnel" data-code-type="coda" data-security-step="1">
+  <div id="lcdp-attente-arrivee" class="lcdp-attente-arrivee--masque-page" role="status" aria-live="polite" aria-label="Vérification de votre parcours…">
+    <div class="lcdp-loading-spinner" aria-hidden="true"><svg class="lcdp-loading-spinner__track" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"></circle></svg><svg class="lcdp-loading-spinner__arc" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="75"></circle></svg><span class="lcdp-loading-spinner__dot"></span></div>
+  </div>
   <div class="lcdp-site-page lcdp-app-wrapper lcdp-app-wriper--sans">
     <main class="lcdp-site-main">
       <section class="lcdp-page-section" aria-label="Connexion au compte membre">
@@ -51,22 +54,22 @@
                   <fieldset class="lcdp-box-champ-formulaire lcdp-box-champ-formulaire--code">
                     <legend class="lcdp-box-champ-formulaire__label lcdp-box-champ-formulaire__label-zone">Votre CODA</legend>
                     <div class="lcdp-box-champ-formulaire__code-cases">
-                      <input type="password" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="new-password" id="code-1" name="code-1" aria-label="Chiffre 1" data-code-value aria-autocomplete="none" required>
-<input type="password" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="new-password" id="code-2" name="code-2" aria-label="Chiffre 2" data-code-value aria-autocomplete="none" required>
-<input type="password" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="new-password" id="code-3" name="code-3" aria-label="Chiffre 3" data-code-value aria-autocomplete="none" required>
-<input type="password" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="new-password" id="code-4" name="code-4" aria-label="Chiffre 4" data-code-value aria-autocomplete="none" required>
+                      <input type="password" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="new-password" id="code-1" name="code-1" aria-label="Chiffre 1" data-code-value aria-autocomplete="none" required disabled>
+<input type="password" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="new-password" id="code-2" name="code-2" aria-label="Chiffre 2" data-code-value aria-autocomplete="none" required disabled>
+<input type="password" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="new-password" id="code-3" name="code-3" aria-label="Chiffre 3" data-code-value aria-autocomplete="none" required disabled>
+<input type="password" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="new-password" id="code-4" name="code-4" aria-label="Chiffre 4" data-code-value aria-autocomplete="none" required disabled>
                     </div>
                   </fieldset>
                   <fieldset class="lcdp-box-champ-formulaire lcdp-box-champ-formulaire--code">
                     <legend class="lcdp-box-champ-formulaire__label lcdp-box-champ-formulaire__label-zone">Confirmez votre CODA</legend>
                     <div class="lcdp-box-champ-formulaire__code-cases">
-                      <input type="password" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="new-password" id="confirmation-1" name="confirmation-1" aria-label="Chiffre 1 de confirmation" data-code-confirmation aria-autocomplete="none" required>
-<input type="password" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="new-password" id="confirmation-2" name="confirmation-2" aria-label="Chiffre 2 de confirmation" data-code-confirmation aria-autocomplete="none" required>
-<input type="password" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="new-password" id="confirmation-3" name="confirmation-3" aria-label="Chiffre 3 de confirmation" data-code-confirmation aria-autocomplete="none" required>
-<input type="password" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="new-password" id="confirmation-4" name="confirmation-4" aria-label="Chiffre 4 de confirmation" data-code-confirmation aria-autocomplete="none" required>
+                      <input type="password" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="new-password" id="confirmation-1" name="confirmation-1" aria-label="Chiffre 1 de confirmation" data-code-confirmation aria-autocomplete="none" required disabled>
+<input type="password" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="new-password" id="confirmation-2" name="confirmation-2" aria-label="Chiffre 2 de confirmation" data-code-confirmation aria-autocomplete="none" required disabled>
+<input type="password" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="new-password" id="confirmation-3" name="confirmation-3" aria-label="Chiffre 3 de confirmation" data-code-confirmation aria-autocomplete="none" required disabled>
+<input type="password" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="new-password" id="confirmation-4" name="confirmation-4" aria-label="Chiffre 4 de confirmation" data-code-confirmation aria-autocomplete="none" required disabled>
                     </div>
                   </fieldset>
-                  <label class="lcdp-box-champ-formulaire__checkbox-line" for="afficher-code"><input type="checkbox" id="afficher-code"><span>Afficher le CODA</span></label>
+                  <label class="lcdp-box-champ-formulaire__checkbox-line" for="afficher-code"><input type="checkbox" id="afficher-code" disabled><span>Afficher le CODA</span></label>
                 </div>
                 <p id="note-creation-code" class="lcdp-box-formulaire__note">Conservez votre CODA. Il vous est demandé à l’étape de sécurité 3/3.</p>
                 <div class="lcdp-box-formulaire__actions">
@@ -123,6 +126,6 @@
       appliquerRoutesSite(document);
     })();
   </script>
-  <script src="./codes-securite.js?v=20261201-securisation-etats-v1"></script>
+  <script src="./codes-securite.js?v=20261201-securisation-attente-v1"></script>
 </body>
 </html>

@@ -13,19 +13,10 @@
     delete window.LCDP_CODE_TOKEN;
     const form = document.getElementById("formulaire-code-securite");
     const bouton = document.getElementById("bouton-valider-code");
-    const attente = document.createElement("div");
-    attente.className = "lcdp-setup-loading lcdp-attente-plein-ecran lcdp-verification-envoi-attente";
-    attente.hidden = true;
-    attente.setAttribute("role", "status");
-    attente.setAttribute("aria-live", "polite");
-    attente.setAttribute("aria-label", "Traitement en cours");
-    attente.innerHTML = '<div class="lcdp-loading-spinner" aria-hidden="true"><svg class="lcdp-loading-spinner__track" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"></circle></svg><svg class="lcdp-loading-spinner__arc" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="75"></circle></svg><span class="lcdp-loading-spinner__dot"></span></div><span class="lcdp-setup-loading__text" hidden aria-hidden="true"></span>';
-    document.body.appendChild(attente);
+    const attente = document.getElementById("lcdp-attente-arrivee");
     const afficherAttente = (actif, texte = "Validation en cours…") => {
-      attente.querySelector(".lcdp-setup-loading__text").textContent = texte;
-      attente.hidden = !actif;
-      attente.classList.toggle("lcdp-verification-envoi-actif", actif);
       attente.setAttribute("aria-label", texte);
+      attente.hidden = !actif;
     };
     const saisie = [...document.querySelectorAll("[data-code-value]")];
     const confirmation = [...document.querySelectorAll("[data-code-confirmation]")];
@@ -33,7 +24,8 @@
       (typeof window.SITE_CONFIG?.apiUrl === "function" ? window.SITE_CONFIG.apiUrl("mdptokenz-api") : ""));
     let enCours = false, autorise = false, redirectionEnCours = false;
     const normaliser = v => v;
-    const etat = actif => { [...saisie, ...confirmation].forEach(champ => { champ.disabled = !actif; }); bouton.disabled = !actif; };
+    const afficherCode = document.getElementById("afficher-code");
+    const etat = actif => { [...saisie, ...confirmation, afficherCode, bouton].forEach(champ => { champ.disabled = !actif; }); };
     let operation = "creation";
     async function erreurSaisie(detail) {
       enCours=true;
@@ -41,7 +33,7 @@
       finally { enCours=false; saisie[0].focus(); }
     }
     etat(false);
-    document.getElementById("afficher-code").addEventListener("change", event => {
+    afficherCode.addEventListener("change", event => {
       [...saisie,...confirmation].forEach(champ => { champ.type = event.target.checked ? "text" : "password"; });
     });
     for (const groupe of [saisie,confirmation]) groupe.forEach((champ,i) => {
@@ -134,6 +126,7 @@
         [...saisie,...confirmation].forEach(champ => { champ.value = ""; });
         const nom=type==="coda"?"CODA":"CODR";
         const texte=operation==="modification" ? "Votre "+nom+" est mis à jour. Vous pouvez vous reconnecter à votre compte." : "Votre " + nom + " est enregistré. Retrouvez les informations relatives à vos codes de sécurité depuis votre page Mon Compte dans l’application.";
+        redirectionEnCours = true;
         await afficherInformation("",texte,"information",construireUrlPublique("/ESPACE-PUBLIC/hello.html"));
       } catch { autorise = false; await afficherInformation("","La réponse n’a pas pu être confirmée. Rouvrez le lien reçu par e-mail pour vérifier si le code a été enregistré.","erreur"); }
       finally { if (!redirectionEnCours) { enCours = false; afficherAttente(false); } }
@@ -160,13 +153,11 @@
 
   async function afficherInformation(titre, message, type = "information", redirectUrl = null) {
     const slot = document.getElementById("lcdp-lightbox-slot");
-    const attenteTunnel = document.querySelector(".lcdp-setup-loading.lcdp-verification-envoi-attente");
-    if (attenteTunnel) {
-      attenteTunnel.classList.remove("lcdp-verification-envoi-actif");
-      attenteTunnel.hidden = true;
-    }
+    const attenteTunnel = document.getElementById("lcdp-attente-arrivee");
+    const masquerAttente = () => { if (attenteTunnel) attenteTunnel.hidden = true; };
 
     if (!slot) {
+      masquerAttente();
       alert(message || titre);
 
       if (redirectUrl) {
@@ -201,6 +192,7 @@
       titreElement.textContent = titre || (information ? "Information" : "Erreur");
       messageElement.textContent = message || "";
       boutonOk.textContent = "Fermer";
+      masquerAttente();
 
       await new Promise((resolve) => {
         const fermer = () => {
@@ -210,12 +202,9 @@
 
         boutonOk.addEventListener("click", () => {
           if (redirectUrl) {
-            const masque = document.querySelector(".lcdp-setup-loading");
-            if (masque) {
-              const texte = masque.querySelector(".lcdp-setup-loading__text");
-              if (texte) texte.textContent = "Ouverture de la page…";
-              masque.hidden = false;
-              masque.classList.add("lcdp-verification-envoi-actif");
+            if (attenteTunnel) {
+              attenteTunnel.setAttribute("aria-label", "Ouverture de la page…");
+              attenteTunnel.hidden = false;
             }
           }
           fermer();
@@ -229,7 +218,7 @@
 
     } catch (error) {
       console.error("Erreur alerte V3 :", error);
-
+      masquerAttente();
       alert(message || titre);
 
       if (redirectUrl) {
