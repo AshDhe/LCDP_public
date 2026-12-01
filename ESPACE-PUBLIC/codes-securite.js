@@ -306,7 +306,7 @@
     try {
       const information = type === "information";
       const href = construireUrlObjet("/CSSBASE/lcdp-boite-dialogue.css?v=20261201-tunnel-autonome-v2");
-      if (!Array.from(document.querySelectorAll('link[rel="stylesheet"]')).some(link => link.href === new URL(href, document.baseURI).href)) {
+      if (!Array.from(document.querySelectorAll('link[rel="stylesheet"]')).some(link => new URL(link.href, document.baseURI).pathname.endsWith("/CSSBASE/lcdp-boite-dialogue.css"))) {
         await new Promise((resolve, reject) => {
           const feuille = document.createElement("link");
           feuille.rel = "stylesheet";
