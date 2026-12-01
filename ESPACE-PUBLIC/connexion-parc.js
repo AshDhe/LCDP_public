@@ -34,14 +34,15 @@
     let zone;
     const focusInitial = document.activeElement;
     try {
-      const hrefCss = objetUrl('/CSSBASE/lcdp-boite-dialogue.css?v=20261201-dialogues-unifies');
-      if (!Array.from(document.querySelectorAll('link[rel="stylesheet"]')).some(link => link.href === new URL(hrefCss, document.baseURI).href)) {
+      for (const nom of ['lcdp-bouton-lien-picto.css', 'lcdp-boite-dialogue.css']) {
+        const hrefCss = objetUrl('/CSSBASE/' + nom + '?v=20261201-css-proprietaires-v3');
+        if ([...document.querySelectorAll('link[rel="stylesheet"][href]')].some(lien => { const actuel = new URL(lien.href, document.baseURI); const cible = new URL(hrefCss, document.baseURI); return actuel.origin === cible.origin && (actuel.pathname === cible.pathname || actuel.pathname.endsWith('/lcdp-central-mobile-first.css')); })) continue;
         await new Promise((resolve, reject) => {
           const feuille = document.createElement('link');
           feuille.rel = 'stylesheet';
           feuille.href = hrefCss;
           feuille.onload = resolve;
-          feuille.onerror = () => { feuille.remove(); reject(new Error('CSS ERREUR indisponible.')); };
+          feuille.onerror = () => { feuille.remove(); reject(new Error('CSS indisponible : ' + nom)); };
           document.head.appendChild(feuille);
         });
       }
