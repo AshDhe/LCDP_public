@@ -419,24 +419,19 @@ figure.lcdp-editorial-inline-figure[hidden] {display:none!important;}
   overflow: hidden;
   transition: border-color .2s, background-color .2s, box-shadow .2s;
 }
+:where(html[data-lcdp-css~="c024"]) .lcdp-app-wrapper .lcdp-faq > .lcdp-faq__item:hover,
+:where(html[data-lcdp-css~="c024"]) .lcdp-app-wrapper .lcdp-faq > .lcdp-faq__item:has(.lcdp-faq__question[aria-expanded="true"]) {
+  border-color: #4f6342;
+}
+:where(html[data-lcdp-css~="c024"]) .lcdp-app-wrapper .lcdp-faq > .lcdp-faq__item:has(.lcdp-faq__question[aria-expanded="true"]) {
+  background: #f6f8f5;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+}
 :where(html[data-lcdp-css~="c024"]) .lcdp-app-wrapper .lcdp-faq .lcdp-faq__heading {
   width: 100%;
   margin: 0;
   padding: 0;
   font-size: 1rem;
-}
-/* Accordéon : aucun contour de focus autour de la boîte ou de son bouton.
-   Le repère clavier est limité au texte de la question. */
-:where(html[data-lcdp-css~="c024"]) .lcdp-app-wrapper .lcdp-faq .lcdp-faq__question {
-  -webkit-tap-highlight-color: transparent;
-}
-:where(html[data-lcdp-css~="c024"]) .lcdp-app-wrapper .lcdp-faq .lcdp-faq__question:focus {
-  outline: none;
-  box-shadow: none;
-}
-:where(html[data-lcdp-css~="c024"]) .lcdp-app-wrapper .lcdp-faq .lcdp-faq__question:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: .2em;
 }
 :where(html[data-lcdp-css~="c024"]) .lcdp-faq__panel { overflow: hidden; }
 :where(html[data-lcdp-css~="c024"]) .lcdp-faq__panel[hidden] { display: none; }
@@ -452,6 +447,11 @@ figure.lcdp-editorial-inline-figure[hidden] {display:none!important;}
 :where(html[data-lcdp-css~="c024"]) .lcdp-faq__item { scroll-margin-top: 110px; }
 @media (prefers-reduced-motion: reduce) {
 :where(html[data-lcdp-css~="c024"]) .lcdp-app-wrapper .lcdp-faq .lcdp-faq__item { transition: none; }
+}
+
+/* Neutralise uniquement le contour de focus de la question ouverte. */
+:where(html[data-lcdp-css~="c024"]) .lcdp-app-wrapper .lcdp-faq .lcdp-faq__question[aria-expanded="true"]:focus {
+  outline: none;
 }
 
 /* OBJET : LISTE DE CARTES */
