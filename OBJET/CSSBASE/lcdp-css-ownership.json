@@ -403,7 +403,7 @@
     "bandeau-nav": {
       "html": "OBJET/HTMLBASE/02-bandeau-nav.html",
       "css": "lcdp-bandeau-nav.css",
-      "charge_par": "lcdp-central-mobile-first.css ; chargement direct sur PlanningParc et FrequentationParc (admin, sans central)",
+      "charge_par": "lcdp-central-mobile-first.css ; chargement direct sur PlanningParc et FrequentationParc (admin, sans central) ; Accueil public autonome (chargement direct).",
       "statut": "Feuille propriétaire unique dans CSSBASE : règles transférées de cssbase, du central, des cinq modules et de l'ancien artefact Tailwind. Validation visuelle requise.",
       "variantes": "base historique, c034, accès restreint et espaces",
       "exceptions": "Les états transversaux de masquage restent dans les parcours. Aucun style du bandeau ne doit être ajouté dans cssbase ou les modules."
@@ -411,7 +411,7 @@
     "menu-burger": {
       "html": "OBJET/HTMLBASE/02-menu-burger.html",
       "css": "lcdp-menu-burger.css",
-      "charge_par": "lcdp-central-mobile-first.css",
+      "charge_par": "lcdp-central-mobile-first.css ; Accueil public autonome (chargement direct).",
       "statut": "Design moderne unique sans variante ancienne ni condition c038.",
       "variantes": "Rôles accueil/compte/faq, boutique, accent coach, mouvement réduit.",
       "exceptions": "Aucun style concurrent dans les modules ; styles Boutique intégrés à la feuille commune."
@@ -419,14 +419,14 @@
     "footer": {
       "html": "OBJET/HTMLBASE/02-footer.html",
       "css": "lcdp-footer.css",
-      "charge_par": "lcdp-central-mobile-first.css",
+      "charge_par": "lcdp-central-mobile-first.css ; Accueil public autonome (chargement direct).",
       "statut": "Design moderne unique, sans variante historique ni code c037 ; accueil public et membre sur les classes communes.",
       "variantes": "Footer intégré au wrapper, footer hors wrapper, contexte juridique, attente de vérification.",
       "exceptions": "Masquages multi-objets et barre d'actions de réservation dans leurs parcours ; boîte de contact commune distincte."
     },
     "wrapper": {
       "css": "lcdp-wrapper.css",
-      "charge_par": "lcdp-central-mobile-first.css",
+      "charge_par": "lcdp-central-mobile-first.css ; Accueil public autonome (chargement direct).",
       "statut": "Gabarit applicatif mobile-first unique, indépendant de c085 ; dimensions du wrapper moderne publié conservées.",
       "variantes": "Écran sans navigation, accueil, document juridique, document A4 imprimable, sécurité sombre ; paiement Stripe autonome sur le conteneur commun.",
       "exceptions": "Les règles du conteneur administratif .lcdp-site-page hors wrapper et les états de parcours restent distincts ; les objets internes sont hors périmètre."
@@ -440,7 +440,7 @@
     },
     "boite-dialogue": {
       "css": "lcdp-boite-dialogue.css",
-      "charge_par": "lcdp-central-mobile-first.css et cssbase.css ; chargement autonome par contrôleurs ; importe lcdp-bouton-lien-picto.css.",
+      "charge_par": "lcdp-central-mobile-first.css et cssbase.css ; chargement autonome par contrôleurs ; importe lcdp-bouton-lien-picto.css. ; Accueil public autonome (chargement direct).",
       "statut": "Feuille propriétaire des boîtes de dialogue : classe commune lcdp-boite-dialogue, structures, contenu et disposition. Les boutons et pictogrammes sont fournis par lcdp-bouton-lien-picto.css.",
       "exceptions": "Adaptations propres à PLANIFIER, S’ABONNER et MA CLÉ ; objets métiers modaux et Shadow DOM.",
       "html": [
@@ -463,7 +463,7 @@
     "formulaire": {
       "css": "lcdp-formulaire.css",
       "html": "OBJET/HTMLBASE/03-formulaire.html",
-      "charge_par": "lcdp-central-mobile-first.css",
+      "charge_par": "lcdp-central-mobile-first.css ; Accueil public autonome (chargement direct).",
       "statut": "Disposition des formulaires de connexion et contact ; commandes dans bouton-lien-picto."
     },
     "invitation-abonnement": {
@@ -486,12 +486,12 @@
     },
     "objets-specifiques": {
       "css": "lcdp-objets-specifiques.css",
-      "charge_par": "Chargement explicite sur Actualité, Galerie, Préparation accès parc et Membre bienfaiteur.",
+      "charge_par": "Chargement explicite sur Actualité, Galerie, Préparation accès parc et Membre bienfaiteur. ; Accueil public autonome (chargement direct).",
       "statut": "Variantes légères de contenu et états d'objets spécifiques ; aucun style de bouton, de dialogue ou de formulaire générique."
     },
     "attente": {
       "css": "lcdp-attente.css",
-      "charge_par": "Chargements explicites existants ; Actualité, Boutique, Bénévolat, Fiche Parc et Galerie.",
+      "charge_par": "Chargements explicites existants ; Actualité, Boutique, Bénévolat, Fiche Parc et Galerie. ; Accueil public autonome (chargement direct).",
       "statut": "Voiles et pictogrammes d'attente, variantes de surface et de masquage de page. Les contrôleurs pilotent hidden."
     },
     "champ-code-securite": {
@@ -500,6 +500,24 @@
       "charge_par": "lcdp-central-mobile-first.css",
       "variantes": "CODA : maxlength=1 ; CODR : maxlength=4 ; quatre cases, inputmode renseigné.",
       "statut": "Source graphique unique ; aucune définition concurrente dans le central, les modules historiques ou les feuilles de parcours."
+    },
+    "accueil-public-autonome": {
+      "html": "ESPACE-PUBLIC/accueil-public.html",
+      "css": [
+        "lcdp-theme-espaces.css",
+        "lcdp-bandeau-nav.css",
+        "lcdp-menu-burger.css",
+        "lcdp-footer.css",
+        "lcdp-wrapper.css",
+        "lcdp-boite-dialogue.css",
+        "lcdp-formulaire.css",
+        "lcdp-box-texte.css",
+        "lcdp-objets-specifiques.css",
+        "lcdp-image.css",
+        "lcdp-attente.css",
+        "lcdp-bandeau-image.css"
+      ],
+      "statut": "Chargement direct des feuilles propriétaires ; aucun Central Mobile First, aucun module ni Tailwind. Actualité dans objets-specifiques, structure dans wrapper, commandes dans bouton-lien-picto, images, attente et dialogues dans leurs propriétaires."
     }
   }
 }
