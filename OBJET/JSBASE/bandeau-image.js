@@ -13,7 +13,10 @@
     const dialogue=el('dialog','lcdp-bandeau-image__galerie');dialogue.setAttribute('aria-label','Galerie');
     const entete=el('div','lcdp-bandeau-image__galerie-entete'),titre=el('h2','lcdp-bandeau-image__galerie-titre'),fermer=el('button','lcdp-bandeau-image__galerie-fermer');
     const titres=el('div','lcdp-bandeau-image__galerie-titres'),legende=el('p','lcdp-bandeau-image__galerie-legende lcdp-text-muted');
-    titre.textContent='Galerie';legende.textContent='Illustrations IA';titres.append(titre,legende);
+    const logo=el('img','lcdp-bandeau-image__galerie-logo'),marque=el('span','lcdp-bandeau-image__galerie-marque'),separateur=el('span','lcdp-bandeau-image__galerie-separateur');
+    logo.src=objet('/IMAG/LOGO/logo-bandeau-96.webp');logo.alt='';logo.width=32;logo.height=32;
+    marque.textContent='La Clé du Parc';separateur.setAttribute('aria-hidden','true');
+    titre.textContent='Galerie';legende.textContent='Illustration IA';titres.append(logo,marque,separateur,titre,legende);
     fermer.type='button';fermer.textContent='×';fermer.setAttribute('aria-label','Fermer la galerie');entete.append(titres,fermer);
     const liste=el('div','lcdp-bandeau-image__galerie-liste');dialogue.append(entete,liste);(zone||document.body).append(dialogue);
     let pauseAvant,focusAvant,emplacements=null,enCours=0,initial=false,quota=3,raf=null;
