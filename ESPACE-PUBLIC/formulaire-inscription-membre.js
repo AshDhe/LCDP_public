@@ -101,8 +101,8 @@
     bouton: {
       id: "bouton-envoyer-inscription",
       type: "submit",
-      label: "M'inscrire",
-      style: "lcdp-button-primary"
+      label: "Inscription",
+      style: "lcdp-button-primary lcdp-button--haut-etroit"
     },
     noteHtml: `
       * Votre réponse nécessaire.<br>
@@ -184,7 +184,7 @@
     let turnstileToken="";
     let widgetId=null;
     let envoiEnCours = false;
-    let libelleBoutonInitial = "Devenir membre invité";
+    let libelleBoutonInitial = "Inscription";
     let invitation = null;
     let publications = null;
 
