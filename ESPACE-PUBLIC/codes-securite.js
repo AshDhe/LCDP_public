@@ -13,10 +13,6 @@
     if (flow && (type === "coda" || type === "codr")) {
       document.body.classList.add("lcdp-security-tunnel");
       document.body.dataset.securityStep = type === "coda" ? "1" : "2";
-      const feuille = document.createElement("link");
-      feuille.rel = "stylesheet";
-      feuille.href = new URL("../OBJET/CSSBASE/securite-compte.css?v=20261126", location.href).href;
-      document.head.appendChild(feuille);
       const entete = document.querySelector("#formulaire-code-securite .lcdp-box-formulaire__header");
       if (entete) {
         const titre = entete.querySelector(".lcdp-box-formulaire__title");
