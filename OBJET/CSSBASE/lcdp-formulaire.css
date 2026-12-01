@@ -1192,23 +1192,23 @@ div.lcdp-security-tunnel [data-lcdp-fermeture-codr] .lcdp-box-champ-formulaire--
   text-align: center;
 }
 
-/* CHAMP CODE — CODA numérique et CODR alphabétique. Les anciennes classes sont des alias de raccordement. */
+/* CHAMP CODE — CODA numérique et CODR alphabétique. Composant commun à tous les parcours. */
 .lcdp-code-groupe { border:0; padding:0; margin:0; min-width:0; }
-:is(.lcdp-box-champ-formulaire__code-cases,.lcdp-code-cases,.lcdp-coda-cases,.lcdp-transfert-coda-cases,.geo-coda-cases,.lcdp-mes-infos-code-groupe) {
+.lcdp-box-champ-formulaire__code-cases {
   display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:9px; width:100%; min-width:0;
 }
-:is(.lcdp-box-champ-formulaire__code-cases,.lcdp-code-cases,.lcdp-coda-cases,.lcdp-transfert-coda-cases,.geo-coda-cases,.lcdp-mes-infos-code-groupe) > input {
+.lcdp-box-champ-formulaire__code-cases > input {
   box-sizing:border-box; display:block; width:100%; min-width:0; height:54px; min-height:54px; margin:0; padding:4px;
   border:1px solid #e2e8f0; border-radius:12px; background:#f8fafc; color:#0f172a;
   font:700 20px/1.25 Arial,system-ui,sans-serif; text-align:center; transition:border-color .2s ease,background-color .2s ease;
 }
-:is(.lcdp-box-champ-formulaire__code-cases,.lcdp-code-cases,.lcdp-coda-cases,.lcdp-transfert-coda-cases,.geo-coda-cases,.lcdp-mes-infos-code-groupe) > input[maxlength="4"] {
+.lcdp-box-champ-formulaire__code-cases > input[maxlength="4"] {
   height:48px; min-height:48px; font:700 14px/1.25 ui-monospace,Consolas,monospace; text-transform:uppercase;
 }
-:is(.lcdp-box-champ-formulaire__code-cases,.lcdp-code-cases,.lcdp-coda-cases,.lcdp-transfert-coda-cases,.geo-coda-cases,.lcdp-mes-infos-code-groupe) > input:focus {
+.lcdp-box-champ-formulaire__code-cases > input:focus {
   outline:2px solid #4e6838; outline-offset:1px; border-color:#4e6838; background:#fff;
 }
 @media(max-width:480px) {
-  :is(.lcdp-box-champ-formulaire__code-cases,.lcdp-code-cases,.lcdp-coda-cases,.lcdp-transfert-coda-cases,.geo-coda-cases,.lcdp-mes-infos-code-groupe) {gap:7px;}
+  .lcdp-box-champ-formulaire__code-cases {gap:7px;}
 }
 .lcdp-setup-flow__fieldset .lcdp-box-champ-formulaire__code-cases {max-width:280px;margin:12px auto 0;}
