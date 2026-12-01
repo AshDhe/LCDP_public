@@ -274,6 +274,11 @@
     };
     const charger=nom=>{
       if([...document.styleSheets].some(sheet=>contient(sheet,nom)))return Promise.resolve();
+      const cible = new URL(objet('/CSSBASE/'+nom),document.baseURI);
+      if ([...document.querySelectorAll('link[rel="stylesheet"][href]')].some(lien => {
+        const actuel = new URL(lien.href,document.baseURI);
+        return actuel.origin === cible.origin && (actuel.pathname === cible.pathname || actuel.pathname.endsWith('/lcdp-central-mobile-first.css'));
+      })) return Promise.resolve();
       const href=new URL(objet('/CSSBASE/'+nom+'?v=20261201-galerie-proprietaire'),document.baseURI);
       return new Promise((resolve,reject)=>{
         const lien=el('link');lien.rel='stylesheet';lien.href=href.href;
