@@ -2145,66 +2145,6 @@ body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot
 }
 
 
-/* Mon compte — liens et boutons compacts (les badges informatifs restent dans leur feuille) */
-
-:where(body.lcdp-page-mon-compte) :is(a,button).lcdp-ui-badge.lcdp-ui-badge--action {
-  flex: 0 0 auto;
-  padding: 4px 8px;
-  border: 0;
-  border-radius: 6px;
-  background: #ecfdf5;
-  color: var(--lcdp-burger-accent, var(--lcdp-color-primary, #4e6838));
-  font-size: 10px;
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: normal;
-  text-transform: none;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background-color 200ms ease, color 200ms ease;
-}
-
-:where(body.lcdp-page-mon-compte) :is(a,button).lcdp-ui-badge.lcdp-ui-badge--action:hover,
-:where(body.lcdp-page-mon-compte) :is(a,button).lcdp-ui-badge.lcdp-ui-badge--action:focus-visible {
-  background: var(--lcdp-burger-accent, var(--lcdp-color-primary, #4e6838));
-  color: #fff;
-}
-
-:where(body.lcdp-page-mon-compte) :is(a,button).lcdp-ui-badge.lcdp-ui-badge--action[hidden] { display: none !important; }
-
-:where(body.lcdp-page-mon-compte) :is(a,button).lcdp-ui-badge.lcdp-ui-badge--action.lcdp-ui-badge--amber {
-  background: #fef3c7;
-  color: #92400e;
-}
-
-:where(body.lcdp-page-mon-compte) :is(a,button).lcdp-ui-badge.lcdp-ui-badge--action.lcdp-ui-badge--amber:hover,
-:where(body.lcdp-page-mon-compte) :is(a,button).lcdp-ui-badge.lcdp-ui-badge--action.lcdp-ui-badge--amber:focus-visible {
-  background: #fde68a;
-  color: #78350f;
-}
-
-:where(body.lcdp-page-mon-compte) :is(a,button).lcdp-ui-badge.lcdp-ui-badge--action.lcdp-ui-badge--red {
-  background: #fff1f2;
-  color: #be123c;
-}
-
-:where(body.lcdp-page-mon-compte) :is(a,button).lcdp-ui-badge.lcdp-ui-badge--action.lcdp-ui-badge--red:hover,
-:where(body.lcdp-page-mon-compte) :is(a,button).lcdp-ui-badge.lcdp-ui-badge--action.lcdp-ui-badge--red:focus-visible {
-  background: #ffe4e6;
-  color: #9f1239;
-}
-
-:where(body.lcdp-page-mon-compte) :is(a,button).lcdp-ui-badge.lcdp-ui-badge--action.lcdp-ui-badge--neutral {
-  background: #f1f5f9;
-  color: #64748b;
-}
-
-:where(body.lcdp-page-mon-compte) :is(a,button).lcdp-ui-badge.lcdp-ui-badge--action.lcdp-ui-badge--neutral:hover,
-:where(body.lcdp-page-mon-compte) :is(a,button).lcdp-ui-badge.lcdp-ui-badge--action.lcdp-ui-badge--neutral:focus-visible {
-  background: #e2e8f0;
-  color: #475569;
-}
-
 /* Fiche Parc publique — dimension du picto de fermeture du gabarit organisé */
 
 :where(html:has(> body.lcdp-fiche-parc-publique)) .lcdp-box-fiche-parc .lcdp-box-fiche-parc__card--organisee .lcdp-box-fiche-parc__close {
@@ -5247,7 +5187,7 @@ html[data-lcdp-css~="c085"] .lcdp-boutique-services > .public-home__action {
 /* COMMANDES : BADGES D’ACTION */
 /* Label d'action compact : reprend la métrique du repère Espace personnel du menu. */
 
-.lcdp-ui-badge--action:not(:where(body.lcdp-page-mon-compte :is(a,button).lcdp-ui-badge)) {
+.lcdp-ui-badge--action {
   flex: 0 0 auto;
   padding: 4px 8px;
   border: 0;
@@ -5263,39 +5203,39 @@ html[data-lcdp-css~="c085"] .lcdp-boutique-services > .public-home__action {
   white-space: nowrap;
   transition: background-color 200ms ease, color 200ms ease;
 }
-.lcdp-ui-badge--action:hover:not(:where(body.lcdp-page-mon-compte :is(a,button).lcdp-ui-badge)),
-.lcdp-ui-badge--action:focus-visible:not(:where(body.lcdp-page-mon-compte :is(a,button).lcdp-ui-badge)) {
+.lcdp-ui-badge--action:hover,
+.lcdp-ui-badge--action:focus-visible {
   background: var(--lcdp-burger-accent, var(--lcdp-color-primary, #4e6838));
   color: #fff;
 }
-.lcdp-ui-badge--action[hidden]:not(:where(body.lcdp-page-mon-compte :is(a,button).lcdp-ui-badge)) { display: none !important; }
-.lcdp-ui-badge--action.lcdp-ui-badge--amber:not(:where(body.lcdp-page-mon-compte :is(a,button).lcdp-ui-badge)) {
+.lcdp-ui-badge--action[hidden] { display: none !important; }
+.lcdp-ui-badge--action.lcdp-ui-badge--amber {
   background: #fef3c7;
   color: #92400e;
 }
-.lcdp-ui-badge--action.lcdp-ui-badge--amber:hover:not(:where(body.lcdp-page-mon-compte :is(a,button).lcdp-ui-badge)),
-.lcdp-ui-badge--action.lcdp-ui-badge--amber:focus-visible:not(:where(body.lcdp-page-mon-compte :is(a,button).lcdp-ui-badge)) {
+.lcdp-ui-badge--action.lcdp-ui-badge--amber:hover,
+.lcdp-ui-badge--action.lcdp-ui-badge--amber:focus-visible {
   background: #fde68a;
   color: #78350f;
 }
 
 /* Variantes d'action compactes : rouge et neutre informatif. */
 
-.lcdp-ui-badge--action.lcdp-ui-badge--red:not(:where(body.lcdp-page-mon-compte :is(a,button).lcdp-ui-badge)) {
+.lcdp-ui-badge--action.lcdp-ui-badge--red {
   background: #fff1f2;
   color: #be123c;
 }
-.lcdp-ui-badge--action.lcdp-ui-badge--red:hover:not(:where(body.lcdp-page-mon-compte :is(a,button).lcdp-ui-badge)),
-.lcdp-ui-badge--action.lcdp-ui-badge--red:focus-visible:not(:where(body.lcdp-page-mon-compte :is(a,button).lcdp-ui-badge)) {
+.lcdp-ui-badge--action.lcdp-ui-badge--red:hover,
+.lcdp-ui-badge--action.lcdp-ui-badge--red:focus-visible {
   background: #ffe4e6;
   color: #9f1239;
 }
-.lcdp-ui-badge--action.lcdp-ui-badge--neutral:not(:where(body.lcdp-page-mon-compte :is(a,button).lcdp-ui-badge)) {
+.lcdp-ui-badge--action.lcdp-ui-badge--neutral {
   background: #f1f5f9;
   color: #64748b;
 }
-.lcdp-ui-badge--action.lcdp-ui-badge--neutral:hover:not(:where(body.lcdp-page-mon-compte :is(a,button).lcdp-ui-badge)),
-.lcdp-ui-badge--action.lcdp-ui-badge--neutral:focus-visible:not(:where(body.lcdp-page-mon-compte :is(a,button).lcdp-ui-badge)) {
+.lcdp-ui-badge--action.lcdp-ui-badge--neutral:hover,
+.lcdp-ui-badge--action.lcdp-ui-badge--neutral:focus-visible {
   background: #e2e8f0;
   color: #475569;
 }
@@ -5587,10 +5527,6 @@ html[data-lcdp-css~="c085"] body.public-home :is(.public-home__editorial-links, 
 
 
 /* Lecture compacte et composants associés — règles de référence. */
-body.lcdp-page-mon-compte #form-mes-informations-membre .lcdp-compte-alerte__actions {
-  align-self: flex-end;
-}
-
 body.lcdp-page-mon-compte #form-mes-informations-membre .lcdp-mon-compte-section .lcdp-box-champ-formulaire--modifiable {
   --lcdp-champ-modifiable-action-size: 32px;
   --lcdp-champ-modifiable-action-offset: 0px;
@@ -5605,10 +5541,6 @@ body.lcdp-page-mon-compte #form-mes-informations-membre .lcdp-compte-actions-adr
   margin: 3px 0 0;
   padding: 0;
   width: 100%;
-}
-
-body.lcdp-page-mon-compte #form-mes-informations-membre .lcdp-compte-service .lcdp-compte-alerte > .lcdp-ui-badge {
-  flex: 0 0 auto;
 }
 
 body.lcdp-page-mon-compte #form-mes-informations-membre
