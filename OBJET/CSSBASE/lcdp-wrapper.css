@@ -253,3 +253,45 @@ html body :is(.lcdp-app-wrapper,.lcdp-site-page) > :is(main,.lcdp-site-main,#lcd
 html body :is(.lcdp-app-wrapper,.lcdp-site-page) > :is(main,.lcdp-site-main,#lcdp-accueil-contenu) > [data-lcdp-paiement-impaye-parcours] [data-lcdp-compte-parcours-contenu] {
   display:block;max-width:none;
 }
+
+
+/* WRAPPER : variante de sécurisation sans navigation */
+body.lcdp-security-tunnel {
+  background: #f8fafc;
+  color: #334155;
+  font-family: Arial, system-ui, sans-serif;
+}
+
+body.lcdp-security-tunnel .lcdp-site-page,
+body.lcdp-security-tunnel .lcdp-app-wrapper {
+  min-height: 100dvh;
+  background: #f8fafc;
+}
+
+body.lcdp-security-tunnel .lcdp-site-main {
+  padding: 16px !important;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  box-sizing: border-box;
+}
+
+body.lcdp-security-tunnel .lcdp-page-section,
+body.lcdp-security-tunnel .lcdp-page-container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0;
+}
+
+body.lcdp-security-tunnel .lcdp-page-section { max-width: none; }
+
+body.lcdp-security-tunnel .lcdp-page-container { max-width: 448px; }
+
+body.lcdp-security-tunnel #lcdp-bandeau-slot,
+body.lcdp-security-tunnel #lcdp-footer-slot { display: none !important; }
+
+@media (max-width: 480px) {
+body.lcdp-security-tunnel .lcdp-site-main { padding: 10px !important; align-items:flex-start; }
+}

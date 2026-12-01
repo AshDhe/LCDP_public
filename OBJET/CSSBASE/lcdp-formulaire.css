@@ -434,16 +434,8 @@ body.lcdp-page-reserver .lcdp-paiement-refonte .lcdp-workflow-paiement__option:h
   margin: 0;
   min-width: 0;
 }
-.lcdp-box-champ-formulaire__code-cases {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--lcdp-space-2);
-}
-.lcdp-box-champ-formulaire .lcdp-box-champ-formulaire__code-cases input {
-  min-width: 0;
-  padding-inline: 4px;
-  text-align: center;
-}
+
+
 
 /* OBJET : FORMULAIRE */
 .lcdp-box-formulaire-page {
@@ -1017,3 +1009,206 @@ body.lcdp-mes-acces-page .lcdp-box-liste-card--planning-membre .lcdp-mes-acces-f
     width:14px!important;min-width:14px!important;max-width:14px!important;height:14px!important;min-height:14px!important;
   }
 }
+
+
+:where(html[data-lcdp-css~="c041"]) .lcdp-setup-flow .lcdp-box-formulaire__actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 16px;
+  padding-top: 0;
+}
+
+body.lcdp-app-page .lcdp-setup-flow .lcdp-box-formulaire__actions {
+  align-items: center; justify-content: center;
+}
+
+/* FORMULAIRE : variante de sécurisation */
+:is(body.lcdp-security-tunnel, div.lcdp-security-tunnel) .lcdp-box-formulaire-page,
+:is(body.lcdp-security-tunnel, div.lcdp-security-tunnel) .lcdp-box-formulaire-page__inner {
+  width: 100%; max-width: none; margin: 0; padding: 0;
+  border: 0; border-radius: 0; background: transparent; box-shadow: none;
+}
+
+:is(body.lcdp-security-tunnel, div.lcdp-security-tunnel) #formulaire-code-securite,
+body.lcdp-security-tunnel .lcdp-setup-flow {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 auto;
+  padding: 22px 24px 24px;
+  border: 1px solid #f1f5f9;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, .10);
+  color: #475569;
+}
+
+:is(body.lcdp-security-tunnel, div.lcdp-security-tunnel) #formulaire-code-securite .lcdp-box-formulaire__header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 0 20px;
+  padding: 0 0 6px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+
+:is(body.lcdp-security-tunnel, div.lcdp-security-tunnel) #formulaire-code-securite .lcdp-box-formulaire__title,
+body.lcdp-security-tunnel .lcdp-setup-flow > #etape-securite {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  color: #020617;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -.025em;
+  text-align: left;
+}
+
+:is(body.lcdp-security-tunnel, div.lcdp-security-tunnel) #formulaire-code-securite .lcdp-box-formulaire__title small,
+body.lcdp-security-tunnel #etape-securite small { display: none !important; }
+
+:is(body.lcdp-security-tunnel, div.lcdp-security-tunnel) #formulaire-code-securite .lcdp-box-formulaire__subtitle,
+body.lcdp-security-tunnel #titre-preparation {
+  display: block;
+  margin: 4px 0 0;
+  color: #94a3b8;
+  font: 700 12px/1.45 Arial,system-ui,sans-serif;
+  text-align: left;
+  letter-spacing: .065em;
+  text-transform: uppercase;
+}
+
+:is(body.lcdp-security-tunnel, div.lcdp-security-tunnel) #formulaire-code-securite .lcdp-box-formulaire__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+:is(body.lcdp-security-tunnel, div.lcdp-security-tunnel) :is(#formulaire-code-securite,[data-lcdp-fermeture-codr]) .lcdp-box-champ-formulaire--code {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+:is(body.lcdp-security-tunnel, div.lcdp-security-tunnel) :is(#formulaire-code-securite,[data-lcdp-fermeture-codr]) .lcdp-box-champ-formulaire__label {
+  margin: 0 0 10px;
+  padding: 0;
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .065em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+:is(body.lcdp-security-tunnel, div.lcdp-security-tunnel) :is(#formulaire-code-securite,[data-lcdp-fermeture-codr]) .lcdp-box-champ-formulaire__checkbox-line {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 2px 0 0;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+:is(body.lcdp-security-tunnel, div.lcdp-security-tunnel) :is(#formulaire-code-securite,[data-lcdp-fermeture-codr]) input[type="checkbox"] { accent-color: #4e6838; }
+
+:is(body.lcdp-security-tunnel, div.lcdp-security-tunnel) #formulaire-code-securite #note-creation-code {
+  margin: 12px 0 0;
+  color: #64748b;
+  font-weight: 600;
+}
+
+:is(body.lcdp-security-tunnel, div.lcdp-security-tunnel) #formulaire-code-securite :is(.lcdp-box-formulaire__actions,.lcdp-box-dialogue-champ__actions) {
+  width: 100%;
+  padding: 16px 0 0;
+  margin: 12px 0 0;
+  border-top: 1px solid #f1f5f9;
+}
+
+body.lcdp-security-tunnel #identification-actualisation {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 12px 0 0;
+}
+
+body.lcdp-security-tunnel #identification-actualisation > label,
+body.lcdp-security-tunnel .lcdp-setup-flow__legend {
+  color: #475569;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+body.lcdp-security-tunnel .lcdp-setup-flow__phone-check {
+  width: min(100%,280px);
+  margin: 18px auto 14px;
+  padding: 12px;
+  border: 1px solid #f1f5f9;
+  border-radius: 12px;
+  background: #f8fafc;
+  box-sizing: border-box;
+}
+
+body.lcdp-security-tunnel .lcdp-setup-flow .lcdp-box-formulaire__actions {
+  border-top: 1px solid #f1f5f9;
+  padding-top: 20px;
+  margin-top: 20px;
+}
+
+@media (max-width: 480px) {
+:is(body.lcdp-security-tunnel, div.lcdp-security-tunnel) #formulaire-code-securite,
+  body.lcdp-security-tunnel .lcdp-setup-flow { padding: 20px 18px; border-radius: 22px; }
+}
+
+div.lcdp-security-tunnel :is(#formulaire-code-securite,[data-lcdp-fermeture-codr])[data-lcdp-fermeture-codr] .lcdp-box-champ-formulaire--code {
+  display: block;
+  min-width: 0;
+  text-align: center;
+}
+
+div.lcdp-security-tunnel :is(#formulaire-code-securite,[data-lcdp-fermeture-codr])[data-lcdp-fermeture-codr] .lcdp-box-champ-formulaire--code > legend {
+  display: block;
+  float: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+div.lcdp-security-tunnel [data-lcdp-fermeture-codr] .lcdp-box-champ-formulaire--code > .lcdp-dialogue-ref__message {
+  margin: 0 0 6px;
+  padding: 0;
+  text-align: center;
+}
+
+/* CHAMP CODE — CODA numérique et CODR alphabétique. Les anciennes classes sont des alias de raccordement. */
+.lcdp-code-groupe { border:0; padding:0; margin:0; min-width:0; }
+:is(.lcdp-box-champ-formulaire__code-cases,.lcdp-code-cases,.lcdp-coda-cases,.lcdp-transfert-coda-cases,.geo-coda-cases,.lcdp-mes-infos-code-groupe) {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:9px; width:100%; min-width:0;
+}
+:is(.lcdp-box-champ-formulaire__code-cases,.lcdp-code-cases,.lcdp-coda-cases,.lcdp-transfert-coda-cases,.geo-coda-cases,.lcdp-mes-infos-code-groupe) > input {
+  box-sizing:border-box; display:block; width:100%; min-width:0; height:54px; min-height:54px; margin:0; padding:4px;
+  border:1px solid #e2e8f0; border-radius:12px; background:#f8fafc; color:#0f172a;
+  font:700 20px/1.25 Arial,system-ui,sans-serif; text-align:center; transition:border-color .2s ease,background-color .2s ease;
+}
+:is(.lcdp-box-champ-formulaire__code-cases,.lcdp-code-cases,.lcdp-coda-cases,.lcdp-transfert-coda-cases,.geo-coda-cases,.lcdp-mes-infos-code-groupe) > input[maxlength="4"] {
+  height:48px; min-height:48px; font:700 14px/1.25 ui-monospace,Consolas,monospace; text-transform:uppercase;
+}
+:is(.lcdp-box-champ-formulaire__code-cases,.lcdp-code-cases,.lcdp-coda-cases,.lcdp-transfert-coda-cases,.geo-coda-cases,.lcdp-mes-infos-code-groupe) > input:focus {
+  outline:2px solid #4e6838; outline-offset:1px; border-color:#4e6838; background:#fff;
+}
+@media(max-width:480px) {
+  :is(.lcdp-box-champ-formulaire__code-cases,.lcdp-code-cases,.lcdp-coda-cases,.lcdp-transfert-coda-cases,.geo-coda-cases,.lcdp-mes-infos-code-groupe) {gap:7px;}
+}
+.lcdp-setup-flow__fieldset .lcdp-box-champ-formulaire__code-cases {max-width:280px;margin:12px auto 0;}

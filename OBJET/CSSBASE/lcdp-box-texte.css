@@ -151,3 +151,70 @@
 html[data-lcdp-editorial-page="club"] .lcdp-app-wrapper .lcdp-editorial-page-heading > .lcdp-editorial-page-subtitle {
   color: var(--lcdp-color-orange);
 }
+
+
+/* BOÎTE TEXTE : consignes de sécurité */
+:is(body.lcdp-security-tunnel, div.lcdp-security-tunnel) #formulaire-code-securite .lcdp-security-rules {
+  display: grid;
+  gap: 9px;
+  padding: 16px;
+  margin: 0 0 20px;
+  border: 1px solid #f1f5f9;
+  border-radius: 16px;
+  background: #f8fafc;
+  list-style: none;
+  color: #475569;
+  font-size: 12px;
+  line-height: 1.55;
+  text-align: left;
+}
+
+:is(body.lcdp-security-tunnel, div.lcdp-security-tunnel) .lcdp-security-rules > li {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 14px;
+}
+
+:is(body.lcdp-security-tunnel, div.lcdp-security-tunnel) .lcdp-security-rules > li:not(.lcdp-security-rules__heading)::before {
+  content: "";
+  position: absolute;
+  top: .65em;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e59834;
+}
+
+:is(body.lcdp-security-tunnel, div.lcdp-security-tunnel) .lcdp-security-rules > .lcdp-security-rules__heading {
+  margin: 0 0 4px;
+  padding: 0;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .065em;
+  text-transform: uppercase;
+}
+
+:is(body.lcdp-security-tunnel, div.lcdp-security-tunnel) .lcdp-security-rules__heading::before { content: "🛡️ "; }
+
+:is(body.lcdp-security-tunnel, div.lcdp-security-tunnel) #formulaire-code-securite > .lcdp-box-formulaire__note:not(.lcdp-security-rules) {
+  margin: 14px 0;
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.55;
+  text-align: center;
+}
+
+body.lcdp-security-tunnel #preparation-contenu { text-align: left; }
+
+:is(body.lcdp-security-tunnel, div.lcdp-security-tunnel) .lcdp-setup-flow__note {
+  padding: 13px 14px;
+  border: 1px solid #fde7be;
+  border-radius: 12px;
+  background: #fffbeb;
+  color: #92400e;
+  font-size: 12px;
+  line-height: 1.5;
+}

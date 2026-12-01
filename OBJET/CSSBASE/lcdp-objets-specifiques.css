@@ -1720,3 +1720,102 @@ body.lcdp-mes-acces-page .lcdp-app-wrapper > .lcdp-site-main > .lcdp-planning-vu
 body.lcdp-mes-acces-page .lcdp-app-wrapper > .lcdp-site-main > .lcdp-planning-vue-secondaire[hidden] {
   display: none !important;
 }
+
+
+:where(html[data-lcdp-css~="c032"]) .lcdp-setup-flow {
+  text-align: center;
+}
+
+:where(html[data-lcdp-css~="c032"]) .lcdp-setup-flow > .lcdp-boxtext__title, :where(html[data-lcdp-css~="c032"]) .lcdp-setup-flow > .lcdp-boxtext__content {
+  text-align: center;
+}
+
+:where(html[data-lcdp-css~="c032"]) .lcdp-setup-flow > .lcdp-boxtext__title small {
+  display: block;
+  margin-top: 8px;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* OBJETS : progression et préparation de l’accès */
+/* ===================================================================
+   OBJET COMMUN : PROGRESSION PAR ÉTAPES
+   Réutilisable par inscription, abonnement, réservation et autres tunnels.
+   La progression est fournie par --lcdp-step-progress-value (0% à 100%).
+   Le composant ne connaît ni parcours métier ni nombre d'étapes.
+   =================================================================== */
+.lcdp-step-progress {
+  --lcdp-step-progress-value: 0%;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #f1f5f9;
+}
+.lcdp-step-progress__fill {
+  display: block;
+  width: var(--lcdp-step-progress-value);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--lcdp-step-progress-color, #4e6838);
+  transition: width 350ms ease;
+}
+.lcdp-step-progress__badge {
+  display: inline-flex;
+  align-self: flex-start;
+  width: max-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #ecfdf5;
+  color: var(--lcdp-step-progress-color, #4e6838);
+  font: 700 12px/1.15 Arial, system-ui, sans-serif;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lcdp-step-progress__fill { transition: none; }
+}
+
+
+
+body.lcdp-security-tunnel .lcdp-setup-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: left;
+}
+
+body.lcdp-security-tunnel .lcdp-setup-flow > #etape-securite { order: 0; }
+
+body.lcdp-security-tunnel .lcdp-setup-flow > .lcdp-step-progress__badge { order: 1; }
+
+body.lcdp-security-tunnel .lcdp-setup-flow > .lcdp-step-progress { order: 2; }
+
+body.lcdp-security-tunnel .lcdp-setup-flow > #titre-preparation { order: 3; }
+
+body.lcdp-security-tunnel .lcdp-setup-flow > .lcdp-setup-flow__content { order: 4; }
+
+body.lcdp-security-tunnel #etape-securite { margin: 0 !important; }
+
+body.lcdp-security-tunnel #titre-preparation { font-size: 12px; }
+
+body.lcdp-security-tunnel #preparation-qr {
+  padding: 14px;
+  border: 1px solid #f1f5f9;
+  border-radius: 16px;
+  background: #f8fafc;
+  text-align: center;
+}
+
+body.lcdp-security-tunnel #preparation-qr[hidden] { display: none !important; }
+
+body.lcdp-security-tunnel .lcdp-step-progress[aria-valuenow="1"] {--lcdp-step-progress-value:33.3333%;}
+
+body.lcdp-security-tunnel .lcdp-step-progress[aria-valuenow="2"] {--lcdp-step-progress-value:66.6667%;}
+
+body.lcdp-security-tunnel .lcdp-step-progress[aria-valuenow="3"] {--lcdp-step-progress-value:100%;}
+
+#preparation-qr[hidden],#identification-actualisation[hidden],#actions-sortie-qr[hidden],#confirmation-telephone[hidden],#actions-autorisation[hidden] {display:none!important;}
