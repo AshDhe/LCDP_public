@@ -118,32 +118,10 @@ body.lcdp-page-reserver .lcdp-paiement-refonte .lcdp-workflow-paiement__option:h
   min-height: 50px;
 }
 
-.lcdp-box-champ-formulaire textarea {
-  min-height: 120px;
-  resize: vertical;
-}
+
 
 /* Mode générique de consultation : valeur multiligne et responsive. */
-.lcdp-box-champ-formulaire__lecture {
-  width: 100%;
-  min-width: 0;
-  min-height: 50px;
-  padding: 12px 14px;
-  border: 1px solid #d8c8b8;
-  border-radius: var(--lcdp-radius-medium);
-  background: #f3ede4;
-  box-shadow: inset 0 0 0 1px rgba(123, 105, 88, 0.10);
-  color: var(--lcdp-color-text);
-  font-family: var(--lcdp-font-main);
-  font-size: 1rem;
-  line-height: 1.35;
-  text-align: left;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  word-break: break-word;
-  display: flex;
-  align-items: center;
-}
+
 
 .lcdp-box-champ-formulaire input::placeholder,
 .lcdp-box-champ-formulaire textarea::placeholder {
@@ -180,14 +158,9 @@ body.lcdp-page-reserver .lcdp-paiement-refonte .lcdp-workflow-paiement__option:h
   cursor: pointer;
 }
 
-.lcdp-box-champ-formulaire__checkbox-line span {
-  display: inline-block;
-  text-align: left;
-}
 
-.lcdp-box-champ-formulaire__aide {
-  margin-top: var(--lcdp-space-1);
-}
+
+
 
 @media (min-width: 768px) {
   .lcdp-box-champ-formulaire__label,
@@ -233,27 +206,6 @@ body.lcdp-page-reserver .lcdp-paiement-refonte .lcdp-workflow-paiement__option:h
 /* Variante générique : champ de donnée modifiable.
    Utilisée pour une donnée déjà enregistrée, affichée en lecture seule,
    avec action de modification intégrée à droite du champ. */
-.lcdp-box-champ-formulaire--modifiable {
-  --lcdp-champ-modifiable-action-size: 40px;
-  --lcdp-champ-modifiable-action-offset: 7px;
-  --lcdp-champ-modifiable-icon-size: 19px;
-}
-
-.lcdp-box-champ-formulaire--modifiable .lcdp-box-champ-formulaire__control {
-  position: relative;
-}
-
-.lcdp-box-champ-formulaire--modifiable input[type="text"],
-.lcdp-box-champ-formulaire--modifiable input[type="email"],
-.lcdp-box-champ-formulaire--modifiable input[type="password"],
-.lcdp-box-champ-formulaire--modifiable input[type="tel"],
-.lcdp-box-champ-formulaire--modifiable input[type="number"],
-.lcdp-box-champ-formulaire--modifiable input[type="date"],
-.lcdp-box-champ-formulaire--modifiable select,
-.lcdp-box-champ-formulaire--modifiable textarea,
-.lcdp-box-champ-formulaire--modifiable .lcdp-box-champ-formulaire__lecture {
-  padding-right: calc(var(--lcdp-champ-modifiable-action-size) + var(--lcdp-space-3)) !important;
-}
 
 
 
@@ -261,33 +213,14 @@ body.lcdp-page-reserver .lcdp-paiement-refonte .lcdp-workflow-paiement__option:h
 
 
 
-@media (max-width: 380px) {
-  .lcdp-box-champ-formulaire--modifiable {
-    --lcdp-champ-modifiable-action-size: 38px;
-    --lcdp-champ-modifiable-action-offset: 6px;
-    --lcdp-champ-modifiable-icon-size: 18px;
-  }
 
-  .lcdp-box-champ-formulaire--modifiable input[type="text"],
-  .lcdp-box-champ-formulaire--modifiable input[type="email"],
-  .lcdp-box-champ-formulaire--modifiable input[type="password"],
-  .lcdp-box-champ-formulaire--modifiable input[type="tel"],
-  .lcdp-box-champ-formulaire--modifiable input[type="number"],
-  .lcdp-box-champ-formulaire--modifiable input[type="date"],
-  .lcdp-box-champ-formulaire--modifiable select,
-  .lcdp-box-champ-formulaire--modifiable textarea,
-  .lcdp-box-champ-formulaire--modifiable .lcdp-box-champ-formulaire__lecture {
-    padding-right: calc(var(--lcdp-champ-modifiable-action-size) + var(--lcdp-space-2)) !important;
-  }
-}
 
-@media (min-width: 768px) {
-  .lcdp-box-champ-formulaire--modifiable {
-    --lcdp-champ-modifiable-action-size: 44px;
-    --lcdp-champ-modifiable-action-offset: 8px;
-    --lcdp-champ-modifiable-icon-size: 21px;
-  }
-}
+
+
+
+
+
+
 
 
 
@@ -295,145 +228,43 @@ body.lcdp-page-reserver .lcdp-paiement-refonte .lcdp-workflow-paiement__option:h
 /* Variante générique : champ de donnée avec badge.
    Utilisée pour une donnée déjà enregistrée dont le statut est illustré
    par une image non fonctionnelle placée au début du champ. */
-.lcdp-box-champ-formulaire--badge {
-  --lcdp-champ-badge-size: 40px;
-  --lcdp-champ-badge-offset: 7px;
-}
 
 
 
 
 
-.lcdp-box-champ-formulaire__badge {
-  width: var(--lcdp-champ-badge-size);
-  height: var(--lcdp-champ-badge-size);
-  min-width: 0;
-  min-height: 0;
-  max-width: none;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  position: absolute;
-  top: 50%;
-  left: var(--lcdp-champ-badge-offset);
-  transform: translateY(-50%);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  z-index: 2;
-  pointer-events: none;
-}
 
-.lcdp-box-champ-formulaire__badge[hidden] {
-  display: none !important;
-}
 
-.lcdp-box-champ-formulaire__badge-image {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: contain;
-}
 
-@media (max-width: 380px) {
-  .lcdp-box-champ-formulaire--badge {
-    --lcdp-champ-badge-size: 38px;
-    --lcdp-champ-badge-offset: 6px;
-  }
 
-  
-}
 
-@media (min-width: 768px) {
-  .lcdp-box-champ-formulaire--badge {
-    --lcdp-champ-badge-size: 44px;
-    --lcdp-champ-badge-offset: 8px;
-  }
-}
+
+
+
+
+
 
 /* Champs renseignés automatiquement / en lecture seule.
    Règle placée en fin de fichier pour éviter qu'un style générique
    d'input blanc reprenne le dessus. */
-.lcdp-box-champ-formulaire input[type="text"][readonly],
-.lcdp-box-champ-formulaire input[type="email"][readonly],
-.lcdp-box-champ-formulaire input[type="password"][readonly],
-.lcdp-box-champ-formulaire input[type="tel"][readonly],
-.lcdp-box-champ-formulaire input[type="number"][readonly],
-.lcdp-box-champ-formulaire input[type="date"][readonly],
-.lcdp-box-champ-formulaire textarea[readonly],
-.lcdp-box-champ-formulaire input[type="text"]:read-only,
-.lcdp-box-champ-formulaire input[type="email"]:read-only,
-.lcdp-box-champ-formulaire input[type="password"]:read-only,
-.lcdp-box-champ-formulaire input[type="tel"]:read-only,
-.lcdp-box-champ-formulaire input[type="number"]:read-only,
-.lcdp-box-champ-formulaire input[type="date"]:read-only,
-.lcdp-box-champ-formulaire textarea:read-only {
-  border-color: #d8c8b8 !important;
-  background: #f3ede4 !important;
-  color: var(--lcdp-color-text) !important;
-  cursor: default;
-  box-shadow: inset 0 0 0 1px rgba(123, 105, 88, 0.10) !important;
-}
 
-.lcdp-box-champ-formulaire input[readonly]:focus,
-.lcdp-box-champ-formulaire textarea[readonly]:focus,
-.lcdp-box-champ-formulaire input:read-only:focus,
-.lcdp-box-champ-formulaire textarea:read-only:focus {
-  border-color: #c7b6a6 !important;
-  box-shadow: inset 0 0 0 1px rgba(123, 105, 88, 0.14) !important;
-}
+
+
 
 /* Correctif de priorité : badge générique explicitement placé à gauche.
    Cette règle doit rester après les règles read-only pour éviter toute reprise
    d'une ancienne variante badge à droite. */
-.lcdp-box-champ-formulaire--badge .lcdp-box-champ-formulaire__control {
-  position: relative;
-}
 
-.lcdp-box-champ-formulaire--badge .lcdp-box-champ-formulaire__badge {
-  left: var(--lcdp-champ-badge-offset) !important;
-  right: auto !important;
-}
 
-.lcdp-box-champ-formulaire--badge input[type="text"],
-.lcdp-box-champ-formulaire--badge input[type="email"],
-.lcdp-box-champ-formulaire--badge input[type="password"],
-.lcdp-box-champ-formulaire--badge input[type="tel"],
-.lcdp-box-champ-formulaire--badge input[type="number"],
-.lcdp-box-champ-formulaire--badge input[type="date"],
-.lcdp-box-champ-formulaire--badge select,
-.lcdp-box-champ-formulaire--badge textarea,
-.lcdp-box-champ-formulaire--badge .lcdp-box-champ-formulaire__lecture {
-  padding-left: calc(var(--lcdp-champ-badge-size) + var(--lcdp-space-3)) !important;
-  padding-right: 14px !important;
-}
 
-@media (max-width: 380px) {
-  .lcdp-box-champ-formulaire--badge input[type="text"],
-  .lcdp-box-champ-formulaire--badge input[type="email"],
-  .lcdp-box-champ-formulaire--badge input[type="password"],
-  .lcdp-box-champ-formulaire--badge input[type="tel"],
-  .lcdp-box-champ-formulaire--badge input[type="number"],
-  .lcdp-box-champ-formulaire--badge input[type="date"],
-  .lcdp-box-champ-formulaire--badge select,
-  .lcdp-box-champ-formulaire--badge textarea,
-  .lcdp-box-champ-formulaire--badge .lcdp-box-champ-formulaire__lecture {
-    padding-left: calc(var(--lcdp-champ-badge-size) + var(--lcdp-space-2)) !important;
-    padding-right: 14px !important;
-  }
-}
+
+
+
+
 
 /* Variante générique : saisie de code en quatre cases.
    L’habillage et le focus restent ceux du champ commun. */
-.lcdp-box-champ-formulaire--code {
-  border: 0;
-  padding: 0;
-  margin: 0;
-  min-width: 0;
-}
+
 
 
 
@@ -519,10 +350,7 @@ body.lcdp-page-reserver .lcdp-paiement-refonte .lcdp-workflow-paiement__option:h
 }
 
 /* Introduction : texte sans gras, y compris les balises internes. */
-.lcdp-box-formulaire .lcdp-box-formulaire__intro,
-.lcdp-box-formulaire .lcdp-box-formulaire__intro * {
-  font-weight: 400 !important;
-}
+
 
 .lcdp-box-formulaire__fields {
   width: 100%;
@@ -548,31 +376,9 @@ body.lcdp-page-reserver .lcdp-paiement-refonte .lcdp-workflow-paiement__option:h
 }
 
 /* Champs fermés : fond gris clair lisible, non blanc, non beige. */
-.lcdp-box-formulaire input[readonly],
-.lcdp-box-formulaire textarea[readonly],
-.lcdp-box-formulaire select[readonly],
-.lcdp-box-formulaire input:disabled,
-.lcdp-box-formulaire textarea:disabled,
-.lcdp-box-formulaire select:disabled,
-.lcdp-box-formulaire [aria-readonly="true"] {
-  background: #f1f3f5 !important;
-  border-color: rgba(100, 116, 139, 0.34) !important;
-  color: var(--lcdp-color-text) !important;
-  -webkit-text-fill-color: var(--lcdp-color-text);
-  opacity: 1;
-}
 
-.lcdp-box-formulaire input[readonly]:focus,
-.lcdp-box-formulaire textarea[readonly]:focus,
-.lcdp-box-formulaire select[readonly]:focus,
-.lcdp-box-formulaire input:disabled:focus,
-.lcdp-box-formulaire textarea:disabled:focus,
-.lcdp-box-formulaire select:disabled:focus,
-.lcdp-box-formulaire [aria-readonly="true"]:focus {
-  border-color: rgba(100, 116, 139, 0.42) !important;
-  box-shadow: none !important;
-  outline: none;
-}
+
+
 
 @media (min-width: 768px) {
   .lcdp-box-formulaire-page {
@@ -596,83 +402,24 @@ body.lcdp-page-reserver .lcdp-paiement-refonte .lcdp-workflow-paiement__option:h
 
 /* Variantes génériques de formulaire */
 
-.lcdp-box-formulaire-page--compact .lcdp-box-formulaire-page__inner {
-  max-width: 440px;
-}
 
-.lcdp-box-formulaire__note--after-control {
-  margin-top: var(--lcdp-space-2);
-}
 
-.lcdp-box-formulaire__note--intro-center {
-  margin: -4px auto 0;
-  max-width: 360px;
-  font-size: 0.98rem;
-  line-height: 1.35;
-  font-weight: 400;
-  text-align: center;
-}
 
-@media (min-width: 768px) {
-  .lcdp-box-formulaire-page--compact .lcdp-box-formulaire-page__inner {
-    max-width: 440px;
-  }
-}
+
+
+
+
 
 /* Mode générique de consultation : valeur multiligne responsive. */
-.lcdp-box-formulaire--lecture .lcdp-box-champ-formulaire__lecture {
-  width: 100%;
-  min-width: 0;
-  min-height: 50px;
-  padding: 12px 14px;
-  border: 1px solid #d8c8b8;
-  border-radius: var(--lcdp-radius-medium);
-  background: #f3ede4;
-  box-shadow: inset 0 0 0 1px rgba(123, 105, 88, 0.10);
-  color: var(--lcdp-color-text);
-  font-family: var(--lcdp-font-main);
-  font-size: 1rem;
-  line-height: 1.35;
-  text-align: left;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  word-break: break-word;
-  display: flex;
-  align-items: center;
-}
 
-.lcdp-box-formulaire--lecture
-  .lcdp-box-champ-formulaire--modifiable
-  .lcdp-box-champ-formulaire__lecture {
-  padding-right: calc(var(--lcdp-champ-modifiable-action-size) + var(--lcdp-space-3)) !important;
-}
 
-.lcdp-box-formulaire--lecture
-  .lcdp-box-champ-formulaire--badge
-  .lcdp-box-champ-formulaire__lecture {
-  padding-left: calc(var(--lcdp-champ-badge-size) + var(--lcdp-space-3)) !important;
-}
 
-@media (max-width: 380px) {
-  .lcdp-box-formulaire--lecture
-    .lcdp-box-champ-formulaire--modifiable
-    .lcdp-box-champ-formulaire__lecture {
-    padding-right: calc(var(--lcdp-champ-modifiable-action-size) + var(--lcdp-space-2)) !important;
-  }
 
-  .lcdp-box-formulaire--lecture
-    .lcdp-box-champ-formulaire--badge
-    .lcdp-box-champ-formulaire__lecture {
-    padding-left: calc(var(--lcdp-champ-badge-size) + var(--lcdp-space-2)) !important;
-  }
-}
 
-@media (min-width: 768px) {
-  .lcdp-box-formulaire--lecture .lcdp-box-champ-formulaire__lecture {
-    min-height: 48px;
-    padding: 11px 14px;
-  }
-}
+
+
+
+
 
 /* Disposition du formulaire de connexion. */
 #formulaire-connexion-membre .lcdp-box-formulaire__actions {
@@ -1217,9 +964,7 @@ div.lcdp-security-tunnel [data-lcdp-fermeture-codr] .lcdp-box-champ-formulaire--
 .lcdp-coda-mention { text-align:center; }
 
 /* Tunnel inscription et états associés — règles transférées, mobile-first conservé. */
-:where(html[data-lcdp-css~="pfe5923668e95"]) .lcdp-box-formulaire-page--compact .lcdp-box-formulaire-page__inner {
-  max-width: 440px;
-}
+
 
 :where(html[data-lcdp-css~="pfe5923668e95"]) #formulaire-confirmation-mdp[hidden],:where(html[data-lcdp-css~="pfe5923668e95"]) #formulaire-mdp-membre[hidden] {
   display: none !important;
@@ -1309,11 +1054,7 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   background: #fff !important; background-color: #fff !important;
 }
 
-@media (min-width: 768px) {
-  :where(html[data-lcdp-css~="pfe5923668e95"]) .lcdp-box-formulaire-page--compact .lcdp-box-formulaire-page__inner {
-    max-width: 440px;
-  }
-}
+
 
 /* Composants communs extraits de l'ancienne feuille centrale ; mêmes règles et adaptations responsive. */
 :where(html[data-lcdp-css~="c041"]) .lcdp-box-formulaire-page {
@@ -1405,7 +1146,8 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   text-align: center;
 }
 
-:where(html[data-lcdp-css~="c041"]) .lcdp-box-formulaire .lcdp-box-formulaire__intro,:where(html[data-lcdp-css~="c041"]) .lcdp-box-formulaire .lcdp-box-formulaire__intro * {
+.lcdp-box-formulaire .lcdp-box-formulaire__intro,
+.lcdp-box-formulaire .lcdp-box-formulaire__intro * {
   font-weight: 400 !important;
 }
 
@@ -1460,7 +1202,13 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   font: 400 10px/1.5 Arial,system-ui,sans-serif;
 }
 
-:where(html[data-lcdp-css~="c041"]) .lcdp-box-formulaire input[readonly],:where(html[data-lcdp-css~="c041"]) .lcdp-box-formulaire textarea[readonly],:where(html[data-lcdp-css~="c041"]) .lcdp-box-formulaire select[readonly],:where(html[data-lcdp-css~="c041"]) .lcdp-box-formulaire input:disabled,:where(html[data-lcdp-css~="c041"]) .lcdp-box-formulaire textarea:disabled,:where(html[data-lcdp-css~="c041"]) .lcdp-box-formulaire select:disabled,:where(html[data-lcdp-css~="c041"]) .lcdp-box-formulaire [aria-readonly="true"] {
+.lcdp-box-formulaire input[readonly],
+.lcdp-box-formulaire textarea[readonly],
+.lcdp-box-formulaire select[readonly],
+.lcdp-box-formulaire input:disabled,
+.lcdp-box-formulaire textarea:disabled,
+.lcdp-box-formulaire select:disabled,
+.lcdp-box-formulaire [aria-readonly="true"] {
   background: #f1f3f5 !important;
   border-color: rgba(100, 116, 139, 0.34) !important;
   color: var(--lcdp-color-text) !important;
@@ -1468,7 +1216,13 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   opacity: 1;
 }
 
-:where(html[data-lcdp-css~="c041"]) .lcdp-box-formulaire input[readonly]:focus,:where(html[data-lcdp-css~="c041"]) .lcdp-box-formulaire textarea[readonly]:focus,:where(html[data-lcdp-css~="c041"]) .lcdp-box-formulaire select[readonly]:focus,:where(html[data-lcdp-css~="c041"]) .lcdp-box-formulaire input:disabled:focus,:where(html[data-lcdp-css~="c041"]) .lcdp-box-formulaire textarea:disabled:focus,:where(html[data-lcdp-css~="c041"]) .lcdp-box-formulaire select:disabled:focus,:where(html[data-lcdp-css~="c041"]) .lcdp-box-formulaire [aria-readonly="true"]:focus {
+.lcdp-box-formulaire input[readonly]:focus,
+.lcdp-box-formulaire textarea[readonly]:focus,
+.lcdp-box-formulaire select[readonly]:focus,
+.lcdp-box-formulaire input:disabled:focus,
+.lcdp-box-formulaire textarea:disabled:focus,
+.lcdp-box-formulaire select:disabled:focus,
+.lcdp-box-formulaire [aria-readonly="true"]:focus {
   border-color: rgba(100, 116, 139, 0.42) !important;
   box-shadow: none !important;
   outline: none;
@@ -1492,15 +1246,15 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   }
 
 }
-:where(html[data-lcdp-css~="c041"]) .lcdp-box-formulaire-page--compact .lcdp-box-formulaire-page__inner {
+.lcdp-box-formulaire-page--compact .lcdp-box-formulaire-page__inner {
   max-width: 440px;
 }
 
-:where(html[data-lcdp-css~="c041"]) .lcdp-box-formulaire__note--after-control {
+.lcdp-box-formulaire__note--after-control {
   margin-top: var(--lcdp-space-2);
 }
 
-:where(html[data-lcdp-css~="c041"]) .lcdp-box-formulaire__note--intro-center {
+.lcdp-box-formulaire__note--intro-center {
   margin: -4px auto 0;
   max-width: 360px;
   font-size: 0.98rem;
@@ -1510,12 +1264,12 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
 }
 
 @media (min-width: 768px) {
-:where(html[data-lcdp-css~="c041"]) .lcdp-box-formulaire-page--compact .lcdp-box-formulaire-page__inner {
+.lcdp-box-formulaire-page--compact .lcdp-box-formulaire-page__inner {
     max-width: 440px;
   }
 
 }
-:where(html[data-lcdp-css~="c041"]) .lcdp-box-formulaire--lecture .lcdp-box-champ-formulaire__lecture {
+.lcdp-box-formulaire--lecture .lcdp-box-champ-formulaire__lecture {
   width: 100%;
   min-width: 0;
   min-height: 50px;
@@ -1536,26 +1290,34 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   align-items: center;
 }
 
-:where(html[data-lcdp-css~="c041"]) .lcdp-box-formulaire--lecture .lcdp-box-champ-formulaire--modifiable .lcdp-box-champ-formulaire__lecture {
+.lcdp-box-formulaire--lecture
+  .lcdp-box-champ-formulaire--modifiable
+  .lcdp-box-champ-formulaire__lecture {
   padding-right: calc(var(--lcdp-champ-modifiable-action-size) + var(--lcdp-space-3)) !important;
 }
 
-:where(html[data-lcdp-css~="c041"]) .lcdp-box-formulaire--lecture .lcdp-box-champ-formulaire--badge .lcdp-box-champ-formulaire__lecture {
+.lcdp-box-formulaire--lecture
+  .lcdp-box-champ-formulaire--badge
+  .lcdp-box-champ-formulaire__lecture {
   padding-left: calc(var(--lcdp-champ-badge-size) + var(--lcdp-space-3)) !important;
 }
 
 @media (max-width: 380px) {
-:where(html[data-lcdp-css~="c041"]) .lcdp-box-formulaire--lecture .lcdp-box-champ-formulaire--modifiable .lcdp-box-champ-formulaire__lecture {
+.lcdp-box-formulaire--lecture
+    .lcdp-box-champ-formulaire--modifiable
+    .lcdp-box-champ-formulaire__lecture {
     padding-right: calc(var(--lcdp-champ-modifiable-action-size) + var(--lcdp-space-2)) !important;
   }
 
-:where(html[data-lcdp-css~="c041"]) .lcdp-box-formulaire--lecture .lcdp-box-champ-formulaire--badge .lcdp-box-champ-formulaire__lecture {
+.lcdp-box-formulaire--lecture
+    .lcdp-box-champ-formulaire--badge
+    .lcdp-box-champ-formulaire__lecture {
     padding-left: calc(var(--lcdp-champ-badge-size) + var(--lcdp-space-2)) !important;
   }
 
 }
 @media (min-width: 768px) {
-:where(html[data-lcdp-css~="c041"]) .lcdp-box-formulaire--lecture .lcdp-box-champ-formulaire__lecture {
+.lcdp-box-formulaire--lecture .lcdp-box-champ-formulaire__lecture {
     min-height: 48px;
     padding: 11px 14px;
   }
@@ -1620,12 +1382,12 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   -webkit-appearance: none;
 }
 
-:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire textarea {
+.lcdp-box-champ-formulaire textarea {
   min-height: 120px;
   resize: vertical;
 }
 
-:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire__lecture {
+.lcdp-box-champ-formulaire__lecture {
   width: 100%;
   min-width: 0;
   min-height: 50px;
@@ -1686,12 +1448,12 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   cursor: pointer;
 }
 
-:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire__checkbox-line span {
+.lcdp-box-champ-formulaire__checkbox-line span {
   display: inline-block;
   text-align: left;
 }
 
-:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire__aide {
+.lcdp-box-champ-formulaire__aide {
   margin-top: var(--lcdp-space-1);
 }
 
@@ -1721,46 +1483,62 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   }
 
 }
-:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--modifiable {
+.lcdp-box-champ-formulaire--modifiable {
   --lcdp-champ-modifiable-action-size: 40px;
   --lcdp-champ-modifiable-action-offset: 7px;
   --lcdp-champ-modifiable-icon-size: 19px;
 }
 
-:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--modifiable .lcdp-box-champ-formulaire__control {
+.lcdp-box-champ-formulaire--modifiable .lcdp-box-champ-formulaire__control {
   position: relative;
 }
 
-:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--modifiable input[type="text"],:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--modifiable input[type="email"],:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--modifiable input[type="password"],:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--modifiable input[type="tel"],:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--modifiable input[type="number"],:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--modifiable input[type="date"],:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--modifiable select,:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--modifiable textarea,:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--modifiable .lcdp-box-champ-formulaire__lecture {
+.lcdp-box-champ-formulaire--modifiable input[type="text"],
+.lcdp-box-champ-formulaire--modifiable input[type="email"],
+.lcdp-box-champ-formulaire--modifiable input[type="password"],
+.lcdp-box-champ-formulaire--modifiable input[type="tel"],
+.lcdp-box-champ-formulaire--modifiable input[type="number"],
+.lcdp-box-champ-formulaire--modifiable input[type="date"],
+.lcdp-box-champ-formulaire--modifiable select,
+.lcdp-box-champ-formulaire--modifiable textarea,
+.lcdp-box-champ-formulaire--modifiable .lcdp-box-champ-formulaire__lecture {
   padding-right: calc(var(--lcdp-champ-modifiable-action-size) + var(--lcdp-space-3)) !important;
 }
 
 @media (max-width: 380px) {
-:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--modifiable {
+.lcdp-box-champ-formulaire--modifiable {
     --lcdp-champ-modifiable-action-size: 38px;
     --lcdp-champ-modifiable-action-offset: 6px;
     --lcdp-champ-modifiable-icon-size: 18px;
   }
 
-:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--modifiable input[type="text"],:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--modifiable input[type="email"],:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--modifiable input[type="password"],:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--modifiable input[type="tel"],:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--modifiable input[type="number"],:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--modifiable input[type="date"],:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--modifiable select,:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--modifiable textarea,:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--modifiable .lcdp-box-champ-formulaire__lecture {
+.lcdp-box-champ-formulaire--modifiable input[type="text"],
+  .lcdp-box-champ-formulaire--modifiable input[type="email"],
+  .lcdp-box-champ-formulaire--modifiable input[type="password"],
+  .lcdp-box-champ-formulaire--modifiable input[type="tel"],
+  .lcdp-box-champ-formulaire--modifiable input[type="number"],
+  .lcdp-box-champ-formulaire--modifiable input[type="date"],
+  .lcdp-box-champ-formulaire--modifiable select,
+  .lcdp-box-champ-formulaire--modifiable textarea,
+  .lcdp-box-champ-formulaire--modifiable .lcdp-box-champ-formulaire__lecture {
     padding-right: calc(var(--lcdp-champ-modifiable-action-size) + var(--lcdp-space-2)) !important;
   }
 
 }
 @media (min-width: 768px) {
-:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--modifiable {
+.lcdp-box-champ-formulaire--modifiable {
     --lcdp-champ-modifiable-action-size: 44px;
     --lcdp-champ-modifiable-action-offset: 8px;
     --lcdp-champ-modifiable-icon-size: 21px;
   }
 
 }
-:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--badge {
+.lcdp-box-champ-formulaire--badge {
   --lcdp-champ-badge-size: 40px;
   --lcdp-champ-badge-offset: 7px;
 }
 
-:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire__badge {
+.lcdp-box-champ-formulaire__badge {
   width: var(--lcdp-champ-badge-size);
   height: var(--lcdp-champ-badge-size);
   min-width: 0;
@@ -1783,11 +1561,11 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   pointer-events: none;
 }
 
-:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire__badge[hidden] {
+.lcdp-box-champ-formulaire__badge[hidden] {
   display: none !important;
 }
 
-:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire__badge-image {
+.lcdp-box-champ-formulaire__badge-image {
   width: 100%;
   height: 100%;
   display: block;
@@ -1795,20 +1573,33 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
 }
 
 @media (max-width: 380px) {
-:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--badge {
+.lcdp-box-champ-formulaire--badge {
     --lcdp-champ-badge-size: 38px;
     --lcdp-champ-badge-offset: 6px;
   }
 
 }
 @media (min-width: 768px) {
-:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--badge {
+.lcdp-box-champ-formulaire--badge {
     --lcdp-champ-badge-size: 44px;
     --lcdp-champ-badge-offset: 8px;
   }
 
 }
-:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire input[type="text"][readonly],:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire input[type="email"][readonly],:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire input[type="password"][readonly],:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire input[type="tel"][readonly],:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire input[type="number"][readonly],:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire input[type="date"][readonly],:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire textarea[readonly],:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire input[type="text"]:read-only,:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire input[type="email"]:read-only,:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire input[type="password"]:read-only,:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire input[type="tel"]:read-only,:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire input[type="number"]:read-only,:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire input[type="date"]:read-only,:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire textarea:read-only {
+.lcdp-box-champ-formulaire input[type="text"][readonly],
+.lcdp-box-champ-formulaire input[type="email"][readonly],
+.lcdp-box-champ-formulaire input[type="password"][readonly],
+.lcdp-box-champ-formulaire input[type="tel"][readonly],
+.lcdp-box-champ-formulaire input[type="number"][readonly],
+.lcdp-box-champ-formulaire input[type="date"][readonly],
+.lcdp-box-champ-formulaire textarea[readonly],
+.lcdp-box-champ-formulaire input[type="text"]:read-only,
+.lcdp-box-champ-formulaire input[type="email"]:read-only,
+.lcdp-box-champ-formulaire input[type="password"]:read-only,
+.lcdp-box-champ-formulaire input[type="tel"]:read-only,
+.lcdp-box-champ-formulaire input[type="number"]:read-only,
+.lcdp-box-champ-formulaire input[type="date"]:read-only,
+.lcdp-box-champ-formulaire textarea:read-only {
   border-color: #d8c8b8 !important;
   background: #f3ede4 !important;
   color: var(--lcdp-color-text) !important;
@@ -1816,33 +1607,52 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   box-shadow: inset 0 0 0 1px rgba(123, 105, 88, 0.10) !important;
 }
 
-:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire input[readonly]:focus,:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire textarea[readonly]:focus,:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire input:read-only:focus,:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire textarea:read-only:focus {
+.lcdp-box-champ-formulaire input[readonly]:focus,
+.lcdp-box-champ-formulaire textarea[readonly]:focus,
+.lcdp-box-champ-formulaire input:read-only:focus,
+.lcdp-box-champ-formulaire textarea:read-only:focus {
   border-color: #c7b6a6 !important;
   box-shadow: inset 0 0 0 1px rgba(123, 105, 88, 0.14) !important;
 }
 
-:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--badge .lcdp-box-champ-formulaire__control {
+.lcdp-box-champ-formulaire--badge .lcdp-box-champ-formulaire__control {
   position: relative;
 }
 
-:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--badge .lcdp-box-champ-formulaire__badge {
+.lcdp-box-champ-formulaire--badge .lcdp-box-champ-formulaire__badge {
   left: var(--lcdp-champ-badge-offset) !important;
   right: auto !important;
 }
 
-:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--badge input[type="text"],:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--badge input[type="email"],:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--badge input[type="password"],:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--badge input[type="tel"],:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--badge input[type="number"],:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--badge input[type="date"],:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--badge select,:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--badge textarea,:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--badge .lcdp-box-champ-formulaire__lecture {
+.lcdp-box-champ-formulaire--badge input[type="text"],
+.lcdp-box-champ-formulaire--badge input[type="email"],
+.lcdp-box-champ-formulaire--badge input[type="password"],
+.lcdp-box-champ-formulaire--badge input[type="tel"],
+.lcdp-box-champ-formulaire--badge input[type="number"],
+.lcdp-box-champ-formulaire--badge input[type="date"],
+.lcdp-box-champ-formulaire--badge select,
+.lcdp-box-champ-formulaire--badge textarea,
+.lcdp-box-champ-formulaire--badge .lcdp-box-champ-formulaire__lecture {
   padding-left: calc(var(--lcdp-champ-badge-size) + var(--lcdp-space-3)) !important;
   padding-right: 14px !important;
 }
 
 @media (max-width: 380px) {
-:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--badge input[type="text"],:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--badge input[type="email"],:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--badge input[type="password"],:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--badge input[type="tel"],:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--badge input[type="number"],:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--badge input[type="date"],:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--badge select,:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--badge textarea,:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--badge .lcdp-box-champ-formulaire__lecture {
+.lcdp-box-champ-formulaire--badge input[type="text"],
+  .lcdp-box-champ-formulaire--badge input[type="email"],
+  .lcdp-box-champ-formulaire--badge input[type="password"],
+  .lcdp-box-champ-formulaire--badge input[type="tel"],
+  .lcdp-box-champ-formulaire--badge input[type="number"],
+  .lcdp-box-champ-formulaire--badge input[type="date"],
+  .lcdp-box-champ-formulaire--badge select,
+  .lcdp-box-champ-formulaire--badge textarea,
+  .lcdp-box-champ-formulaire--badge .lcdp-box-champ-formulaire__lecture {
     padding-left: calc(var(--lcdp-champ-badge-size) + var(--lcdp-space-2)) !important;
     padding-right: 14px !important;
   }
 
 }
-:where(html[data-lcdp-css~="c040"]) .lcdp-box-champ-formulaire--code {
+.lcdp-box-champ-formulaire--code {
   border: 0;
   padding: 0;
   margin: 0;
