@@ -709,15 +709,15 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  padding: 24px;
-  border: 1px solid #f1f5f9;
-  border-radius: 16px;
-  background: #fff;
+  padding: var(--lcdp-form-card-padding, 24px);
+  border: 1px solid var(--lcdp-form-card-border, #f1f5f9);
+  border-radius: var(--lcdp-form-card-radius, 16px);
+  background: var(--lcdp-form-card-background, #fff);
   box-shadow: 0 1px 3px rgba(15,23,42,.07);
   text-align: left;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: var(--lcdp-form-gap, 20px);
 }
 
 .lcdp-box-formulaire__header {
@@ -792,7 +792,7 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: var(--lcdp-form-gap, 20px);
 }
 
 .lcdp-box-formulaire__options {
@@ -922,9 +922,9 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
 .lcdp-box-champ-formulaire__label,.lcdp-box-champ-formulaire__heading {
   margin: 0;
   display: block;
-  color: #334155;
+  color: var(--lcdp-form-label-color, #334155);
   font: 700 12px/1.4 Arial,system-ui,sans-serif;
-  letter-spacing: .05em;
+  letter-spacing: var(--lcdp-form-label-tracking, .05em);
   text-transform: uppercase;
   text-align: left;
 }
@@ -952,13 +952,13 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  min-height: 46px;
-  padding: 12px 16px;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
+  min-height: var(--lcdp-form-field-height, 46px);
+  padding: var(--lcdp-form-field-padding, 12px 16px);
+  border: 1px solid var(--lcdp-form-field-border, #e2e8f0);
+  border-radius: var(--lcdp-form-field-radius, 12px);
   font: 400 14px/1.45 Arial,system-ui,sans-serif;
-  color: #1e293b;
-  background: #f8fafc;
+  color: var(--lcdp-form-field-color, #1e293b);
+  background: var(--lcdp-form-field-background, #f8fafc);
   text-align: left;
   outline: none;
   transition: border-color .2s ease,background-color .2s ease;
@@ -1007,7 +1007,7 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
 
 .lcdp-box-champ-formulaire input:focus,.lcdp-box-champ-formulaire select:focus,.lcdp-box-champ-formulaire textarea:focus {
   outline: none;
-  border-color: #94a3b8;
+  border-color: var(--lcdp-form-field-focus, #94a3b8);
   background: #fff;
   box-shadow: none;
 }
