@@ -276,3 +276,41 @@
     transform: none;
   }
 }
+
+/* Accueil public autonome — règles historiques transférées du central, sans refonte graphique. */
+.lcdp-actu-image-frame {width:100%;aspect-ratio:16/9;min-height:180px;overflow:hidden;border-radius:var(--lcdp-radius-button);background:var(--lcdp-color-surface-soft);box-shadow:0 10px 24px rgba(31,42,36,.08);}
+
+.lcdp-actu-liste-miniature {
+  display:block;width:80px;height:54px;object-fit:contain;object-position:center;
+  border-radius:5px;background:#fff;
+}
+
+.lcdp-actu-illustration {width:100%;max-width:480px;min-width:0;align-self:center;margin:0 auto;}
+
+:where(html[data-lcdp-css~="c029"]) .lcdp-actu-image-frame {
+  width: 100%;
+  aspect-ratio: 16/9;
+  min-height: 180px;
+  overflow: hidden;
+  border-radius: var(--lcdp-radius-button);
+  background: var(--lcdp-color-surface-soft);
+  box-shadow: 0 10px 24px rgba(31,42,36,.08);
+}
+
+:where(html[data-lcdp-css~="c029"]) .lcdp-actu-liste-miniature {
+  display: block;
+  width: 80px;
+  height: 54px;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 5px;
+  background: #fff;
+}
+
+:where(html[data-lcdp-css~="c029"]) .lcdp-actu-illustration {
+  width: 100%;
+  max-width: 480px;
+  min-width: 0;
+  align-self: center;
+  margin: 0 auto;
+}
