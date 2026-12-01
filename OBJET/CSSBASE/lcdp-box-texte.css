@@ -1003,7 +1003,7 @@ body.lcdp-security-tunnel #preparation-contenu { text-align: left; }
 
 
 /* Lecture compacte et composants associés — règles de référence. */
-body.lcdp-page-mon-compte .lcdp-page-header > .lcdp-title-page-center {
+:is(body.lcdp-page-mon-compte, body.lcdp-app-page--lecture-compacte) .lcdp-page-header > .lcdp-title-page-center {
   margin: 0;
   font-family: Arial, system-ui, sans-serif;
   font-size: 24px;
@@ -1013,7 +1013,7 @@ body.lcdp-page-mon-compte .lcdp-page-header > .lcdp-title-page-center {
   color: #0f172a;
 }
 
-body.lcdp-page-mon-compte #mention-suspension-abonnement-membre {
+:is(body.lcdp-page-mon-compte, body.lcdp-app-page--lecture-compacte) #mention-suspension-abonnement-membre {
   width: 100%;
   margin-top: 5px;
   color: #92400e;
@@ -1021,7 +1021,7 @@ body.lcdp-page-mon-compte #mention-suspension-abonnement-membre {
   line-height: 1.45;
 }
 
-body.lcdp-page-mon-compte #form-mes-informations-membre .lcdp-mon-compte-section > .lcdp-title-section {
+:is(body.lcdp-page-mon-compte #form-mes-informations-membre, .lcdp-box-formulaire--lecture-compacte) :is(.lcdp-mon-compte-section, .lcdp-box-formulaire__section-carte) > .lcdp-title-section {
   margin: 0 0 -2px;
   padding: 0 0 3px;
   border-bottom: 1px solid #f8fafc;
@@ -1035,13 +1035,13 @@ body.lcdp-page-mon-compte #form-mes-informations-membre .lcdp-mon-compte-section
   text-align: left;
 }
 
-body.lcdp-page-mon-compte .lcdp-mon-compte-points__valeur {
+:is(body.lcdp-page-mon-compte, body.lcdp-app-page--lecture-compacte) :is(.lcdp-mon-compte-points__valeur, .lcdp-carte-synthese__valeur) {
   font: 900 30px/1.2 Arial,system-ui,sans-serif;
   letter-spacing: -.025em;
   color: #0f172a;
 }
 
-body.lcdp-page-mon-compte .lcdp-mon-compte-points__badge {
+:is(body.lcdp-page-mon-compte, body.lcdp-app-page--lecture-compacte) :is(.lcdp-mon-compte-points__badge, .lcdp-carte-synthese__badge) {
   display: inline-block;
   padding: 3px 8px;
   border: 1px solid #ffedd5;
@@ -1053,14 +1053,14 @@ body.lcdp-page-mon-compte .lcdp-mon-compte-points__badge {
   text-transform: uppercase;
 }
 
-body.lcdp-page-mon-compte .lcdp-mon-compte-points__detail {
+:is(body.lcdp-page-mon-compte, body.lcdp-app-page--lecture-compacte) :is(.lcdp-mon-compte-points__detail, .lcdp-carte-synthese__detail) {
   max-width: 240px;
   margin: 0;
   color: #94a3b8;
   font: 400 11px/1.5 Arial,system-ui,sans-serif;
 }
 
-body.lcdp-page-mon-compte #form-mes-informations-membre .lcdp-compte-da__statut {
+:is(body.lcdp-page-mon-compte #form-mes-informations-membre, .lcdp-box-formulaire--lecture-compacte) .lcdp-compte-da__statut {
   display: inline-block;
   max-width: 100%;
   padding: 2px 8px;
@@ -1073,30 +1073,26 @@ body.lcdp-page-mon-compte #form-mes-informations-membre .lcdp-compte-da__statut 
   overflow-wrap: anywhere;
 }
 
-body.lcdp-page-mon-compte #form-mes-informations-membre .lcdp-compte-da--non-validee .lcdp-compte-da__statut {
+:is(body.lcdp-page-mon-compte #form-mes-informations-membre, .lcdp-box-formulaire--lecture-compacte) :is(.lcdp-compte-da--non-validee, .lcdp-compte-da--autre) .lcdp-compte-da__statut {
   background: #e2e8f0; color: #64748b;
 }
 
-body.lcdp-page-mon-compte #form-mes-informations-membre
+:is(body.lcdp-page-mon-compte #form-mes-informations-membre, .lcdp-box-formulaire--lecture-compacte)
 [data-lcdp-compte-section="participation"] > .lcdp-compte-da--en-cours .lcdp-compte-da__statut {
   background: #fef3c7; color: #92400e;
 }
 
-body.lcdp-page-mon-compte #form-mes-informations-membre .lcdp-compte-da--autre .lcdp-compte-da__statut {
-  background: #e2e8f0; color: #64748b;
-}
-
-body.lcdp-page-mon-compte #form-mes-informations-membre .lcdp-mon-compte-points__valeur--indisponible {
+:is(body.lcdp-page-mon-compte #form-mes-informations-membre, .lcdp-box-formulaire--lecture-compacte) :is(.lcdp-mon-compte-points__valeur--indisponible, .lcdp-carte-synthese__valeur--indisponible) {
   font-size: 14px;
   font-weight: 700;
 }
 
-body.lcdp-page-mon-compte [data-lcdp-compte-parcours-contenu] [data-selfie-message] {
+:is(body.lcdp-page-mon-compte, body.lcdp-app-page--lecture-compacte) [data-lcdp-compte-parcours-contenu] [data-selfie-message] {
   text-align: center;
 }
 
-body.lcdp-page-mon-compte #form-mes-informations-membre
-.lcdp-mon-compte-section[data-lcdp-compte-section="securite"] > .lcdp-title-section {
+:is(body.lcdp-page-mon-compte #form-mes-informations-membre, .lcdp-box-formulaire--lecture-compacte)
+:is(.lcdp-mon-compte-section, .lcdp-box-formulaire__section-carte)[data-lcdp-compte-section="securite"] > .lcdp-title-section {
   color: #d97706;
   font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 14px;
@@ -1106,10 +1102,10 @@ body.lcdp-page-mon-compte #form-mes-informations-membre
   text-transform: uppercase;
 }
 
-body.lcdp-page-mon-compte #form-mes-informations-membre .lcdp-compte-placeholder-da,
-body.lcdp-page-mon-compte #form-mes-informations-membre
+:is(body.lcdp-page-mon-compte #form-mes-informations-membre, .lcdp-box-formulaire--lecture-compacte) :is(.lcdp-compte-placeholder-da, .lcdp-texte-lecture-vide),
+:is(body.lcdp-page-mon-compte #form-mes-informations-membre, .lcdp-box-formulaire--lecture-compacte)
 :is([data-lcdp-compte-section="remboursement"], [data-lcdp-compte-section="facturation"])
-.lcdp-box-champ-formulaire__lecture.lcdp-compte-placeholder-da {
+.lcdp-box-champ-formulaire__lecture:is(.lcdp-compte-placeholder-da, .lcdp-texte-lecture-vide) {
   color: #94a3b8 !important;
   -webkit-text-fill-color: #94a3b8;
   font-family: Arial, system-ui, sans-serif;
@@ -1121,27 +1117,27 @@ body.lcdp-page-mon-compte #form-mes-informations-membre
   text-align: left;
 }
 
-body.lcdp-page-mon-compte #form-mes-informations-membre .lcdp-compte-relations__precision {
+:is(body.lcdp-page-mon-compte #form-mes-informations-membre, .lcdp-box-formulaire--lecture-compacte) :is(.lcdp-compte-relations__precision, .lcdp-liste-consultation__precision) {
   color: #64748b;
   font-weight: 500;
 }
 
-body.lcdp-page-mon-compte #form-mes-informations-membre .lcdp-compte-relations__vide {
+:is(body.lcdp-page-mon-compte #form-mes-informations-membre, .lcdp-box-formulaire--lecture-compacte) :is(.lcdp-compte-relations__vide, .lcdp-liste-consultation__vide) {
   margin: 0;
   color: #64748b;
 }
 
-body.lcdp-page-mon-compte #form-mes-informations-membre .lcdp-compte-relations__nom {
+:is(body.lcdp-page-mon-compte #form-mes-informations-membre, .lcdp-box-formulaire--lecture-compacte) :is(.lcdp-compte-relations__nom, .lcdp-liste-consultation__nom) {
   font-weight: 700;
   overflow-wrap: anywhere;
 }
 
-body.lcdp-page-mon-compte #form-mes-informations-membre .lcdp-compte-relations__detail {
+:is(body.lcdp-page-mon-compte #form-mes-informations-membre, .lcdp-box-formulaire--lecture-compacte) :is(.lcdp-compte-relations__detail, .lcdp-liste-consultation__detail) {
   color: #64748b;
   overflow-wrap: anywhere;
 }
 
-body.lcdp-page-mon-compte #form-mes-informations-membre .lcdp-compte-equipements__titre {
+:is(body.lcdp-page-mon-compte #form-mes-informations-membre, .lcdp-box-formulaire--lecture-compacte) :is(.lcdp-compte-equipements__titre, .lcdp-box-formulaire__titre-sous-section) {
   margin: 0;
   padding: 0;
   color: var(--compte-texte-secondaire);

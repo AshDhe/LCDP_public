@@ -635,7 +635,7 @@ html[data-lcdp-css~="c085"] body.public-home .public-home__editorial-links {
 
 
 /* Lecture compacte et composants associés — règles de référence. */
-body.lcdp-page-mon-compte {
+:is(body.lcdp-page-mon-compte, body.lcdp-app-page--lecture-compacte) {
   --compte-fond-page: #f8fafc;
   --compte-fond-carte: #ffffff;
   --compte-fond-ligne: #f8fafc;
@@ -653,19 +653,19 @@ body.lcdp-page-mon-compte {
   color: var(--compte-texte);
 }
 
-body.lcdp-page-mon-compte .lcdp-site-main {
+:is(body.lcdp-page-mon-compte, body.lcdp-app-page--lecture-compacte) .lcdp-site-main {
   background: var(--compte-fond-page);
 }
 
-body.lcdp-page-mon-compte .lcdp-site-main > .lcdp-page-section {
+:is(body.lcdp-page-mon-compte, body.lcdp-app-page--lecture-compacte) .lcdp-site-main > .lcdp-page-section {
   padding: 20px 0 38px;
 }
 
-body.lcdp-page-mon-compte .lcdp-site-main .lcdp-page-container {
+:is(body.lcdp-page-mon-compte, body.lcdp-app-page--lecture-compacte) .lcdp-site-main .lcdp-page-container {
   padding-inline: 20px;
 }
 
-body.lcdp-page-mon-compte .lcdp-site-main .lcdp-page-content.lcdp-stack-large {
+:is(body.lcdp-page-mon-compte, body.lcdp-app-page--lecture-compacte) .lcdp-site-main .lcdp-page-content.lcdp-stack-large {
   width: 100%;
   max-width: 448px;                              
   margin-inline: auto;
@@ -674,20 +674,20 @@ body.lcdp-page-mon-compte .lcdp-site-main .lcdp-page-content.lcdp-stack-large {
   gap: 20px;
 }
 
-body.lcdp-page-mon-compte .lcdp-page-header {
+:is(body.lcdp-page-mon-compte, body.lcdp-app-page--lecture-compacte) .lcdp-page-header {
   max-width: 100%;
   padding-top: 8px;
   gap: 6px;
   text-align: center;
 }
 
-body.lcdp-page-mon-compte #lcdp-mes-informations-slot {
+:is(body.lcdp-page-mon-compte, body.lcdp-app-page--lecture-compacte) #lcdp-mes-informations-slot {
   width: 100%;
   min-width: 0;
   margin: 0;
 }
 
-body.lcdp-page-mon-compte .lcdp-site-main > [data-lcdp-compte-parcours] {
+:is(body.lcdp-page-mon-compte, body.lcdp-app-page--lecture-compacte) .lcdp-site-main > [data-lcdp-compte-parcours] {
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -699,11 +699,11 @@ body.lcdp-page-mon-compte .lcdp-site-main > [data-lcdp-compte-parcours] {
   padding: 16px;
 }
 
-body.lcdp-page-mon-compte .lcdp-site-main > .lcdp-page-section[hidden] {
+:is(body.lcdp-page-mon-compte, body.lcdp-app-page--lecture-compacte) .lcdp-site-main > .lcdp-page-section[hidden] {
   display: none !important;
 }
 
-body.lcdp-page-mon-compte .lcdp-site-main > [data-lcdp-compte-parcours] > .lcdp-page-container {
+:is(body.lcdp-page-mon-compte, body.lcdp-app-page--lecture-compacte) .lcdp-site-main > [data-lcdp-compte-parcours] > .lcdp-page-container {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
@@ -712,7 +712,7 @@ body.lcdp-page-mon-compte .lcdp-site-main > [data-lcdp-compte-parcours] > .lcdp-
   padding: 0;
 }
 
-body.lcdp-page-mon-compte [data-lcdp-compte-parcours-contenu] {
+:is(body.lcdp-page-mon-compte, body.lcdp-app-page--lecture-compacte) [data-lcdp-compte-parcours-contenu] {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
@@ -720,10 +720,7 @@ body.lcdp-page-mon-compte [data-lcdp-compte-parcours-contenu] {
   padding: 0;
 }
 
-body.lcdp-page-mon-compte [data-lcdp-compte-parcours-contenu] [hidden] {
+:is(body.lcdp-page-mon-compte, body.lcdp-app-page--lecture-compacte) [data-lcdp-compte-parcours-contenu] [hidden] {
   display: none !important;
 }
 
-body.lcdp-page-mon-compte .lcdp-app-wrapper {
-  position: relative;
-}
