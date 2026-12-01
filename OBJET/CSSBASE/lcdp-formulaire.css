@@ -864,24 +864,6 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   outline: none;
 }
 
-@media (min-width:768px) {
-.lcdp-box-formulaire-page {
-    padding: 0;
-  }
-
-.lcdp-box-formulaire-page__inner {
-    max-width: 100%;
-  }
-
-.lcdp-box-formulaire {
-    padding: 24px;
-  }
-
-.lcdp-box-formulaire__title {
-    font-size: 20px;
-  }
-
-}
 .lcdp-box-formulaire-page--compact .lcdp-box-formulaire-page__inner {
   max-width: 440px;
 }
@@ -899,12 +881,6 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   text-align: center;
 }
 
-@media (min-width: 768px) {
-.lcdp-box-formulaire-page--compact .lcdp-box-formulaire-page__inner {
-    max-width: 440px;
-  }
-
-}
 .lcdp-box-formulaire--lecture
   .lcdp-box-champ-formulaire--modifiable
   .lcdp-box-champ-formulaire__lecture {
@@ -1074,32 +1050,6 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   margin-top: var(--lcdp-space-1);
 }
 
-@media (min-width:768px) {
-.lcdp-box-champ-formulaire__label, .lcdp-box-champ-formulaire__heading {
-    font-size: 12px;
-    line-height: 1.4;
-  }
-
-.lcdp-box-champ-formulaire__description {
-    font-size: 10px;
-  }
-
-.lcdp-box-champ-formulaire input[type="text"], .lcdp-box-champ-formulaire input[type="email"], .lcdp-box-champ-formulaire input[type="password"], .lcdp-box-champ-formulaire input[type="tel"], .lcdp-box-champ-formulaire input[type="number"], .lcdp-box-champ-formulaire input[type="date"], .lcdp-box-champ-formulaire select {
-    min-height: 46px;
-    padding: 12px 16px;
-    font-size: 14px;
-  }
-
-.lcdp-box-champ-formulaire textarea {
-    padding: 12px 16px;
-    font-size: 14px;
-  }
-
-.lcdp-box-champ-formulaire__checkbox-line {
-    font-size: 12px;
-  }
-
-}
 .lcdp-box-champ-formulaire--modifiable {
   --lcdp-champ-modifiable-action-size: 40px;
   --lcdp-champ-modifiable-action-offset: 7px;
@@ -1221,19 +1171,19 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
 .lcdp-box-champ-formulaire input[type="number"]:read-only,
 .lcdp-box-champ-formulaire input[type="date"]:read-only,
 .lcdp-box-champ-formulaire textarea:read-only {
-  border-color: #d8c8b8 !important;
-  background: #f3ede4 !important;
+  border-color: var(--lcdp-form-lecture-bordure, #d8c8b8) !important;
+  background: var(--lcdp-form-lecture-fond, #f3ede4) !important;
   color: var(--lcdp-color-text) !important;
   cursor: default;
-  box-shadow: inset 0 0 0 1px rgba(123, 105, 88, 0.10) !important;
+  box-shadow: var(--lcdp-form-lecture-ombre, inset 0 0 0 1px rgba(123, 105, 88, 0.10)) !important;
 }
 
 .lcdp-box-champ-formulaire input[readonly]:focus,
 .lcdp-box-champ-formulaire textarea[readonly]:focus,
 .lcdp-box-champ-formulaire input:read-only:focus,
 .lcdp-box-champ-formulaire textarea:read-only:focus {
-  border-color: #c7b6a6 !important;
-  box-shadow: inset 0 0 0 1px rgba(123, 105, 88, 0.14) !important;
+  border-color: var(--lcdp-form-lecture-bordure-focus, #c7b6a6) !important;
+  box-shadow: var(--lcdp-form-lecture-ombre, inset 0 0 0 1px rgba(123, 105, 88, 0.14)) !important;
 }
 
 .lcdp-box-champ-formulaire--badge .lcdp-box-champ-formulaire__control {
@@ -1623,6 +1573,8 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
 :is(body.lcdp-formulaire-public-unifie, body.lcdp-formulaire-unifie) .lcdp-box-formulaire--lecture {
   --lcdp-form-lecture-fond: var(--lcdp-form-read-background, #f1f5f9);
   --lcdp-form-lecture-bordure: var(--lcdp-form-field-border, #e2e8f0);
+  --lcdp-form-lecture-bordure-focus: var(--lcdp-form-field-focus, #94a3b8);
+  --lcdp-form-lecture-ombre: none;
 }
 :is(body.lcdp-formulaire-public-unifie, body.lcdp-formulaire-unifie) .lcdp-box-formulaire--lecture .lcdp-box-champ-formulaire__lecture,
 :is(body.lcdp-formulaire-public-unifie, body.lcdp-formulaire-unifie) .lcdp-box-formulaire--lecture .lcdp-box-champ-formulaire :is(input[readonly], textarea[readonly], [aria-readonly="true"]) {
