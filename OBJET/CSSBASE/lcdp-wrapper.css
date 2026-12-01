@@ -727,3 +727,21 @@ body.lcdp-page-mon-compte [data-lcdp-compte-parcours-contenu] [hidden] {
 body.lcdp-page-mon-compte .lcdp-app-wrapper {
   position: relative;
 }
+
+/* Gabarit du formulaire de liste d'attente — extraction du CSS central, sélecteurs historiques conservés. */
+:where(html[data-lcdp-css~="c027"]) .lcdp-page-formulaire-liste-attente .lcdp-formulaire-liste-attente-main {
+  padding-top: 0;
+  padding-bottom: 72px;
+}
+
+:where(html[data-lcdp-css~="c027"]) .lcdp-page-formulaire-liste-attente .lcdp-formulaire-liste-attente-main .lcdp-page-section {
+  padding-top: var(--lcdp-space-3);
+  padding-bottom: var(--lcdp-space-5);
+}
+
+@media (min-width: 768px) {
+:where(html[data-lcdp-css~="c027"]) .lcdp-page-formulaire-liste-attente .lcdp-formulaire-liste-attente-main .lcdp-page-section {
+    padding-top: var(--lcdp-space-4);
+  }
+
+}

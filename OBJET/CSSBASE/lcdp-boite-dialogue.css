@@ -2254,3 +2254,200 @@ body.lcdp-page-mon-compte #lcdp-lightbox-slot > :is(.lcdp-compte-dialogue-alias,
   border-color: var(--lcdp-form-field-focus, #94a3b8);
   background: #fff;
 }
+
+/* Dialogue des mentions légales et liste d'attente — extraction du CSS central, sélecteurs historiques conservés. */
+.lcdp-page-document-legal .lcdp-boxtext__content,
+.lcdp-restricted-legal-card .lcdp-boxtext__content {
+  display: block;
+  font-size: clamp(0.98rem, 1.5vw, 1.06rem);
+  line-height: 1.62;
+  overflow-wrap: anywhere;
+}
+
+.lcdp-page-document-legal .lcdp-boxtext__content > p,
+.lcdp-page-document-legal .lcdp-boxtext__content > ul,
+.lcdp-page-document-legal .lcdp-boxtext__content > ol,
+.lcdp-restricted-legal-card .lcdp-boxtext__content > p,
+.lcdp-restricted-legal-card .lcdp-boxtext__content > ul,
+.lcdp-restricted-legal-card .lcdp-boxtext__content > ol {
+  margin: 0;
+}
+
+.lcdp-page-document-legal .lcdp-boxtext__content > * + *,
+.lcdp-restricted-legal-card .lcdp-boxtext__content > * + * {
+  margin-top: 1rem;
+}
+
+.lcdp-page-document-legal .lcdp-boxtext__content > ul,
+.lcdp-page-document-legal .lcdp-boxtext__content > ol,
+.lcdp-restricted-legal-card .lcdp-boxtext__content > ul,
+.lcdp-restricted-legal-card .lcdp-boxtext__content > ol {
+  padding-left: 1.55rem;
+}
+
+.lcdp-page-document-legal .lcdp-boxtext__content li,
+.lcdp-restricted-legal-card .lcdp-boxtext__content li {
+  padding-left: 0.15rem;
+}
+
+.lcdp-page-document-legal .lcdp-boxtext__content li + li,
+.lcdp-restricted-legal-card .lcdp-boxtext__content li + li {
+  margin-top: 0.34rem;
+}
+
+.lcdp-page-document-legal .lcdp-boxtext__content br:not([data-lcdp-soft-break="true"]),
+.lcdp-restricted-legal-card .lcdp-boxtext__content br:not([data-lcdp-soft-break="true"]) {
+  display: block;
+  content: "";
+  margin-top: 1rem;
+}
+
+.lcdp-page-document-legal .lcdp-boxtext__content br[data-lcdp-soft-break="true"],
+.lcdp-restricted-legal-card .lcdp-boxtext__content br[data-lcdp-soft-break="true"] {
+  display: inline;
+  margin: 0;
+}
+
+.lcdp-restricted-legal-card {
+  width: min(100%, 900px);
+}
+
+.lcdp-restricted-legal-card [data-mentions-legales-list] {
+  display: grid;
+  gap: 1rem;
+}
+
+.lcdp-restricted-legal-card [data-mentions-legales-list] > .lcdp-boxtext {
+  margin: 0;
+  padding: clamp(1rem, 2.5vw, 1.6rem);
+  border: 1px solid var(--lcdp-color-border);
+  border-radius: var(--lcdp-radius-medium);
+  background: var(--lcdp-color-surface);
+  box-shadow: none;
+}
+
+.lcdp-restricted-legal-card .lcdp-boxtext__title {
+  margin: 0 0 0.8rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--lcdp-color-border);
+}
+
+@media (min-width: 768px) {
+.lcdp-page-document-legal .lcdp-boxtext__content,
+  .lcdp-restricted-legal-card .lcdp-boxtext__content {
+    font-size: var(--lcdp-font-size-paragraph-desktop);
+  }
+
+}
+
+.lcdp-page-document-legal .lcdp-boxtext__content p,
+.lcdp-restricted-legal-card .lcdp-boxtext__content p {
+  margin: 0 0 1rem !important;
+}
+
+.lcdp-page-document-legal .lcdp-boxtext__content ul,
+.lcdp-page-document-legal .lcdp-boxtext__content ol,
+.lcdp-restricted-legal-card .lcdp-boxtext__content ul,
+.lcdp-restricted-legal-card .lcdp-boxtext__content ol {
+  margin: 0 0 1rem !important;
+}
+
+.lcdp-page-document-legal .lcdp-boxtext__content > :last-child,
+.lcdp-restricted-legal-card .lcdp-boxtext__content > :last-child {
+  margin-bottom: 0 !important;
+}
+
+:where(html[data-lcdp-css~="c027"]) .lcdp-restricted-lightbox[hidden] {
+  display: none !important;
+}
+
+:where(html[data-lcdp-css~="c027"]) .lcdp-restricted-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 6000;
+  padding: var(--lcdp-space-3);
+  background: var(--lcdp-ui-overlay, rgba(31, 42, 36, 0.42));
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:where(html[data-lcdp-css~="c027"]) .lcdp-restricted-legal-card {
+  position: relative;
+  width: min(100%, 820px);
+  max-height: calc(100vh - 36px);
+  max-height: calc(100svh - 36px);
+  padding: var(--lcdp-space-4);
+  border: 1px solid var(--lcdp-ui-dialog-border, rgba(31, 42, 36, 0.14));
+  border-radius: var(--lcdp-ui-dialog-radius, 16px);
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: var(--lcdp-ui-dialog-shadow, 0 20px 25px -5px rgba(31, 42, 36, 0.12), 0 8px 10px -6px rgba(31, 42, 36, 0.10));
+  overflow-y: auto;
+}
+
+:where(html[data-lcdp-css~="c027"]) .lcdp-restricted-legal-card .lcdp-box-liste-card__header {
+  padding-right: 44px;
+}
+
+:where(html[data-lcdp-css~="c027"]) .lcdp-restricted-legal-card [data-mentions-legales-list] {
+  display: block;
+  gap: 0;
+}
+
+:where(html[data-lcdp-css~="c027"]) .lcdp-restricted-legal-card [data-mentions-legales-list] > .lcdp-boxtext {
+  margin: 0;
+  padding: 0;
+}
+
+:where(html[data-lcdp-css~="c027"]) .lcdp-restricted-legal-card [data-mentions-legales-list] > .lcdp-boxtext + .lcdp-boxtext {
+  margin-top: 1.5rem;
+}
+
+:where(html[data-lcdp-css~="c027"]) .lcdp-restricted-legal-card .lcdp-boxtext__title {
+  margin: 0 0 0.65rem;
+}
+
+:where(html[data-lcdp-css~="c027"]) .lcdp-restricted-legal-card .lcdp-boxtext__content {
+  margin: 0;
+  padding: 0;
+}
+
+:where(html[data-lcdp-css~="c027"]) .lcdp-restricted-legal-card .lcdp-boxtext__content > p {
+  margin: 0;
+}
+
+:where(html[data-lcdp-css~="c027"]) .lcdp-restricted-legal-card .lcdp-boxtext__content > p + p {
+  margin-top: 0.9rem;
+}
+
+:where(html[data-lcdp-css~="c085"]) .lcdp-restricted-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 6000;
+  padding: var(--lcdp-space-3);
+  background: rgba(31, 42, 36, 0.46);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:where(html[data-lcdp-css~="c085"]) .lcdp-restricted-legal-card {
+  position: relative;
+  width: min(100%, 820px);
+  max-height: calc(100vh - 36px);
+  max-height: calc(100svh - 36px);
+  padding: var(--lcdp-space-4);
+  border: 1px solid var(--lcdp-color-border);
+  border-radius: var(--lcdp-radius-large);
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 18px 50px rgba(31, 42, 36, 0.18);
+  overflow-y: auto;
+}
+
+:where(html[data-lcdp-css~="c085"]) .lcdp-restricted-legal-card .lcdp-box-liste-card__header {
+  padding-right: 44px;
+}
