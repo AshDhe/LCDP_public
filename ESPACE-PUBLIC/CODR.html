@@ -23,7 +23,7 @@
   </script>
   <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-theme-espaces.css?v=20261201-tunnel-autonome-v2" data-site-href="/OBJET/CSSBASE/lcdp-theme-espaces.css?v=20261201-tunnel-autonome-v2">
   <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-wrapper.css?v=20261201-tunnel-autonome-v2" data-site-href="/OBJET/CSSBASE/lcdp-wrapper.css?v=20261201-tunnel-autonome-v2">
-  <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-boite-dialogue.css?v=20261201-tunnel-autonome-v2" data-site-href="/OBJET/CSSBASE/lcdp-boite-dialogue.css?v=20261201-tunnel-autonome-v2">
+  <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-boite-dialogue.css?v=20261201-securisation-consignes-v1" data-site-href="/OBJET/CSSBASE/lcdp-boite-dialogue.css?v=20261201-securisation-consignes-v1">
   <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-formulaire.css?v=20261201-securisation-compacte-v1" data-site-href="/OBJET/CSSBASE/lcdp-formulaire.css?v=20261201-securisation-compacte-v1">
   <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-box-texte.css?v=20261201-securisation-compacte-v1" data-site-href="/OBJET/CSSBASE/lcdp-box-texte.css?v=20261201-securisation-compacte-v1">
   <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-objets-specifiques.css?v=20261201-securisation-compacte-v1" data-site-href="/OBJET/CSSBASE/lcdp-objets-specifiques.css?v=20261201-securisation-compacte-v1">
@@ -44,11 +44,12 @@
                   <div class="lcdp-step-progress" role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="2" aria-label="Progression de la sécurisation du compte"><span class="lcdp-step-progress__fill"></span></div>
                   <p class="lcdp-box-formulaire__subtitle">CODR — Définir votre code de récupération</p>
                 </header>
-                <ul class="lcdp-box-formulaire__note lcdp-security-rules"><li class="lcdp-security-rules__heading">Règles du code de récupération</li><li>4 mots ou groupes de lettres de votre choix.</li><li>4 lettres exactement par mot.</li><li>Répétition d'un même mot autorisée une fois.</li><li>Ordre des mots obligatoire.</li></ul>
-                <p class="lcdp-box-formulaire__note">Les mots doivent être écrits en majuscules et sans accent. Aucune vérification dans un dictionnaire.</p>
+                <p class="lcdp-box-formulaire__note">Choisissez votre code, puis confirmez-le.</p>
+                <p id="message-code" class="lcdp-box-formulaire__note" role="status" aria-live="polite">Vérification du lien…</p>
+                <ul class="lcdp-box-formulaire__note lcdp-security-rules"><li class="lcdp-security-rules__heading">Saisie du code de récupération</li><li>4 mots ou groupes de lettres de votre choix.</li><li>4 lettres exactement par mot.</li><li>Répétition d'un même mot autorisée une fois.</li><li>Ordre des mots obligatoire.</li><li>Les mots doivent être écrits en majuscules et sans accent.</li></ul>
                 <div class="lcdp-box-formulaire__fields">
                   <fieldset class="lcdp-box-champ-formulaire lcdp-box-champ-formulaire--code">
-                    <legend class="lcdp-box-champ-formulaire__label lcdp-box-champ-formulaire__label-zone">Votre code de récupération</legend>
+                    <legend class="lcdp-box-champ-formulaire__label lcdp-box-champ-formulaire__label-zone">Votre CODR</legend>
                     <div class="lcdp-box-champ-formulaire__code-cases">
                       <input type="password" inputmode="text" maxlength="4" autocapitalize="characters" spellcheck="false" autocomplete="new-password" id="code-1" name="code-1" aria-label="Mot 1" data-code-value aria-autocomplete="none" required>
 <input type="password" inputmode="text" maxlength="4" autocapitalize="characters" spellcheck="false" autocomplete="new-password" id="code-2" name="code-2" aria-label="Mot 2" data-code-value aria-autocomplete="none" required>
@@ -57,7 +58,7 @@
                     </div>
                   </fieldset>
                   <fieldset class="lcdp-box-champ-formulaire lcdp-box-champ-formulaire--code">
-                    <legend class="lcdp-box-champ-formulaire__label lcdp-box-champ-formulaire__label-zone">Confirmez votre code de récupération</legend>
+                    <legend class="lcdp-box-champ-formulaire__label lcdp-box-champ-formulaire__label-zone">Confirmez votre CODR</legend>
                     <div class="lcdp-box-champ-formulaire__code-cases">
                       <input type="password" inputmode="text" maxlength="4" autocapitalize="characters" spellcheck="false" autocomplete="new-password" id="confirmation-1" name="confirmation-1" aria-label="Mot 1 de confirmation" data-code-confirmation aria-autocomplete="none" required>
 <input type="password" inputmode="text" maxlength="4" autocapitalize="characters" spellcheck="false" autocomplete="new-password" id="confirmation-2" name="confirmation-2" aria-label="Mot 2 de confirmation" data-code-confirmation aria-autocomplete="none" required>
@@ -65,11 +66,10 @@
 <input type="password" inputmode="text" maxlength="4" autocapitalize="characters" spellcheck="false" autocomplete="new-password" id="confirmation-4" name="confirmation-4" aria-label="Mot 4 de confirmation" data-code-confirmation aria-autocomplete="none" required>
                     </div>
                   </fieldset>
-                  <label class="lcdp-box-champ-formulaire__checkbox-line" for="afficher-code"><input type="checkbox" id="afficher-code"><span>Afficher la saisie</span></label>
+                  <label class="lcdp-box-champ-formulaire__checkbox-line" for="afficher-code"><input type="checkbox" id="afficher-code"><span>Afficher le CODR</span></label>
                 </div>
-                <p id="message-code" class="lcdp-box-formulaire__note" role="status" aria-live="polite">Vérification du lien…</p>
                 <div class="lcdp-box-formulaire__actions">
-                  <button type="submit" id="bouton-valider-code" class="lcdp-security-submit" aria-label="Valider et continuer" title="Valider et continuer" disabled><span>Valider et<br>continuer</span></button>
+                  <button type="submit" id="bouton-valider-code" class="lcdp-button lcdp-button--haut-etroit lcdp-button-primary lcdp-button--deux-niveaux" aria-label="Valider et continuer" title="Valider et continuer" disabled><span>Valider et<br>continuer</span></button>
                 </div>
                 <p id="note-creation-code" class="lcdp-box-formulaire__note">Conservez votre CODR dans un endroit sûr et confidentiel, ainsi que votre CODA. Votre CODR sert à la récupération de votre compte. Ne partagez pas ces codes.</p>
               </form>
@@ -123,6 +123,6 @@
       appliquerRoutesSite(document);
     })();
   </script>
-  <script src="./codes-securite.js?v=20261201-style-unique-v1"></script>
+  <script src="./codes-securite.js?v=20261201-securisation-consignes-v1"></script>
 </body>
 </html>

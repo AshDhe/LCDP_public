@@ -23,7 +23,7 @@
   </script>
   <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-theme-espaces.css?v=20261201-tunnel-autonome-v2" data-site-href="/OBJET/CSSBASE/lcdp-theme-espaces.css?v=20261201-tunnel-autonome-v2">
   <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-wrapper.css?v=20261201-tunnel-autonome-v2" data-site-href="/OBJET/CSSBASE/lcdp-wrapper.css?v=20261201-tunnel-autonome-v2">
-  <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-boite-dialogue.css?v=20261201-tunnel-autonome-v2" data-site-href="/OBJET/CSSBASE/lcdp-boite-dialogue.css?v=20261201-tunnel-autonome-v2">
+  <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-boite-dialogue.css?v=20261201-securisation-consignes-v1" data-site-href="/OBJET/CSSBASE/lcdp-boite-dialogue.css?v=20261201-securisation-consignes-v1">
   <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-formulaire.css?v=20261201-securisation-compacte-v1" data-site-href="/OBJET/CSSBASE/lcdp-formulaire.css?v=20261201-securisation-compacte-v1">
   <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-box-texte.css?v=20261201-securisation-compacte-v1" data-site-href="/OBJET/CSSBASE/lcdp-box-texte.css?v=20261201-securisation-compacte-v1">
   <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-objets-specifiques.css?v=20261201-securisation-compacte-v1" data-site-href="/OBJET/CSSBASE/lcdp-objets-specifiques.css?v=20261201-securisation-compacte-v1">
@@ -44,11 +44,13 @@
                   <div class="lcdp-step-progress" role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="1" aria-label="Progression de la sécurisation du compte"><span class="lcdp-step-progress__fill"></span></div>
                   <p class="lcdp-box-formulaire__subtitle">CODA — Définir votre code d’accès</p>
                 </header>
-                <ul class="lcdp-box-formulaire__note lcdp-security-rules"><li class="lcdp-security-rules__heading">Consignes de sécurité</li><li>Quatre chiffres.</li><li>La même paire de chiffres ne peut pas être répétée.</li><li>Un même chiffre apparaît au maximum deux fois.</li><li>Deux chiffres côte à côte ne doivent pas se suivre, dans un sens ou dans l’autre.</li></ul>
+                <p class="lcdp-box-formulaire__note">Choisissez votre code, puis confirmez-le.</p>
+                <p id="message-code" class="lcdp-box-formulaire__note" role="status" aria-live="polite">Vérification du lien…</p>
+                <ul class="lcdp-box-formulaire__note lcdp-security-rules"><li class="lcdp-security-rules__heading">Saisie du code d’accès</li><li>Quatre chiffres.</li><li>La même paire de chiffres ne peut pas être répétée.</li><li>Un même chiffre apparaît au maximum deux fois.</li><li>Deux chiffres côte à côte ne doivent pas se suivre, dans un sens ou dans l’autre.</li></ul>
                 
                 <div class="lcdp-box-formulaire__fields">
                   <fieldset class="lcdp-box-champ-formulaire lcdp-box-champ-formulaire--code">
-                    <legend class="lcdp-box-champ-formulaire__label lcdp-box-champ-formulaire__label-zone">Votre code d’accès</legend>
+                    <legend class="lcdp-box-champ-formulaire__label lcdp-box-champ-formulaire__label-zone">Votre CODA</legend>
                     <div class="lcdp-box-champ-formulaire__code-cases">
                       <input type="password" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="new-password" id="code-1" name="code-1" aria-label="Chiffre 1" data-code-value aria-autocomplete="none" required>
 <input type="password" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="new-password" id="code-2" name="code-2" aria-label="Chiffre 2" data-code-value aria-autocomplete="none" required>
@@ -57,7 +59,7 @@
                     </div>
                   </fieldset>
                   <fieldset class="lcdp-box-champ-formulaire lcdp-box-champ-formulaire--code">
-                    <legend class="lcdp-box-champ-formulaire__label lcdp-box-champ-formulaire__label-zone">Confirmez votre code d’accès</legend>
+                    <legend class="lcdp-box-champ-formulaire__label lcdp-box-champ-formulaire__label-zone">Confirmez votre CODA</legend>
                     <div class="lcdp-box-champ-formulaire__code-cases">
                       <input type="password" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="new-password" id="confirmation-1" name="confirmation-1" aria-label="Chiffre 1 de confirmation" data-code-confirmation aria-autocomplete="none" required>
 <input type="password" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="new-password" id="confirmation-2" name="confirmation-2" aria-label="Chiffre 2 de confirmation" data-code-confirmation aria-autocomplete="none" required>
@@ -65,12 +67,11 @@
 <input type="password" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="new-password" id="confirmation-4" name="confirmation-4" aria-label="Chiffre 4 de confirmation" data-code-confirmation aria-autocomplete="none" required>
                     </div>
                   </fieldset>
-                  <label class="lcdp-box-champ-formulaire__checkbox-line" for="afficher-code"><input type="checkbox" id="afficher-code"><span>Afficher la saisie</span></label>
+                  <label class="lcdp-box-champ-formulaire__checkbox-line" for="afficher-code"><input type="checkbox" id="afficher-code"><span>Afficher le CODA</span></label>
                 </div>
-                <p id="message-code" class="lcdp-box-formulaire__note" role="status" aria-live="polite">Vérification du lien…</p>
                 <p id="note-creation-code" class="lcdp-box-formulaire__note">Conservez votre CODA. Il vous est demandé à l’étape de sécurité 3/3.</p>
                 <div class="lcdp-box-formulaire__actions">
-                  <button type="submit" id="bouton-valider-code" class="lcdp-security-submit" aria-label="Valider et continuer" title="Valider et continuer" disabled><span>Valider et<br>continuer</span></button>
+                  <button type="submit" id="bouton-valider-code" class="lcdp-button lcdp-button--haut-etroit lcdp-button-primary lcdp-button--deux-niveaux" aria-label="Valider et continuer" title="Valider et continuer" disabled><span>Valider et<br>continuer</span></button>
                 </div>
               </form>
             </div>
@@ -123,6 +124,6 @@
       appliquerRoutesSite(document);
     })();
   </script>
-  <script src="./codes-securite.js?v=20261201-style-unique-v1"></script>
+  <script src="./codes-securite.js?v=20261201-securisation-consignes-v1"></script>
 </body>
 </html>

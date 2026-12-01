@@ -34,7 +34,6 @@
       (typeof window.SITE_CONFIG?.apiUrl === "function" ? window.SITE_CONFIG.apiUrl("mdptokenz-api") : ""));
     let enCours = false, autorise = false, redirectionEnCours = false;
     const normaliser = v => v;
-    const afficher = texte => { message.textContent = texte; };
     const etat = actif => { [...saisie, ...confirmation].forEach(champ => { champ.disabled = !actif; }); bouton.disabled = !actif; };
     let operation = "creation";
     async function erreurSaisie(detail) {
@@ -88,7 +87,7 @@
         if (titre) titre.textContent = "Définir le " + libelle + " (" + nom + ")";
         if (sousTitre) sousTitre.textContent = "Finalisez la sécurité de votre compte";
         if (note) note.textContent = "Gardez ce code personnel et confidentiel.";
-        bouton.textContent = "Enregistrer";
+        bouton.querySelector("span").textContent = "Enregistrer";
         bouton.setAttribute("aria-label", "Enregistrer le " + nom);
         bouton.title = "Enregistrer le " + nom;
       }
@@ -98,7 +97,7 @@
         const note=document.getElementById("note-creation-code");
         if (note) note.textContent="Gardez ce code personnel. Ce lien sert uniquement à la modification autorisée de votre "+(type==="coda"?"CODA.":"CODR.");
       }
-      autorise = true; etat(true); afficher("Choisissez votre code, puis confirmez-le avec le bouton de validation.");
+      autorise = true; etat(true); message.hidden = true; message.textContent = "";
     } catch { await afficherInformation("", "La vérification est indisponible. Rouvrez le lien reçu par e-mail pour réessayer.", "erreur"); }
     finally { if (!redirectionEnCours) afficherAttente(false); }
     form.addEventListener("submit", async event => {
