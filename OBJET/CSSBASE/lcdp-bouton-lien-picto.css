@@ -4022,20 +4022,28 @@ body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot
 
 
 
-body.lcdp-formulaire-public-unifie .lcdp-box-formulaire__actions .lcdp-button {
-  min-height: 46px;
-  padding: 14px 16px;
-  font-size: 12px;
+/* Même métrique pour les commandes de formulaire et de saisie en dialogue. */
+body.lcdp-formulaire-public-unifie .lcdp-box-formulaire__actions .lcdp-button,
+body.lcdp-formulaire-unifie .lcdp-box-formulaire__actions .lcdp-button:is(.lcdp-button-primary,.lcdp-button-secondary),
+:is(body.lcdp-formulaire-public-unifie, body.lcdp-formulaire-unifie) .lcdp-box-dialogue-champ__actions .lcdp-button:is(.lcdp-button-primary,.lcdp-button-secondary) {
+  min-height: var(--lcdp-form-action-height, 46px);
+  padding: var(--lcdp-form-action-padding, 14px 16px);
+  font-size: var(--lcdp-form-action-font-size, 12px);
   line-height: 1.3;
-  border-radius: 12px;
-  background: #4e6838;
-  border-color: #4e6838;
+  border-radius: var(--lcdp-form-action-radius, 12px);
+}
+body.lcdp-formulaire-public-unifie .lcdp-box-formulaire__actions .lcdp-button,
+body.lcdp-formulaire-unifie .lcdp-box-formulaire__actions .lcdp-button-primary,
+:is(body.lcdp-formulaire-public-unifie, body.lcdp-formulaire-unifie) .lcdp-box-dialogue-champ__actions .lcdp-button-primary {
+  background: var(--lcdp-form-action-background, #4e6838);
+  border-color: var(--lcdp-form-action-background, #4e6838);
   color: #fff;
 }
-
-body.lcdp-formulaire-public-unifie .lcdp-box-formulaire__actions .lcdp-button:hover {
-  background: #3d522c;
-  border-color: #3d522c;
+body.lcdp-formulaire-public-unifie .lcdp-box-formulaire__actions .lcdp-button:hover,
+body.lcdp-formulaire-unifie .lcdp-box-formulaire__actions .lcdp-button-primary:not(:disabled):hover,
+:is(body.lcdp-formulaire-public-unifie, body.lcdp-formulaire-unifie) .lcdp-box-dialogue-champ__actions .lcdp-button-primary:not(:disabled):hover {
+  background: var(--lcdp-form-action-hover, #3d522c);
+  border-color: var(--lcdp-form-action-hover, #3d522c);
   color: #fff;
 }
 
@@ -5273,35 +5281,35 @@ button.lcdp-dactif-portrait { padding: 0; border: 0; cursor: zoom-in; display: g
 button.lcdp-dactif-portrait:disabled { cursor: default; }
 
 /* Variante compacte de l'action d'édition utilisée en consultation. */
-#form-mes-informations-membre .lcdp-box-champ-formulaire__action-edit {
+:is(body.lcdp-formulaire-public-unifie, body.lcdp-formulaire-unifie) .lcdp-box-formulaire--lecture .lcdp-box-champ-formulaire__action-edit {
   border: 1px solid #e2e8f0;
   border-radius: 8px;
   background: #fff;
   color: #64748b;
   box-shadow: 0 1px 2px rgb(15 23 42 / 5%);
 }
-#form-mes-informations-membre .lcdp-box-champ-formulaire__action-edit:not(:disabled):hover {
+:is(body.lcdp-formulaire-public-unifie, body.lcdp-formulaire-unifie) .lcdp-box-formulaire--lecture .lcdp-box-champ-formulaire__action-edit:not(:disabled):hover {
   border-color: #fcd9a6;
   background: #fff7ed;
   color: #b45309;
 }
-#form-mes-informations-membre .lcdp-box-champ-formulaire__action-edit--securite {
+:is(body.lcdp-formulaire-public-unifie, body.lcdp-formulaire-unifie) .lcdp-box-formulaire--lecture .lcdp-box-champ-formulaire__action-edit--securite {
   border-color: #ffedd5;
   background: #fffbeb;
   color: #b45309;
 }
-#form-mes-informations-membre .lcdp-box-champ-formulaire__action-edit--securite .lcdp-box-champ-formulaire__action-edit-icon {
+:is(body.lcdp-formulaire-public-unifie, body.lcdp-formulaire-unifie) .lcdp-box-formulaire--lecture .lcdp-box-champ-formulaire__action-edit--securite .lcdp-box-champ-formulaire__action-edit-icon {
   fill: none;
   stroke: currentColor;
 }
-#form-mes-informations-membre .lcdp-box-champ-formulaire__action-edit--rouge {
+:is(body.lcdp-formulaire-public-unifie, body.lcdp-formulaire-unifie) .lcdp-box-formulaire--lecture .lcdp-box-champ-formulaire__action-edit--rouge {
   color: #b3261e;
 }
-#form-mes-informations-membre .lcdp-box-champ-formulaire__action-edit:focus-visible {
+:is(body.lcdp-formulaire-public-unifie, body.lcdp-formulaire-unifie) .lcdp-box-formulaire--lecture .lcdp-box-champ-formulaire__action-edit:focus-visible {
   outline: 2px solid #4e6838;
   outline-offset: 2px;
 }
-#form-mes-informations-membre .lcdp-box-champ-formulaire__action-edit:disabled {
+:is(body.lcdp-formulaire-public-unifie, body.lcdp-formulaire-unifie) .lcdp-box-formulaire--lecture .lcdp-box-champ-formulaire__action-edit:disabled {
   opacity: .55;
   cursor: default;
 }
