@@ -6,86 +6,6 @@ figure.lcdp-editorial-inline-figure[hidden] {display:none!important;}
 /* OBJET : GALERIE */
 
 
-.lcdp-box-galerie__header {
-  
-  max-width: var(--lcdp-text-width);
-  
-  
-  
-}
-
-.lcdp-box-galerie__title {
-  
-  font-size: clamp(1.5rem, 7vw, 2.1rem);
-  line-height: 1.12;
-  font-weight: 700;
-  color: var(--lcdp-color-text);
-  
-}
-
-.lcdp-box-galerie__list {
-  
-  
-  grid-template-columns: 1fr;
-  gap: var(--lcdp-space-4);
-}
-
-.lcdp-box-galerie__card {
-  
-  padding: var(--lcdp-space-3);
-  border: 1px solid var(--lcdp-color-border);
-  border-radius: var(--lcdp-radius-large);
-  background: var(--lcdp-color-surface);
-  box-shadow: var(--lcdp-shadow-soft);
-  
-  
-  gap: var(--lcdp-space-2);
-}
-
-.lcdp-box-galerie__card-title {
-  
-  font-size: clamp(1.15rem, 3.8vw, 1.35rem);
-  line-height: 1.16;
-  
-  color: var(--lcdp-color-primary);
-  text-align: center;
-}
-
-.lcdp-box-galerie__legend {
-  
-  font-size: 0.78rem;
-  
-  color: var(--lcdp-color-text-muted);
-  text-align: center;
-}
-
-.lcdp-box-galerie__text {
-  
-  font-size: 1rem;
-  line-height: 1.45;
-  color: var(--lcdp-color-text-muted);
-  
-}
-
-@media (min-width: 768px) {
-  
-
-  
-
-  .lcdp-box-galerie__list {
-    
-    gap: var(--lcdp-space-5);
-  }
-
-  .lcdp-box-galerie__card {
-    padding: var(--lcdp-space-4);
-  }
-
-  .lcdp-box-galerie__text {
-    font-size: var(--lcdp-font-size-paragraph-desktop);
-  }
-}
-
 .lcdp-box-galerie {
   width: 100%;
   padding: 8px 0 0;
@@ -186,30 +106,9 @@ figure.lcdp-editorial-inline-figure[hidden] {display:none!important;}
 /* OBJET : CARROUSEL */
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* TITRE SUR IMAGE — composant générique, utilisable sur toutes les pages.
    Le texte est un figcaption dans la figure ; aucun texte n'est intégré à l'image.
    Position de référence : bas gauche, avec marges adaptatives PC/mobile. */
-
-
-
-
-
-
 
 
 .lcdp-box-carousel[data-lcdp-box-carousel] {
@@ -510,7 +409,6 @@ figure.lcdp-editorial-inline-figure[hidden] {display:none!important;}
 /* Variante : liste d’accès, gabarit commun et état vide. */
 #lcdp-planning-calendrier-slot .lcdp-box-liste-card__tools:not([hidden]) {
         display: block;
-        padding: 0;
         border: 0;
         background: transparent;
       }
@@ -1504,8 +1402,6 @@ body.lcdp-mes-acces-page #lcdp-mes-acces-fiche-slot .lcdp-box-shift-detail-parc[
 }
 
 
-
-
 /* OBJET : CONSULTATION DES ACCÈS D’UNE JOURNÉE */
 #lcdp-lightbox-slot .lcdp-planning-jour-vues,
       #lcdp-lightbox-slot .lcdp-planning-jour-liste,
@@ -1663,7 +1559,6 @@ body.lcdp-mes-acces-page .lcdp-app-wrapper > .lcdp-site-main > .lcdp-planning-vu
 @media (prefers-reduced-motion: reduce) {
   .lcdp-step-progress__fill { transition: none; }
 }
-
 
 
 body.lcdp-security-tunnel .lcdp-setup-flow {
@@ -1870,106 +1765,17 @@ body.lcdp-security-tunnel .lcdp-step-progress[aria-valuenow="3"] {--lcdp-step-pr
 /* Accueil public autonome — règles historiques transférées du central, sans refonte graphique. */
 
 
-
-
-
-
-
-
-
-
-
-
 @keyframes lcdp-actu-remonte {from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 @keyframes lcdp-actu-liste-apparition {from{opacity:0}to{opacity:1}}
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #lcdp-actualite-bandeau .lcdp-actu-bandeau-ligne {
-    
-   
-  gap: 2px;  
+
+
+  gap: 2px;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 .lcdp-actu-header {
@@ -2012,7 +1818,7 @@ body.lcdp-security-tunnel .lcdp-step-progress[aria-valuenow="3"] {--lcdp-step-pr
 }
 
 .lcdp-actu-liste {
-  
+
   padding: 0;
   list-style: none;
 }
@@ -2434,12 +2240,8 @@ body.lcdp-security-tunnel .lcdp-step-progress[aria-valuenow="3"] {--lcdp-step-pr
   word-break: normal;
   text-align: center;
   text-overflow: clip;
-  margin: 0;
-  
-  
-  
-  
-  color: #0f172a;
+
+
 }
 
 :where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau .lcdp-actu-bandeau-placeholder {
