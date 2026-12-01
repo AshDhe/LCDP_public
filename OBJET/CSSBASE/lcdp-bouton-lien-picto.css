@@ -5271,3 +5271,37 @@ body.lcdp-page-mon-compte [data-lcdp-compte-parcours-contenu] [data-selfie-ferme
 .lcdp-button[hidden], .lcdp-box-champ-formulaire__action-edit[hidden], .lcdp-dialogue-ref__bouton[hidden] { display: none !important; }
 button.lcdp-dactif-portrait { padding: 0; border: 0; cursor: zoom-in; display: grid; place-items: center; }
 button.lcdp-dactif-portrait:disabled { cursor: default; }
+
+/* Variante compacte de l'action d'édition utilisée en consultation. */
+#form-mes-informations-membre .lcdp-box-champ-formulaire__action-edit {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #fff;
+  color: #64748b;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 5%);
+}
+#form-mes-informations-membre .lcdp-box-champ-formulaire__action-edit:not(:disabled):hover {
+  border-color: #fcd9a6;
+  background: #fff7ed;
+  color: #b45309;
+}
+#form-mes-informations-membre .lcdp-box-champ-formulaire__action-edit--securite {
+  border-color: #ffedd5;
+  background: #fffbeb;
+  color: #b45309;
+}
+#form-mes-informations-membre .lcdp-box-champ-formulaire__action-edit--securite .lcdp-box-champ-formulaire__action-edit-icon {
+  fill: none;
+  stroke: currentColor;
+}
+#form-mes-informations-membre .lcdp-box-champ-formulaire__action-edit--rouge {
+  color: #b3261e;
+}
+#form-mes-informations-membre .lcdp-box-champ-formulaire__action-edit:focus-visible {
+  outline: 2px solid #4e6838;
+  outline-offset: 2px;
+}
+#form-mes-informations-membre .lcdp-box-champ-formulaire__action-edit:disabled {
+  opacity: .55;
+  cursor: default;
+}

@@ -1202,8 +1202,8 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
 .lcdp-box-formulaire textarea:disabled,
 .lcdp-box-formulaire select:disabled,
 .lcdp-box-formulaire [aria-readonly="true"] {
-  background: #f1f3f5 !important;
-  border-color: rgba(100, 116, 139, 0.34) !important;
+  background: var(--lcdp-form-lecture-fond, #f1f3f5) !important;
+  border-color: var(--lcdp-form-lecture-bordure, rgba(100, 116, 139, 0.34)) !important;
   color: var(--lcdp-color-text) !important;
   -webkit-text-fill-color: var(--lcdp-color-text);
   opacity: 1;
@@ -1262,27 +1262,6 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   }
 
 }
-.lcdp-box-formulaire--lecture .lcdp-box-champ-formulaire__lecture {
-  width: 100%;
-  min-width: 0;
-  min-height: 50px;
-  padding: 12px 14px;
-  border: 1px solid #d8c8b8;
-  border-radius: var(--lcdp-radius-medium);
-  background: #f3ede4;
-  box-shadow: inset 0 0 0 1px rgba(123, 105, 88, 0.10);
-  color: var(--lcdp-color-text);
-  font-family: var(--lcdp-font-main);
-  font-size: 1rem;
-  line-height: 1.35;
-  text-align: left;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  word-break: break-word;
-  display: flex;
-  align-items: center;
-}
-
 .lcdp-box-formulaire--lecture
   .lcdp-box-champ-formulaire--modifiable
   .lcdp-box-champ-formulaire__lecture {
@@ -1380,6 +1359,7 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   resize: vertical;
 }
 
+.lcdp-box-formulaire--lecture .lcdp-box-champ-formulaire__lecture,
 .lcdp-box-champ-formulaire__lecture {
   width: 100%;
   min-width: 0;
@@ -1941,53 +1921,78 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   font-weight: 700 !important;
 }
 
-body.lcdp-formulaire-public-unifie .lcdp-box-formulaire {
+/* Métrique commune aux formulaires publics et à la consultation membre. */
+:is(body.lcdp-formulaire-public-unifie, body.lcdp-page-mon-compte) .lcdp-box-formulaire {
   gap: 20px;
   padding: 24px;
 }
 
-body.lcdp-formulaire-public-unifie .lcdp-box-formulaire__title {
+:is(body.lcdp-formulaire-public-unifie, body.lcdp-page-mon-compte) .lcdp-box-formulaire__title {
   font-size: 20px;
   line-height: 1.4;
 }
 
-body.lcdp-formulaire-public-unifie .lcdp-box-formulaire__intro p {
+:is(body.lcdp-formulaire-public-unifie, body.lcdp-page-mon-compte) .lcdp-box-formulaire__intro p {
   font-size: 13px;
   line-height: 1.6;
 }
 
-body.lcdp-formulaire-public-unifie .lcdp-box-formulaire__fields {
+:is(body.lcdp-formulaire-public-unifie, body.lcdp-page-mon-compte) .lcdp-box-formulaire__fields {
   gap: 20px;
 }
 
-body.lcdp-formulaire-public-unifie .lcdp-box-formulaire .lcdp-box-champ-formulaire__label,
-body.lcdp-formulaire-public-unifie .lcdp-box-formulaire .lcdp-box-champ-formulaire__heading {
+:is(body.lcdp-formulaire-public-unifie, body.lcdp-page-mon-compte) .lcdp-box-formulaire .lcdp-box-champ-formulaire__label,
+:is(body.lcdp-formulaire-public-unifie, body.lcdp-page-mon-compte) .lcdp-box-formulaire .lcdp-box-champ-formulaire__heading {
   font-size: 13px;
   line-height: 1.45;
 }
 
-body.lcdp-formulaire-public-unifie .lcdp-box-formulaire .lcdp-box-champ-formulaire input:not([type="checkbox"]),
-body.lcdp-formulaire-public-unifie .lcdp-box-formulaire .lcdp-box-champ-formulaire select,
-body.lcdp-formulaire-public-unifie .lcdp-box-formulaire .lcdp-box-champ-formulaire textarea {
+:is(body.lcdp-formulaire-public-unifie, body.lcdp-page-mon-compte) .lcdp-box-formulaire .lcdp-box-champ-formulaire input:not([type="checkbox"]),
+:is(body.lcdp-formulaire-public-unifie, body.lcdp-page-mon-compte) .lcdp-box-formulaire .lcdp-box-champ-formulaire select,
+:is(body.lcdp-formulaire-public-unifie, body.lcdp-page-mon-compte) .lcdp-box-formulaire .lcdp-box-champ-formulaire textarea,
+:is(body.lcdp-formulaire-public-unifie, body.lcdp-page-mon-compte) .lcdp-box-formulaire .lcdp-box-champ-formulaire__lecture {
   font-size: 14px;
   line-height: 1.4;
 }
 
-body.lcdp-formulaire-public-unifie .lcdp-box-formulaire .lcdp-box-champ-formulaire__checkbox-line {
+:is(body.lcdp-formulaire-public-unifie, body.lcdp-page-mon-compte) .lcdp-box-formulaire .lcdp-box-champ-formulaire__checkbox-line {
   font-size: 13px;
   line-height: 1.45;
 }
 
-body.lcdp-formulaire-public-unifie .lcdp-box-formulaire__note {
+:is(body.lcdp-formulaire-public-unifie, body.lcdp-page-mon-compte) .lcdp-box-formulaire__note {
   font-size: 11px;
   line-height: 1.5;
 }
 
 @media (max-width: 480px) {
-body.lcdp-formulaire-public-unifie .lcdp-box-formulaire {
+:is(body.lcdp-formulaire-public-unifie, body.lcdp-page-mon-compte) .lcdp-box-formulaire {
     padding: 18px;
   }
 
+}
+
+/* Consultation membre : même gabarit que la saisie, état de lecture distinct. */
+#form-mes-informations-membre {
+  --lcdp-form-lecture-fond: #f1f5f9;
+  --lcdp-form-lecture-bordure: #e2e8f0;
+}
+#form-mes-informations-membre .lcdp-box-champ-formulaire__lecture,
+#form-mes-informations-membre .lcdp-box-champ-formulaire :is(input[readonly], textarea[readonly], [aria-readonly="true"]) {
+  box-sizing: border-box;
+  min-height: 46px;
+  padding: 12px 16px;
+  border: 1px solid var(--lcdp-form-lecture-bordure);
+  border-radius: 12px;
+  background: var(--lcdp-form-lecture-fond);
+  box-shadow: none;
+  color: #1e293b;
+  font: 400 14px/1.4 Arial, system-ui, sans-serif;
+}
+#form-mes-informations-membre .lcdp-box-champ-formulaire--modifiable {
+  --lcdp-champ-modifiable-action-size: 32px;
+  --lcdp-champ-modifiable-action-offset: 5px;
+  --lcdp-champ-modifiable-icon-size: 16px;
 }
 
 /* Variantes historiques des connexions parc et coach ; activation conservée. */
