@@ -1367,9 +1367,11 @@ module.exports = QRCode;
     avertissement.hidden=d.mobile_detecte!==false;
   }
   let minuterieRetourConnexion;
+  let imageAffichageRetour;
   let retourConnexionEnCours=false;
   function annulerRetourConnexion(){
     clearTimeout(minuterieRetourConnexion);
+    cancelAnimationFrame(imageAffichageRetour);
   }
   function quitterParcoursOrdinateur(){
     if(retourConnexionEnCours)return;
@@ -1383,8 +1385,14 @@ module.exports = QRCode;
   }
   function programmerRetourConnexion(){
     annulerRetourConnexion();
-    if(retourConnexionEnCours||modeActualisation||mobile||panneauQr.hidden)return;
-    minuterieRetourConnexion=setTimeout(quitterParcoursOrdinateur,45000);
+    const qrVisible=()=>!retourConnexionEnCours&&!modeActualisation&&!mobile&&!!flow&&!panneauQr.hidden&&!document.documentElement.hasAttribute("data-lcdp-geo-loading")&&attente.hidden;
+    if(!qrVisible())return;
+    // Deux frames : le QR et les consignes sont rendus avant le départ des 45 secondes.
+    imageAffichageRetour=requestAnimationFrame(()=>{
+      imageAffichageRetour=requestAnimationFrame(()=>{
+        if(qrVisible())minuterieRetourConnexion=setTimeout(quitterParcoursOrdinateur,45000);
+      });
+    });
   }
   window.addEventListener("pagehide",annulerRetourConnexion);
   window.addEventListener("pageshow",event=>{
@@ -1467,6 +1475,7 @@ module.exports = QRCode;
     const position=(canvas.width-cote)/2;
     ctx.drawImage(logo,position,position,cote,cote);
     imageQr.src=canvas.toDataURL("image/png");
+    await imageQr.decode();
     imageQr.hidden=false;
     panneauQr.hidden=false;
       } catch(e){erreurInitialisation(e.message||"Le QR n’a pas pu être préparé. Reprenez le parcours.");return;}
@@ -1480,9 +1489,9 @@ module.exports = QRCode;
     
   }
   if(!mobile&&!flow&&!modeActualisation&&!tokenConfirmation){
-    // Un rafraîchissement peut perdre le fragment du parcours : ne pas exposer le QR statique ni un formulaire inutilisable.
+    // Sans parcours valide, aucun QR ne peut être affiché : retour direct à la connexion.
     panneauQr.hidden=true;
-    afficherAttente(true,"Ouverture de votre connexion…");
+    quitterParcoursOrdinateur();
     return;
   }
   if(tokenConfirmation){
