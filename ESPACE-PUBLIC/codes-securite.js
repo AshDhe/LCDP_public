@@ -305,7 +305,7 @@
 
     try {
       const information = type === "information";
-      const href = construireUrlObjet("/CSSBASE/lcdp-lightbox-convergence.css");
+      const href = construireUrlObjet("/CSSBASE/lcdp-boite-dialogue.css?v=20261201-dialogues-unifies");
       if (!Array.from(document.querySelectorAll('link[rel="stylesheet"]')).some(link => link.href === new URL(href, document.baseURI).href)) {
         await new Promise((resolve, reject) => {
           const feuille = document.createElement("link");

@@ -34,7 +34,7 @@
     let zone;
     const focusInitial = document.activeElement;
     try {
-      const hrefCss = objetUrl('/CSSBASE/lcdp-lightbox-convergence.css');
+      const hrefCss = objetUrl('/CSSBASE/lcdp-boite-dialogue.css?v=20261201-dialogues-unifies');
       if (!Array.from(document.querySelectorAll('link[rel="stylesheet"]')).some(link => link.href === new URL(hrefCss, document.baseURI).href)) {
         await new Promise((resolve, reject) => {
           const feuille = document.createElement('link');
