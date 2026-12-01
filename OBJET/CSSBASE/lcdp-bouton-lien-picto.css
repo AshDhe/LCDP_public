@@ -741,15 +741,15 @@ html .lcdp-fiche-parc__commande-detail .lcdp-button.lcdp-button-primary {
   --lcdp-button-texture-shadow: rgb(245 158 11 / 10%);
 }
 
-html .lcdp-button:is(.lcdp-button-orange,.lcdp-button-primary,.lcdp-button-accueil-blue,.lcdp-button-compte--parc,.lcdp-button-compte--coach,.lcdp-button-compte--membre,.lcdp-button-accueil-orange,.lcdp-button-accueil-green,.lcdp-button-accueil-coach) {
+html .lcdp-button:is(.lcdp-button-orange,.lcdp-button-primary,.lcdp-button-accueil-blue,.lcdp-button-compte--parc,.lcdp-button-compte--coach,.lcdp-button-compte--membre,.lcdp-button-accueil-orange,.lcdp-button-accueil-green,.lcdp-button-accueil-coach):not(:has(> .lcdp-button-compte__icone)) {
   background-image: var(--lcdp-button-texture) !important;
 }
 
-html .lcdp-button:is(.lcdp-button-orange,.lcdp-button-primary,.lcdp-button-accueil-blue,.lcdp-button-compte--parc,.lcdp-button-compte--coach,.lcdp-button-compte--membre,.lcdp-button-accueil-orange,.lcdp-button-accueil-green,.lcdp-button-accueil-coach):not(:disabled,.is-disabled) {
+html .lcdp-button:is(.lcdp-button-orange,.lcdp-button-primary,.lcdp-button-accueil-blue,.lcdp-button-compte--parc,.lcdp-button-compte--coach,.lcdp-button-compte--membre,.lcdp-button-accueil-orange,.lcdp-button-accueil-green,.lcdp-button-accueil-coach):not(:disabled,.is-disabled):not(:has(> .lcdp-button-compte__icone)) {
   box-shadow: 0 10px 15px -3px var(--lcdp-button-texture-shadow), 0 4px 6px -4px var(--lcdp-button-texture-shadow) !important;
 }
 
-html .lcdp-button:is(.lcdp-button-orange,.lcdp-button-primary,.lcdp-button-accueil-blue,.lcdp-button-compte--parc,.lcdp-button-compte--coach,.lcdp-button-compte--membre,.lcdp-button-accueil-orange,.lcdp-button-accueil-green,.lcdp-button-accueil-coach):not(:disabled,.is-disabled):hover {
+html .lcdp-button:is(.lcdp-button-orange,.lcdp-button-primary,.lcdp-button-accueil-blue,.lcdp-button-compte--parc,.lcdp-button-compte--coach,.lcdp-button-compte--membre,.lcdp-button-accueil-orange,.lcdp-button-accueil-green,.lcdp-button-accueil-coach):not(:disabled,.is-disabled):hover:not(:has(> .lcdp-button-compte__icone)) {
   box-shadow: 0 20px 25px -5px var(--lcdp-button-texture-shadow), 0 8px 10px -6px var(--lcdp-button-texture-shadow) !important;
 }
 
@@ -4677,19 +4677,101 @@ body.lcdp-formulaire-public-unifie .lcdp-box-formulaire__actions .lcdp-button:ho
 :is(.lcdp-picto-fermer,.lcdp-box-alerte__close,.lcdp-box-dialogue-bouton__close,.lcdp-box-dialogue-champ__close,.lcdp-box-dialogue-champ-inviter__close,.lcdp-box-dialogue-upload-img__close):focus-visible { outline:2px solid var(--lcdp-color-focus,#b98c31); outline-offset:2px; }
 :is(.lcdp-picto-fermer,.lcdp-box-alerte__close,.lcdp-box-dialogue-bouton__close,.lcdp-box-dialogue-champ__close,.lcdp-box-dialogue-champ-inviter__close,.lcdp-box-dialogue-upload-img__close)[hidden], :is(.lcdp-button,.lcdp-button--compact,.lcdp-dialogue-ref__bouton)[hidden] {display:none!important;}
 
-/* Bouton de compte avec pictogramme et deux niveaux de texte. */
-.lcdp-button.lcdp-button-compte:has(> .lcdp-button-compte__icone) {
-  box-sizing:border-box; width:100%; min-width:0; max-width:none; min-height:82px; margin:0; padding:14px 15px;
-  display:flex; flex-direction:row; align-items:center; justify-content:flex-start; gap:13px;
-  border:1px solid #edf0f5; border-left:4px solid var(--lcdp-compte-color); border-radius:15px;
-  background:#f8fafc; box-shadow:none; color:#1e293b; text-align:left; font:inherit; font-size:14px; line-height:1.3;
+.lcdp-box-dialogue-bouton[data-lcdp-connexion] .lcdp-button-compte--membre {
+  --lcdp-compte-color: var(--lcdp-color-membre, #57754c);
+  --lcdp-compte-hover: var(--lcdp-color-membre-soft, #f2f5ef);
+  --lcdp-compte-border-hover: var(--lcdp-color-membre, #57754c);
+  --lcdp-compte-icon-hover: var(--lcdp-color-membre-soft, #f2f5ef);
 }
-.lcdp-button.lcdp-button-compte:has(> .lcdp-button-compte__icone):hover {background:#f1f5f9; border-left-color:var(--lcdp-compte-color); box-shadow:none; color:#1e293b;}
-.lcdp-button.lcdp-button-compte:has(> .lcdp-button-compte__icone):focus-visible {outline:2px solid var(--lcdp-compte-color); outline-offset:2px;}
-.lcdp-button-compte__icone {box-sizing:border-box; width:40px;height:40px;flex:0 0 40px;display:flex;align-items:center;justify-content:center;border-radius:11px;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.14);font-size:17px;}
-.lcdp-button-compte__details {min-width:0;display:flex;flex-direction:column;gap:7px;text-align:left;}
-.lcdp-button-compte__libelle {display:block;color:#1e293b;font-size:14px;font-weight:700;line-height:1.2;}
-.lcdp-button-compte__description {display:block;color:#8da0ba;font-size:12px;font-weight:400;line-height:1.3;}
+
+.lcdp-box-dialogue-bouton[data-lcdp-connexion] .lcdp-button-compte--parc {
+  --lcdp-compte-color: var(--lcdp-color-parc, #d64b68);
+  --lcdp-compte-hover: var(--lcdp-color-parc-soft, #fff1f4);
+  --lcdp-compte-border-hover: var(--lcdp-color-parc, #d64b68);
+  --lcdp-compte-icon-hover: var(--lcdp-color-parc-soft, #fff1f4);
+}
+
+.lcdp-box-dialogue-bouton[data-lcdp-connexion] .lcdp-button-compte--coach {
+  --lcdp-compte-color: var(--lcdp-color-coach, #8660c8);
+  --lcdp-compte-hover: var(--lcdp-color-coach-soft, #f7f3fc);
+  --lcdp-compte-border-hover: var(--lcdp-color-coach, #8660c8);
+  --lcdp-compte-icon-hover: var(--lcdp-color-coach-soft, #f7f3fc);
+}
+
+/* Boutons de choix du compte : géométrie compacte historique, palette métier commune. */
+.lcdp-box-dialogue-bouton[data-lcdp-connexion] .lcdp-button.lcdp-button-compte {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  text-align: left;
+  background: #f8fafc;
+  color: #1e293b;
+  border: 1px solid #f1f5f9;
+  border-left: 4px solid var(--lcdp-compte-color);
+  border-radius: 12px;
+  box-shadow: none;
+  font: inherit;
+  text-transform: none;
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.lcdp-box-dialogue-bouton[data-lcdp-connexion] .lcdp-button.lcdp-button-compte:hover,.lcdp-box-dialogue-bouton[data-lcdp-connexion] .lcdp-button.lcdp-button-compte:focus-visible {
+  background: var(--lcdp-compte-hover);
+  border-color: var(--lcdp-compte-border-hover);
+  border-left-color: var(--lcdp-compte-color);
+  color: #1e293b;
+  box-shadow: none;
+}
+
+.lcdp-box-dialogue-bouton[data-lcdp-connexion] .lcdp-button-compte > .lcdp-button-compte__icone {
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border-radius: 8px;
+  background: white;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 3px rgba(15,23,42,.12);
+}
+
+.lcdp-box-dialogue-bouton[data-lcdp-connexion] .lcdp-button-compte:hover > .lcdp-button-compte__icone {
+  background: var(--lcdp-compte-icon-hover);
+}
+
+.lcdp-box-dialogue-bouton[data-lcdp-connexion] .lcdp-button-compte > .lcdp-button-compte__details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.lcdp-box-dialogue-bouton[data-lcdp-connexion] .lcdp-button-compte .lcdp-button-compte__libelle {
+  display: block;
+  font-size: 12px;
+  line-height: 1.25;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+
+.lcdp-box-dialogue-bouton[data-lcdp-connexion] .lcdp-button.lcdp-button-compte:focus-visible {
+  outline: 2px solid var(--lcdp-compte-color);
+  outline-offset: 2px;
+}
+
 
 /* Commande native de sélection d'un fichier. */
 input[type="file"]::file-selector-button {min-height:36px;margin-right:var(--lcdp-space-2);padding:7px 12px;border:1px solid var(--lcdp-color-logo-green);border-radius:var(--lcdp-radius-small);background:var(--lcdp-color-logo-green);color:#fff;font:inherit;font-weight:600;cursor:pointer;}
