@@ -3710,41 +3710,7 @@ html[data-lcdp-css~="c077"]:not(.lcdp-planifier-pret) #lcdp-planifier-attente-in
     max-width: 200px;
   }}
 
-/* c036 : variante Tailwind du dialogue Connexion sur l'accueil public (même composant). */
-:where(html[data-lcdp-css~="c036"]) body.public-home .lcdp-box-dialogue-bouton[data-lcdp-connexion]{
-  @apply box-border; padding: 16px;
-  background: rgba(15,23,42,.4);
-  backdrop-filter: blur(1px); -webkit-backdrop-filter: blur(1px);
-}
-:where(html[data-lcdp-css~="c036"]) body.public-home .lcdp-box-dialogue-bouton[data-lcdp-connexion] .lcdp-box-dialogue-bouton__card{
-  @apply box-border;
-  width: min(320px, 100%); max-width: 320px; max-height: calc(100dvh - 32px);
-  margin: auto; padding: 24px; @apply overflow-y-auto;
-  background: #fff; border: 1px solid #f1f5f9; border-radius: 24px;
-  box-shadow: 0 25px 50px -12px rgba(15,23,42,.3);
-  @apply flex; @apply flex-col; @apply items-stretch; gap: 0;
-  animation: lcdp-dialogue-connexion-entree .2s ease-out both;
-}
-:where(html[data-lcdp-css~="c036"]) body.public-home .lcdp-box-dialogue-bouton[data-lcdp-connexion] .lcdp-box-dialogue-bouton__title{
-  @apply box-border; @apply w-full; @apply max-w-none;
-  margin: 0; padding: 0 24px;
-  color: #0f172a; font-size: 18px; font-weight: 900; line-height: 28px;
-  letter-spacing: -.025em; @apply text-center;
-}
-:where(html[data-lcdp-css~="c036"]) body.public-home .lcdp-box-dialogue-bouton[data-lcdp-connexion] .lcdp-box-dialogue-bouton__text{
-  @apply box-border; @apply w-full; @apply max-w-none;
-  margin: 4px 0 20px; padding: 0;
-  font-size: 11px; font-weight: 400; line-height: 16px;
-  color: #94a3b8; @apply text-center;
-}
-:where(html[data-lcdp-css~="c036"]) body.public-home .lcdp-box-dialogue-bouton[data-lcdp-connexion] .lcdp-box-dialogue-bouton__actions{
-  @apply w-full; @apply grid; grid-template-columns: minmax(0,1fr);
-  gap: 12px; justify-items: stretch;
-}
-
-@media (prefers-reduced-motion: reduce){
-  :where(html[data-lcdp-css~="c036"]) body.public-home .lcdp-box-dialogue-bouton[data-lcdp-connexion] .lcdp-box-dialogue-bouton__card{ animation: none; }
-}
+/* c036 : choix de compte — règles compilées transférées dans lcdp-boite-dialogue.css. */
 /* LCDP_public/OBJET/BOX/04-box-calendrier-mois-abonnement.css */
 :where(html[data-lcdp-css~="c045"]) .lcdp-box-calendrier-mois--abonnement .lcdp-box-calendrier-mois__header{
   padding-bottom: var(--lcdp-space-2);
