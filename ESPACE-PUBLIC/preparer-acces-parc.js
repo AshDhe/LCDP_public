@@ -1384,7 +1384,7 @@ module.exports = QRCode;
   function programmerRetourConnexion(){
     annulerRetourConnexion();
     if(retourConnexionEnCours||modeActualisation||mobile||panneauQr.hidden)return;
-    minuterieRetourConnexion=setTimeout(quitterParcoursOrdinateur,15000);
+    minuterieRetourConnexion=setTimeout(quitterParcoursOrdinateur,45000);
   }
   window.addEventListener("pagehide",annulerRetourConnexion);
   window.addEventListener("pageshow",event=>{
@@ -1433,8 +1433,6 @@ module.exports = QRCode;
       identification.hidden=true;
       confirmationTelephone.hidden=true;
       document.getElementById("actions-autorisation").hidden=true;
-      document.getElementById("actions-sortie-qr").hidden=false;
-      document.getElementById("quitter-parcours-qr").addEventListener("click",quitterParcoursOrdinateur);
     }
     if(!mobile){
       document.getElementById("qr-geolocalisation").hidden=true;
@@ -1474,7 +1472,7 @@ module.exports = QRCode;
       } catch(e){erreurInitialisation(e.message||"Le QR n’a pas pu être préparé. Reprenez le parcours.");return;}
     }
     document.getElementById("etape-securite").hidden=false;
-    document.getElementById("titre-preparation").textContent="Préparer votre venue";
+    document.getElementById("titre-preparation").textContent="Préparez votre venue";
   }
   if(mobile||new URL(location.href).searchParams.get("via")==="qr"||tokenConfirmation){
     panneauQr.hidden=true;
@@ -1604,6 +1602,8 @@ module.exports = QRCode;
     return identite;
   }
 
+  document.getElementById("consigne-autorisation").hidden=panneauQr.hidden;
+  document.getElementById("consigne-retour-connexion").hidden=panneauQr.hidden||!flow||mobile;
   autoriser.disabled=false;
   terminerInitialisation();
   programmerRetourConnexion();
