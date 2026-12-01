@@ -745,3 +745,166 @@ body.lcdp-page-mon-compte .lcdp-app-wrapper {
   }
 
 }
+
+/* Fiche Parc intégrée : variantes partagées, anciennes feuilles dédiées. */
+.lcdp-fiche-parc-page-content {
+  width: 100%;
+  max-width: 1060px;
+  margin-inline: auto;
+}
+
+.lcdp-box-shift-detail-parc.lcdp-box-shift-detail-parc--page {
+  position: static;
+  inset: auto;
+  z-index: auto;
+  width: 100%;
+  padding: 0;
+  background: transparent;
+  display: block;
+}
+
+.lcdp-box-shift-detail-parc--page .lcdp-box-shift-detail-parc__card {
+  width: 100%;
+  max-width: 1060px;
+  max-height: none;
+  margin-inline: auto;
+  overflow: visible;
+}
+
+:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
+.lcdp-box-shift-detail-parc:not([data-lcdp-shift-vue="planning"]):not([data-lcdp-shift-vue="planning-jour"])
+.lcdp-box-shift-detail-parc__card {
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0;
+  max-height: none !important;
+  padding: 12px !important;
+  overflow: visible !important;
+}
+
+:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) .lcdp-box-shift-detail-parc {
+  padding: 10px;
+}
+
+:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
+.lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"] > .lcdp-box-shift-detail-parc__card {
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0;
+  padding: 12px !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+@media (min-width: 768px) {
+:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
+  .lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"]:not([data-lcdp-shift-vue="planning"]):not([data-lcdp-shift-vue="planning-jour"]) > .lcdp-box-shift-detail-parc__card {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 12px !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+}
+
+:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
+.lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"] > .lcdp-box-shift-detail-parc__card {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 12px !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)[hidden] {
+  display: none !important;
+}
+
+body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page).lcdp-planifier-vue-fiche-active .lcdp-planifier-wrapper .lcdp-page-header,
+body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page).lcdp-planifier-vue-fiche-active #lcdp-planifier-calendrier-slot,
+body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page).lcdp-planifier-vue-fiche-active #lcdp-planifier-parcs-vue,
+body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page).lcdp-planifier-vue-fiche-active #lcdp-planifier-jour-overlay-slot {
+  display: none !important;
+}
+
+body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :is(.lcdp-planifier-wrapper, .lcdp-app-wrapper) :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :is(.lcdp-planifier-wrapper, .lcdp-app-wrapper) :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) > [data-lcdp-box-shift-detail-parc] {
+  position: static !important;
+  inset: auto !important;
+  z-index: auto !important;
+  transform: none !important;
+  opacity: 1 !important;
+  display: block !important;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: auto !important;
+  min-height: 0;
+  max-height: none !important;
+  margin: 0;
+  padding: 0 !important;
+  overflow: visible !important;
+  border: 0;
+  background: transparent !important;
+  backdrop-filter: none !important;
+}
+
+body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :is(.lcdp-planifier-wrapper, .lcdp-app-wrapper) :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) > [data-lcdp-box-shift-detail-parc] > .lcdp-box-shift-detail-parc__card {
+  position: relative !important;
+  transform: none !important;
+  box-sizing: border-box;
+  display: block;
+  width: 100% !important;
+  min-width: 0;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 0;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 12px !important;
+  overflow: visible !important;
+  border: 1px solid #e4eae4;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(31,42,36,.08);
+}
+
+body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) .lcdp-box-shift-detail-parc__content,
+body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) .lcdp-fiche-parc__shift-view {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) .lcdp-box-fiche-parc--shift-detail,
+body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) [data-lcdp-box-calendrier-mois],
+body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) [data-lcdp-box-calendrier-jour] {
+  position: static !important;
+  inset: auto !important;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: auto !important;
+  min-height: 0;
+  max-height: none !important;
+  padding: 0 !important;
+  margin: 0;
+  background: transparent !important;
+  backdrop-filter: none !important;
+}

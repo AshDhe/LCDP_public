@@ -5240,3 +5240,90 @@ button.lcdp-dactif-portrait:disabled { cursor: default; }
   opacity: .55;
   cursor: default;
 }
+
+/* Fiche Parc intégrée : variantes partagées, anciennes feuilles dédiées. */
+:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-mes-acces-fiche-slot) .lcdp-box-shift-detail-parc__close {
+  width: 30px;
+  height: 30px;
+  font-size: 1.3rem;
+  margin: 0 0 5px 5px;
+}
+
+:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) .lcdp-box-fiche-parc__actions {
+  margin-top: 8px;
+}
+
+:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) .lcdp-box-fiche-parc__actions-barre {
+  gap: 6px;
+}
+
+:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-mes-acces-fiche-slot) .lcdp-box-fiche-parc__actions-barre .lcdp-box-card-parc__action {
+  min-width: 0;
+  min-height: 34px;
+  padding: 5px 9px;
+  font-size: .72rem;
+}
+
+:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-mes-acces-fiche-slot) .lcdp-box-fiche-parc__actions-barre .lcdp-box-card-parc__action-icone {
+  width: 18px;
+  height: 18px;
+}
+
+:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-mes-acces-fiche-slot)
+.lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"]
+.lcdp-box-fiche-parc__actions-barre :is([data-lcdp-fiche-parc-action-partager], [data-lcdp-fiche-parc-action-carte]),
+:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-mes-acces-fiche-slot)
+.lcdp-box-shift-detail-parc[data-lcdp-shift-vue="carte"]
+.lcdp-box-fiche-parc__actions-barre [data-lcdp-fiche-parc-action-partager] {
+  box-sizing: border-box;
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  min-height: 40px !important;
+  height: auto !important;
+  padding: 7px 12px !important;
+  margin: 0 !important;
+  border: 1px solid #e59834 !important;
+  border-radius: 8px !important;
+  background: #e59834 !important;
+  color: #fff !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  font-family: var(--lcdp-font-main) !important;
+  font-size: .82rem !important;
+  line-height: 1.15 !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  white-space: nowrap !important;
+}
+
+:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-mes-acces-fiche-slot)
+.lcdp-box-shift-detail-parc :is([data-lcdp-fiche-parc-action-partager], [data-lcdp-fiche-parc-action-carte])
+.lcdp-box-card-parc__action-icone {
+  width: 20px !important;
+  height: 20px !important;
+  flex: 0 0 20px !important;
+  filter: brightness(0) invert(1);
+}
+
+body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-mes-acces-fiche-slot) .lcdp-box-shift-detail-parc__close {
+  position: absolute;
+  top: 11px;
+  right: 11px;
+  z-index: 5;
+}
+
+body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-mes-acces-fiche-slot)
+[data-lcdp-box-shift-detail-parc][data-lcdp-shift-vue="fiche"] > .lcdp-box-shift-detail-parc__card
+> .lcdp-box-shift-detail-parc__close {
+  position: absolute !important;
+  top: 28px !important;
+  right: 21px !important;
+  width: 32px;
+  height: 32px;
+  margin: 0 !important;
+  float: none !important;
+}
