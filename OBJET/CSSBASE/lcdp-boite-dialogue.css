@@ -2260,3 +2260,28 @@ body.lcdp-legal-lightbox-open {
   display: none !important;
   pointer-events: none !important;
 }
+
+
+/* Lecture compacte et composants associés — règles de référence. */
+.lcdp-page-mon-compte #dialogue-selfie-agrandi {
+  box-sizing: border-box;
+  position: relative;
+  width: min(92vw, 720px);
+  max-width: 92vw;
+  max-height: 92dvh;
+  overflow: auto;
+  padding: 45px 12px 12px;
+  border: 1px solid var(--lcdp-ui-dialog-border, rgba(31,42,36,.14));
+  border-radius: var(--lcdp-ui-dialog-radius, 16px);
+  background: var(--lcdp-color-surface, #fff);
+}
+
+.lcdp-page-mon-compte #dialogue-selfie-agrandi::backdrop {
+  background: rgba(31,42,36,.78);
+}
+
+@media (max-width: 360px) {
+body.lcdp-page-mon-compte #lcdp-lightbox-slot > :is(.lcdp-compte-dialogue-alias, .lcdp-compte-dialogue-telephone) {
+    padding: 12px;
+  }
+}

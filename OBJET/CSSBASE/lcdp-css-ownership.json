@@ -393,7 +393,7 @@
   "regles_de_propriete": {
     "central": "tokens, composants partagés, variantes activées par data-lcdp-css",
     "da": "spécifique au flux DA; injecté également dans le CSS central pour compatibilité d anciens consommateurs",
-    "compte": "cartes et dialogues propres à Mon compte",
+    "compte": "Mon compte : aucune feuille de page ; formulaire, textes, commandes, images, wrapper, dialogues et attente dans leurs feuilles propriétaires.",
     "priorite": "central avant CSS page; pas de nouvelles surcharges !important sans examen",
     "regle_cascade": "ne jamais trier les modules par thème sans valider la cascade",
     "assemblage": "node lcdp-assembler-css.mjs --check|--write ; modules classiques au même niveau que CSS central",
@@ -464,7 +464,8 @@
       "css": "lcdp-formulaire.css",
       "html": "OBJET/HTMLBASE/03-formulaire.html",
       "charge_par": "lcdp-central-mobile-first.css ; Accueil public autonome (chargement direct).",
-      "statut": "Disposition des formulaires de connexion et contact ; commandes dans bouton-lien-picto."
+      "statut": "Disposition des formulaires de connexion et contact ; commandes dans bouton-lien-picto.",
+      "variantes": "Lecture compacte : lcdp-box-formulaire--lecture-compacte ; libellé et valeur communs, états métier distincts."
     },
     "invitation-abonnement": {
       "css": "lcdp-invitation-abonnement.css",
@@ -531,6 +532,19 @@
         "ESPACE-PUBLIC/mdp-perdu-parc.html"
       ],
       "statut": "Connexion membre, parc, coach et récupération parc/coach : chargement direct des CSS propriétaires. Accent de rôle dans cssbase ; champs et boutons dans leurs propriétaires."
+    },
+    "mon-compte": {
+      "html": "LCDP_membre/ESPACE-MEMBRE/mes-informations.html",
+      "css": [
+        "lcdp-formulaire.css",
+        "lcdp-box-texte.css",
+        "lcdp-bouton-lien-picto.css",
+        "lcdp-image.css",
+        "lcdp-wrapper.css",
+        "lcdp-boite-dialogue.css",
+        "lcdp-attente.css"
+      ],
+      "statut": "Migration des règles de la feuille de page vers les propriétaires ; validation visuelle à effectuer."
     }
   }
 }

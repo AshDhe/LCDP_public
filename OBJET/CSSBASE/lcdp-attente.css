@@ -21,19 +21,19 @@ button.lcdp-action-attente[aria-busy="true"]::before {width:20px;height:20px;fle
 .lcdp-attente-envoi[hidden] {display:none!important;}
 
 /* Voile initial des pages : les contrôleurs ne pilotent que hidden. */
-:is(#lcdp-attente-arrivee,#lcdp-attente-page-membre):not([hidden]) { position:fixed;inset:0;z-index:2147483646;display:flex;align-items:center;justify-content:center;background:#fff; }
-:is(#lcdp-attente-arrivee,#lcdp-attente-page-membre)[hidden] {display:none!important;}
-:is(#lcdp-attente-arrivee,#lcdp-attente-page-membre).lcdp-attente-arrivee--masque-page {font-family:Arial,sans-serif;}
-:is(#lcdp-attente-arrivee,#lcdp-attente-page-membre).lcdp-attente-arrivee--masque-page:not([hidden]) ~ .lcdp-app-wrapper {visibility:hidden;}
-:is(#lcdp-attente-arrivee,#lcdp-attente-page-membre).lcdp-attente-arrivee--surface-claire:not([hidden]) {z-index:10000;background:#f8fafc;}
-:is(#lcdp-attente-arrivee,#lcdp-attente-page-membre) .lcdp-loading-spinner {position:relative;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:4rem;height:4rem;}
-:is(#lcdp-attente-arrivee,#lcdp-attente-page-membre) .lcdp-loading-spinner > svg {position:absolute;inset:0;width:100%;height:100%;display:block;}
-:is(#lcdp-attente-arrivee,#lcdp-attente-page-membre) .lcdp-loading-spinner__track {color:rgb(6 95 70 / 10%);}
-:is(#lcdp-attente-arrivee,#lcdp-attente-page-membre) .lcdp-loading-spinner__arc {color:#e59834;animation:lcdp-action-attente-tourne .8s linear infinite;}
-:is(#lcdp-attente-arrivee,#lcdp-attente-page-membre) .lcdp-loading-spinner__dot {width:.5rem;height:.5rem;border-radius:50%;background:#4e6838;}
-:is(#lcdp-attente-arrivee,#lcdp-attente-page-membre).lcdp-attente-arrivee--simple .lcdp-loading-spinner {width:64px;height:64px;}
-:is(#lcdp-attente-arrivee,#lcdp-attente-page-membre).lcdp-attente-arrivee--simple .lcdp-loading-spinner__dot {width:8px;height:8px;}
-@media (prefers-reduced-motion:reduce) {:is(#lcdp-attente-arrivee,#lcdp-attente-page-membre) .lcdp-loading-spinner__arc {animation:none;}}
+:is(#lcdp-attente-arrivee,#lcdp-attente-page-membre,#lcdp-mon-compte-attente-initiale,#lcdp-compte-attente-accessoires):not([hidden]) { position:fixed;inset:0;z-index:2147483646;display:flex;align-items:center;justify-content:center;background:#fff; }
+:is(#lcdp-attente-arrivee,#lcdp-attente-page-membre,#lcdp-mon-compte-attente-initiale,#lcdp-compte-attente-accessoires)[hidden] {display:none!important;}
+:is(#lcdp-attente-arrivee,#lcdp-attente-page-membre,#lcdp-mon-compte-attente-initiale,#lcdp-compte-attente-accessoires).lcdp-attente-arrivee--masque-page {font-family:Arial,sans-serif;}
+:is(#lcdp-attente-arrivee,#lcdp-attente-page-membre,#lcdp-mon-compte-attente-initiale,#lcdp-compte-attente-accessoires).lcdp-attente-arrivee--masque-page:not([hidden]) ~ .lcdp-app-wrapper {visibility:hidden;}
+:is(#lcdp-attente-arrivee,#lcdp-attente-page-membre,#lcdp-mon-compte-attente-initiale,#lcdp-compte-attente-accessoires).lcdp-attente-arrivee--surface-claire:not([hidden]) {z-index:10000;background:#f8fafc;}
+:is(#lcdp-attente-arrivee,#lcdp-attente-page-membre,#lcdp-mon-compte-attente-initiale,#lcdp-compte-attente-accessoires) .lcdp-loading-spinner {position:relative;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:4rem;height:4rem;}
+:is(#lcdp-attente-arrivee,#lcdp-attente-page-membre,#lcdp-mon-compte-attente-initiale,#lcdp-compte-attente-accessoires) .lcdp-loading-spinner > svg {position:absolute;inset:0;width:100%;height:100%;display:block;}
+:is(#lcdp-attente-arrivee,#lcdp-attente-page-membre,#lcdp-mon-compte-attente-initiale,#lcdp-compte-attente-accessoires) .lcdp-loading-spinner__track {color:rgb(6 95 70 / 10%);}
+:is(#lcdp-attente-arrivee,#lcdp-attente-page-membre,#lcdp-mon-compte-attente-initiale,#lcdp-compte-attente-accessoires) .lcdp-loading-spinner__arc {color:#e59834;animation:lcdp-action-attente-tourne .8s linear infinite;}
+:is(#lcdp-attente-arrivee,#lcdp-attente-page-membre,#lcdp-mon-compte-attente-initiale,#lcdp-compte-attente-accessoires) .lcdp-loading-spinner__dot {width:.5rem;height:.5rem;border-radius:50%;background:#4e6838;}
+:is(#lcdp-attente-arrivee,#lcdp-attente-page-membre,#lcdp-mon-compte-attente-initiale,#lcdp-compte-attente-accessoires).lcdp-attente-arrivee--simple .lcdp-loading-spinner {width:64px;height:64px;}
+:is(#lcdp-attente-arrivee,#lcdp-attente-page-membre,#lcdp-mon-compte-attente-initiale,#lcdp-compte-attente-accessoires).lcdp-attente-arrivee--simple .lcdp-loading-spinner__dot {width:8px;height:8px;}
+@media (prefers-reduced-motion:reduce) {:is(#lcdp-attente-arrivee,#lcdp-attente-page-membre,#lcdp-mon-compte-attente-initiale,#lcdp-compte-attente-accessoires) .lcdp-loading-spinner__arc {animation:none;}}
 
 #lcdp-attente-page-membre:not([hidden]) {box-sizing:border-box;width:100%;height:100vh;height:100dvh;}
 
@@ -571,3 +571,28 @@ html[data-lcdp-geo-loading] .lcdp-app-wrapper {visibility:hidden!important;}
 @media (prefers-reduced-motion: reduce) {
   [data-lcdp-invitation-envoyer] .lcdp-loading-spinner__arc { animation: none; }
 }
+
+
+/* Lecture compacte et composants associés — règles de référence. */
+/* Couverture immédiate de l'écran, avant config.js et les CSS distants.
+       Ces pseudo-éléments empêchent tout affichage transitoire de contrôles
+       et donnent un indicateur dès le premier rendu du document. */
+    html[data-lcdp-attente-compte]:not(.lcdp-compte-pret)::before {
+      content: "";
+      position: fixed; inset: 0; z-index: 2147483644;
+      background: #fff; pointer-events: none;
+    }
+    html[data-lcdp-attente-compte]:not(.lcdp-compte-pret)::after {
+      content: "";
+      position: fixed; top: 50%; left: 50%; z-index: 2147483645;
+      box-sizing: border-box; width: 64px; height: 64px;
+      margin: -32px 0 0 -32px;
+      border: 3px solid rgba(6,95,70,.10);
+      border-top-color: #e59834; border-radius: 50%;
+      background: radial-gradient(circle, #4e6838 0 4px, transparent 4.5px);
+      animation: lcdp-action-attente-tourne .8s linear infinite;
+      pointer-events: none;
+    }
+    body.lcdp-page-mon-compte:not(.lcdp-compte-pret) > .lcdp-site-page { visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) { html[data-lcdp-attente-compte]:not(.lcdp-compte-pret)::after { animation: none; } }
