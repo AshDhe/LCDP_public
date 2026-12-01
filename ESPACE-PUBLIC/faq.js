@@ -87,12 +87,17 @@
       throw Error("Les FAQ membres sont temporairement indisponibles.");
     }
     await affichagePret;
-    window.LCDP_FAQ.afficher(document.getElementById("lcdp-faq-liste"), data.blocs);
+    const cible = new URLSearchParams(location.search).get("faq");
+    const itemCible = window.LCDP_FAQ.afficher(document.getElementById("lcdp-faq-liste"), data.blocs, { ouvrirId: cible });
     status.textContent = ""; status.hidden = true;
     document.getElementById("lcdp-faq-liste").setAttribute("aria-busy", "false");
     clearTimeout(window.LCDP_FAQ_SECOURS);
     document.documentElement.classList.remove("lcdp-faq-preparation");
     window.LCDP_terminerAttenteArrivee?.();
+    if (itemCible) window.requestAnimationFrame(() => {
+      itemCible.button.focus({ preventScroll: true });
+      itemCible.article.scrollIntoView({ block: "start", behavior: "instant" });
+    });
   }
   initialiser().catch(async error => {
     await page.stylesPrets;

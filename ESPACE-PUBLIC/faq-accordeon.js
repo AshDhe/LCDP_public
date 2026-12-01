@@ -93,16 +93,17 @@
       panel.setAttribute("role", "region"); panel.setAttribute("aria-labelledby", button.id);
       const inner = document.createElement("div"); inner.className = "lcdp-faq__reponse lcdp-boxtext__content lcdp-editorial-copy"; inner.setAttribute("data-lcdp-boxtext-content", ""); inner.appendChild(nettoyer(bloc.html));
       panel.appendChild(inner); titre.appendChild(button); article.append(titre, panel); racine.appendChild(article);
-      const item = { button, panel, inner, article }; elements.push(item);
+      const item = { button, panel, inner, article, idBloc: String(bloc.id || "") }; elements.push(item);
       button.addEventListener("click", () => basculer(item));
     }
-    if (elements.length && options.ouvrirPremier !== false) {
-      ouvrir(elements[0], true);
-    }
+    const cible = options.ouvrirId ? elements.find(item => item.idBloc === options.ouvrirId) : null;
+    if (cible) ouvrir(cible, true);
+    else if (elements.length && options.ouvrirPremier !== false) ouvrir(elements[0], true);
     controles.set(racine, () => {
       if (imageDeCorrection) window.cancelAnimationFrame(imageDeCorrection);
     });
     if (!elements.length) { const p = document.createElement("p"); p.textContent = "Aucune FAQ publiée pour le moment."; racine.appendChild(p); }
+    return cible || null;
   }
   window.LCDP_FAQ = Object.freeze({ afficher });
 })();
