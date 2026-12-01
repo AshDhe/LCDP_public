@@ -1270,7 +1270,9 @@ module.exports = QRCode;
   const autoriser=document.getElementById("autoriser-geolocalisation");
   const statut=document.getElementById("statut-geolocalisation");
   const contenu=document.getElementById("preparation-contenu");
-  const confirmation=document.getElementById("confirmation-geolocalisation");
+  const slotDialogue=document.getElementById("lcdp-lightbox-slot");
+  let dialogueEnCours=false;
+  let messageConfirmation=null;
   const utiliseTelephone=document.getElementById("utilise-telephone");
   const panneauQr=document.getElementById("preparation-qr");
   const attente=document.getElementById("attente-preparation");
@@ -1338,21 +1340,65 @@ module.exports = QRCode;
   let enCours=false;
   let informationNavigateur="";
   let navigateurDemande="";
-  function informerErreur(texte){
+  async function ouvrirDialogue(profil,titre,texte,libelle,avantFermeture){
+    if(dialogueEnCours)return;
+    dialogueEnCours=true;
+    const avant=document.activeElement;
+    const main=document.querySelector(".lcdp-site-main");
+    const inertAvant=main?.inert;
+    let gererClavier;
+    try{
+      const chemin="/HTMLBASE/02-dialogue-reference-"+profil+".html";
+      const url=typeof config.objetUrl==="function"?config.objetUrl(chemin):new URL("../OBJET"+chemin,location.href).href;
+      const reponse=await fetch(url,{method:"GET",credentials:"same-origin",cache:"no-cache"});
+      if(!reponse.ok)throw new Error("Fragment dialogue indisponible : "+profil);
+      const template=document.createElement("template");
+      template.innerHTML=(await reponse.text()).trim();
+      const dialogue=template.content.querySelector('[data-lcdp-dialogue-reference="'+profil+'"]');
+      const titreElement=dialogue?.querySelector("[data-lcdp-dialogue-titre]");
+      const messageElement=dialogue?.querySelector("[data-lcdp-dialogue-message]");
+      const bouton=dialogue?.querySelector('[data-lcdp-dialogue-action="'+(profil==="information"?"compris":"fermer")+'"]');
+      if(!slotDialogue||!dialogue||!titreElement||!messageElement||!bouton)throw new Error("Structure du dialogue incomplète.");
+      titreElement.textContent=titre;
+      messageElement.textContent=texte;
+      bouton.textContent=libelle;
+      if(profil==="information"){messageConfirmation=messageElement;messageElement.textContent=texteConfirmation();}
+      slotDialogue.replaceChildren(template.content);
+      if(main)main.inert=true;
+      afficherAttente(false);
+      await new Promise(resolve=>{
+        const fermer=()=>{
+          document.removeEventListener("keydown",gererClavier);
+          if(avantFermeture)avantFermeture();
+          slotDialogue.replaceChildren();
+          resolve();
+        };
+        gererClavier=event=>{
+          if(event.key==="Escape"){event.preventDefault();fermer();}
+          else if(event.key==="Tab"){event.preventDefault();bouton.focus();}
+        };
+        bouton.addEventListener("click",fermer,{once:true});
+        document.addEventListener("keydown",gererClavier);
+        titreElement.tabIndex=-1;
+        titreElement.focus({preventScroll:true});
+      });
+    }catch(error){
+      console.error("Dialogue de référence indisponible :",error);
+      afficherAttente(false);
+      alert(titre+"\n\n"+texte);
+      if(avantFermeture)avantFermeture();
+    }finally{
+      if(gererClavier)document.removeEventListener("keydown",gererClavier);
+      slotDialogue?.replaceChildren();
+      if(main)main.inert=inertAvant;
+      messageConfirmation=null;
+      dialogueEnCours=false;
+      if(!avantFermeture&&avant?.isConnected&&!avant.disabled&&typeof avant.focus==="function")avant.focus({preventScroll:true});
+    }
+  }
+  async function informerErreur(texte){
     statut.textContent="";
-    let boite=document.getElementById("information-erreur-optin");
-    if(!boite){
-      const modele=document.getElementById("modele-information-erreur-optin");
-      document.body.appendChild(modele.content.cloneNode(true));
-      boite=document.getElementById("information-erreur-optin");
-      boite.addEventListener("close",()=>boite.remove(),{once:true});
-    }
-    document.getElementById("texte-erreur-optin").textContent=texte;
-    if(typeof boite.showModal==="function"){
-      if(!boite.open)boite.showModal();
-    }else{
-      boite.setAttribute("open","");
-    }
+    await ouvrirDialogue("erreur","Erreur",texte,"Fermer");
   }
   function etat(occupe){enCours=occupe;autoriser.disabled=occupe;}
   async function appeler(action,body={}){
@@ -1362,9 +1408,9 @@ module.exports = QRCode;
     if(!r.ok||!d?.success)throw new Error(d?.message||"L’enregistrement n’est pas confirmé. Réessayez.");
     return d;
   }
+  let appareilNonMobile=false;
   function appliquerDetection(d){
-    const avertissement=document.getElementById("avertissement-appareil");
-    avertissement.hidden=d.mobile_detecte!==false;
+    appareilNonMobile=d.mobile_detecte===false;
   }
   let minuterieRetourConnexion;
   let imageAffichageRetour;
@@ -1400,25 +1446,18 @@ module.exports = QRCode;
   });
   let optinEnregistre=false;
   let inscriptionTerminee=false;
-  confirmation.querySelector('form[method="dialog"]')?.addEventListener("submit",()=>{
-    if(optinEnregistre) afficherAttente(true,"Ouverture de votre connexion…");
-  });
-  confirmation.addEventListener("close",()=>{
-    if(optinEnregistre){
-      afficherAttente(true,"Ouverture de votre connexion…");
-      const destination = new URL("/ESPACE-PUBLIC/connexion-membre.html",location.href);
-      if (inscriptionTerminee) destination.searchParams.set("source", "inscription-terminee");
-      location.assign(destination.href);
-    }
-  });
-  function termine(){
+  function texteConfirmation(){
+    const texte=modeActualisation?informationNavigateur:"Connectez-vous à votre compte.";
+    return appareilNonMobile?texte+(texte?"\n\n":"")+"Attention : votre autorisation semble donnée d'un PC.\nEffectuez la mise à jour avec votre téléphone connecté à votre espace Mon compte.":texte;
+  }
+  async function termine(){
     optinEnregistre=true;
-    document.body.classList.add("optin-termine");
     contenu.hidden=true;
     statut.textContent="";
-    document.getElementById("titre-confirmation-optin").textContent=modeActualisation?"Autorisation enregistrée.":"Configuration terminée.";
-    document.getElementById("texte-confirmation-optin").textContent=modeActualisation?informationNavigateur:"Connectez-vous à votre compte.";
-    if(typeof confirmation.showModal==="function")confirmation.showModal();
+    await ouvrirDialogue("information",modeActualisation?"Autorisation enregistrée.":"Configuration terminée.",texteConfirmation(),"OK",()=>afficherAttente(true,"Ouverture de votre connexion…"));
+    const destination=new URL("/ESPACE-PUBLIC/connexion-membre.html",location.href);
+    if(inscriptionTerminee)destination.searchParams.set("source","inscription-terminee");
+    location.assign(destination.href);
   }
   if(modeActualisation){
     flow="";tokenConfirmation="";
@@ -1522,9 +1561,9 @@ module.exports = QRCode;
     });
   });
   autoriser.addEventListener("click",async()=>{
-    if(enCours)return;
+    if(enCours||dialogueEnCours||optinEnregistre)return;
     if(!utiliseTelephone.checked){
-      informerErreur("Confirmez que vous utilisez ce téléphone.");
+      await informerErreur("Confirmez que vous utilisez ce téléphone.");
       utiliseTelephone.focus();return;
     }
     try{navigateurDemande=obtenirIdentiteNavigateurMobile();}
@@ -1539,9 +1578,9 @@ module.exports = QRCode;
       casesCoda.forEach(champ=>{champ.value="";champ.type="password";});
       afficherCoda.checked=false;
       demanderPermissionNavigateur();
-      try{const d=await enregistrement;appliquerDetection(d);termine();}
-      catch(e){informerErreur(e.message||"L’enregistrement n’a pas pu être confirmé. Réessayez.");}
-      finally{etat(false);afficherAttente(false);}
+      try{const d=await enregistrement;appliquerDetection(d);await termine();}
+      catch(e){await informerErreur(e.message||"L’enregistrement n’a pas pu être confirmé. Réessayez.");}
+      finally{if(!optinEnregistre){etat(false);afficherAttente(false);}}
       return;
     }
     if(flow){
@@ -1557,10 +1596,10 @@ module.exports = QRCode;
         demanderPermissionNavigateur();
         appliquerDetection(d);flow="";
         inscriptionTerminee=true;
-        termine();
+        await termine();
       }
-      catch(e){informerErreur(e.message||"L’enregistrement n’a pas pu être confirmé. Réessayez.");}
-      finally{etat(false);afficherAttente(false);}
+      catch(e){await informerErreur(e.message||"L’enregistrement n’a pas pu être confirmé. Réessayez.");}
+      finally{if(!optinEnregistre){etat(false);afficherAttente(false);}}
     } else {
       informerErreur("Ce lien ne contient pas votre parcours. Reprenez la connexion sur votre ordinateur et scannez le QR affiché à la fin du parcours.");
     }
@@ -1569,8 +1608,8 @@ module.exports = QRCode;
     // Demande lancée depuis le clic, sans attendre le réseau ni conserver les coordonnées.
     const informer=texte=>{
       informationNavigateur=texte;
-      if(modeActualisation&&contenu.hidden&&confirmation.open){
-        document.getElementById("texte-confirmation-optin").textContent=texte;
+      if(modeActualisation&&messageConfirmation){
+        messageConfirmation.textContent=texteConfirmation();
       }
     };
     if(!window.isSecureContext||!navigator.geolocation){

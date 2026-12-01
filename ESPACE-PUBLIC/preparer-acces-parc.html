@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-menu-burger.css?v=20261201-tunnel-autonome-v2" data-site-href="/OBJET/CSSBASE/lcdp-menu-burger.css?v=20261201-tunnel-autonome-v2">
   <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-footer.css?v=20261201-tunnel-autonome-v2" data-site-href="/OBJET/CSSBASE/lcdp-footer.css?v=20261201-tunnel-autonome-v2">
   <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-wrapper.css?v=20261201-tunnel-autonome-v2" data-site-href="/OBJET/CSSBASE/lcdp-wrapper.css?v=20261201-tunnel-autonome-v2">
-  <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-boite-dialogue.css?v=20261201-tunnel-autonome-v2" data-site-href="/OBJET/CSSBASE/lcdp-boite-dialogue.css?v=20261201-tunnel-autonome-v2">
+  <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-boite-dialogue.css?v=20261201-dialogues-reference-v1" data-site-href="/OBJET/CSSBASE/lcdp-boite-dialogue.css?v=20261201-dialogues-reference-v1">
   <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-formulaire.css?v=20261201-securisation-compacte-v1" data-site-href="/OBJET/CSSBASE/lcdp-formulaire.css?v=20261201-securisation-compacte-v1">
   <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-box-texte.css?v=20261201-qr-consignes-communes-v1" data-site-href="/OBJET/CSSBASE/lcdp-box-texte.css?v=20261201-qr-consignes-communes-v1">
   <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-objets-specifiques.css?v=20261201-qr-consignes-communes-v1" data-site-href="/OBJET/CSSBASE/lcdp-objets-specifiques.css?v=20261201-qr-consignes-communes-v1">
@@ -28,7 +28,7 @@
   </script>
   <script src="../config.js"></script>
   <script src="../OBJET/JSBASE/affichage-legal.js" defer></script>
-  <script src="preparer-acces-parc.js?v=20261201-qr-consignes-communes-v1" defer></script>
+  <script src="preparer-acces-parc.js?v=20261201-dialogues-reference-v1" defer></script>
 </head>
 <body data-lcdp-affichage-legal="insc-preparer-acces-parc" data-lcdp-affichage-legal-mode="auto" class="lcdp-app-page">
   <div id="attente-preparation" class="lcdp-verification-envoi-attente lcdp-verification-envoi-actif" role="status" aria-live="polite" aria-label="Préparation de votre parcours">
@@ -96,27 +96,7 @@
         </div>
       </section>
     </main>
+    <div id="lcdp-lightbox-slot"></div>
   </div>
-
-  <dialog id="confirmation-geolocalisation" class="lcdp-box-dialogue-bouton__card lcdp-setup-dialog" aria-labelledby="titre-confirmation-optin">
-    <h2 id="titre-confirmation-optin" class="lcdp-box-dialogue-bouton__title">Autorisation enregistrée.</h2>
-    <p id="texte-confirmation-optin" class="lcdp-box-dialogue-bouton__text"></p>
-    <div id="avertissement-appareil" class="lcdp-setup-dialog__warning" hidden>
-      <h3 class="lcdp-box-dialogue-bouton__title">Attention</h3>
-      <p class="lcdp-box-dialogue-bouton__text">Votre autorisation semble donnée d'un PC.<br>Effectuez la mise à jour avec votre téléphone connecté à votre espace Mon compte.</p>
-    </div>
-    <form method="dialog" class="lcdp-box-dialogue-bouton__actions">
-      <button class="lcdp-button" autofocus>OK</button>
-    </form>
-  </dialog>
-  <template id="modele-information-erreur-optin">
-  <dialog id="information-erreur-optin" class="lcdp-box-dialogue-bouton__card lcdp-setup-dialog" aria-labelledby="titre-erreur-optin" aria-describedby="texte-erreur-optin">
-    <h2 id="titre-erreur-optin" class="lcdp-box-dialogue-bouton__title">Information</h2>
-    <p id="texte-erreur-optin" class="lcdp-box-dialogue-bouton__text"></p>
-    <form method="dialog" class="lcdp-box-dialogue-bouton__actions">
-      <button class="lcdp-button" autofocus>OK</button>
-    </form>
-  </dialog>
-  </template>
 </body>
 </html>
