@@ -2438,3 +2438,15 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 @media (prefers-reduced-motion: reduce) {
   .lcdp-page-document-legal .lcdp-section-sommeil__icone { animation: none; }
 }
+
+/* Carte de présence territoriale : fond départemental commun, sans repères de parcs. */
+.lcdp-carte-presence { width:100%; min-width:0; margin-inline:auto; max-width:640px; }
+.lcdp-carte-presence__svg { display:block; width:100%; height:auto; background:#fff; }
+.lcdp-carte-presence__svg[hidden], .lcdp-carte-presence__status[hidden] { display:none; }
+.lcdp-carte-presence__svg path { fill:#fff; stroke:#9ba59a; stroke-width:.65px; vector-effect:non-scaling-stroke; stroke-linejoin:round; fill-rule:evenodd; }
+.lcdp-carte-presence__svg path[data-presence="oui"], .lcdp-carte-presence__pastille[data-presence="oui"] { fill:#4e6838; background:#4e6838; }
+.lcdp-carte-presence__svg path[data-presence="en cours"], .lcdp-carte-presence__pastille[data-presence="en cours"] { fill:#bbd4a4; background:#bbd4a4; }
+.lcdp-carte-presence__legende { display:flex; flex-wrap:wrap; justify-content:center; gap:8px 18px; margin:12px 0 0; font-size:12px; }
+.lcdp-carte-presence__legende > span { display:inline-flex; align-items:center; gap:6px; }
+.lcdp-carte-presence__pastille { display:inline-block; width:14px; height:14px; border:1px solid #9ba59a; border-radius:3px; background:#fff; flex:none; }
+.lcdp-carte-presence__status { text-align:center; }
