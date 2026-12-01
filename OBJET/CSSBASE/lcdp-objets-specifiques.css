@@ -425,6 +425,19 @@ figure.lcdp-editorial-inline-figure[hidden] {display:none!important;}
   padding: 0;
   font-size: 1rem;
 }
+/* Accordéon : aucun contour de focus autour de la boîte ou de son bouton.
+   Le repère clavier est limité au texte de la question. */
+:where(html[data-lcdp-css~="c024"]) .lcdp-app-wrapper .lcdp-faq .lcdp-faq__question {
+  -webkit-tap-highlight-color: transparent;
+}
+:where(html[data-lcdp-css~="c024"]) .lcdp-app-wrapper .lcdp-faq .lcdp-faq__question:focus {
+  outline: none;
+  box-shadow: none;
+}
+:where(html[data-lcdp-css~="c024"]) .lcdp-app-wrapper .lcdp-faq .lcdp-faq__question:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
 :where(html[data-lcdp-css~="c024"]) .lcdp-faq__panel { overflow: hidden; }
 :where(html[data-lcdp-css~="c024"]) .lcdp-faq__panel[hidden] { display: none; }
 :where(html[data-lcdp-css~="c024"]) .lcdp-app-wrapper .lcdp-faq .lcdp-faq__reponse {
