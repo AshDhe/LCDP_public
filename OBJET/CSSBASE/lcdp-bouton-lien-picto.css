@@ -2316,10 +2316,13 @@ body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 
-:where(html[data-lcdp-css~="c024"]) .lcdp-app-wrapper .lcdp-faq .lcdp-faq__question:focus-visible {
+:where(html[data-lcdp-css~="c024"]) .lcdp-app-wrapper .lcdp-faq .lcdp-faq__question:focus-visible:not([aria-expanded="true"]) {
   outline: 2px solid #4f6342;
   outline-offset: -3px;
   border-radius: 12px;
+}
+:where(html[data-lcdp-css~="c024"]) .lcdp-app-wrapper .lcdp-faq .lcdp-faq__question[aria-expanded="true"]:focus {
+  outline: none;
 }
 
 :where(html[data-lcdp-css~="c024"]) .lcdp-faq__reponse a { color: inherit; text-decoration: underline; }
