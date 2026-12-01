@@ -2706,3 +2706,40 @@ html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-hom
   margin: 0;
   padding: 0;
 }
+
+/* Bandeau image et galerie : objet spécifique. */
+/* Bandeau image LCDP : composant autonome, à l'intérieur du wrapper. */
+.lcdp-bandeau-image { box-sizing:border-box; min-width:0; max-width:100%; width:100%; flex:0 0 auto; --lcdp-bandeau-taille:clamp(42px,12vw,72px); --lcdp-bandeau-espace:8px; }
+.lcdp-bandeau-image[hidden] { display:none !important; }
+.lcdp-bandeau-image__fenetre { width:100%; min-width:0; overflow:hidden; }
+.lcdp-bandeau-image__piste { display:flex; width:max-content; will-change:transform; animation:lcdp-bandeau-image-glisse var(--lcdp-bandeau-duree,40s) linear infinite; }
+.lcdp-bandeau-image__groupe { display:flex; flex:none; gap:var(--lcdp-bandeau-espace); padding-inline-end:var(--lcdp-bandeau-espace); box-sizing:content-box; }
+.lcdp-bandeau-image__image { flex:0 0 calc(var(--lcdp-bandeau-taille) * 1672 / 941); }
+.lcdp-bandeau-image[data-pause="true"] .lcdp-bandeau-image__piste,
+.lcdp-bandeau-image[data-chargement="true"] .lcdp-bandeau-image__piste { animation-play-state:paused; }
+.lcdp-bandeau-image__commandes { display:flex; justify-content:flex-end; margin-top:4px; }
+@keyframes lcdp-bandeau-image-glisse { to { transform:translateX(-50%); } }
+@media(max-height:610px){ .lcdp-bandeau-image { --lcdp-bandeau-taille:clamp(32px,9vh,52px); } }
+/* Bandeaux des pages publiques hors accueil : dimensions majorées de 20 %. */
+body:not(.public-home) .lcdp-bandeau-image[data-lcdp-bandeau-image-public] { --lcdp-bandeau-taille:clamp(50.4px,14.4vw,86.4px); }
+@media(max-height:610px){ body:not(.public-home) .lcdp-bandeau-image[data-lcdp-bandeau-image-public] { --lcdp-bandeau-taille:clamp(38.4px,10.8vh,62.4px); } }
+.public-home__bandeau-reserve { --lcdp-bandeau-taille:clamp(42px,12vw,72px); min-height:calc(var(--lcdp-bandeau-taille) + 40px); }
+@media(max-height:610px){ .public-home__bandeau-reserve { --lcdp-bandeau-taille:clamp(32px,9vh,52px); } }
+@media(prefers-reduced-motion:reduce){ .lcdp-bandeau-image:not([data-mouvement="true"]) .lcdp-bandeau-image__piste { animation:none; will-change:auto; } .lcdp-bandeau-image:not([data-mouvement="true"]) .lcdp-bandeau-image__fenetre { overflow-x:auto; } .lcdp-bandeau-image:not([data-mouvement="true"]) .lcdp-bandeau-image__groupe[aria-hidden="true"] { display:none; } }
+/* Galerie optionnelle du bandeau public : dialogue natif en plein écran. */
+/* Hors accueil, fournir les mêmes jetons au bouton commun .public-home__more. */
+
+.lcdp-bandeau-image__commandes:has(.lcdp-bandeau-image__galerie-bouton) { position:relative; justify-content:center; align-items:center; min-height:36px; }
+.lcdp-bandeau-image__galerie-entete { display:flex; align-items:center; justify-content:space-between; flex:none; padding: max(12px,env(safe-area-inset-top)) 16px 10px; border-bottom:1px solid #e5e7e3; }
+.lcdp-bandeau-image__galerie-titres { min-width:0; }
+.lcdp-bandeau-image__galerie-titre { margin:0; font:800 1.125rem/1.3 Arial,sans-serif; }
+.lcdp-bandeau-image__galerie-legende { margin:2px 0 0; font-size:.85rem; font-weight:400; line-height:1.45; }
+.lcdp-bandeau-image__galerie-liste { flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; display:grid; grid-template-columns:minmax(0,1fr); grid-auto-rows:max-content; align-content:start; gap:12px; padding:12px 12px max(16px,env(safe-area-inset-bottom)); }
+.lcdp-bandeau-image__galerie-emplacement { box-sizing:border-box; aspect-ratio:1672 / 941; min-width:0; overflow:hidden; border-radius:6px; background:#f5f6f3; display:grid; place-items:center; }
+.lcdp-bandeau-image__galerie-emplacement[data-etat="echec"] { font-size:.85rem; color:#525b50; text-align:center; }
+.lcdp-bandeau-image__galerie-etat { grid-column:1 / -1; text-align:center; margin:1rem 0; }
+@media(min-width:640px){ .lcdp-bandeau-image__galerie-entete { width:min(100%,1200px); margin-inline:auto; } .lcdp-bandeau-image__galerie-liste { grid-template-columns:repeat(2,minmax(0,1fr)); width:min(100%,1200px); margin-inline:auto; padding:16px; } }
+@media(min-width:1024px){ .lcdp-bandeau-image__galerie-liste { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+
+/* Galerie dans le wrapper : le scroll reste celui du contenu principal. */
+.lcdp-galerie-defilante { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; width:100%; min-width:0; }

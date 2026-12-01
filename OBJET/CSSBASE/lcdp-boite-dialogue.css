@@ -2118,7 +2118,7 @@ body.lcdp-legal-lightbox-open {
   margin: 0 0 12px !important;
 }
 
-:where(html[data-lcdp-css~="c083"]) .lcdp-page-document-legal .lcdp-boxtext__content > :last-child, :where(html[data-lcdp-css~="c083"]) .lcdp-legal-lightbox__section .lcdp-boxtext__content > :last-child {
+:where(html[data-lcdp-css~="c083"]) .lcdp-legal-lightbox__section .lcdp-boxtext__content > :last-child {
   margin-bottom: 0 !important;
 }
 
@@ -2126,7 +2126,7 @@ body.lcdp-legal-lightbox-open {
   padding-left: 22px;
 }
 
-:where(html[data-lcdp-css~="c083"]) .lcdp-page-document-legal .lcdp-boxtext__content li, :where(html[data-lcdp-css~="c083"]) .lcdp-legal-lightbox__section .lcdp-boxtext__content li {
+:where(html[data-lcdp-css~="c083"]) .lcdp-legal-lightbox__section .lcdp-boxtext__content li {
   padding-left: 2px;
 }
 
@@ -2260,3 +2260,10 @@ body.lcdp-legal-lightbox-open {
   display: none !important;
   pointer-events: none !important;
 }
+
+/* Galerie du bandeau image : conteneur du dialogue natif. */
+html.lcdp-bandeau-galerie-ouverte { overflow:hidden; }
+dialog.lcdp-bandeau-image__galerie { box-sizing:border-box; position:fixed; inset:0; margin:0; padding:0; width:100%; max-width:none; height:100%; height:100dvh; max-height:none; border:0; border-radius:0; background:#fff; color:#1f2a24; overflow:hidden; }
+dialog.lcdp-bandeau-image__galerie:not([open]) { display:none; }
+dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; }
+.lcdp-bandeau-image__galerie::backdrop { background:#fff; }

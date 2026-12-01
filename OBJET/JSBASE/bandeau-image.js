@@ -260,16 +260,25 @@
     return inventaireEnCours;
   }
   function chargerCssGalerie(){
-    const href=new URL(objet('/CSSBASE/lcdp-bandeau-image.css?v=20261119-galerie-mobile'),document.baseURI);
-    if([...document.querySelectorAll('link[rel="stylesheet"]')].some(lien=>{
-      const url=new URL(lien.href,document.baseURI);
-      return url.href===href.href&&lien.sheet;
-    }))return Promise.resolve();
-    if(!cssEnCours)cssEnCours=new Promise((resolve,reject)=>{
-      const lien=el('link');lien.rel='stylesheet';lien.href=href.href;
-      lien.onload=resolve;lien.onerror=()=>{lien.remove();reject(Error('Style de la galerie indisponible'));};
-      document.head.append(lien);
-    }).catch(e=>{cssEnCours=null;throw e;});
+    // Les feuilles propriétaires sont déjà chargées sur les pages autonomes ou via leurs imports.
+    const feuilles=['lcdp-boite-dialogue.css','lcdp-objets-specifiques.css','lcdp-image.css'];
+    const contient=(sheet,nom,visites=new Set())=>{
+      if(!sheet||visites.has(sheet))return false;
+      visites.add(sheet);
+      if(sheet.href&&new URL(sheet.href,document.baseURI).pathname.endsWith('/'+nom))return true;
+      try{return [...sheet.cssRules].some(r=>r.styleSheet&&contient(r.styleSheet,nom,visites));}
+      catch(_){return false;}
+    };
+    const charger=nom=>{
+      if([...document.styleSheets].some(sheet=>contient(sheet,nom)))return Promise.resolve();
+      const href=new URL(objet('/CSSBASE/'+nom+'?v=20261201-rationalisation'),document.baseURI);
+      return new Promise((resolve,reject)=>{
+        const lien=el('link');lien.rel='stylesheet';lien.href=href.href;
+        lien.onload=resolve;lien.onerror=()=>{lien.remove();reject(Error('Style de la galerie indisponible : '+nom));};
+        document.head.append(lien);
+      });
+    };
+    if(!cssEnCours)cssEnCours=Promise.all(feuilles.map(charger)).catch(e=>{cssEnCours=null;throw e;});
     return cssEnCours;
   }
   function ouvrirGalerie(focus=document.activeElement){
