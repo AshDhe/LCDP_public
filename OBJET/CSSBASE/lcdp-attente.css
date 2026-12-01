@@ -596,3 +596,22 @@ html[data-lcdp-geo-loading] .lcdp-app-wrapper {visibility:hidden!important;}
     body.lcdp-page-mon-compte:not(.lcdp-compte-pret) > .lcdp-site-page { visibility: hidden; }
 
 @media (prefers-reduced-motion: reduce) { html[data-lcdp-attente-compte]:not(.lcdp-compte-pret)::after { animation: none; } }
+
+/* Chargement et états des formulaires publics de contact. */
+:where(html[data-lcdp-css~="p8ffe07172f8c"], html[data-lcdp-css~="p155c9e29c5ec"]) #lcdp-contact-attente:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40vh;
+  min-height: 40svh;
+  width: 100%;
+}
+
+:where(html[data-lcdp-css~="p8ffe07172f8c"], html[data-lcdp-css~="p155c9e29c5ec"]) #lcdp-contact-attente[hidden],:where(html[data-lcdp-css~="p8ffe07172f8c"], html[data-lcdp-css~="p155c9e29c5ec"]) #lcdp-contact-contenu[hidden],:where(html[data-lcdp-css~="p8ffe07172f8c"], html[data-lcdp-css~="p155c9e29c5ec"]) #lcdp-contact-erreur[hidden] {
+  display: none !important;
+}
+
+:where(html[data-lcdp-css~="p8ffe07172f8c"], html[data-lcdp-css~="p155c9e29c5ec"]) #lcdp-contact-erreur {
+  text-align: center;
+}
+
