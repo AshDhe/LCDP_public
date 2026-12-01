@@ -344,6 +344,14 @@
   }
 
   for (const bouton of boutonsSouscription) protegerActionBoutique(bouton, async session => {
+    // Le parcours bienfaiteur de prévisualisation ne dépend pas du DA.
+    // Les contrôles de compte et les souscriptions classiques restent inchangés.
+    if (bouton === bienfaiteur && session.ecritureAutorisee === true &&
+        Array.isArray(session.causesSuspension) && !session.causesSuspension.includes("impaye") &&
+        !session.causesSuspension.includes("fermeture_volontaire") && bouton.hasAttribute("href")) {
+      window.location.assign(bouton.href);
+      return true;
+    }
     let situation = situationSouscriptionDepuisIndex(session);
     if (situation.type === "compte-ferme") {
       situation.dateLimite = await lireDateLimiteFermetureBoutique();
