@@ -1387,10 +1387,10 @@ module.exports = QRCode;
     annulerRetourConnexion();
     const qrVisible=()=>!retourConnexionEnCours&&!modeActualisation&&!mobile&&!!flow&&!panneauQr.hidden&&!document.documentElement.hasAttribute("data-lcdp-geo-loading")&&attente.hidden;
     if(!qrVisible())return;
-    // Deux frames : le QR et les consignes sont rendus avant le départ des 45 secondes.
+    // Deux frames : le QR et les consignes sont rendus avant le départ des 60 secondes.
     imageAffichageRetour=requestAnimationFrame(()=>{
       imageAffichageRetour=requestAnimationFrame(()=>{
-        if(qrVisible())minuterieRetourConnexion=setTimeout(quitterParcoursOrdinateur,45000);
+        if(qrVisible())minuterieRetourConnexion=setTimeout(quitterParcoursOrdinateur,60000);
       });
     });
   }
