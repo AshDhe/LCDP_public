@@ -1853,3 +1853,62 @@ body.lcdp-page-reserver #lcdp-planifier-dialogues-slot :is(
 }/* Paiement CB : variante du dialogue officiel, sans style local. */
 [data-lcdp-paiement-cb-dialogue] [data-lcdp-paiement-cb-details] {font-size:14px;line-height:1.6;color:#475569;margin:10px 0 0;overflow-wrap:anywhere;}
 [data-lcdp-paiement-cb-dialogue] [data-lcdp-paiement-cb-message][hidden] {display:none!important;}
+
+/* Tunnel inscription et états associés — règles transférées, mobile-first conservé. */
+:where(html[data-lcdp-css~="pc7d2c1f1f705"]) #confirmation-geolocalisation:not([open]) {
+  display: none;
+}
+
+:where(html[data-lcdp-css~="pc7d2c1f1f705"]) #confirmation-geolocalisation[open] {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  display: flex;
+  gap: 28px;
+  max-height: calc(100svh - 40px);
+  overflow-y: auto;
+  background: #fff;
+}
+
+:where(html[data-lcdp-css~="pc7d2c1f1f705"]) #confirmation-geolocalisation::backdrop {
+  background: #fff;
+}
+
+:where(html[data-lcdp-css~="pc7d2c1f1f705"]) #avertissement-appareil {
+  width: 100%;
+}
+
+:where(html[data-lcdp-css~="pc7d2c1f1f705"]) #avertissement-appareil[hidden] {
+  display: none !important;
+}
+
+:where(html[data-lcdp-css~="c036"]) dialog.lcdp-setup-dialog:not([open]) {
+  display: none !important;
+}
+
+:where(html[data-lcdp-css~="c036"]) dialog.lcdp-setup-dialog[open] {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: min(calc(100vw - 36px), 460px);
+  max-height: calc(100svh - 40px);
+  overflow-y: auto;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+:where(html[data-lcdp-css~="c036"]) dialog.lcdp-setup-dialog::backdrop {
+  background: #fff;
+}
+
+:where(html[data-lcdp-css~="c036"]) .lcdp-setup-dialog__warning {
+  width: 100%;
+}
+
+:where(html[data-lcdp-css~="c036"]) .lcdp-setup-dialog__warning[hidden] {
+  display: none !important;
+}
