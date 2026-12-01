@@ -1824,3 +1824,161 @@ body.lcdp-security-tunnel .lcdp-step-progress[aria-valuenow="3"] {--lcdp-step-pr
 :where(html[data-lcdp-css~="c032"]) .lcdp-setup-flow__qr-panel[hidden], :where(html[data-lcdp-css~="c032"]) .lcdp-setup-flow__identification[hidden], :where(html[data-lcdp-css~="c032"]) .lcdp-setup-flow__phone-check[hidden] {
   display: none !important;
 }
+
+/* Composants communs extraits de l'ancienne feuille centrale ; mêmes règles et adaptations responsive. */
+:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--lcdp-space-2);
+}
+
+:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel__title {
+  margin: 0;
+  font-size: clamp(26px, 6vw, 34px);
+  line-height: 1.18;
+  font-weight: 600;
+  text-align: left;
+  color: var(--lcdp-color-text);
+}
+
+:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel__frame {
+  position: relative;
+  width: 100%;
+}
+
+:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel__viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 180px;
+  overflow: hidden;
+  border-radius: var(--lcdp-radius-button);
+  background: var(--lcdp-color-surface-soft);
+  box-shadow: 0 10px 24px rgba(31, 42, 36, 0.08);
+}
+
+:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel__list {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel__item {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--lcdp-color-surface-soft);
+  transition: opacity 1.2s ease;
+}
+
+:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel__item.is-active {
+  opacity: 1;
+  z-index: 1;
+  pointer-events: auto;
+}
+
+:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel__dots {
+  min-height: 16px;
+  margin-top: var(--lcdp-space-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--lcdp-space-1);
+}
+
+@media (min-width: 768px) {
+:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel__viewport {
+    border-radius: calc(var(--lcdp-radius-button) + 8px);
+  }
+
+:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel__dots {
+    min-height: 18px;
+    gap: 9px;
+  }
+
+}
+:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel__item--with-title::after {
+  content: "";
+  position: absolute;
+  inset: 42% 0 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient( to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.12) 34%, rgba(0, 0, 0, 0.56) 100% );
+}
+
+:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel__overlay-title {
+  position: absolute;
+  z-index: 2;
+  left: clamp(16px, 5%, 76px);
+  bottom: clamp(18px, 6%, 64px);
+  width: calc(100% - 2 * clamp(16px, 5%, 76px));
+  max-width: none;
+  margin: 0;
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(17.28px, 3.712vw, 48.64px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-align: left;
+  text-wrap: wrap;
+  overflow-wrap: normal;
+  word-break: normal;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.24);
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel__overlay-title {
+    left: 5%;
+    bottom: 7%;
+    width: 90%;
+    max-width: none;
+    font-size: clamp(21.85px, 6.27vw, 43.7px);
+    line-height: 1.1;
+  }
+
+:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel__item--with-title::after {
+    inset: 35% 0 0;
+  }
+
+}
+@media (prefers-reduced-motion: reduce) {
+:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel__item {
+    transition-duration: 0.01ms;
+  }
+
+}
+:where(html[data-lcdp-css~="c085"]) .lcdp-app-wrapper .lcdp-box-carousel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  margin: 0;
+  border: 1px solid #f1f5f9;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(15 23 42 / 7%);
+}
+
+:where(html[data-lcdp-css~="c085"]) .lcdp-app-wrapper .lcdp-box-carousel > .lcdp-box-carousel__title {
+  margin: 0;
+  color: #0f172a;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: center;
+}
+
+:where(html[data-lcdp-css~="c085"]) .lcdp-app-wrapper .lcdp-box-carousel > .lcdp-boxtext {
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+

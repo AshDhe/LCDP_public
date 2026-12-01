@@ -312,3 +312,224 @@ body.lcdp-security-tunnel .lcdp-site-main { padding: 10px !important; align-item
 :where(html[data-lcdp-css~="c085"]) body.lcdp-app-page.optin-termine > .lcdp-site-page {
   display: none !important;
 }
+
+/* Composants communs extraits de l'ancienne feuille centrale ; mêmes règles et adaptations responsive. */
+:where(html[data-lcdp-css~="c083"]) .lcdp-page-document-legal .lcdp-page-section {
+  padding-top: clamp(1.25rem, 4vw, 2.5rem);
+  padding-bottom: clamp(3rem, 8vw, 5rem);
+}
+
+:where(html[data-lcdp-css~="c083"]) .lcdp-page-document-legal .lcdp-page-container {
+  width: min(100%, 980px);
+}
+
+:where(html[data-lcdp-css~="c085"]) *,:where(html[data-lcdp-css~="c085"]) *::before,:where(html[data-lcdp-css~="c085"]) *::after {
+  box-sizing: border-box;
+}
+
+html:where([data-lcdp-css~="c085"] ),:where(html[data-lcdp-css~="c085"]) body {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background: var(--lcdp-color-bg);
+}
+
+:where(html[data-lcdp-css~="c085"]) body {
+  font-family: var(--lcdp-font-main);
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--lcdp-color-text);
+}
+
+:where(html[data-lcdp-css~="c085"]) h1,:where(html[data-lcdp-css~="c085"]) h2,:where(html[data-lcdp-css~="c085"]) h3,:where(html[data-lcdp-css~="c085"]) h4,:where(html[data-lcdp-css~="c085"]) h5,:where(html[data-lcdp-css~="c085"]) h6,:where(html[data-lcdp-css~="c085"]) p,:where(html[data-lcdp-css~="c085"]) figure,:where(html[data-lcdp-css~="c085"]) blockquote,:where(html[data-lcdp-css~="c085"]) ul,:where(html[data-lcdp-css~="c085"]) ol,:where(html[data-lcdp-css~="c085"]) li {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+:where(html[data-lcdp-css~="c085"]) ul,:where(html[data-lcdp-css~="c085"]) ol {
+  padding-left: 1.25rem;
+}
+
+:where(html[data-lcdp-css~="c085"]) ul {
+  list-style-image: image-set(url("../../favicon-32x32.png") 2x);
+}
+
+:where(html[data-lcdp-css~="c085"]) ol {
+  list-style-image: none;
+}
+
+:where(html[data-lcdp-css~="c085"]) button,:where(html[data-lcdp-css~="c085"]) input,:where(html[data-lcdp-css~="c085"]) textarea,:where(html[data-lcdp-css~="c085"]) select {
+  font: inherit;
+}
+
+:where(html[data-lcdp-css~="c085"]) button {
+  border-radius: 0;
+}
+
+:where(html[data-lcdp-css~="c085"]) a {
+  color: inherit;
+}
+
+:where(html[data-lcdp-css~="c085"]) img,:where(html[data-lcdp-css~="c085"]) picture,:where(html[data-lcdp-css~="c085"]) svg,:where(html[data-lcdp-css~="c085"]) video,:where(html[data-lcdp-css~="c085"]) canvas {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+:where(html[data-lcdp-css~="c085"]) a:focus-visible,:where(html[data-lcdp-css~="c085"]) button:focus-visible,:where(html[data-lcdp-css~="c085"]) input:focus-visible,:where(html[data-lcdp-css~="c085"]) textarea:focus-visible,:where(html[data-lcdp-css~="c085"]) select:focus-visible {
+  outline: 3px solid var(--lcdp-color-focus);
+  outline-offset: 3px;
+}
+
+:where(html[data-lcdp-css~="c085"]) .lcdp-site-page:where(:not(.lcdp-app-wrapper)) {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+:where(html[data-lcdp-css~="c085"]) .lcdp-site-main {
+  width: 100%;
+  flex: 1 0 auto;
+  padding-bottom: 56px;
+}
+
+:where(html[data-lcdp-css~="c085"]) .lcdp-page-section {
+  width: 100%;
+  padding-top: var(--lcdp-space-5);
+  padding-bottom: var(--lcdp-space-5);
+}
+
+:where(html[data-lcdp-css~="c085"]) .lcdp-page-container {
+  width: 100%;
+  max-width: var(--lcdp-page-width);
+  margin-inline: auto;
+  padding-inline: var(--lcdp-page-padding-mobile);
+}
+
+:where(html[data-lcdp-css~="c085"]) .lcdp-page-content {
+  width: 100%;
+  max-width: var(--lcdp-text-width);
+  margin-inline: auto;
+}
+
+:where(html[data-lcdp-css~="c085"]) .lcdp-page-header {
+  width: 100%;
+  max-width: var(--lcdp-text-width);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+}
+
+:where(html[data-lcdp-css~="c085"]) .lcdp-page-header #mention-statut-membre.lcdp-mention-connexion {
+  margin: 0 auto;
+}
+
+:where(html[data-lcdp-css~="c085"]) .lcdp-page-header + * {
+  margin-top: 0;
+}
+
+:where(html[data-lcdp-css~="c085"]) .lcdp-component {
+  width: 100%;
+}
+
+:where(html[data-lcdp-css~="c085"]) .lcdp-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lcdp-space-3);
+}
+
+:where(html[data-lcdp-css~="c085"]) .lcdp-stack-small {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lcdp-space-2);
+}
+
+:where(html[data-lcdp-css~="c085"]) .lcdp-stack-large {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lcdp-space-4);
+}
+
+:where(html[data-lcdp-css~="c085"]) .lcdp-hidden {
+  display: none !important;
+}
+
+:where(html[data-lcdp-css~="c085"]) .lcdp-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  white-space: nowrap;
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+}
+
+@media (min-width: 768px) {
+:where(html[data-lcdp-css~="c085"]) .lcdp-page-header {
+    gap: var(--lcdp-space-1);
+  }
+
+:where(html[data-lcdp-css~="c085"]) body {
+    font-size: 18px;
+  }
+
+:where(html[data-lcdp-css~="c085"]) .lcdp-page-container {
+    padding-inline: var(--lcdp-page-padding-desktop);
+  }
+
+:where(html[data-lcdp-css~="c085"]) .lcdp-page-section {
+    padding-top: var(--lcdp-space-4);
+    padding-bottom: var(--lcdp-space-6);
+  }
+
+}
+:where(html[data-lcdp-css~="c085"]) .lcdp-main-presentation {
+  padding-top: 0;
+  padding-bottom: 72px;
+}
+
+:where(html[data-lcdp-css~="c085"]) .lcdp-main-presentation .lcdp-page-section {
+  padding-top: var(--lcdp-space-3);
+  padding-bottom: var(--lcdp-space-5);
+}
+
+@media (min-width: 768px) {
+:where(html[data-lcdp-css~="c085"]) .lcdp-main-presentation .lcdp-page-section {
+    padding-top: var(--lcdp-space-4);
+  }
+
+}
+@media (max-width: 360px) {
+:where(html[data-lcdp-css~="c085"]) .lcdp-app-wrapper .lcdp-box-galerie__list {
+    gap: 10px;
+  }
+
+:where(html[data-lcdp-css~="c085"]) .lcdp-app-wrapper .lcdp-box-galerie__card {
+    padding: 9px;
+  }
+
+}
+body.lcdp-formulaire-public-unifie .lcdp-site-main .lcdp-page-section {
+  padding-top: var(--lcdp-space-3);
+  padding-bottom: var(--lcdp-space-5);
+}
+
+body.lcdp-formulaire-public-unifie .lcdp-site-main .lcdp-page-container {
+  width: 100%;
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+body.lcdp-formulaire-public-unifie .lcdp-site-main .lcdp-page-section {
+    padding-top: var(--lcdp-space-4);
+  }
+
+}

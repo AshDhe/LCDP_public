@@ -1,4 +1,4 @@
-@import url("./lcdp-bouton-lien-picto.css?v=20261201-securite-commune");
+@import url("./lcdp-bouton-lien-picto.css?v=20261201-tunnel-autonome");
 
 /* Règles du parcours Réserver — ancien style HTML, avant variantes existantes. */
 .lcdp-aboreza-preparation__dialogue [data-lcdp-dialogue-title] {
@@ -1912,3 +1912,437 @@ body.lcdp-page-reserver #lcdp-planifier-dialogues-slot :is(
 :where(html[data-lcdp-css~="c036"]) .lcdp-setup-dialog__warning[hidden] {
   display: none !important;
 }
+
+/* Composants communs extraits de l'ancienne feuille centrale ; mêmes règles et adaptations responsive. */
+body.lcdp-legal-lightbox-open {
+  overflow: hidden;
+}
+
+.lcdp-legal-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 7000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.75rem, 3vw, 1.5rem);
+  background: rgba(31, 42, 36, 0.58);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.lcdp-legal-lightbox__card {
+  position: relative;
+  width: min(100%, 920px);
+  max-height: calc(100vh - 1.5rem);
+  max-height: calc(100svh - 1.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(1rem, 3vw, 1.8rem);
+  border: 1px solid var(--lcdp-color-border);
+  border-radius: var(--lcdp-radius-large);
+  background: var(--lcdp-color-surface, #ffffff);
+  box-shadow: 0 24px 70px rgba(31, 42, 36, 0.28);
+}
+
+.lcdp-legal-lightbox__header {
+  padding: 0 3rem clamp(1rem, 2.5vw, 1.4rem) 0;
+  border-bottom: 1px solid var(--lcdp-color-border);
+}
+
+.lcdp-legal-lightbox__title {
+  margin: 0;
+  color: var(--lcdp-color-text);
+  font-size: clamp(1.45rem, 4vw, 2rem);
+  line-height: 1.18;
+}
+
+.lcdp-legal-lightbox__content {
+  display: grid;
+  gap: clamp(0.85rem, 2.2vw, 1.2rem);
+  padding-top: clamp(1rem, 2.5vw, 1.4rem);
+}
+
+.lcdp-legal-lightbox__section {
+  margin: 0;
+  padding: clamp(1rem, 2.7vw, 1.55rem);
+  border: 1px solid var(--lcdp-color-border);
+  border-radius: var(--lcdp-radius-medium);
+  background: var(--lcdp-color-surface);
+  box-shadow: none;
+}
+
+.lcdp-legal-lightbox__section .lcdp-boxtext__title {
+  margin: 0 0 0.8rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--lcdp-color-border);
+  font-size: clamp(1.12rem, 2.7vw, 1.4rem);
+  line-height: 1.24;
+}
+
+.lcdp-legal-lightbox__section .lcdp-boxtext__content {
+  display: block;
+  font-size: clamp(0.96rem, 1.8vw, 1.04rem);
+  line-height: 1.62;
+  overflow-wrap: anywhere;
+}
+
+.lcdp-legal-lightbox__section .lcdp-boxtext__content p,
+.lcdp-legal-lightbox__section .lcdp-boxtext__content ul,
+.lcdp-legal-lightbox__section .lcdp-boxtext__content ol {
+  margin: 0 0 1rem !important;
+}
+
+.lcdp-legal-lightbox__section .lcdp-boxtext__content > :last-child {
+  margin-bottom: 0 !important;
+}
+
+.lcdp-legal-lightbox__section .lcdp-boxtext__content ul,
+.lcdp-legal-lightbox__section .lcdp-boxtext__content ol {
+  padding-left: 1.55rem;
+}
+
+.lcdp-legal-lightbox__section .lcdp-boxtext__content li + li {
+  margin-top: 0.34rem;
+}
+
+.lcdp-legal-lightbox__status {
+  margin: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--lcdp-color-border);
+  border-radius: var(--lcdp-radius-medium);
+  background: var(--lcdp-color-surface-soft);
+  text-align: center;
+}
+
+.lcdp-legal-lightbox__status--error {
+  color: var(--lcdp-color-orange);
+}
+
+@media (max-width: 620px) {
+.lcdp-legal-lightbox {
+    align-items: stretch;
+    padding: 0;
+  }
+
+.lcdp-legal-lightbox__card {
+    width: 100%;
+    max-height: 100vh;
+    max-height: 100svh;
+    border: 0;
+    border-radius: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 42px;
+    align-content: start;
+    align-items: start;
+    column-gap: 12px;
+    padding: 12px;
+  }
+
+.lcdp-legal-lightbox__header {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+    padding-right: 0;
+    overflow-wrap: anywhere;
+  }
+
+.lcdp-legal-lightbox__card > :not(.lcdp-legal-lightbox__close):not(.lcdp-legal-lightbox__header) {
+    grid-column: 1 / -1;
+    min-width: 0;
+    width: 100%;
+  }
+
+.lcdp-legal-lightbox__content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+.lcdp-legal-lightbox__section {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    padding: 12px;
+  }
+
+}
+[data-lcdp-savoir-plus-dialog] .lcdp-legal-lightbox__content {
+  gap: clamp(1.2rem, 3vw, 1.6rem);
+}
+
+[data-lcdp-savoir-plus-dialog] .lcdp-legal-lightbox__section .lcdp-boxtext__title {
+  color: var(--lcdp-color-orange, #f2a23a);
+}
+
+[data-lcdp-savoir-plus-dialog] .lcdp-boxtext__content > figure + p,
+[data-lcdp-savoir-plus-dialog] .lcdp-boxtext__content > img + p {
+  margin-top: 1rem !important;
+}
+
+@keyframes lcdp-dialogue-connexion-entree {
+  from {
+    opacity: 0;
+    transform: scale(.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+:where(html[data-lcdp-css~="c083"]) body.lcdp-legal-lightbox-open {
+  overflow: hidden;
+}
+
+:where(html[data-lcdp-css~="c083"]) .lcdp-legal-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 7000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.75rem, 3vw, 1.5rem);
+  background: rgba(31, 42, 36, 0.58);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+:where(html[data-lcdp-css~="c083"]) .lcdp-legal-lightbox__card {
+  position: relative;
+  width: min(100%, 920px);
+  max-height: calc(100vh - 1.5rem);
+  max-height: calc(100svh - 1.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(1rem, 3vw, 1.8rem);
+  border: 1px solid var(--lcdp-color-border);
+  border-radius: var(--lcdp-radius-large);
+  background: var(--lcdp-color-surface, #ffffff);
+  box-shadow: 0 24px 70px rgba(31, 42, 36, 0.28);
+}
+
+:where(html[data-lcdp-css~="c083"]) .lcdp-legal-lightbox__header {
+  padding: 0 3rem clamp(1rem, 2.5vw, 1.4rem) 0;
+  border-bottom: 1px solid var(--lcdp-color-border);
+}
+
+:where(html[data-lcdp-css~="c083"]) .lcdp-legal-lightbox__title {
+  margin: 0;
+  color: var(--lcdp-color-text);
+  font-size: clamp(1.45rem, 4vw, 2rem);
+  line-height: 1.18;
+}
+
+:where(html[data-lcdp-css~="c083"]) .lcdp-legal-lightbox__content {
+  display: grid;
+  gap: clamp(0.85rem, 2.2vw, 1.2rem);
+  padding-top: clamp(1rem, 2.5vw, 1.4rem);
+}
+
+:where(html[data-lcdp-css~="c083"]) .lcdp-legal-lightbox__section {
+  margin: 0;
+  padding: clamp(1rem, 2.7vw, 1.55rem);
+  border: 1px solid var(--lcdp-color-border);
+  border-radius: var(--lcdp-radius-medium);
+  background: var(--lcdp-color-surface);
+  box-shadow: none;
+}
+
+:where(html[data-lcdp-css~="c083"]) .lcdp-legal-lightbox__section .lcdp-boxtext__title {
+  margin: 0 0 0.8rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--lcdp-color-border);
+  font-size: clamp(1.12rem, 2.7vw, 1.4rem);
+  line-height: 1.24;
+}
+
+:where(html[data-lcdp-css~="c083"]) .lcdp-legal-lightbox__section .lcdp-boxtext__content {
+  display: block;
+  font-size: clamp(0.96rem, 1.8vw, 1.04rem);
+  line-height: 1.62;
+  overflow-wrap: anywhere;
+}
+
+:where(html[data-lcdp-css~="c083"]) .lcdp-legal-lightbox__section .lcdp-boxtext__content p,:where(html[data-lcdp-css~="c083"]) .lcdp-legal-lightbox__section .lcdp-boxtext__content ul,:where(html[data-lcdp-css~="c083"]) .lcdp-legal-lightbox__section .lcdp-boxtext__content ol {
+  margin: 0 0 1rem !important;
+}
+
+:where(html[data-lcdp-css~="c083"]) .lcdp-legal-lightbox__section .lcdp-boxtext__content > :last-child {
+  margin-bottom: 0 !important;
+}
+
+:where(html[data-lcdp-css~="c083"]) .lcdp-legal-lightbox__section .lcdp-boxtext__content ul,:where(html[data-lcdp-css~="c083"]) .lcdp-legal-lightbox__section .lcdp-boxtext__content ol {
+  padding-left: 1.55rem;
+}
+
+:where(html[data-lcdp-css~="c083"]) .lcdp-legal-lightbox__section .lcdp-boxtext__content li + li {
+  margin-top: 0.34rem;
+}
+
+:where(html[data-lcdp-css~="c083"]) .lcdp-legal-lightbox__status {
+  margin: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--lcdp-color-border);
+  border-radius: var(--lcdp-radius-medium);
+  background: var(--lcdp-color-surface-soft);
+  text-align: center;
+}
+
+:where(html[data-lcdp-css~="c083"]) .lcdp-legal-lightbox__status--error {
+  color: var(--lcdp-color-orange);
+}
+
+@media (max-width: 620px) {
+:where(html[data-lcdp-css~="c083"]) .lcdp-legal-lightbox {
+    align-items: stretch;
+    padding: 0;
+  }
+
+:where(html[data-lcdp-css~="c083"]) .lcdp-legal-lightbox__card {
+    width: 100%;
+    max-height: 100vh;
+    max-height: 100svh;
+    border: 0;
+    border-radius: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 42px;
+    align-content: start;
+    align-items: start;
+    column-gap: 12px;
+    padding: 12px;
+  }
+
+:where(html[data-lcdp-css~="c083"]) .lcdp-legal-lightbox__header {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+    padding-right: 0;
+    overflow-wrap: anywhere;
+  }
+
+:where(html[data-lcdp-css~="c083"]) .lcdp-legal-lightbox__card > :not(.lcdp-legal-lightbox__close):not(.lcdp-legal-lightbox__header) {
+    grid-column: 1 / -1;
+    min-width: 0;
+    width: 100%;
+  }
+
+:where(html[data-lcdp-css~="c083"]) .lcdp-legal-lightbox__content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+:where(html[data-lcdp-css~="c083"]) .lcdp-legal-lightbox__section {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    padding: 12px;
+  }
+
+}
+:where(html[data-lcdp-css~="c083"]) [data-lcdp-savoir-plus-dialog] .lcdp-legal-lightbox__content {
+  gap: clamp(1.2rem, 3vw, 1.6rem);
+}
+
+:where(html[data-lcdp-css~="c083"]) [data-lcdp-savoir-plus-dialog] .lcdp-legal-lightbox__section .lcdp-boxtext__title {
+  color: var(--lcdp-color-orange, #f2a23a);
+}
+
+:where(html[data-lcdp-css~="c083"]) [data-lcdp-savoir-plus-dialog] .lcdp-boxtext__content > figure + p,:where(html[data-lcdp-css~="c083"]) [data-lcdp-savoir-plus-dialog] .lcdp-boxtext__content > img + p {
+  margin-top: 1rem !important;
+}
+
+:where(html[data-lcdp-css~="c041"]) .lcdp-box-formulaire:has(> .lcdp-box-dialogue-bouton__close), :where(html[data-lcdp-css~="c032"]) .lcdp-boxtext:has(> .lcdp-box-dialogue-bouton__close) {
+  position: relative;
+}
+
+:where(html[data-lcdp-css~="c041"]) .lcdp-box-formulaire:has(> .lcdp-box-dialogue-bouton__close) > .lcdp-box-formulaire__header, :where(html[data-lcdp-css~="c032"]) .lcdp-boxtext:has(> .lcdp-box-dialogue-bouton__close) > .lcdp-boxtext__title {
+  padding-inline: 26px;
+}
+
+:where(html[data-lcdp-css~="c083"]) .lcdp-page-document-legal .lcdp-document-legal__content .lcdp-boxtext, :where(html[data-lcdp-css~="c083"]) .lcdp-legal-lightbox__section {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(16px, 4vw, 20px);
+  border: 1px solid #edf0ec;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(33 44 35 / 6%);
+}
+
+:where(html[data-lcdp-css~="c083"]) .lcdp-page-document-legal .lcdp-document-legal__content .lcdp-boxtext__title, :where(html[data-lcdp-css~="c083"]) .lcdp-legal-lightbox__section .lcdp-boxtext__title {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+  color: #232a25;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: -.012em;
+  text-align: left;
+  overflow-wrap: break-word;
+}
+
+:where(html[data-lcdp-css~="c083"]) .lcdp-page-document-legal .lcdp-document-legal__content .lcdp-boxtext__content, :where(html[data-lcdp-css~="c083"]) .lcdp-legal-lightbox__section .lcdp-boxtext__content {
+  box-sizing: border-box;
+  display: block;
+  min-width: 0;
+  margin: 0;
+  padding: 0 0 0 16px;
+  border-left: 2px solid #edf0ec;
+  color: #5d6860;
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.75;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+:where(html[data-lcdp-css~="c083"]) .lcdp-page-document-legal .lcdp-boxtext__content :is(p, ul, ol), :where(html[data-lcdp-css~="c083"]) .lcdp-legal-lightbox__section .lcdp-boxtext__content :is(p, ul, ol) {
+  margin: 0 0 12px !important;
+}
+
+:where(html[data-lcdp-css~="c083"]) .lcdp-page-document-legal .lcdp-boxtext__content > :last-child, :where(html[data-lcdp-css~="c083"]) .lcdp-legal-lightbox__section .lcdp-boxtext__content > :last-child {
+  margin-bottom: 0 !important;
+}
+
+:where(html[data-lcdp-css~="c083"]) .lcdp-page-document-legal .lcdp-boxtext__content :is(ul, ol), :where(html[data-lcdp-css~="c083"]) .lcdp-legal-lightbox__section .lcdp-boxtext__content :is(ul, ol) {
+  padding-left: 22px;
+}
+
+:where(html[data-lcdp-css~="c083"]) .lcdp-page-document-legal .lcdp-boxtext__content li, :where(html[data-lcdp-css~="c083"]) .lcdp-legal-lightbox__section .lcdp-boxtext__content li {
+  padding-left: 2px;
+}
+
+:where(html[data-lcdp-css~="c083"]) .lcdp-page-document-legal .lcdp-boxtext__content li::marker, :where(html[data-lcdp-css~="c083"]) .lcdp-legal-lightbox__section .lcdp-boxtext__content li::marker {
+  color: #4e6838;
+}
+
+:where(html[data-lcdp-css~="c083"]) .lcdp-page-document-legal .lcdp-boxtext__content strong, :where(html[data-lcdp-css~="c083"]) .lcdp-legal-lightbox__section .lcdp-boxtext__content strong {
+  color: #303a32;
+  font-weight: 750;
+}
+
+:where(html[data-lcdp-css~="c083"]) .lcdp-page-document-legal .lcdp-boxtext__content p:has(> strong:only-child), :where(html[data-lcdp-css~="c083"]) .lcdp-legal-lightbox__section .lcdp-boxtext__content p:has(> strong:only-child) {
+  margin-top: 14px !important;
+  margin-bottom: 5px !important;
+  color: #303a32;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+:where(html[data-lcdp-css~="c083"]) .lcdp-page-document-legal .lcdp-boxtext__content p:has(> em:only-child), :where(html[data-lcdp-css~="c083"]) .lcdp-legal-lightbox__section .lcdp-boxtext__content p:has(> em:only-child) {
+  padding: 9px 10px;
+  border: 1px solid #eef0ed;
+  border-radius: 8px;
+  background: #f8faf8;
+  color: #68736b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
