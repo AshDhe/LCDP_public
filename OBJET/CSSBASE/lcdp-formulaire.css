@@ -1215,3 +1215,102 @@ div.lcdp-security-tunnel [data-lcdp-fermeture-codr] .lcdp-box-champ-formulaire--
 
 /* Mention de confirmation d’un code. */
 .lcdp-coda-mention { text-align:center; }
+
+/* Tunnel inscription et états associés — règles transférées, mobile-first conservé. */
+:where(html[data-lcdp-css~="pfe5923668e95"]) .lcdp-box-formulaire-page--compact .lcdp-box-formulaire-page__inner {
+  max-width: 440px;
+}
+
+:where(html[data-lcdp-css~="pfe5923668e95"]) #formulaire-confirmation-mdp[hidden],:where(html[data-lcdp-css~="pfe5923668e95"]) #formulaire-mdp-membre[hidden] {
+  display: none !important;
+}
+
+:where(html[data-lcdp-css~="pc7d2c1f1f705"]) #preparation-contenu #confirmation-telephone {
+  margin: 28px 0;
+}
+
+:where(html[data-lcdp-css~="pc7d2c1f1f705"]) #confirmation-telephone label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 520px;
+  margin: 0 auto;
+  text-align: left;
+  line-height: 1.6;
+}
+
+:where(html[data-lcdp-css~="pc7d2c1f1f705"]) #utilise-telephone {
+  flex: 0 0 auto;
+  margin: 0.35em 0 0;
+}
+
+:where(html[data-lcdp-css~="pc7d2c1f1f705"]) #preparation-contenu .lcdp-box-formulaire__actions {
+  margin-top: 24px;
+}
+
+:where(html[data-lcdp-css~="pc7d2c1f1f705"]) #email-optin label,:where(html[data-lcdp-css~="pc7d2c1f1f705"]) #confirmation-geolocalisation p {
+  line-height: 1.6;
+}
+
+:where(html[data-lcdp-css~="pc7d2c1f1f705"]) #preparation-contenu .lcdp-box-formulaire__actions,:where(html[data-lcdp-css~="pc7d2c1f1f705"]) #confirmation-geolocalisation form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+:where(html[data-lcdp-css~="pc7d2c1f1f705"]) #identification-actualisation label {
+  line-height: 1.5;
+}
+
+:where(html[data-lcdp-css~="c032"]) .lcdp-setup-flow__identification {
+  width: 100%;
+  max-width: 360px;
+  min-width: 0;
+  margin: 28px auto;
+  text-align: left;
+}
+
+:where(html[data-lcdp-css~="c032"]) .lcdp-setup-flow__identification label, :where(html[data-lcdp-css~="c032"]) .lcdp-setup-flow__identification legend {
+  line-height: 1.5;
+}
+
+:where(html[data-lcdp-css~="c032"]) .lcdp-setup-flow__label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+:where(html[data-lcdp-css~="c032"]) .lcdp-setup-flow__fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+:where(html[data-lcdp-css~="c032"]) .lcdp-setup-flow__legend {
+  padding: 0;
+  margin-bottom: 8px;
+}
+
+:where(html[data-lcdp-css~="c032"]) .lcdp-setup-flow__phone-check {
+  margin: 28px 0;
+}
+
+:where(html[data-lcdp-css~="c032"]) .lcdp-setup-flow__phone-check input[type="checkbox"] {
+  box-sizing: border-box;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #4e6838;
+  cursor: pointer;
+}
+
+body[data-code-type="coda"] :is([data-code-value],[data-code-confirmation]),
+body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
+  background: #fff !important; background-color: #fff !important;
+}
+
+@media (min-width: 768px) {
+  :where(html[data-lcdp-css~="pfe5923668e95"]) .lcdp-box-formulaire-page--compact .lcdp-box-formulaire-page__inner {
+    max-width: 440px;
+  }
+}
