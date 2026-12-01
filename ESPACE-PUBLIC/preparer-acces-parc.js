@@ -1481,7 +1481,7 @@ module.exports = QRCode;
       } catch(e){erreurInitialisation(e.message||"Le QR n’a pas pu être préparé. Reprenez le parcours.");return;}
     }
     document.getElementById("etape-securite").hidden=false;
-    document.getElementById("titre-preparation").textContent="Préparez votre venue";
+    document.getElementById("titre-preparation").textContent="Authentifiez votre téléphone";
   }
   if(mobile||new URL(location.href).searchParams.get("via")==="qr"||tokenConfirmation){
     panneauQr.hidden=true;
