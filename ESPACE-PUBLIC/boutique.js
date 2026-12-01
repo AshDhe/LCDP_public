@@ -180,6 +180,8 @@
         return { titre: "Abonnement impayé", message: "Vous avez un impayé sur un abonnement. Vous ne pouvez pas souscrire un nouvel abonnement tant que cet impayé n’est pas régularisé." };
       case "compte-ferme":
         return { titre: "Compte en cours de fermeture", message: "Vous avez demandé la fermeture de votre compte. Votre activité est limitée jusqu’à la fermeture définitive. Vous avez la possibilité de rouvrir votre compte avant sa fermeture définitive." };
+      case "bienfaiteur-suspendu":
+        return { titre: "Compte suspendu", message: "Votre compte est actuellement suspendu. Vous ne pouvez pas devenir membre bienfaiteur." };
       case "compte-suspendu":
         return { titre: "Souscription indisponible", message: "Votre compte ne permet pas actuellement de souscrire un abonnement." };
       case "absente":
@@ -344,11 +346,18 @@
   }
 
   for (const bouton of boutonsSouscription) protegerActionBoutique(bouton, async session => {
-    // Le parcours bienfaiteur de prévisualisation ne dépend pas du DA.
-    // Les contrôles de compte et les souscriptions classiques restent inchangés.
-    if (bouton === bienfaiteur && session.ecritureAutorisee === true &&
-        Array.isArray(session.causesSuspension) && !session.causesSuspension.includes("impaye") &&
-        !session.causesSuspension.includes("fermeture_volontaire") && bouton.hasAttribute("href")) {
+    if (bouton === bienfaiteur) {
+      // Session confirmée par /index ; aucun contrôle de DA pour ce parcours.
+      if (session.statutCompte === "suspendu" || session.compteSuspendu === true) {
+        await ouvrirDialogueBoutique({type:"bienfaiteur-suspendu"});
+        return false;
+      }
+      if (session.statutCompte !== "actif" || session.ecritureAutorisee !== true ||
+          !Array.isArray(session.causesSuspension) || session.causesSuspension.length !== 0 ||
+          !bouton.hasAttribute("href")) {
+        await ouvrirDialogueBoutique({type:"session-inconnue"});
+        return false;
+      }
       window.location.assign(bouton.href);
       return true;
     }
