@@ -5567,3 +5567,53 @@ html[data-lcdp-css~="c085"] body.public-home :is(.public-home__editorial-links, 
   font: 600 .8125rem/1.2 Arial,sans-serif;
   text-decoration: none;
 }
+
+/* Dimensions et typographie communes, reprises du verso Parc existant. */
+.lcdp-box-card-parc__actions--reserver > .lcdp-box-card-parc__action {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  min-height: 36px !important;
+  padding: 6px 8px !important;
+  margin: 0 !important;
+  gap: 5px !important;
+  border-radius: var(--lcdp-radius-button);
+  font-size: .82rem !important;
+  line-height: 1.2 !important;
+  font-weight: 400 !important;
+  text-align: center;
+  white-space: normal !important;
+}
+.lcdp-box-card-parc__actions--reserver > .lcdp-box-card-parc__action .lcdp-box-card-parc__action-libelle {
+  font-weight: inherit !important;
+  text-transform: uppercase;
+  white-space: normal;
+}
+.lcdp-box-card-parc__actions--reserver > .lcdp-box-card-parc__action .lcdp-box-card-parc__action-icone {
+  width: 16px !important;
+  height: 16px !important;
+  flex: 0 0 16px !important;
+  object-fit: contain;
+}
+
+/* Boutons communs des cartes Parc (dont les cartes de MES ACCÈS).
+   Une même variante impose les mêmes couleurs et le même pictogramme sur toutes les cartes. */
+.lcdp-box-card-parc__actions--reserver > .lcdp-box-card-parc__action--vert-plein {
+  background: var(--lcdp-color-espace-accent, var(--lcdp-color-logo-green)) !important;
+  border-color: var(--lcdp-color-espace-accent, var(--lcdp-color-logo-green)) !important;
+  color: #fff !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+.lcdp-box-card-parc__actions--reserver > .lcdp-box-card-parc__action--vert-plein:hover {
+  background: var(--lcdp-color-espace-accent-hover, var(--lcdp-color-primary)) !important;
+  border-color: var(--lcdp-color-espace-accent-hover, var(--lcdp-color-primary)) !important;
+  color: #fff !important;
+}
+.lcdp-box-card-parc__actions--reserver > .lcdp-box-card-parc__action--vert-plein .lcdp-box-card-parc__action-icone {
+  filter: brightness(0) invert(1);
+}
