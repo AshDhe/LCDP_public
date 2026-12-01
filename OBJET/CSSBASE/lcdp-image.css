@@ -1,7 +1,11 @@
-/* LCDP — IMAGES PHOTOGRAPHIQUES. Formats, cadrage, proportions et états visuels. Les grilles, l’ordre, la navigation et les transitions propres aux objets restent dans leurs propriétaires. */
+/* LCDP — IMAGES PHOTOGRAPHIQUES. Formats, cadrage, proportions et états visuels. Les grilles et la navigation des objets restent dans leurs propriétaires ; les règles appliquées directement aux images sont réunies ici. */
 
 /* Portrait et avatar */
 [data-lcdp-duoactif-zone] .lcdp-duoactif-avatar {
+  flex: 0 0 42px;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
   width:42px;aspect-ratio:1;display:inline-flex;border-radius:50%;background:var(--lcdp-color-surface-soft,#edf0ed);overflow:hidden;
 }
 
@@ -31,6 +35,8 @@
 }
 
 .lcdp-box-galerie__image {
+  order: 0;
+  margin: 0;
   border: 0;
   border-radius: 12px;
 }
@@ -51,6 +57,7 @@
 
 .lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__image {
   object-fit: cover;
+  transition: transform .7s ease;
 }
 
 /* Diaporama : le cadre pilote la taille de l'image. */
@@ -68,6 +75,7 @@
 }
 
 .lcdp-dactif-portrait {
+  flex: 0 0 54px;
   display: block;
   width: 54px;
   aspect-ratio: 1;
@@ -102,6 +110,14 @@
 :where(html[data-lcdp-css~="c085"]) .lcdp-contenu-editorial .lcdp-boxtext .lcdp-illustration {
   display: block;
   height: auto;
+  width: 80%;
+  max-width: none;
+  margin-inline: auto;
+  align-self: center;
+}
+
+@media (min-width: 768px) {
+  :where(html[data-lcdp-css~="c085"]) .lcdp-contenu-editorial .lcdp-boxtext .lcdp-illustration { width: 56%; }
 }
 
 :where(html[data-lcdp-css~="c085"]) .lcdp-contenu-editorial .lcdp-boxtext figure > .lcdp-illustration {
@@ -226,6 +242,7 @@ img.lcdp-box-galerie__image {
 
 /* Bandeau photographique */
 .lcdp-bandeau-image__image {
+  flex: 0 0 calc(var(--lcdp-bandeau-taille) * 1672 / 941);
   display:block; width:calc(var(--lcdp-bandeau-taille) * 1672 / 941); min-width:calc(var(--lcdp-bandeau-taille) * 1672 / 941); max-width:none; height:var(--lcdp-bandeau-taille); aspect-ratio:1672 / 941; object-fit:contain;
 }
 
@@ -248,8 +265,9 @@ img.lcdp-box-galerie__image {
 }
 
 
-/* Photo de la carte d’accès : animation dans l’objet. */
+/* Photo de la carte d’accès. */
 .lcdp-carte-acces-visuel__image {
+  transition: transform .5s ease;
   width: 100%;
   height: 100%;
   display: block;
@@ -325,4 +343,25 @@ body.lcdp-page-mon-compte [data-lcdp-compte-parcours-contenu] :is(video, [data-s
   border-radius: var(--lcdp-radius-small);
   background: var(--lcdp-color-text);
   transform: scaleX(-1);
+}
+
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__viewport:hover .lcdp-box-carousel__item.is-active .lcdp-box-carousel__image {
+    transform: scale(1.05);
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__image {
+    transition: none;
+    transform: none;
+  }
+}
+
+.lcdp-carte-acces-visuel .lcdp-box-card-parc-diaporama__ouvrir:hover .lcdp-carte-acces-visuel__image {
+  transform: scale(1.035);
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .lcdp-carte-acces-visuel__image {transition:none;}
 }

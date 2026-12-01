@@ -5045,6 +5045,30 @@ html .lcdp-app-wrapper .lcdp-button.lcdp-button--deux-niveaux.lcdp-editorial-act
   object-fit: contain;
 }
 
+#lcdp-actualite-bandeau .lcdp-actu-bandeau-ligne > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-width: 0;
+  line-height: 1;
+}
+
+:where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau .lcdp-actu-bandeau-ligne > span:first-child {
+  max-width: 100%;
+}
+
+:where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau .lcdp-actu-bandeau-ligne > span:first-child::after {
+  content: "";
+  display: inline-block;
+  width: .45rem;
+  height: .45rem;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+  margin-left: .25rem;
+}
+
 :where(html[data-lcdp-css~="c085"]) .public-home__more, :where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau .lcdp-actu-bandeau-ligne > span:first-child {
   display: inline-flex;
   align-items: center;

@@ -427,6 +427,25 @@ body.lcdp-security-tunnel .lcdp-setup-flow {
   color: #475569;
 }
 
+body.lcdp-security-tunnel .lcdp-setup-flow {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+body.lcdp-security-tunnel .lcdp-setup-flow > #etape-securite { order: 0; }
+
+body.lcdp-security-tunnel .lcdp-setup-flow > .lcdp-step-progress__badge { order: 1; }
+
+body.lcdp-security-tunnel .lcdp-setup-flow > .lcdp-step-progress { order: 2; }
+
+body.lcdp-security-tunnel .lcdp-setup-flow > #titre-preparation { order: 3; }
+
+body.lcdp-security-tunnel .lcdp-setup-flow > .lcdp-setup-flow__content { order: 4; }
+
+body.lcdp-security-tunnel #etape-securite { margin: 0 !important; }
+
+
 :is(body.lcdp-security-tunnel, div.lcdp-security-tunnel) #formulaire-code-securite .lcdp-box-formulaire__header {
   position: relative;
   display: flex;
