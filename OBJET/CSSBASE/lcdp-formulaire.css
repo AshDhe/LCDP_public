@@ -1997,14 +1997,6 @@ body.lcdp-formulaire-public-unifie .lcdp-box-formulaire {
 
 /* Lecture compacte et composants associés — règles de référence. */
 .lcdp-box-formulaire.lcdp-box-formulaire--lecture-compacte {
-  --lcdp-lecture-libelle: #94a3b8;
-  --compte-bordure: #f1f5f9;
-  --compte-ombre: 0 1px 3px rgba(15,23,42,.07), 0 1px 2px rgba(15,23,42,.04);
-  --compte-texte: #0f172a;
-  --compte-texte-secondaire: #64748b;
-  --compte-fond-carte: #fff;
-  --compte-fond-ligne: #f8fafc;
-  --compte-rayon-ligne: 12px;
   box-sizing: border-box;
   display: block;
   width: 100%;
@@ -2038,13 +2030,13 @@ body.lcdp-formulaire-public-unifie .lcdp-box-formulaire {
   min-width: 0;
   margin: 0;
   padding: 20px;
-  border: 1px solid var(--compte-bordure);
+  border: 1px solid var(--lcdp-lecture-bordure);
   border-radius: 16px;
   background: #fff;
-  box-shadow: var(--compte-ombre);
+  box-shadow: var(--lcdp-lecture-ombre);
 }
 
-:is(body.lcdp-page-mon-compte #form-mes-informations-membre, .lcdp-box-formulaire--lecture-compacte) :is(:is(.lcdp-mon-compte-section, .lcdp-box-formulaire__section-carte), :is(.lcdp-compte-equipements, .lcdp-box-formulaire__sous-section), :is(.lcdp-compte-equipements__liste, .lcdp-box-formulaire__liste-champs)) > [data-lcdp-box-champ-formulaire] {
+:is(body.lcdp-page-mon-compte #form-mes-informations-membre, .lcdp-box-formulaire--lecture-compacte) :is(.lcdp-mon-compte-section, .lcdp-box-formulaire__section-carte, .lcdp-compte-equipements, .lcdp-box-formulaire__sous-section, .lcdp-compte-equipements__liste, .lcdp-box-formulaire__liste-champs) > [data-lcdp-box-champ-formulaire] {
   box-sizing: border-box;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -2108,34 +2100,34 @@ body.lcdp-formulaire-public-unifie .lcdp-box-formulaire {
   word-break: normal;
 }
 
-:is(body.lcdp-page-mon-compte #form-mes-informations-membre, .lcdp-box-formulaire--lecture-compacte) :is(:is(.lcdp-mon-compte-section, .lcdp-box-formulaire__section-carte), :is(.lcdp-compte-equipements, .lcdp-box-formulaire__sous-section), :is(.lcdp-compte-equipements__liste, .lcdp-box-formulaire__liste-champs)) > .lcdp-box-champ-formulaire--modifiable:not(.lcdp-mon-compte-action-courte) {
+:is(body.lcdp-page-mon-compte #form-mes-informations-membre, .lcdp-box-formulaire--lecture-compacte) :is(.lcdp-mon-compte-section, .lcdp-box-formulaire__section-carte, .lcdp-compte-equipements, .lcdp-box-formulaire__sous-section, .lcdp-compte-equipements__liste, .lcdp-box-formulaire__liste-champs) > .lcdp-box-champ-formulaire--modifiable:not(.lcdp-mon-compte-action-courte) {
   grid-template-columns: minmax(0, 1fr);
   gap: 3px;
   transition: border-color .18s ease;
 }
 
-:is(body.lcdp-page-mon-compte #form-mes-informations-membre, .lcdp-box-formulaire--lecture-compacte) :is(:is(.lcdp-mon-compte-section, .lcdp-box-formulaire__section-carte), :is(.lcdp-compte-equipements, .lcdp-box-formulaire__sous-section), :is(.lcdp-compte-equipements__liste, .lcdp-box-formulaire__liste-champs)) > .lcdp-box-champ-formulaire--modifiable:hover {
+:is(body.lcdp-page-mon-compte #form-mes-informations-membre, .lcdp-box-formulaire--lecture-compacte) :is(.lcdp-mon-compte-section, .lcdp-box-formulaire__section-carte, .lcdp-compte-equipements, .lcdp-box-formulaire__sous-section, .lcdp-compte-equipements__liste, .lcdp-box-formulaire__liste-champs) > .lcdp-box-champ-formulaire--modifiable:hover {
   border-color: #fcd9a6;
 }
 
-:is(body.lcdp-page-mon-compte #form-mes-informations-membre, .lcdp-box-formulaire--lecture-compacte) :is(:is(.lcdp-mon-compte-section, .lcdp-box-formulaire__section-carte), :is(.lcdp-compte-equipements, .lcdp-box-formulaire__sous-section), :is(.lcdp-compte-equipements__liste, .lcdp-box-formulaire__liste-champs)) > .lcdp-box-champ-formulaire--modifiable:not(.lcdp-mon-compte-action-courte) .lcdp-box-champ-formulaire__lecture {
+:is(body.lcdp-page-mon-compte #form-mes-informations-membre, .lcdp-box-formulaire--lecture-compacte) :is(.lcdp-mon-compte-section, .lcdp-box-formulaire__section-carte, .lcdp-compte-equipements, .lcdp-box-formulaire__sous-section, .lcdp-compte-equipements__liste, .lcdp-box-formulaire__liste-champs) > .lcdp-box-champ-formulaire--modifiable:not(.lcdp-mon-compte-action-courte) .lcdp-box-champ-formulaire__lecture {
   padding-right: 40px !important;
   text-align: left;
 }
 
-:is(body.lcdp-page-mon-compte #form-mes-informations-membre, .lcdp-box-formulaire--lecture-compacte) :is(:is(.lcdp-mon-compte-section, .lcdp-box-formulaire__section-carte), :is(.lcdp-compte-equipements, .lcdp-box-formulaire__sous-section), :is(.lcdp-compte-equipements__liste, .lcdp-box-formulaire__liste-champs)) > .lcdp-box-champ-formulaire--modifiable {
+:is(body.lcdp-page-mon-compte #form-mes-informations-membre, .lcdp-box-formulaire--lecture-compacte) :is(.lcdp-mon-compte-section, .lcdp-box-formulaire__section-carte, .lcdp-compte-equipements, .lcdp-box-formulaire__sous-section, .lcdp-compte-equipements__liste, .lcdp-box-formulaire__liste-champs) > .lcdp-box-champ-formulaire--modifiable {
   position: relative;
 }
 
-:is(body.lcdp-page-mon-compte #form-mes-informations-membre, .lcdp-box-formulaire--lecture-compacte) :is(:is(.lcdp-mon-compte-section, .lcdp-box-formulaire__section-carte), :is(.lcdp-compte-equipements, .lcdp-box-formulaire__sous-section), :is(.lcdp-compte-equipements__liste, .lcdp-box-formulaire__liste-champs)) > .lcdp-box-champ-formulaire--modifiable > [data-lcdp-champ-control] {
+:is(body.lcdp-page-mon-compte #form-mes-informations-membre, .lcdp-box-formulaire--lecture-compacte) :is(.lcdp-mon-compte-section, .lcdp-box-formulaire__section-carte, .lcdp-compte-equipements, .lcdp-box-formulaire__sous-section, .lcdp-compte-equipements__liste, .lcdp-box-formulaire__liste-champs) > .lcdp-box-champ-formulaire--modifiable > [data-lcdp-champ-control] {
   position: static;
 }
 
-:is(body.lcdp-page-mon-compte #form-mes-informations-membre, .lcdp-box-formulaire--lecture-compacte) :is(:is(.lcdp-mon-compte-section, .lcdp-box-formulaire__section-carte), :is(.lcdp-compte-equipements, .lcdp-box-formulaire__sous-section), :is(.lcdp-compte-equipements__liste, .lcdp-box-formulaire__liste-champs)) > .lcdp-box-champ-formulaire--modifiable > [data-lcdp-champ-control]:has(> .lcdp-box-champ-formulaire__action-edit) {
+:is(body.lcdp-page-mon-compte #form-mes-informations-membre, .lcdp-box-formulaire--lecture-compacte) :is(.lcdp-mon-compte-section, .lcdp-box-formulaire__section-carte, .lcdp-compte-equipements, .lcdp-box-formulaire__sous-section, .lcdp-compte-equipements__liste, .lcdp-box-formulaire__liste-champs) > .lcdp-box-champ-formulaire--modifiable > [data-lcdp-champ-control]:has(> .lcdp-box-champ-formulaire__action-edit) {
   position: relative;
 }
 
-:is(body.lcdp-page-mon-compte #form-mes-informations-membre, .lcdp-box-formulaire--lecture-compacte) :is(:is(.lcdp-mon-compte-section, .lcdp-box-formulaire__section-carte), :is(.lcdp-compte-equipements, .lcdp-box-formulaire__sous-section), :is(.lcdp-compte-equipements__liste, .lcdp-box-formulaire__liste-champs)) > .lcdp-box-champ-formulaire--modifiable .lcdp-box-champ-formulaire__label-zone {
+:is(body.lcdp-page-mon-compte #form-mes-informations-membre, .lcdp-box-formulaire--lecture-compacte) :is(.lcdp-mon-compte-section, .lcdp-box-formulaire__section-carte, .lcdp-compte-equipements, .lcdp-box-formulaire__sous-section, .lcdp-compte-equipements__liste, .lcdp-box-formulaire__liste-champs) > .lcdp-box-champ-formulaire--modifiable .lcdp-box-champ-formulaire__label-zone {
   padding-right: 40px;
 }
 
@@ -2206,8 +2198,8 @@ body.lcdp-formulaire-public-unifie .lcdp-box-formulaire {
 
 :is(body.lcdp-page-mon-compte #form-mes-informations-membre, .lcdp-box-formulaire--lecture-compacte) [data-lcdp-compte-section="reglements"] .lcdp-box-champ-formulaire__lecture {
   font-size: 12px;
-  color: var(--compte-texte-secondaire) !important;
-  -webkit-text-fill-color: var(--compte-texte-secondaire);
+  color: var(--lcdp-lecture-texte-secondaire) !important;
+  -webkit-text-fill-color: var(--lcdp-lecture-texte-secondaire);
   font-weight: 500;
 }
 
@@ -2310,26 +2302,20 @@ body.lcdp-formulaire-public-unifie .lcdp-box-formulaire {
 }
 
 @media (min-width: 540px) {
-.lcdp-page-mon-compte #form-mes-informations-membre :is(.lcdp-mon-compte-section, .lcdp-box-formulaire__section-carte) {
-    padding: 19px 20px 20px;
-  }
-}
-
-@media (min-width: 540px) {
-.lcdp-page-mon-compte #form-mes-informations-membre :is(.lcdp-mon-compte-section, .lcdp-box-formulaire__section-carte) .lcdp-box-champ-formulaire__lecture {
+:is(body.lcdp-page-mon-compte #form-mes-informations-membre, .lcdp-box-formulaire--lecture-compacte) :is(.lcdp-mon-compte-section, .lcdp-box-formulaire__section-carte) .lcdp-box-champ-formulaire__lecture {
     font-size: .9rem;
   }
 }
 
 @media (max-width: 359px) {
-.lcdp-page-mon-compte #form-mes-informations-membre :is(.lcdp-mon-compte-section, .lcdp-box-formulaire__section-carte) {
-    padding: 12px 10px;
+:is(body.lcdp-page-mon-compte #form-mes-informations-membre, .lcdp-box-formulaire--lecture-compacte) :is(.lcdp-mon-compte-section, .lcdp-box-formulaire__section-carte) {
+    padding: 15px 13px;
   }
 }
 
 @media (max-width: 359px) {
-.lcdp-page-mon-compte #form-mes-informations-membre :is(:is(.lcdp-mon-compte-section, .lcdp-box-formulaire__section-carte), :is(.lcdp-compte-equipements, .lcdp-box-formulaire__sous-section), :is(.lcdp-compte-equipements__liste, .lcdp-box-formulaire__liste-champs)) > [data-lcdp-box-champ-formulaire] {
-    padding: 8px;
+:is(body.lcdp-page-mon-compte #form-mes-informations-membre, .lcdp-box-formulaire--lecture-compacte) :is(.lcdp-mon-compte-section, .lcdp-box-formulaire__section-carte, .lcdp-compte-equipements, .lcdp-box-formulaire__sous-section, .lcdp-compte-equipements__liste, .lcdp-box-formulaire__liste-champs) > [data-lcdp-box-champ-formulaire] {
+    padding: 9px 10px;
   }
 }
 
@@ -2406,7 +2392,7 @@ body.lcdp-formulaire-public-unifie .lcdp-box-formulaire {
 :is(body.lcdp-page-mon-compte #form-mes-informations-membre, .lcdp-box-formulaire--lecture-compacte) :is(.lcdp-compte-relations__libelle, .lcdp-liste-consultation__libelle) {
   flex: 1 1 auto;
   min-width: 0;
-  color: var(--compte-texte-secondaire);
+  color: var(--lcdp-lecture-texte-secondaire);
 }
 
 :is(body.lcdp-page-mon-compte #form-mes-informations-membre, .lcdp-box-formulaire--lecture-compacte) :is(.lcdp-compte-relations__liste, .lcdp-liste-consultation__contenu) {
@@ -2531,9 +2517,9 @@ body.lcdp-formulaire-public-unifie .lcdp-box-formulaire {
   gap: 10px 12px;
   padding: 12px;
   min-width: 0;
-  border: 1px solid var(--compte-bordure);
-  border-radius: var(--compte-rayon-ligne);
-  background: var(--compte-fond-carte);
+  border: 1px solid var(--lcdp-lecture-bordure);
+  border-radius: var(--lcdp-lecture-rayon-ligne);
+  background: var(--lcdp-lecture-fond-carte);
 }
 
 :is(body.lcdp-page-mon-compte #form-mes-informations-membre, .lcdp-box-formulaire--lecture-compacte) :is(.lcdp-compte-invitant__identite, .lcdp-carte-portrait__identite) {

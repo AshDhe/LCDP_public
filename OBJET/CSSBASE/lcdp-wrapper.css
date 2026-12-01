@@ -636,25 +636,25 @@ html[data-lcdp-css~="c085"] body.public-home .public-home__editorial-links {
 
 /* Lecture compacte et composants associés — règles de référence. */
 :is(body.lcdp-page-mon-compte, body.lcdp-app-page--lecture-compacte) {
-  --compte-fond-page: #f8fafc;
-  --compte-fond-carte: #ffffff;
-  --compte-fond-ligne: #f8fafc;
-  --compte-texte: #0f172a;
-  --compte-texte-secondaire: #64748b;
+  --compte-fond-page: var(--lcdp-lecture-fond-page);
+  --compte-fond-carte: var(--lcdp-lecture-fond-carte);
+  --compte-fond-ligne: var(--lcdp-lecture-fond-ligne);
+  --compte-texte: var(--lcdp-lecture-texte);
+  --compte-texte-secondaire: var(--lcdp-lecture-texte-secondaire);
 
 
-  --compte-bordure: #f1f5f9;
-  --compte-accent: var(--lcdp-color-espace-accent, #4e6838);
-  --compte-orange: #e59834;
-  --compte-rayon-carte: 16px;
-  --compte-rayon-ligne: 12px;
-  --compte-espacement: 20px;
-  --compte-ombre: 0 1px 3px rgba(15,23,42,.07), 0 1px 2px rgba(15,23,42,.04);
-  color: var(--compte-texte);
+  --compte-bordure: var(--lcdp-lecture-bordure);
+  --compte-accent: var(--lcdp-lecture-accent);
+  --compte-orange: var(--lcdp-lecture-orange);
+  --compte-rayon-carte: var(--lcdp-lecture-rayon-carte);
+  --compte-rayon-ligne: var(--lcdp-lecture-rayon-ligne);
+  --compte-espacement: var(--lcdp-lecture-espacement);
+  --compte-ombre: var(--lcdp-lecture-ombre);
+  color: var(--lcdp-lecture-texte);
 }
 
 :is(body.lcdp-page-mon-compte, body.lcdp-app-page--lecture-compacte) .lcdp-site-main {
-  background: var(--compte-fond-page);
+  background: var(--lcdp-lecture-fond-page);
 }
 
 :is(body.lcdp-page-mon-compte, body.lcdp-app-page--lecture-compacte) .lcdp-site-main > .lcdp-page-section {
