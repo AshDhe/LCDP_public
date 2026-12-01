@@ -14,20 +14,17 @@
     membre: {
       label: "Compte membre",
       icone: "👤",
-      description: "Accès particulier",
       cheminConnexion: "/ESPACE-PUBLIC/connexion-membre.html?source=menu-mon-compte"
     },
     parc: {
       label: "Compte parc",
       icone: "🌳",
-      description: "Espace propriétaire / gestion",
       espace: "parc",
       cheminConnexion: "/ESPACE-PUBLIC/connexion-parc.html?source=menu-mon-compte"
     },
     coach: {
       label: "Compte coach",
       icone: "👟",
-      description: "Espace professionnel",
       espace: "coach",
       cheminConnexion: "/ESPACE-PUBLIC/connexion-coach.html?source=menu-mon-compte"
     }
@@ -359,11 +356,7 @@
       libelle.className = "lcdp-button-compte__libelle";
       libelle.textContent = configuration.label;
 
-      const description = document.createElement("small");
-      description.className = "lcdp-button-compte__description";
-      description.textContent = configuration.description;
-
-      details.append(libelle, description);
+      details.append(libelle);
       bouton.append(icone, details);
 
       bouton.addEventListener("click", () => {
