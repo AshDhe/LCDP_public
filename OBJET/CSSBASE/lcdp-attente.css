@@ -326,42 +326,15 @@ html[data-lcdp-geo-loading] .lcdp-app-wrapper {visibility:hidden!important;}
   }
 }
 
-:where(html[data-lcdp-css~="c084"]) .lcdp-pictowait {
-  width: 100%;
-  min-height: 104px;
-  padding: var(--lcdp-space-3) 0;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--lcdp-space-2);
-  color: var(--lcdp-color-text-muted);
-  text-align: center;
-}
 
-:where(html[data-lcdp-css~="c084"]) .lcdp-pictowait[hidden] {
-  display: none !important;
-}
 
-:where(html[data-lcdp-css~="c084"]) .lcdp-pictowait__image {
-  display: block;
-  width: 56px;
-  height: 56px;
-  object-fit: contain;
-}
 
-:where(html[data-lcdp-css~="c084"]) .lcdp-pictowait__message {
-  margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.3;
-  font-weight: 600;
-}
 
-:where(html[data-lcdp-css~="c084"]) .lcdp-pictowait--avec-liste {
-  min-height: 84px;
-  padding: var(--lcdp-space-2) 0;
-}
+
+
+
+
+
 
 :where(html[data-lcdp-css~="c084"]) .lcdp-mise-a-jour {
   box-sizing: border-box;
@@ -691,7 +664,7 @@ html[data-lcdp-geo-loading] .lcdp-app-wrapper {visibility:hidden!important;}
 
 .lcdp-fiche-parc-public__en-chargement .lcdp-fiche-parc-public__attente { display: flex; }
 
-/* Audit transversal — lot 9.1 : PICTOWAIT, variantes et conditions d'origine conservées. */
+/* Compatibilité temporaire des accueils PARC et COACH : anciens conteneurs encore présents dans leurs HTML. À supprimer après leur migration vers lcdp-loading-spinner. */
 .lcdp-pictowait {
   width: 100%;
   min-height: 104px;
@@ -717,78 +690,33 @@ html[data-lcdp-geo-loading] .lcdp-app-wrapper {visibility:hidden!important;}
   object-fit: contain;
 }
 
-.lcdp-pictowait__message {
-  margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.3;
-  font-weight: 600;
-}
 
-.lcdp-pictowait--avec-liste {
-  min-height: 84px;
-  padding: var(--lcdp-space-2) 0;
-}
 
-.lcdp-planifier-fiche-attente .lcdp-pictowait {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-}
 
-.lcdp-planifier-fiche-attente .lcdp-pictowait__image {
-  display: block;
-  width: 56px;
-  height: 56px;
-  object-fit: contain;
-}
 
-.lcdp-planifier-parcs-chargement .lcdp-pictowait { display:flex; align-items:center; justify-content:center; }
 
-.lcdp-planifier-partage-attente .lcdp-pictowait { display:flex; align-items:center; justify-content:center; }
 
-.lcdp-page-reserver .lcdp-fiche-parc__chargement-plein .lcdp-pictowait { flex:1; display:flex; align-items:center; justify-content:center; }
 
-.lcdp-page-reserver .lcdp-fiche-parc__chargement-plein .lcdp-pictowait__image { max-width:100%; }
 
-:where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-chargement .lcdp-pictowait {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
 
-:where(html[data-lcdp-css~="c077"]) .lcdp-planifier-partage-attente .lcdp-pictowait {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
 
-:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-fiche-parc__chargement-plein .lcdp-pictowait {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
 
-:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-fiche-parc__chargement-plein .lcdp-pictowait__image {
-  max-width: 100%;
-}
 
-:where(html[data-lcdp-css~="c075"]) .lcdp-planifier-fiche-attente .lcdp-pictowait {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-}
 
-:where(html[data-lcdp-css~="c075"]) .lcdp-planifier-fiche-attente .lcdp-pictowait__image {
-  display: block;
-  width: 56px;
-  height: 56px;
-  object-fit: contain;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 :where(html[data-lcdp-css~="p06912beca6de"]) #lcdp-navigation-attente .lcdp-pictowait__image {
   position: fixed !important;
@@ -817,17 +745,17 @@ html[data-lcdp-geo-loading] .lcdp-app-wrapper {visibility:hidden!important;}
   max-width: none;
 }
 
-:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-planifier-attente-mois .lcdp-pictowait {
+/* Mentions légales : positionnement local de l'indicateur d'attente commun, sans objet PICTOWAIT. */
+#lcdp-mentions-legales-contenu > [role="status"] {
+  width: 100%;
+  min-height: 104px;
+  padding: var(--lcdp-space-3) 0;
+  box-sizing: border-box;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: var(--lcdp-space-2);
+  color: var(--lcdp-color-text-muted);
+  text-align: center;
 }
-
-:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-planifier-attente-mois .lcdp-pictowait__image {
-  display: block;
-  width: 56px;
-  height: 56px;
-  max-width: none;
-  object-fit: contain;
-}
-
