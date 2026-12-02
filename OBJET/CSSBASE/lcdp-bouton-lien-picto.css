@@ -6911,8 +6911,8 @@ html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-hom
   fill: none;
   stroke: currentColor;
 }
-/* Pastille numérique commune : même présentation en lecture et en commande. */
-.lcdp-app-wrapper :is(.lcdp-button--compteur,.lcdp-pastille-compteur) {
+/* Commandes compactes : pastille numérique et repli de rubrique. */
+.lcdp-app-wrapper :is(.lcdp-button--compteur,.lcdp-pastille-compteur,.lcdp-button--repli) {
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
@@ -6940,8 +6940,8 @@ html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-hom
   font-size:10px;
   line-height:1;
 }
-.lcdp-app-wrapper .lcdp-button--compteur { cursor: pointer; }
-.lcdp-app-wrapper .lcdp-button--compteur:not(:disabled):is(:hover,[aria-expanded="true"]) {
+.lcdp-app-wrapper :is(.lcdp-button--compteur,.lcdp-button--repli) { cursor: pointer; }
+.lcdp-app-wrapper :is(.lcdp-button--compteur,.lcdp-button--repli):not(:disabled):is(:hover,[aria-expanded="true"]) {
   background: #cbd5e1;
   border-color: #94a3b8;
   color: #334155;
@@ -6950,9 +6950,16 @@ html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-hom
   opacity: .65;
   cursor: default;
 }
-.lcdp-app-wrapper .lcdp-button--compteur:focus-visible {
+.lcdp-app-wrapper :is(.lcdp-button--compteur,.lcdp-button--repli):focus-visible {
   outline: 2px solid var(--lcdp-color-espace-accent, #4e6838);
   outline-offset: 2px;
+}
+.lcdp-app-wrapper .lcdp-button--repli {
+  width: 28px;
+  padding: 0;
+  border-radius: var(--lcdp-radius-button);
+  font-size: 16px;
+  line-height: 1;
 }
 /* Les boutons d'action d'une liste de lecture ne sont pas les CTA de saisie. */
 .lcdp-box-formulaire--lecture-compacte :is(.lcdp-box-formulaire__options--lecture,.lcdp-box-formulaire__liste-depliee) .lcdp-button-mini {
