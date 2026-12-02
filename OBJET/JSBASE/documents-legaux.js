@@ -496,6 +496,60 @@
     throw new Error("Les mentions légales ne peuvent pas être chargées.", { cause: derniereErreur });
   }
 
+  // Même source éditoriale que la FAQ publique, mais un seul bloc dans Hello.
+  const ID_FAQ_PROTECTION = "q-01da8975-0922-4dd4-a635-0c044a580169";
+  async function chargerProtectionMineurs() {
+    const config = window.SITE_CONFIG || {};
+    const endpoints = [...new Set([
+      endpointEditingAdmin(),
+      config.workerEditingAdminFallbackUrl,
+      config.WORKER_EDITING_ADMIN_FALLBACK_URL
+    ].map(value => String(value || "").replace(/\/+$/, "")).filter(Boolean))];
+    for (const endpoint of endpoints) {
+      const controleur = new AbortController();
+      const minuteur = window.setTimeout(() => controleur.abort(), 5000);
+      try {
+        const response = await fetch(endpoint + "/public/faq", {
+          method: "GET", credentials: "omit", cache: "no-store",
+          headers: { Accept: "application/json" }, signal: controleur.signal
+        });
+        const data = await response.json();
+        if (!response.ok || data?.success !== true || !Array.isArray(data.blocs)) continue;
+        const bloc = data.blocs.find(item => String(item?.id || "") === ID_FAQ_PROTECTION);
+        if (bloc && String(bloc.titre || "").trim()) return bloc;
+      } catch (error) {
+        console.warn("FAQ protection des mineurs indisponible :", error);
+      } finally {
+        window.clearTimeout(minuteur);
+      }
+    }
+    throw new Error("La FAQ Protection des mineurs est temporairement indisponible.");
+  }
+
+  async function rendreProtectionMineurs(structure, bloc) {
+    const moteur = window.LCDP_ACCORDEON;
+    if (typeof moteur?.afficher !== "function") throw new Error("Accordéon indisponible.");
+    // Le rendu est préparé hors DOM : aucune ancre interne ne devient cliquable.
+    const racine = document.createElement("div");
+    await moteur.afficher(racine, [bloc], { ouvrirId: ID_FAQ_PROTECTION });
+    for (const lien of racine.querySelectorAll("a[href]")) {
+      const href = lien.getAttribute("href") || "";
+      if (/^(mailto:|tel:)/i.test(href)) continue;
+      let externe = false;
+      try {
+        const url = new URL(href);
+        const host = url.hostname.toLowerCase();
+        externe = ["https:", "http:"].includes(url.protocol) &&
+          host !== window.location.hostname.toLowerCase() &&
+          host !== "lacleduparc.fr" && !host.endsWith(".lacleduparc.fr") &&
+          !host.endsWith(".github.io") && host !== "github.com" &&
+          !host.endsWith(".workers.dev");
+      } catch { /* Les liens relatifs ne sont pas autorisés dans Hello. */ }
+      if (!externe) lien.replaceWith(...lien.childNodes);
+    }
+    if (structure.overlay.isConnected) structure.contenu.replaceChildren(racine);
+  }
+
   function creerStructureBoxMentions() {
     const overlay = document.createElement("div");
     overlay.className = "lcdp-legal-lightbox";
@@ -663,8 +717,9 @@
     ETAT_BOX_MENTIONS.focusAvantOuverture = null;
   }
 
-  async function ouvrirBoxMentions() {
-    if (!estPageRestreinteMentions() || ETAT_BOX_MENTIONS.ouverte) {
+  async function ouvrirBoxMentions(protection = false) {
+    if (!estPageRestreinteMentions() || ETAT_BOX_MENTIONS.ouverte ||
+        (protection && !document.body?.classList.contains("lcdp-page-hello"))) {
       return;
     }
 
@@ -682,6 +737,11 @@
 
     const structure = creerStructureBoxMentions();
     rendreChargement(structure.contenu);
+    if (protection) {
+      structure.titre.textContent = "Protection des mineurs";
+      structure.boutonFermer.setAttribute("aria-label", "Fermer la protection des mineurs");
+      structure.contenu.firstElementChild.textContent = "Chargement de la FAQ…";
+    }
     slot.appendChild(structure.overlay);
     document.body.classList.add("lcdp-legal-lightbox-open");
 
@@ -720,20 +780,24 @@
     structure.boutonFermer.focus();
 
     try {
-      const documentMentions = await chargerMentionsLegales();
-
-      if (!ETAT_BOX_MENTIONS.ouverte) return;
-
-      rendreMentions(structure, documentMentions);
+      if (protection) {
+        const bloc = await chargerProtectionMineurs();
+        if (!structure.overlay.isConnected) return;
+        await rendreProtectionMineurs(structure, bloc);
+      } else {
+        const documentMentions = await chargerMentionsLegales();
+        if (!structure.overlay.isConnected) return;
+        rendreMentions(structure, documentMentions);
+      }
     } catch (error) {
-      if (!ETAT_BOX_MENTIONS.ouverte) return;
+      if (!structure.overlay.isConnected) return;
 
       rendreErreur(
         structure.contenu,
         String(error?.message || error || "")
       );
     } finally {
-      ETAT_BOX_MENTIONS.chargement = false;
+      if (structure.overlay.isConnected) ETAT_BOX_MENTIONS.chargement = false;
     }
   }
 
@@ -770,7 +834,8 @@
 
   window.LCDP_DOCUMENTS_LEGAUX = Object.freeze({
     nettoyerHtml,
-    ouvrirMentionsLegales: ouvrirBoxMentions,
+    ouvrirMentionsLegales: () => ouvrirBoxMentions(),
+    ouvrirProtectionMineurs: () => ouvrirBoxMentions(true),
     fermerMentionsLegales: fermerBoxMentions,
     ouvrirDemandeJuridique: () => ouvrirContactInfo("juridique")
   });

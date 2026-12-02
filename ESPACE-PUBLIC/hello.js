@@ -83,6 +83,21 @@
     slot.innerHTML = "";
 
     const fragment = await chargerFragmentSite("/OBJET/HTMLBASE/02-footer.html");
+    // Hello ne doit pas exposer de lien vers la FAQ publique, même via un clic droit.
+    const lienProtection = fragment.querySelector(".lcdp-box-footer__protection");
+    if (lienProtection) {
+      const bouton = document.createElement("button");
+      bouton.type = "button";
+      bouton.className = lienProtection.className;
+      bouton.textContent = lienProtection.textContent;
+      bouton.setAttribute("aria-haspopup", "dialog");
+      bouton.addEventListener("click", () => {
+        window.LCDP_DOCUMENTS_LEGAUX?.ouvrirProtectionMineurs().catch(erreur => {
+          console.error("Erreur protection des mineurs Hello :", erreur);
+        });
+      });
+      lienProtection.replaceWith(bouton);
+    }
     slot.appendChild(fragment);
     appliquerRoutesSite(slot);
   }
