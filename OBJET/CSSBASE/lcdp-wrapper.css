@@ -278,14 +278,7 @@ body.lcdp-app-page {
   display: flex;
   flex-direction: column;
 }
-.lcdp-app-wrapper.lcdp-app-wriper--sans > :is(
-  #lcdp-bandeau-slot,
-  #lcdp-footer-slot,
-  .lcdp-box-bandeau-nav,
-  .lcdp-box-footer
-) {
-  display: none !important;
-}
+
 .lcdp-app-wrapper.lcdp-app-wriper--sans > .lcdp-site-main {
   flex: 1 1 auto;
   min-height: 0;
@@ -422,8 +415,7 @@ body.lcdp-security-tunnel .lcdp-page-section { max-width: none; }
 
 body.lcdp-security-tunnel .lcdp-page-container { max-width: 448px; }
 
-body.lcdp-security-tunnel #lcdp-bandeau-slot,
-body.lcdp-security-tunnel #lcdp-footer-slot { display: none !important; }
+
 
 @media (max-width: 480px) {
 body.lcdp-security-tunnel .lcdp-site-main { padding: 10px !important; align-items:flex-start; }
@@ -1308,5 +1300,47 @@ body.lcdp-page-reserver.lcdp-reserver-actions-footer-active .lcdp-site-main {
 :where(html[data-lcdp-css~="c021"]) .lcdp-page-cle-du-parc.is-cle-active.is-cle-overstay .lcdp-site-page,
 :where(html[data-lcdp-css~="c021"]) .lcdp-page-cle-du-parc.is-cle-active.is-cle-overstay .lcdp-site-main {
   background: var(--lcdp-color-orange);
+}
+
+
+/* Audit transversal — lot 8 : navigation, menus et footer. */
+/* Origine : lcdp-central-mobile-first.css, ligne 6010 */
+:where(html[data-lcdp-css~="c002"]) .lcdp-admin-page-content {
+  width: 100%;
+  min-width: 0;
+  padding: var(--lcdp-space-3);
+  border: 1px solid var(--lcdp-color-border);
+  border-radius: var(--lcdp-radius-medium);
+  background: var(--lcdp-color-surface);
+  box-shadow: var(--lcdp-shadow-soft);
+}
+
+/* Origine : lcdp-central-mobile-first.css, ligne 6019 */
+:where(html[data-lcdp-css~="c002"]) .lcdp-admin-page-content {
+  min-width: 0;
+}
+
+/* Origine : lcdp-central-mobile-first.css, ligne 12996 */
+@media print {
+:where(html[data-lcdp-css~="c069"]) body.lcdp-print-facture-active .lcdp-site-page > *:not(#lcdp-lightbox-slot),
+:where(html[data-lcdp-css~="c069"]) body.lcdp-print-facture-active .lcdp-site-main {
+    display: none !important;
+  }
+}
+
+/* Origine : lcdp-central-mobile-first.css, ligne 14615 */
+:where(html[data-lcdp-css~="c001"]) .lcdp-admin-page-content {
+  width: 100%;
+  min-width: 0;
+  padding: var(--lcdp-space-3);
+  border: 1px solid var(--lcdp-color-border);
+  border-radius: var(--lcdp-radius-medium);
+  background: var(--lcdp-color-surface);
+  box-shadow: var(--lcdp-shadow-soft);
+}
+
+/* Origine : lcdp-central-mobile-first.css, ligne 14624 */
+:where(html[data-lcdp-css~="c001"]) .lcdp-admin-page-content {
+  min-width: 0;
 }
 

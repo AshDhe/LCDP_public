@@ -1,6 +1,12 @@
+
+/* Audit transversal — lot 8 : navigation, menus et footer. */
+/* Origine : cssbase.css, ligne 575 */
+:where(html:not([data-lcdp-css~="c085"])) .lcdp-navigation-fixe {
+  position: fixed;
+}
+
 /* LCDP — objet commun BANDEAU NAV. Source du composant : HTMLBASE/02-bandeau-nav.html.
-   Base commune et variantes de contexte. Les tunnels restent
-   propriétaires des états masquant plusieurs objets (impression, accès, sans navigation).
+   Base commune et variantes de contexte, y compris les états de masquage propres au bandeau.
    Couleurs d'espace via le thème commun ; ne pas créer de CSS de bandeau par espace. */
 /* Variante de bandeau restreint : base commune, avant les variantes de contexte. */
 .lcdp-box-bandeau-nav__inner:has(.lcdp-bandeau-restreint-label) {
@@ -231,17 +237,34 @@ html .lcdp-box-bandeau-nav {
 body.lcdp-connexion-membre #lcdp-bandeau-slot .lcdp-box-bandeau-nav__inner {
       position: relative;
     }
-body.lcdp-connexion-membre #lcdp-bandeau-slot .lcdp-box-bandeau-nav__logo-link {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-    }
+
 
 /* Audit transversal — lot 6 bis : règles par objet cible. */
 /* Origine : lcdp-central-mobile-first.css, ligne 14680 */
 :where(html[data-lcdp-css~="c021"]) .lcdp-page-cle-du-parc.is-cle-active #lcdp-bandeau-slot,
 :where(html[data-lcdp-css~="c021"]) .lcdp-page-cle-du-parc.is-cle-checkout #lcdp-bandeau-slot {
   display: none;
+}
+
+
+/* Audit transversal — lot 8 : navigation, menus et footer. */
+/* Origine : lcdp-wrapper.css, ligne 281 */
+.lcdp-app-wrapper.lcdp-app-wriper--sans > :is(#lcdp-bandeau-slot, .lcdp-box-bandeau-nav) {
+  display: none !important;
+}
+
+/* Origine : lcdp-wrapper.css, ligne 425 */
+body.lcdp-security-tunnel #lcdp-bandeau-slot { display: none !important; }
+
+/* Origine : lcdp-central-mobile-first.css, ligne 12996 */
+@media print {
+:where(html[data-lcdp-css~="c069"]) body.lcdp-print-facture-active #lcdp-bandeau-slot {
+    display: none !important;
+  }
+}
+
+/* Origine : lcdp-central-mobile-first.css, ligne 15257 */
+:where(html[data-lcdp-css~="c085"]) .lcdp-navigation-fixe {
+  position: fixed;
 }
 

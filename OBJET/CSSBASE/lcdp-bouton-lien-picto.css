@@ -1,4 +1,361 @@
 
+/* Audit transversal — lot 8 : navigation, menus et footer. */
+/* Origine : lcdp-bandeau-nav.css, ligne 234 */
+body.lcdp-connexion-membre #lcdp-bandeau-slot .lcdp-box-bandeau-nav__logo-link {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+/* Origine : lcdp-menu-burger.css, ligne 9 */
+.lcdp-box-menu-burger__button {
+  position: relative;
+  z-index: 4101;
+  box-sizing: border-box;
+  width: var(--lcdp-header-icon-size, 44px);
+  height: var(--lcdp-header-icon-size, 44px);
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: rgba(255,255,255,.2);
+  box-shadow: none;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+
+/* Origine : lcdp-menu-burger.css, ligne 29 */
+.lcdp-box-menu-burger__button:hover, .lcdp-box-menu-burger__button[aria-expanded="true"] {
+  background: rgba(255,255,255,.3);
+}
+
+/* Origine : lcdp-menu-burger.css, ligne 32 */
+.lcdp-box-menu-burger__button span {
+  width: 18px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 999px;
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+/* Origine : lcdp-menu-burger.css, ligne 39 */
+.lcdp-box-menu-burger__button[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+/* Origine : lcdp-menu-burger.css, ligne 42 */
+.lcdp-box-menu-burger__button[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+/* Origine : lcdp-menu-burger.css, ligne 45 */
+.lcdp-box-menu-burger__button[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* Origine : lcdp-menu-burger.css, ligne 76 */
+.lcdp-box-menu-burger__link, .lcdp-box-menu-burger .lcdp-box-menu-burger__button-link {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: #475569;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .025em;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+/* Origine : lcdp-menu-burger.css, ligne 98 */
+.lcdp-box-menu-burger__link:hover, .lcdp-box-menu-burger .lcdp-box-menu-burger__button-link:hover, .lcdp-box-menu-burger__link:focus-visible, .lcdp-box-menu-burger .lcdp-box-menu-burger__button-link:focus-visible {
+  background: rgba(248,250,252,.8);
+  color: #0f172a;
+}
+
+/* Origine : lcdp-menu-burger.css, ligne 103 */
+.lcdp-box-menu-burger [data-lcdp-menu-role="accueil"] {
+  border-left: 4px solid var(--lcdp-burger-accent);
+  background: #f8fafc;
+  color: #0f172a;
+  font-weight: 800;
+}
+
+/* Origine : lcdp-menu-burger.css, ligne 109 */
+.lcdp-box-menu-burger [data-lcdp-menu-role="compte"] {
+  justify-content: space-between;
+  gap: 6px;
+  color: #334155;
+  font-weight: 700;
+}
+
+/* Origine : lcdp-menu-burger.css, ligne 115 */
+.lcdp-box-menu-burger [data-lcdp-menu-role="compte"]::after {
+  content: "Espace personnel";
+  display: inline-block;
+  flex: 0 0 auto;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #ecfdf5;
+  color: var(--lcdp-burger-accent);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: normal;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+/* Origine : lcdp-menu-burger.css, ligne 129 */
+.lcdp-box-menu-burger [data-lcdp-menu-role="compte"]:hover::after,
+.lcdp-box-menu-burger [data-lcdp-menu-role="compte"]:focus-visible::after {
+  background: var(--lcdp-burger-accent);
+  color: #fff;
+}
+
+/* Origine : lcdp-menu-burger.css, ligne 134 */
+.lcdp-box-menu-burger [data-lcdp-menu-role="faq"] {
+  margin-top: 5px;
+  padding-top: 9px;
+  border-top: 1px solid #f1f5f9;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  color: #64748b;
+  font-weight: 500;
+}
+
+/* Origine : lcdp-menu-burger.css, ligne 161 */
+.lcdp-box-menu-burger__button[aria-expanded="true"] span:nth-child(1),
+.lcdp-box-menu-burger__button[aria-expanded="true"] span:nth-child(3) {
+  background: #4a4a4a;
+}
+
+/* Origine : lcdp-menu-burger.css, ligne 167 */
+.lcdp-page-accueil-coach .lcdp-box-menu-burger__button { border-color: var(--lcdp-color-coach); }
+
+/* Origine : lcdp-menu-burger.css, ligne 169 */
+.lcdp-page-accueil-coach .lcdp-box-menu-burger__button span { background: var(--lcdp-color-coach); }
+
+/* Origine : lcdp-menu-burger.css, ligne 174 */
+.lcdp-box-menu-burger .lcdp-box-menu-burger__link--boutique,
+.lcdp-box-menu-burger .lcdp-box-menu-burger__link--boutique:last-child {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 2px 0;
+  padding: 12px 13px;
+  border: 1px solid rgba(78, 104, 56, .12);
+  border-radius: 12px;
+  background: rgba(78, 104, 56, .065);
+  background: linear-gradient(90deg,
+    color-mix(in srgb, var(--lcdp-burger-accent, #4e6838) 9%, white),
+    color-mix(in srgb, var(--lcdp-burger-accent, #4e6838) 3%, white));
+  color: #334155;
+  font-weight: 700;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+/* Origine : lcdp-menu-burger.css, ligne 193 */
+.lcdp-box-menu-burger .lcdp-box-menu-burger__link--boutique::before {
+  content: "";
+  display: block;
+  flex: 0 0 4px;
+  width: 4px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--lcdp-burger-accent, #4e6838);
+  opacity: .72;
+}
+
+/* Origine : lcdp-menu-burger.css, ligne 205 */
+.lcdp-box-menu-burger .lcdp-box-menu-burger__link--boutique::after {
+  content: "";
+  flex: 0 0 6px;
+  width: 6px;
+  height: 6px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--lcdp-burger-accent, #4e6838);
+  opacity: .6;
+}
+
+/* Origine : lcdp-menu-burger.css, ligne 216 */
+.lcdp-box-menu-burger .lcdp-box-menu-burger__link--boutique:hover,
+.lcdp-box-menu-burger .lcdp-box-menu-burger__link--boutique:focus-visible {
+  background: rgba(78, 104, 56, .11);
+  border-color: rgba(78, 104, 56, .22);
+  color: #1f2937;
+}
+
+/* Origine : lcdp-menu-burger.css, ligne 223 */
+.lcdp-box-menu-burger .lcdp-box-menu-burger__link--boutique:focus-visible {
+  outline: 2px solid var(--lcdp-burger-accent, #4e6838);
+  outline-offset: 2px;
+}
+
+/* Origine : lcdp-menu-burger.css, ligne 229 */
+@media (prefers-reduced-motion: reduce) {
+.lcdp-box-menu-burger .lcdp-box-menu-burger__link--boutique {
+    transition: none;
+  }
+}
+
+/* Origine : lcdp-footer.css, ligne 30 */
+.lcdp-box-footer__inner a,.lcdp-box-footer__inner button {
+  color: #94a3b8;
+  font: 500 11px/1.2 Arial,system-ui,sans-serif;
+  text-decoration: none;
+  border: 0;
+  background: transparent;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Origine : lcdp-footer.css, ligne 41 */
+.lcdp-box-footer__inner a:hover,.lcdp-box-footer__inner button:hover,.lcdp-box-footer__inner a:focus-visible,.lcdp-box-footer__inner button:focus-visible {
+  color: var(--lcdp-color-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Origine : lcdp-footer.css, ligne 66 */
+.lcdp-footer-legal-close {
+  position: absolute;
+  top: var(--lcdp-space-2);
+  right: var(--lcdp-space-2);
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--lcdp-color-surface-soft);
+  color: var(--lcdp-color-text);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Origine : lcdp-footer.css, ligne 118 */
+.lcdp-box-footer__inner a,.lcdp-box-footer__inner button {
+  min-height: 44px;
+  padding: 6px 0;
+}
+
+/* Origine : lcdp-footer.css, ligne 126 */
+@media (max-width: 380px) {
+.lcdp-box-footer__inner a,.lcdp-box-footer__inner button {
+    font-size: 11px;
+  }
+}
+
+/* Origine : lcdp-footer.css, ligne 130 */
+.lcdp-box-footer__inner > a,.lcdp-box-footer__inner > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  width: auto;
+  min-width: 0;
+  flex: 0 1 auto;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+/* Origine : lcdp-footer.css, ligne 152 */
+#lcdp-footer-verification-info .lcdp-contact-info__email {
+  display: block;
+  margin: 0 0 16px;
+  padding: 0;
+}
+
+/* Origine : lcdp-footer.css, ligne 169 */
+.lcdp-box-footer__inner > a,.lcdp-box-footer__inner > button {
+  position: static;
+  transform: none;
+  align-self: center;
+  line-height: 1;
+}
+
+/* Origine : lcdp-footer.css, ligne 220 */
+:is(.lcdp-app-wrapper, .public-home__app) .lcdp-box-footer__inner > :is(a, button) {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 0;
+  height: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #94a3b8;
+  font: 500 11px/1.5 Arial, system-ui, sans-serif;
+  letter-spacing: normal;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* Origine : lcdp-footer.css, ligne 244 */
+:is(.lcdp-app-wrapper, .public-home__app) .lcdp-box-footer__inner > :is(a, button):is(:hover, :focus-visible) {
+  color: #475569;
+}
+
+/* Origine : lcdp-footer.css, ligne 282 */
+:where(html[data-lcdp-css~="c083"]) body.lcdp-page-document-legal .lcdp-app-wrapper .lcdp-box-footer__inner > :is(a, button) {
+  color: var(--lcdp-color-text-muted);
+}
+
+/* Origine : lcdp-footer.css, ligne 285 */
+:where(html[data-lcdp-css~="c083"]) body.lcdp-page-document-legal .lcdp-app-wrapper .lcdp-box-footer__inner > :is(a, button):is(:hover, :focus-visible) {
+  color: var(--lcdp-color-primary);
+}
+
+/* Origine : lcdp-footer.css, ligne 338 */
+.lcdp-box-footer .lcdp-box-footer__inner:has(> .lcdp-box-footer__protection) > :is(a, button) {
+  grid-row: 1;
+  height: 24px;
+  min-height: 24px;
+  padding: 0;
+  line-height: 14px;
+  align-items: flex-end;
+  align-self: stretch;
+}
+
+/* Origine : lcdp-footer.css, ligne 353 */
+.lcdp-box-footer .lcdp-box-footer__inner:has(> .lcdp-box-footer__protection) > .lcdp-box-footer__protection {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  align-items: flex-start;
+}
+
+
 /* Règles du parcours Réserver — ancien style HTML, avant variantes existantes. */
 body.lcdp-planifier-origine-alerte #lcdp-commande-bar-reserver-slot #bouton-changer-departement {
       display: none !important;
