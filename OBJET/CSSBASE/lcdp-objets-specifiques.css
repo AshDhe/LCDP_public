@@ -88,10 +88,7 @@
 
 /* OBJET : CARROUSEL — structure, cadres, diapositives et navigation.
    Images : lcdp-image.css ; textes : lcdp-box-texte.css ; commandes : lcdp-bouton-lien-picto.css. */
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-contenu-editorial.lcdp-stack-large > .lcdp-box-carousel:not(:first-child) {
-  margin-top: 12px;
-}
-
+:where(html:not([data-lcdp-css~="c085"])) .lcdp-contenu-editorial.lcdp-stack-large > .lcdp-box-carousel:not(:first-child),
 :where(html[data-lcdp-css~="c085"]) .lcdp-contenu-editorial.lcdp-stack-large > .lcdp-box-carousel:not(:first-child) {
   margin-top: 12px;
 }
@@ -118,8 +115,6 @@
 }
 
 .lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__frame {
-  position: relative;
-  width: 100%;
   min-width: 0;
 }
 
@@ -202,11 +197,7 @@
 }
 
 .lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__dots {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   gap: 8px;
-  min-height: 16px;
   margin: 0;
   flex-wrap: wrap;
   min-width: 0;
@@ -220,7 +211,8 @@
   gap: var(--lcdp-space-2);
 }
 
-.lcdp-box-carousel__frame {
+.lcdp-box-carousel__frame,
+.lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__frame {
   position: relative;
   width: 100%;
 }
@@ -261,12 +253,16 @@
   pointer-events: auto;
 }
 
-.lcdp-box-carousel__dots {
+.lcdp-box-carousel__dots,
+.lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__dots {
   min-height: 16px;
-  margin-top: var(--lcdp-space-1);
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.lcdp-box-carousel__dots {
+  margin-top: var(--lcdp-space-1);
   gap: var(--lcdp-space-1);
 }
 
@@ -274,9 +270,6 @@
 .lcdp-box-carousel__viewport {
     border-radius: calc(var(--lcdp-radius-button) + 8px);
   }
-}
-
-@media (min-width: 768px) {
 .lcdp-box-carousel__dots {
     min-height: 18px;
     gap: 9px;
