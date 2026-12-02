@@ -5460,3 +5460,683 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) :is(#lcdp-planifier-fiche-ove
 .lcdp-planifier-parcs-card .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] > button .lcdp-box-commande-bar__icone {
   filter: brightness(0) invert(1);
 }
+
+/* Commandes des fiches et cartes Parc — variantes public/membre et responsive conservées. */
+:where(html:not(:has(> body.lcdp-fiche-parc-publique))) .lcdp-box-card-parc--reserver .lcdp-box-card-parc__action {
+  width: 100%;
+  min-width: 0;
+  min-height: 50px;
+  margin-top: 0;
+  padding: 10px 9px;
+  border: 2px solid currentColor;
+  border-radius: var(--lcdp-radius-button);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: clamp(0.9072rem, 4.32vw, 1.0584rem);
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-align: center;
+  text-transform: none;
+  box-shadow: none;
+}
+
+:where(html:not(:has(> body.lcdp-fiche-parc-publique))) .lcdp-box-card-parc--reserver .lcdp-box-card-parc__action-icone {
+  width: 27.72px;
+  height: 27.72px;
+  flex: 0 0 27.72px;
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+:where(html:not(:has(> body.lcdp-fiche-parc-publique))) .lcdp-box-card-parc--reserver .lcdp-box-card-parc__action-libelle {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+:where(html:not(:has(> body.lcdp-fiche-parc-publique))) .lcdp-box-card-parc--reserver
+  .lcdp-box-card-parc__action--vert-plein {
+  border-color: var(--lcdp-color-espace-accent, var(--lcdp-color-logo-green));
+  background: var(--lcdp-color-espace-accent, var(--lcdp-color-logo-green));
+  color: #ffffff;
+}
+
+:where(html:not(:has(> body.lcdp-fiche-parc-publique))) .lcdp-box-card-parc--reserver
+  .lcdp-box-card-parc__action--vert-plein:hover {
+  border-color: var(--lcdp-color-espace-accent-hover, var(--lcdp-color-primary));
+  background: var(--lcdp-color-espace-accent-hover, var(--lcdp-color-primary));
+  color: #ffffff;
+}
+
+:where(html:not(:has(> body.lcdp-fiche-parc-publique))) .lcdp-box-card-parc--reserver
+  .lcdp-box-card-parc__action--vert-contour {
+  border-color: var(--lcdp-color-logo-green);
+  background: #ffffff;
+  color: var(--lcdp-color-logo-green);
+}
+
+:where(html:not(:has(> body.lcdp-fiche-parc-publique))) .lcdp-box-card-parc--reserver
+  .lcdp-box-card-parc__action--vert-contour:hover {
+  border-color: var(--lcdp-color-primary);
+  background: var(--lcdp-color-surface-soft);
+  color: var(--lcdp-color-primary);
+}
+
+:where(html:not(:has(> body.lcdp-fiche-parc-publique))) .lcdp-box-card-parc--reserver
+  .lcdp-box-card-parc__action--orange-plein {
+  border-color: var(--lcdp-color-orange);
+  background: var(--lcdp-color-orange);
+  color: #ffffff;
+}
+
+:where(html:not(:has(> body.lcdp-fiche-parc-publique))) .lcdp-box-card-parc--reserver
+  .lcdp-box-card-parc__action--orange-plein:hover {
+  border-color: var(--lcdp-color-orange-hover);
+  background: var(--lcdp-color-orange-hover);
+  color: #ffffff;
+}
+
+:where(html:not(:has(> body.lcdp-fiche-parc-publique))) .lcdp-box-card-parc--reserver
+  .lcdp-box-card-parc__action--orange-contour {
+  border-color: var(--lcdp-color-orange);
+  background: #ffffff;
+  color: var(--lcdp-color-orange);
+}
+
+:where(html:not(:has(> body.lcdp-fiche-parc-publique))) .lcdp-box-card-parc--reserver
+  .lcdp-box-card-parc__action--orange-contour:hover {
+  border-color: var(--lcdp-color-orange-hover);
+  background: var(--lcdp-color-surface-soft);
+  color: var(--lcdp-color-orange-hover);
+}
+
+:where(html:not(:has(> body.lcdp-fiche-parc-publique))) .lcdp-box-card-parc--reserver .lcdp-box-card-parc__action:focus-visible {
+  outline: 3px solid var(--lcdp-color-focus);
+  outline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+:where(html:not(:has(> body.lcdp-fiche-parc-publique))) .lcdp-box-card-parc--reserver .lcdp-box-card-parc__action {
+    min-height: 52px;
+    padding-inline: 13px;
+    font-size: 1.16424rem;
+  }
+}
+
+@media (min-width: 768px) {
+:where(html:not(:has(> body.lcdp-fiche-parc-publique))) .lcdp-box-card-parc--reserver .lcdp-box-card-parc__action-icone {
+    width: 29.04px;
+    height: 29.04px;
+    flex-basis: 29.04px;
+  }
+}
+
+:where(html:not(:has(> body.lcdp-fiche-parc-publique))) .lcdp-box-card-parc--reserver .lcdp-box-card-parc__action--projet,
+:where(html:not(:has(> body.lcdp-fiche-parc-publique))) .lcdp-box-card-parc--reserver .lcdp-box-card-parc__action--projet:hover {
+  filter: saturate(0.35) brightness(1.18);
+  cursor: help;
+}
+
+:where(html:not(:has(> body.lcdp-fiche-parc-publique))) .lcdp-box-card-parc--reserver .lcdp-box-card-parc__action--vert-plein .lcdp-box-card-parc__action-icone--presentation {
+  filter: brightness(0) invert(1);
+}
+
+.lcdp-box-fiche-parc__partage {
+  
+  margin-top: 0;
+  
+  
+  
+  
+  
+  
+}
+
+.lcdp-box-fiche-parc__action-reserver {
+  min-width: 112px;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+}
+
+.lcdp-box-fiche-parc__action-reserver:hover {
+  
+  
+  
+  text-decoration: none !important;
+}
+
+.lcdp-box-fiche-parc__action-reserver:focus-visible {
+  outline: 3px solid var(--lcdp-color-focus);
+  outline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+.lcdp-box-fiche-parc__actions-list .lcdp-button {
+    width: auto;
+    max-width: none;
+
+    
+
+    flex: 0 0 auto;
+  }
+}
+
+@media (min-width: 768px) {
+.lcdp-box-fiche-parc__partage {
+    
+    flex: 0 0 auto;
+  }
+}
+
+.lcdp-box-fiche-parc__actions-list .lcdp-button {
+  margin: 0;
+}
+
+.lcdp-box-fiche-parc__action-reserver {
+  width: 100%;
+  max-width: 260px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 2px solid var(--lcdp-color-orange);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--lcdp-color-orange);
+  font-family: var(--lcdp-font-main);
+  font-size: 0.86rem;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+  text-align: center;
+  text-decoration: none !important;
+  text-transform: uppercase;
+  box-shadow: none;
+}
+
+.lcdp-box-fiche-parc__action-reserver:hover {
+  background: rgba(242, 162, 58, 0.10);
+  border-color: var(--lcdp-color-orange);
+  color: var(--lcdp-color-orange);
+}
+
+.lcdp-box-fiche-parc__action-planning {
+  width: 100%;
+  max-width: 260px;
+  min-height: 44px;
+}
+
+.lcdp-box-fiche-parc__partage {
+  
+
+  display: inline-flex;
+  align-items: center;
+  
+  
+  
+  cursor: pointer;
+}
+
+.lcdp-box-fiche-parc__partage-icone {
+  
+  
+  
+  
+  padding: 0;
+  
+  
+  
+  
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+.lcdp-box-fiche-parc__actions-list .lcdp-button,
+  .lcdp-box-fiche-parc__action-reserver,
+  .lcdp-box-fiche-parc__action-planning {
+
+    
+    min-height: 40px;
+    margin: 0 !important;
+    white-space: nowrap;
+    flex: 0 0 auto !important;
+  }
+}
+
+@media (min-width: 768px) {
+.lcdp-box-fiche-parc__action-reserver,
+.lcdp-box-fiche-parc__action-planning {
+  width: auto !important;
+}
+}
+
+@media (min-width: 768px) {
+.lcdp-box-fiche-parc__action-reserver,
+  .lcdp-box-fiche-parc__action-planning {
+  max-width: none !important;
+}
+}
+
+@media (min-width: 768px) {
+.lcdp-box-fiche-parc__action-reserver {
+    min-width: 112px;
+  }
+}
+
+@media (min-width: 768px) {
+.lcdp-box-fiche-parc__action-planning {
+    min-width: 142px;
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}
+
+@media (min-width: 768px) {
+.lcdp-box-fiche-parc__partage {
+
+    margin: 0 !important;
+    flex: 0 0 auto !important;
+  }
+}
+
+@media (min-width: 768px) {
+.lcdp-box-fiche-parc__partage-libelle {
+    white-space: nowrap;
+  }
+}
+
+.lcdp-box-fiche-parc__actions-list .lcdp-button,
+.lcdp-fiche-parc__commande-detail .lcdp-button,
+.lcdp-box-fiche-parc__partage,
+.lcdp-fiche-parc__commande-detail .lcdp-box-fiche-parc__partage {
+  min-height: 44px;
+  padding: 10px 18px;
+  border-width: 2px;
+  border-style: solid;
+
+  box-shadow: none;
+  font-family: var(--lcdp-font-main);
+  font-size: 0.95rem;
+  line-height: 1.1;
+  font-weight: 700;
+  text-decoration: none;
+
+}
+
+.lcdp-box-fiche-parc__actions-list .lcdp-button,
+.lcdp-fiche-parc__commande-detail .lcdp-button {
+  border-radius: var(--lcdp-radius-button);
+}
+
+.lcdp-fiche-parc__commande-detail .lcdp-button,
+.lcdp-box-fiche-parc__partage,
+.lcdp-fiche-parc__commande-detail .lcdp-box-fiche-parc__partage {
+  box-sizing: border-box;
+}
+
+.lcdp-box-fiche-parc__action-reserver,
+.lcdp-box-fiche-parc__action-reserver:hover,
+.lcdp-fiche-parc__commande-detail .lcdp-box-calendrier-mois__action-reserver,
+.lcdp-fiche-parc__commande-detail .lcdp-box-calendrier-mois__action-reserver:hover {
+  border-color: #3C71B1 !important;
+  border-radius: var(--lcdp-radius-button) !important;
+  background: #3C71B1 !important;
+  color: #ffffff !important;
+}
+
+.lcdp-box-fiche-parc__action-planning,
+.lcdp-box-fiche-parc__action-planning:hover,
+.lcdp-fiche-parc__commande-detail .lcdp-button-primary,
+.lcdp-fiche-parc__commande-detail .lcdp-button-primary:hover {
+  border-color: #EBA042 !important;
+  border-radius: var(--lcdp-radius-button) !important;
+  background: #EBA042 !important;
+  color: #ffffff !important;
+}
+
+.lcdp-box-fiche-parc__partage,
+.lcdp-fiche-parc__commande-detail .lcdp-box-fiche-parc__partage {
+  width: 100%;
+  max-width: 260px;
+  margin: 0;
+  border: 2px solid #EBA042;
+  border-radius: var(--lcdp-radius-button);
+  background: #ffffff;
+  color: #EBA042;
+  justify-content: center;
+  gap: var(--lcdp-space-1);
+}
+
+.lcdp-box-fiche-parc__partage:hover,
+.lcdp-fiche-parc__commande-detail .lcdp-box-fiche-parc__partage:hover {
+  border-color: #EBA042;
+  background: rgba(235, 160, 66, 0.10);
+  color: #EBA042;
+}
+
+.lcdp-box-fiche-parc__partage-icone,
+.lcdp-box-fiche-parc__partage:hover .lcdp-box-fiche-parc__partage-icone {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  min-height: 22px;
+  border: 0;
+  border-radius: var(--lcdp-radius-small);
+  background: #ffffff;
+  color: #EBA042;
+}
+
+.lcdp-box-fiche-parc__partage-libelle {
+  color: #EBA042;
+  font-size: 0.95rem;
+  line-height: 1.1;
+  font-weight: 700;
+}
+
+@media (min-width: 768px) {
+.lcdp-box-fiche-parc__partage,
+  .lcdp-fiche-parc__commande-detail .lcdp-box-fiche-parc__partage {
+    width: auto !important;
+    max-width: none !important;
+  }
+}
+
+.lcdp-fiche-parc__commande-detail .lcdp-fiche-parc__action-retour-presentation,
+.lcdp-fiche-parc__commande-detail .lcdp-fiche-parc__action-retour-presentation:hover {
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 2px solid #587242 !important;
+  border-radius: var(--lcdp-radius-button) !important;
+  background: #587242 !important;
+  color: #ffffff !important;
+  box-shadow: none;
+  font-family: var(--lcdp-font-main);
+  font-size: 0.95rem;
+  line-height: 1.1;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.lcdp-fiche-parc__commande-detail .lcdp-box-fiche-parc__partage {
+  width: fit-content !important;
+  max-width: 100% !important;
+  flex: 0 0 auto !important;
+  white-space: nowrap;
+}
+
+.lcdp-box-fiche-parc__actions-list .lcdp-button,
+.lcdp-box-fiche-parc__actions-list .lcdp-box-fiche-parc__partage,
+.lcdp-fiche-parc__commande-detail .lcdp-box-calendrier-mois__actions-parc .lcdp-button,
+.lcdp-fiche-parc__commande-detail .lcdp-box-calendrier-mois__actions-parc .lcdp-box-fiche-parc__partage {
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  min-height: 44px !important;
+  margin: 0 !important;
+  padding: 10px 18px !important;
+  align-self: flex-start !important;
+  flex: 0 0 auto !important;
+  box-sizing: border-box;
+  font-size: 0.95rem !important;
+  line-height: 1.1 !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+.lcdp-box-fiche-parc__actions-list .lcdp-button,
+  .lcdp-box-fiche-parc__actions-list .lcdp-box-fiche-parc__partage,
+  .lcdp-fiche-parc__commande-detail .lcdp-box-calendrier-mois__actions-parc .lcdp-button,
+  .lcdp-fiche-parc__commande-detail .lcdp-box-calendrier-mois__actions-parc .lcdp-box-fiche-parc__partage {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    align-self: center !important;
+  }
+}
+
+.lcdp-box-fiche-parc__actions-style
+  .lcdp-box-fiche-parc__actions-grid
+  .lcdp-box-card-parc__action,
+.lcdp-box-fiche-parc__actions-list
+  .lcdp-box-card-parc__action,
+.lcdp-fiche-parc__commande-detail
+  .lcdp-box-calendrier-mois__actions-parc
+  .lcdp-box-card-parc__action,
+.lcdp-box-fiche-parc__actions-list
+  .lcdp-box-fiche-parc__action,
+.lcdp-fiche-parc__commande-detail
+  .lcdp-box-calendrier-mois__actions-parc
+  .lcdp-box-fiche-parc__action {
+  min-height: 42px !important;
+  padding: 6px 10px !important;
+  gap: 5px !important;
+  font-size: 0.88rem !important;
+  line-height: 1.06 !important;
+}
+
+.lcdp-box-fiche-parc__actions-style
+  .lcdp-box-fiche-parc__actions-grid
+  .lcdp-box-card-parc__action-icone,
+.lcdp-box-fiche-parc__actions-list
+  .lcdp-box-card-parc__action-icone,
+.lcdp-fiche-parc__commande-detail
+  .lcdp-box-calendrier-mois__actions-parc
+  .lcdp-box-card-parc__action-icone,
+.lcdp-box-fiche-parc__actions-list
+  .lcdp-box-fiche-parc__action-icone,
+.lcdp-fiche-parc__commande-detail
+  .lcdp-box-calendrier-mois__actions-parc
+  .lcdp-box-fiche-parc__action-icone {
+  width: 18px !important;
+  height: 18px !important;
+  flex: 0 0 18px !important;
+}
+
+@media (min-width: 768px) {
+.lcdp-box-fiche-parc__actions-style
+    .lcdp-box-fiche-parc__actions-grid
+    .lcdp-box-card-parc__action,
+  .lcdp-box-fiche-parc__actions-list
+    .lcdp-box-card-parc__action,
+  .lcdp-fiche-parc__commande-detail
+    .lcdp-box-calendrier-mois__actions-parc
+    .lcdp-box-card-parc__action,
+  .lcdp-box-fiche-parc__actions-list
+    .lcdp-box-fiche-parc__action,
+  .lcdp-fiche-parc__commande-detail
+    .lcdp-box-calendrier-mois__actions-parc
+    .lcdp-box-fiche-parc__action {
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 36px !important;
+    padding: 5px 11px !important;
+    gap: 5px !important;
+    flex: 0 0 auto !important;
+    align-self: center !important;
+    font-size: 0.84rem !important;
+  }
+}
+
+@media (min-width: 768px) {
+.lcdp-box-fiche-parc__actions-style
+    .lcdp-box-fiche-parc__actions-grid
+    .lcdp-box-card-parc__action-icone,
+  .lcdp-box-fiche-parc__actions-list
+    .lcdp-box-card-parc__action-icone,
+  .lcdp-fiche-parc__commande-detail
+    .lcdp-box-calendrier-mois__actions-parc
+    .lcdp-box-card-parc__action-icone,
+  .lcdp-box-fiche-parc__actions-list
+    .lcdp-box-fiche-parc__action-icone,
+  .lcdp-fiche-parc__commande-detail
+    .lcdp-box-calendrier-mois__actions-parc
+    .lcdp-box-fiche-parc__action-icone {
+    width: 16px !important;
+    height: 16px !important;
+    flex-basis: 16px !important;
+  }
+}
+
+:where(html:not(:has(> body.lcdp-fiche-parc-publique))) .lcdp-box-fiche-parc__actions-barre
+  .lcdp-box-card-parc__action {
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+}
+
+.lcdp-fiche-parc__commande-detail
+  .lcdp-box-fiche-parc__actions-barre
+  .lcdp-box-card-parc__action {
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  min-height: 50px !important;
+  margin: 0 !important;
+  padding: 10px 9px !important;
+  border-width: 2px !important;
+  border-style: solid !important;
+  border-radius: var(--lcdp-radius-button) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  flex: 0 0 auto !important;
+  font-size: clamp(0.9072rem, 4.32vw, 1.0584rem) !important;
+  line-height: 1.12 !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em !important;
+  text-align: center !important;
+  text-transform: none !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+}
+
+.lcdp-fiche-parc__commande-detail
+  .lcdp-box-fiche-parc__actions-barre
+  .lcdp-box-card-parc__action-icone {
+  width: 27.72px !important;
+  height: 27.72px !important;
+  flex: 0 0 27.72px !important;
+  display: block !important;
+  object-fit: contain !important;
+  pointer-events: none !important;
+}
+
+.lcdp-fiche-parc__commande-detail
+  .lcdp-box-fiche-parc__actions-barre
+  .lcdp-box-card-parc__action-libelle {
+  min-width: 0 !important;
+  overflow-wrap: anywhere !important;
+}
+
+@media (min-width: 768px) {
+.lcdp-fiche-parc__commande-detail
+    .lcdp-box-fiche-parc__actions-barre
+    .lcdp-box-card-parc__action {
+    min-height: 52px !important;
+    padding: 10px 13px !important;
+    font-size: 1.16424rem !important;
+  }
+}
+
+@media (min-width: 768px) {
+.lcdp-fiche-parc__commande-detail
+    .lcdp-box-fiche-parc__actions-barre
+    .lcdp-box-card-parc__action-icone {
+    width: 29.04px !important;
+    height: 29.04px !important;
+    flex: 0 0 29.04px !important;
+  }
+}
+
+:where(html:not(:has(> body.lcdp-fiche-parc-publique))) .lcdp-box-fiche-parc__contact-label {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.lcdp-box-fiche-parc--planifier-tunnel [data-lcdp-fiche-parc-action-partager] {
+  width: fit-content !important; min-width: 0 !important;
+  min-height: 37.5px !important; padding: 7.5px 9.75px !important;
+  font-size: .87318rem !important; gap: 6px !important;
+  background: #f2a23a !important; border: 2px solid #f2a23a !important;
+  color: #fff !important;
+}
+
+.lcdp-box-fiche-parc--planifier-tunnel [data-lcdp-fiche-parc-action-partager] .lcdp-box-card-parc__action-icone {
+  width: 21px !important; height: 21px !important; flex: 0 0 21px !important;
+}
+
+@media(min-width:768px) {
+.lcdp-box-fiche-parc--planifier-tunnel [data-lcdp-fiche-parc-action-partager] {
+  min-height: 39px !important; padding: 7.5px 9.75px !important; font-size: .87318rem !important;
+ }
+}
+
+@media(min-width:768px) {
+.lcdp-box-fiche-parc--planifier-tunnel [data-lcdp-fiche-parc-action-partager] .lcdp-box-card-parc__action-icone {
+  width: 21.78px !important; height: 21.78px !important; flex: 0 0 21.78px !important;
+ }
+}
+
+.lcdp-box-fiche-parc--planifier-tunnel [data-lcdp-fiche-parc-action-partager] .lcdp-box-card-parc__action-icone {
+  filter: brightness(0) invert(1) !important;
+}
+
+.lcdp-box-fiche-parc--planifier-tunnel [data-lcdp-fiche-parc-action-partager] .lcdp-box-card-parc__action-libelle { color:#fff !important; }
+
+@media (max-width: 767px) {
+.lcdp-planifier-parcs-card .lcdp-box-card-parc__actions--reserver > .lcdp-button {
+        flex: 1 1 0; width: 0; min-width: 0; max-width: none; min-height: 38px;
+        padding: 6px 5px;  white-space: nowrap; overflow-wrap: normal; gap: 4px;
+      }
+}
+
+@media (max-width: 767px) {
+.lcdp-planifier-parcs-card .lcdp-box-card-parc__actions--reserver .lcdp-box-card-parc__action-icone {
+        width: 17px; height: 17px; flex: 0 0 17px;
+      }
+}
+
+.lcdp-planifier-parcs-card .lcdp-box-card-parc__actions--reserver > .lcdp-button {
+      min-height: 36px; padding: 6px 9px; font-size: 0.78rem; gap: 5px;
+    }
+
+@media (min-width: 768px) {
+.lcdp-planifier-parcs-card .lcdp-box-card-parc__actions--reserver > .lcdp-button {
+        width: auto;
+        min-width: 0;
+        max-width: none;
+        min-height: 34px;
+        padding: 5px 8px;
+        font-size: 0.73rem;
+        gap: 4px;
+      }
+}
+
+@media (min-width: 768px) {
+.lcdp-planifier-parcs-card .lcdp-box-card-parc__actions--reserver .lcdp-box-card-parc__action-icone {
+        width: 17px;
+        height: 17px;
+        flex: 0 0 17px;
+      }
+}
