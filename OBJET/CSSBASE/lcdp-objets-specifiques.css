@@ -6829,5 +6829,8 @@ table.lcdp-tabloabo__grille{width:100%;table-layout:fixed;border-collapse:collap
 .lcdp-tabloabo__grille tr > :first-child{text-align:left;}
 .lcdp-tabloabo__grille tbody th[scope="row"]{padding-inline-start:7px;}
 .lcdp-tabloabo__grille thead th{white-space:normal;}
+.lcdp-tabloabo__grille .lcdp-offre-abonnement__autre > :is(th,td){padding-top:5px;vertical-align:top;}
 .lcdp-tabloabo__grille .lcdp-offre-abonnement__autre > th[scope="row"]{padding-inline-start:1px;}
-.lcdp-tabloabo__grille .lcdp-offre-abonnement__autre > td{text-align:left;overflow-wrap:normal;}
+/* Même origine horizontale pour le titre DUO et le contenu de la ligne Autre. */
+.lcdp-tabloabo__grille :is(thead th:nth-child(2),.lcdp-offre-abonnement__autre > td){text-align:left;padding-inline-start:max(1px,calc(8.25% - 1.1em));}
+.lcdp-tabloabo__grille .lcdp-offre-abonnement__autre > td{white-space:normal;overflow-wrap:normal;}
