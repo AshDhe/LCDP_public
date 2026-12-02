@@ -1456,3 +1456,29 @@ body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-carte-attente 
   }
 }
 
+
+/* Lot 9.2 — accueil membre : premier rendu et navigation. */
+:where(body.lcdp-page-accueil-membre.public-home) #lcdp-accueil-attente,
+:where(body.lcdp-page-accueil-membre.public-home) #lcdp-navigation-attente:not([hidden]) {
+  position:fixed; inset:0; box-sizing:border-box; width:100%; height:100vh; height:100dvh;
+  display:flex; align-items:center; justify-content:center; margin:0; padding:0; background:#fff;
+}
+:where(body.lcdp-page-accueil-membre.public-home) #lcdp-accueil-attente {z-index:10000;}
+:where(body.lcdp-page-accueil-membre.public-home) #lcdp-navigation-attente:not([hidden]) {z-index:2147483647;background:var(--lcdp-color-surface,#fff);}
+:where(body.lcdp-page-accueil-membre.public-home) #lcdp-navigation-attente[hidden] {display:none!important;}
+:where(body.lcdp-page-accueil-membre.public-home) :is(#lcdp-accueil-attente,#lcdp-navigation-attente) .public-home__loading-inner {display:flex;align-items:center;justify-content:center;margin:0;padding:0;gap:0;}
+:where(body.lcdp-page-accueil-membre.public-home) :is(#lcdp-accueil-attente,#lcdp-navigation-attente) .lcdp-loading-spinner {position:relative;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:64px;height:64px;flex:0 0 64px;}
+:where(body.lcdp-page-accueil-membre.public-home) :is(#lcdp-accueil-attente,#lcdp-navigation-attente) .lcdp-loading-spinner > svg {position:absolute;inset:0;display:block;width:100%;height:100%;}
+:where(body.lcdp-page-accueil-membre.public-home) :is(#lcdp-accueil-attente,#lcdp-navigation-attente) .lcdp-loading-spinner__track {color:rgba(6,95,70,.10);}
+:where(body.lcdp-page-accueil-membre.public-home) :is(#lcdp-accueil-attente,#lcdp-navigation-attente) .lcdp-loading-spinner__arc {color:#e59834;animation:lcdp-action-attente-tourne .8s linear infinite;}
+:where(body.lcdp-page-accueil-membre.public-home) :is(#lcdp-accueil-attente,#lcdp-navigation-attente) .lcdp-loading-spinner__dot {width:8px;height:8px;border-radius:50%;background:#4e6838;}
+@media (prefers-reduced-motion:reduce) {
+  :where(body.lcdp-page-accueil-membre.public-home) :is(#lcdp-accueil-attente,#lcdp-navigation-attente) .lcdp-loading-spinner__arc {animation:none;}
+}
+
+/* Lot 9.2 — initialisation de la demande DA et du formulaire DFA. */
+#lcdp-attente-da-public {display:none;}
+html[data-lcdp-da-initialisation] body > .lcdp-site-page {visibility:hidden!important;}
+html[data-lcdp-da-initialisation] #lcdp-attente-da-public {position:fixed;inset:0;z-index:2147483646;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;background:#fff;}
+#lcdp-attente-da-public [hidden] {display:none!important;}
+#lcdp-attente-page-membre[data-lcdp-attente-masque-wrapper]:not([hidden]) ~ .lcdp-app-wrapper {visibility:hidden;}
