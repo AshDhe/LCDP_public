@@ -243,46 +243,16 @@
 }
 
 
-.lcdp-dialogue-echeances-impayees {
-  display: flex;
-  flex-direction: column;
-  gap: var(--lcdp-space-3);
-  width: 100%;
-  align-items: stretch;
-}
 
-.lcdp-dialogue-echeances-impayees__row {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-start;
-  gap: var(--lcdp-space-2);
-  width: 100%;
-  padding: var(--lcdp-space-2) 0;
-  border-bottom: 1px solid var(--lcdp-color-border);
-}
 
-.lcdp-dialogue-echeances-impayees__text {
-  width: 100%;
-  margin: 0;
-  color: var(--lcdp-color-text);
-  font-size: 0.95rem;
-  line-height: 1.35;
-  font-weight: 400;
-  text-align: left;
-  white-space: pre-line;
-}
+
+
+
 
 @media (min-width: 768px) {
-  .lcdp-dialogue-echeances-impayees__row {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-  }
+  
 
-  .lcdp-dialogue-echeances-impayees__text {
-    width: auto;
-  }
+  
 }
 
 /* Alignement de la ligne période avec les micro-actions. */
@@ -13238,42 +13208,12 @@ html[data-lcdp-css~="c077"]:not(.lcdp-planifier-pret) #lcdp-planifier-attente-in
   border-color: rgba(198, 102, 34, 0.95);
   background: rgba(198, 102, 34, 0.12);
 }
-:where(html[data-lcdp-css~="c047"]) .lcdp-dialogue-echeances-impayees {
-  display: flex;
-  flex-direction: column;
-  gap: var(--lcdp-space-3);
-  width: 100%;
-  align-items: stretch;
-}
-:where(html[data-lcdp-css~="c047"]) .lcdp-dialogue-echeances-impayees__row {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-start;
-  gap: var(--lcdp-space-2);
-  width: 100%;
-  padding: var(--lcdp-space-2) 0;
-  border-bottom: 1px solid var(--lcdp-color-border);
-}
-:where(html[data-lcdp-css~="c047"]) .lcdp-dialogue-echeances-impayees__text {
-  width: 100%;
-  margin: 0;
-  color: var(--lcdp-color-text);
-  font-size: 0.95rem;
-  line-height: 1.35;
-  font-weight: 400;
-  text-align: left;
-  white-space: pre-line;
-}
+
+
+
 @media (min-width: 768px) {
-  :where(html[data-lcdp-css~="c047"]) .lcdp-dialogue-echeances-impayees__row {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-  }
-  :where(html[data-lcdp-css~="c047"]) .lcdp-dialogue-echeances-impayees__text {
-    width: auto;
-  }
+  
+  
 }
 @media (min-width: 768px) {
   :where(html[data-lcdp-css~="c047"]) .lcdp-box-card-abonnement__row--periode {
@@ -15067,25 +15007,8 @@ html[data-lcdp-css~="c077"]:not(.lcdp-planifier-pret) #lcdp-planifier-attente-in
   width: 100%;
   height: auto;
 }
-:where(html[data-lcdp-css~="c021"]) .lcdp-acces-lightbox {
-  position: absolute;
-  inset: 0;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  padding: 22px;
-  background: rgba(0,0,0,.45);
-}
-:where(html[data-lcdp-css~="c021"]) .lcdp-acces-lightbox-contenu {
-  width: 100%;
-  padding: 28px 20px;
-  border-radius: var(--lcdp-radius-medium);
-  background: var(--lcdp-color-surface);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 18px;
-}
+
+
 :where(html[data-lcdp-css~="c021"]) .lcdp-acces-refus {
   margin: 0 0 6px;
   color: var(--lcdp-color-text);
@@ -17637,44 +17560,17 @@ html.lcdp-compte-bloque body>*:not(#lcdp-compte-bloque) {
 #zone-selfie #selfie-etat:empty {
   display: none;
 }
-#dialogue-selfie {
-  width: min(92vw,440px);
-  max-height: 90vh;
-  overflow: auto;
-  border: 0;
-  border-radius: 12px;
-  padding: 1.25rem;
-}
-#dialogue-selfie::backdrop {
-  background: rgba(0,0,0,.65);
-}
+
+
 #dialogue-selfie video {
   width: 100%;
   max-height: 50vh;
   object-fit: contain;
   transform: scaleX(-1);
 }
-#dialogue-selfie .lcdp-selfie-actions {
-  display: flex;
-  gap: .75rem;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-#dialogue-selfie-agrandi {
-  box-sizing: border-box;
-  position: relative;
-  width: min(92vw,720px);
-  max-width: 92vw;
-  max-height: 92vh;
-  overflow: auto;
-  padding: 45px 12px 12px;
-  border: 0;
-  border-radius: 14px;
-  background: #fff;
-}
-#dialogue-selfie-agrandi::backdrop {
-  background: rgba(0,0,0,.82);
-}
+
+
+
 #dialogue-selfie-agrandi img {
   margin: auto;
 }
@@ -17718,50 +17614,9 @@ html.lcdp-compte-bloque body>*:not(#lcdp-compte-bloque) {
     margin-bottom: 0.5rem;
   }
 }
-.lcdp-shadow-dialogue-confirmation {
-  all: initial !important;
-  position: fixed !important;
-  inset: 0 !important;
-  margin: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  min-width: 0 !important;
-  min-height: 0 !important;
-  max-width: none !important;
-  max-height: none !important;
-  padding: 18px !important;
-  border: 0 !important;
-  box-sizing: border-box !important;
-  background: rgba(31,42,36,.46) !important;
-  backdrop-filter: blur(4px) !important;
-  transform: none !important;
-  overflow: auto !important;
-}
-.lcdp-shadow-dialogue-formulaire {
-  all: initial !important;
-  position: fixed !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  max-width: none !important;
-  max-height: none !important;
-  min-width: 0 !important;
-  min-height: 0 !important;
-  margin: 0 !important;
-  padding: 12px !important;
-  box-sizing: border-box !important;
-  border: 0 !important;
-  background: rgba(31,42,36,.46) !important;
-  backdrop-filter: blur(4px) !important;
-  overflow: auto !important;
-  transform: none !important;
-}
-.lcdp-shadow-dialogue-challenge {
-  position: relative;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
+
+
+
 .lcdp-admin-config-textarea {
   width: 100%;
 }
@@ -17882,10 +17737,7 @@ html.lcdp-compte-bloque body>*:not(#lcdp-compte-bloque) {
   align-items: center;
   justify-content: center;
 }
-.lcdp-dialogue-retrait {
-  display: none;
-  opacity: 0;
-}
+
 .lcdp-mes-infos-bouton-masque {
   display: none;
 }
@@ -17902,10 +17754,7 @@ html.lcdp-compte-bloque body>*:not(#lcdp-compte-bloque) {
   border-bottom: 0;
   box-shadow: none;
 }
-.lcdp-dialogue-retrait {
-  display: none !important;
-  opacity: 0 !important;
-}
+
 .lcdp-mes-infos-bouton-masque {
   display: none !important;
 }
@@ -17930,11 +17779,7 @@ html.lcdp-compte-bloque body>*:not(#lcdp-compte-bloque) {
 .lcdp-camera-selfie-miroir {
   transform: scaleX(-1);
 }
-.lcdp-shadow-dialogue-confirmation, .lcdp-shadow-dialogue-formulaire {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-}
+
 .lcdp-planifier-parcs-chargement {
   position: fixed;
   inset: 0;
@@ -18524,35 +18369,15 @@ html.lcdp-compte-bloque body>*:not(#lcdp-compte-bloque) {
   font-size: .95rem;
   line-height: 1.3;
 }
-#lcdp-rdv-da-dialogue {
-  box-sizing: border-box;
-  width: min(440px, calc(100vw - 24px));
-  max-height: calc(100dvh - 24px);
-  overflow: auto;
-  padding: 20px;
-  border: 1px solid #d7ded2;
-  border-radius: 17px;
-  background: #fff;
-  color: #243d30;
-}
-#lcdp-rdv-da-dialogue::backdrop {
-  background: rgba(23,36,27,.52);
-}
+
+
 #lcdp-rdv-da-dialogue form {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
-#lcdp-rdv-da-dialogue h2 {
-  margin: 0 0 4px;
-  font-size: 1.16rem;
-  line-height: 1.25;
-}
-#lcdp-rdv-da-dialogue p {
-  margin: 0;
-  font-size: .91rem;
-  line-height: 1.45;
-}
+
+
 #lcdp-rdv-da-dialogue label {
   font-size: .9rem;
   font-weight: 600;
@@ -18572,20 +18397,10 @@ html.lcdp-compte-bloque body>*:not(#lcdp-compte-bloque) {
   outline: 2px solid #4e6838;
   outline-offset: 2px;
 }
-#lcdp-rdv-da-dialogue [data-rdv-da-actions] {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-}
-#lcdp-rdv-da-dialogue [data-rdv-da-resultat] {
-  min-height: 1em;
-  color: #4e6838;
-}
+
+
 @media (min-width:768px) {
-  #lcdp-rdv-da-dialogue {
-    padding: 25px;
-  }
+  
 }
 
 
