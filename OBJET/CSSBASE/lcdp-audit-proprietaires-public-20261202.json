@@ -11699,5 +11699,26 @@
       "Contrôle ciblé des sources concernées et des HTML membre modifiés ; pas d’audit exhaustif des CSS inline/JS de tous les espaces.",
       "Rendu, cascade après déplacement et déploiement effectif non validés."
     ]
+  },
+  "cross_owner_lot_9_2_rationalisation": {
+    "scope": "Rationalisation interne de lcdp-attente.css ; motif et rotation partagés, dimensions contextuelles et contraste des boutons conservés, suppression des variantes redondantes et du spinner DA historique inutilisé.",
+    "commit_precedent": "f88a8028c1eca6393f2abff066655633b9966233",
+    "metrics": {
+      "avant_lignes": 1485,
+      "apres_lignes": 727,
+      "avant_caracteres": 49916,
+      "apres_caracteres": 26948,
+      "animations_css": [
+        "lcdp-attente-rotation"
+      ]
+    },
+    "tests": {
+      "chromium_fixture": "PASS 390x844 et 1280x800 ; dimensions 20/32/48/64 px et maintenance responsive, centrage plein écran, hidden, animation 0.8s et prefers-reduced-motion. Extraits du socle CSS reproduits dans une page isolée.",
+      "application_deployee": false
+    },
+    "limitations": [
+      "Les contextes et couches de positionnement fonctionnels restent distincts. Les boutons à fond coloré conservent une animation d’anneau contrastée. Le style ancien de maintenance c084 conserve son rythme spécifique mais réutilise la même animation de rotation.",
+      "Aucun audit exhaustif de tous les CSS inline et JS des cinq dépôts ni test de parcours connecté. Le déploiement effectif et la cascade globale ne sont pas validés."
+    ]
   }
 }

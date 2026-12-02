@@ -18,7 +18,7 @@
 .lcdp-attente-plein-ecran .lcdp-loading-spinner {--lcdp-attente-taille:64px;margin:0;}
 @media (prefers-reduced-motion:reduce) {.lcdp-loading-spinner__arc {animation:none;}}
 /* hidden a priorité sur les gabarits flex des voiles et indicateurs. */
-:is(.lcdp-attente-plein-ecran,.lcdp-loading-spinner,.lcdp-attente-indicateur,.lcdp-planifier-partage-attente,#lcdp-retour-accueil-attente,#lcdp-planifier-attente-initiale,.lcdp-da-transmission-attente)[hidden] {display:none!important;}
+:is(.lcdp-attente-plein-ecran,.lcdp-loading-spinner,.lcdp-attente-indicateur,.lcdp-planifier-partage-attente,#lcdp-retour-accueil-attente,#lcdp-planifier-attente-initiale,.lcdp-da-transmission-attente,.lcdp-setup-loading__spinner,.lcdp-acces-spinner,.lcdp-planifier-fiche-attente,.lcdp-planifier-attente-mois,.lcdp-planifier-attente-svg,.lcdp-mes-acces-calque-attente,#lcdp-accueil-attente,#lcdp-navigation-attente)[hidden] {display:none!important;}
 
 /* Lot 9.2 — règles d'attente transférées depuis lcdp-bouton-lien-picto.css. */
 html .lcdp-button[aria-busy="true"] {
@@ -161,7 +161,7 @@ html[data-lcdp-accessoires-acces]:not(.lcdp-accessoires-prets) .lcdp-site-page {
 html[data-lcdp-accessoires-acces] #lcdp-attente-arrivee:not([hidden]) {flex-direction:column;gap:16px;padding:24px;box-sizing:border-box;text-align:center;}
 html[data-lcdp-accessoires-acces] #lcdp-attente-arrivee [hidden] {display:none;}
 
-/* OBJET : ATTENTE DU PLANNING ET DES INVITATIONS */
+/* Contextes : planning et invitations. */
 #lcdp-planning-attente {
       position: fixed; inset: 0; z-index: 2147483000;
       display: flex; justify-content: center; align-items: center;
@@ -274,11 +274,6 @@ html[data-lcdp-geo-loading] .lcdp-app-wrapper {visibility:hidden!important;}
 }
 
 /* Composants communs extraits de l'ancienne feuille centrale ; mêmes règles et adaptations responsive. */
-@keyframes tourner {
-  to {
-    transform: rotate(360deg);
-  }
-}
 
 :where(html[data-lcdp-css~="c084"]) .lcdp-mise-a-jour {
   box-sizing: border-box;
@@ -294,7 +289,7 @@ html[data-lcdp-geo-loading] .lcdp-app-wrapper {visibility:hidden!important;}
 
 :where(html[data-lcdp-css~="c084"]) .lcdp-mise-a-jour .rotation {
   transform-origin: 96px 96px;
-  animation: tourner 3.36s steps(12, end) infinite;
+  animation: lcdp-attente-rotation 3.36s steps(12, end) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -519,15 +514,7 @@ body.lcdp-page-mon-compte:not(.lcdp-compte-pret) > .lcdp-site-page {visibility:h
   cursor: progress;
 }
 html:not(.lcdp-planifier-pret) #lcdp-planifier-attente-initiale { visibility: visible !important; }
-#lcdp-planifier-attente-initiale img {
-      display: block;
-      
-      
-      max-width: none;
-      
-    }
 .lcdp-planifier-parcs-chargement {    min-height:110px; }
-#lcdp-planifier-attente-initiale img { width: 64px; height: 64px; object-fit: contain; }
 .lcdp-planifier-partage-attente { position:fixed; inset:0; z-index:9500; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,.88); }
 .lcdp-planifier-carte-attente { position:relative; aspect-ratio:1; min-height:0; }
 .lcdp-page-reserver .lcdp-fiche-parc__chargement-plein { min-height:min(68dvh,660px); display:flex; flex-direction:column; align-items:stretch; gap:12px; }
@@ -543,15 +530,6 @@ html:not(.lcdp-planifier-pret) #lcdp-planifier-attente-initiale { visibility: vi
   justify-content: center !important;
   margin: 0 !important;
   padding: 0 !important;
-}
-#lcdp-retour-accueil-attente img {
-  display: block !important;
-  width: 64px !important;
-  height: 64px !important;
-  max-width: none !important;
-  object-fit: contain !important;
-  position: static !important;
-  margin: 0 !important;
 }
 :where(html[data-lcdp-css~="c020"]) #lcdp-accueil-attente:not([hidden]) {
   position: fixed;
@@ -639,14 +617,6 @@ html[data-lcdp-css~="c077"]:not(.lcdp-planifier-pret) #lcdp-planifier-attente-in
   margin: 0;
   padding: 0;
   background: rgba(255,255,255,.94);
-}
-.lcdp-retour-accueil-gif {
-  display: block;
-  width: 64px;
-  height: 64px;
-  object-fit: contain;
-  margin: 0;
-  flex: none;
 }
 :where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-planifier-attente-mois {
   position: absolute;
@@ -747,7 +717,6 @@ body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-carte-attente 
 :where(body.lcdp-page-accueil-membre.public-home) #lcdp-navigation-attente:not([hidden]) {z-index:2147483647;background:var(--lcdp-color-surface,#fff);}
 :where(body.lcdp-page-accueil-membre.public-home) #lcdp-navigation-attente[hidden] {display:none!important;}
 :where(body.lcdp-page-accueil-membre.public-home) :is(#lcdp-accueil-attente,#lcdp-navigation-attente) .public-home__loading-inner {display:flex;align-items:center;justify-content:center;margin:0;padding:0;gap:0;}
-:where(body.lcdp-page-accueil-membre.public-home) :is(#lcdp-accueil-attente,#lcdp-navigation-attente) .lcdp-loading-spinner {position:relative;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:64px;height:64px;flex:0 0 64px;}
 
 /* Lot 9.2 — initialisation de la demande DA et du formulaire DFA. */
 #lcdp-attente-da-public {display:none;}
