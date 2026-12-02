@@ -3711,3 +3711,14 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__erre
   font-size:.82rem;line-height:1.5
 }
 .lcdp-paiement-retractation-info p{margin:0}
+
+
+/* Zones de choix hors récapitulatif refondu : règle unique, sans chevauchement avec sa disposition flex. */
+.lcdp-workflow-choice-zone,
+.lcdp-workflow-paiement:not(:where(body.lcdp-page-reserver .lcdp-paiement-refonte *)) {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--lcdp-space-2);
+  justify-items: center;
+}
