@@ -193,18 +193,22 @@
           });
           etat.textContent = "Aucune image publiée pour le moment.";
         } else if (type === "temoignages") {
-          // Ce fichier public contient exclusivement les témoignages autorisés à la publication.
-          const data = await chargerDonneesObjet("/DATA/temoignages.json");
-          if (!Array.isArray(data.temoignages)) throw new Error("Liste des témoignages invalide");
+          const endpoint = String(window.SITE_CONFIG?.workerEditingAdminUrl || "").replace(/\/+$/, "");
+          if (!endpoint) throw new Error("API témoignages non configurée.");
+          const reponse = await fetch(endpoint + "/public/temoignages", {
+            method: "GET", credentials: "omit", cache: "no-store",
+            headers: { Accept: "application/json" }
+          });
+          if (!reponse.ok) throw new Error("Témoignages indisponibles.");
+          const data = await reponse.json();
+          if (data?.success !== true || !Array.isArray(data.temoignages)) {
+            throw new Error("Liste des témoignages invalide.");
+          }
           if (typeof window.LCDP_monterCitations !== "function") {
             await chargerScriptUneFois("/OBJET/JSBASE/01-citation.js?v=20261202-citation-v1");
           }
-          const citations = data.temoignages.map(item => ({
-            auteur: item?.type,
-            texte: typeof item?.texte === "string" ? item.texte.trim() : ""
-          }));
-          const nombre = await window.LCDP_monterCitations(liste, citations);
-          etat.textContent = "Aucun témoignage publié pour le moment.";
+          const nombre = await window.LCDP_monterCitations(liste, data.temoignages);
+          etat.textContent = nombre > 0 ? "" : "Aucun témoignage publié pour le moment.";
           etat.hidden = nombre > 0;
           return;
         } else {
