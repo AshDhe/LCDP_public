@@ -87,10 +87,10 @@ button.lcdp-action-attente[aria-busy="true"]::before {width:20px;height:20px;fle
 /* Accessoires d'accès : couverture initiale avant chargement du socle. */
 html[data-lcdp-accessoires-acces]:not(.lcdp-accessoires-prets) {background:#fff;}
 html[data-lcdp-accessoires-acces]:not(.lcdp-accessoires-prets)::before {content:"";position:fixed;inset:0;z-index:2147483644;background:#fff;}
-html[data-lcdp-accessoires-acces]:not(.lcdp-accessoires-prets)::after {content:"";position:fixed;z-index:2147483645;top:50%;left:50%;width:64px;height:64px;transform:translate(-50%,-50%);background:url("../IMAG/PICTO/pictowait.svg") center / contain no-repeat;}
+html[data-lcdp-accessoires-acces]:not(.lcdp-accessoires-prets)::after {content:"";position:fixed;z-index:2147483645;top:50%;left:50%;box-sizing:border-box;width:64px;height:64px;margin:-32px 0 0 -32px;border:3px solid rgba(6,95,70,.10);border-top-color:#e59834;border-radius:50%;background:radial-gradient(circle,#4e6838 0 4px,transparent 4.5px);animation:lcdp-action-attente-tourne .8s linear infinite;}
+@media (prefers-reduced-motion:reduce) {html[data-lcdp-accessoires-acces]:not(.lcdp-accessoires-prets)::after {animation:none;}}
 html[data-lcdp-accessoires-acces]:not(.lcdp-accessoires-prets) .lcdp-site-page {visibility:hidden;}
 html[data-lcdp-accessoires-acces] #lcdp-attente-arrivee:not([hidden]) {flex-direction:column;gap:16px;padding:24px;box-sizing:border-box;text-align:center;}
-html[data-lcdp-accessoires-acces] #lcdp-attente-arrivee img {display:block;width:64px;height:64px;}
 html[data-lcdp-accessoires-acces] #lcdp-attente-arrivee [hidden] {display:none;}
 
 /* OBJET : ATTENTE DU PLANNING ET DES INVITATIONS */
@@ -664,88 +664,17 @@ html[data-lcdp-geo-loading] .lcdp-app-wrapper {visibility:hidden!important;}
 
 .lcdp-fiche-parc-public__en-chargement .lcdp-fiche-parc-public__attente { display: flex; }
 
-/* Compatibilité temporaire des accueils PARC et COACH : anciens conteneurs encore présents dans leurs HTML. À supprimer après leur migration vers lcdp-loading-spinner. */
-.lcdp-pictowait {
-  width: 100%;
-  min-height: 104px;
-  padding: var(--lcdp-space-3) 0;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--lcdp-space-2);
-  color: var(--lcdp-color-text-muted);
-  text-align: center;
+/* Accueils PARC et COACH : voiles d'attente communs. */
+:is(.lcdp-page-accueil-parc,.lcdp-page-accueil-coach) #lcdp-accueil-attente,
+:is(.lcdp-page-accueil-parc,.lcdp-page-accueil-coach) #lcdp-navigation-attente:not([hidden]) {
+  position:fixed; inset:0; z-index:10000; box-sizing:border-box;
+  width:100%; height:100vh; height:100dvh; margin:0; padding:0;
+  display:flex; align-items:center; justify-content:center;
+  background:var(--lcdp-color-surface,#fff);
 }
+:is(.lcdp-page-accueil-parc,.lcdp-page-accueil-coach) #lcdp-navigation-attente[hidden] {display:none!important;}
 
-.lcdp-pictowait[hidden] {
-  display: none !important;
-}
-
-.lcdp-pictowait__image {
-  display: block;
-  width: 56px;
-  height: 56px;
-  object-fit: contain;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-:where(html[data-lcdp-css~="p06912beca6de"]) #lcdp-navigation-attente .lcdp-pictowait__image {
-  position: fixed !important;
-  top: 50% !important;
-  left: 50% !important;
-  transform: translate(-50%, -50%) !important;
-  margin: 0 !important;
-  max-width: none;
-}
-
-:where(html[data-lcdp-css~="pd802b67dbe10"]) #lcdp-navigation-attente .lcdp-pictowait__image {
-  position: fixed !important;
-  top: 50% !important;
-  left: 50% !important;
-  transform: translate(-50%, -50%) !important;
-  margin: 0 !important;
-  max-width: none;
-}
-
-:where(html[data-lcdp-css~="p590d24011e87"]) #lcdp-navigation-attente .lcdp-pictowait__image {
-  position: fixed !important;
-  top: 50% !important;
-  left: 50% !important;
-  transform: translate(-50%, -50%) !important;
-  margin: 0 !important;
-  max-width: none;
-}
-
-/* Mentions légales : positionnement local de l'indicateur d'attente commun, sans objet PICTOWAIT. */
+/* Mentions légales : positionnement local de l'indicateur d'attente commun. */
 #lcdp-mentions-legales-contenu > [role="status"] {
   width: 100%;
   min-height: 104px;
