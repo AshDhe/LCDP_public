@@ -2022,6 +2022,21 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   }
 }
 
+/* Rubrique de formulaire repliable, indépendante de la FAQ. */
+.lcdp-box-formulaire[data-lcdp-rubrique-repliable] > .lcdp-boxtext__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lcdp-space-1);
+}
+.lcdp-box-formulaire[data-lcdp-rubrique-repliable] > .lcdp-boxtext__title > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.lcdp-box-formulaire__contenu-repliable[hidden] {
+  display: none !important;
+}
+
 /* Liste dépliée : panneau de consultation réutilisable, issu du modèle historique. */
 .lcdp-box-formulaire__liste-depliee {
   box-sizing: border-box;
