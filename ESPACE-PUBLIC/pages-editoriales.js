@@ -109,7 +109,7 @@ window.SITE_BASE = window.SITE_CONFIG?.publicBaseUrl || window.SITE_CONFIG?.site
 
         appliquerRoutesSite(slot);
 
-        await chargerScriptUneFois("/ESPACE-PUBLIC/box-menu-burger-public.js");
+        await chargerScriptUneFois("/ESPACE-PUBLIC/box-menu-burger-public.js?v=20261202-dialogues-v1");
 
         if (typeof window.LCDP_initialiserMenuBurgerPublic === "function") {
           await window.LCDP_initialiserMenuBurgerPublic();

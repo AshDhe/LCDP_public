@@ -117,24 +117,41 @@
   }
 
   function construireUrlScriptMenuMembre() {
-    return construireUrlMembre("/ESPACE-MEMBRE/box-menu-burger-membre.js?v=20261126-workflow-impaye-v17");
+    return construireUrlMembre("/ESPACE-MEMBRE/box-menu-burger-membre.js?v=20261202-dialogues-v1");
   }
 
   let chargementScriptMenuMembre = null;
   function assurerScriptMenuMembre() {
-    if (typeof window.LCDP_initialiserMenuBurgerMembre === "function") {
-      return Promise.resolve();
-    }
     if (chargementScriptMenuMembre) return chargementScriptMenuMembre;
-    chargementScriptMenuMembre = new Promise((resolve, reject) => {
-      const script = document.createElement("script");
-      script.src = construireUrlScriptMenuMembre();
-      script.onload = () => typeof window.LCDP_initialiserMenuBurgerMembre === "function"
-        ? resolve()
-        : reject(new Error("Initialisation du menu membre introuvable."));
-      script.onerror = () => reject(new Error("Script du menu membre introuvable."));
-      document.body.appendChild(script);
-    }).catch((erreur) => {
+    chargementScriptMenuMembre = (async () => {
+      // Le menu membre peut vivre dans une page publique : charger sa dépendance
+      // commune, jamais le config.js membre (qui initialise la session membre).
+      if (!window.LCDP_CSS_PROPRIETAIRES) {
+        await new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = construireUrlSite("/OBJET/JSBASE/chargement-css-proprietaires.js?v=20261202-dialogues-v1");
+          script.onload = () => window.LCDP_CSS_PROPRIETAIRES
+            ? resolve()
+            : (script.remove(), reject(new Error("Chargeur CSS commun non initialisé.")));
+          script.onerror = () => { script.remove(); reject(new Error("Chargeur CSS commun indisponible.")); };
+          document.head.appendChild(script);
+        });
+      }
+      if (typeof window.LCDP_chargerCssDialogueUneFois !== "function" ||
+          typeof window.LCDP_chargerCssProprietaireUneFois !== "function") {
+        throw new Error("Fonctions CSS communes indisponibles.");
+      }
+      if (typeof window.LCDP_initialiserMenuBurgerMembre === "function") return;
+      await new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = construireUrlScriptMenuMembre();
+        script.onload = () => typeof window.LCDP_initialiserMenuBurgerMembre === "function"
+          ? resolve()
+          : (script.remove(), reject(new Error("Initialisation du menu membre introuvable.")));
+        script.onerror = () => { script.remove(); reject(new Error("Script du menu membre introuvable.")); };
+        document.body.appendChild(script);
+      });
+    })().catch((erreur) => {
       chargementScriptMenuMembre = null;
       throw erreur;
     });
