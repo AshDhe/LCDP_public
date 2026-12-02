@@ -1272,10 +1272,14 @@ body.lcdp-page-reserver .lcdp-planifier-wrapper .lcdp-page-header
 .lcdp-planning-carte-visite.is-retourne .lcdp-box-card-reservation-membre__place,
       .lcdp-planning-carte-visite.is-retourne .lcdp-box-card-reservation-membre__date {
         display:flex !important;flex-wrap:wrap !important;align-items:center !important;
-        justify-content:flex-start !important;gap:6px !important;width:100% !important;
-        box-sizing:border-box !important;min-height:0 !important;height:auto !important;
+        gap:6px !important;width:100% !important;
+        box-sizing:border-box !important;height:auto !important;
         padding:0 !important;margin:0 !important;overflow:visible !important;line-height:1.35 !important;
       }
+.lcdp-planning-carte-visite.is-retourne .lcdp-box-card-reservation-membre__date {
+  justify-content:flex-start !important;
+  min-height:0 !important;
+}
 
 .lcdp-planning-carte-visite.is-retourne .lcdp-box-card-reservation-membre__place {
         min-height:28px !important;flex-direction:row !important;justify-content:space-between !important;
@@ -3304,9 +3308,6 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
   margin: 0;
 }
 
-.lcdp-box-fiche-parc__box-text p + p {
-  
-}
 
 .lcdp-box-fiche-parc__map {
   width: 100%;
@@ -3433,7 +3434,7 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 .lcdp-box-fiche-parc__actions-list {
   width: 100%;
   display: flex;
-  flex-direction: column;
+  
   align-items: flex-start;
   gap: var(--lcdp-space-2);
 }
@@ -3475,43 +3476,32 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 }
 
 .lcdp-box-fiche-parc__partage {
-  width: auto;
+  
   margin: 0;
   display: inline-flex;
   align-items: center;
-  justify-content: flex-start;
-  gap: var(--lcdp-space-2);
-  color: var(--lcdp-color-text);
+  
+  
+  
   cursor: pointer;
 }
 
 .lcdp-box-fiche-parc__partage-icone {
-  width: 40px;
-  height: 40px;
-  min-width: 40px;
-  min-height: 40px;
+  
+  
+  
+  
   padding: 0;
-  border: 2px solid var(--lcdp-color-orange);
-  border-radius: 999px;
-  background: var(--lcdp-color-orange);
-  color: #ffffff;
+  
+  
+  
+  
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
-.lcdp-box-fiche-parc__partage:hover .lcdp-box-fiche-parc__partage-icone {
-  background: var(--lcdp-color-orange-hover);
-  border-color: var(--lcdp-color-orange-hover);
-  color: #ffffff;
-}
 
-.lcdp-box-fiche-parc__partage-libelle {
-  
-  
-  
-  
-}
 
 @media (min-width: 768px) {
 .lcdp-box-fiche-parc__actions-list {
@@ -3519,19 +3509,23 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
     align-items: center !important;
     justify-content: flex-start !important;
     flex-wrap: wrap !important;
-    gap: var(--lcdp-space-2) !important;
+    
   }
 
 .lcdp-box-fiche-parc__actions-list .lcdp-button,
   .lcdp-box-fiche-parc__action-reserver,
   .lcdp-box-fiche-parc__action-planning {
     width: auto !important;
-    max-width: none !important;
+    
     min-height: 40px;
     margin: 0 !important;
     white-space: nowrap;
     flex: 0 0 auto !important;
   }
+.lcdp-box-fiche-parc__action-reserver,
+  .lcdp-box-fiche-parc__action-planning {
+  max-width: none !important;
+}
 
 .lcdp-box-fiche-parc__action-reserver {
     min-width: 112px;
@@ -3685,19 +3679,6 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
   gap: var(--lcdp-space-2);
 }
 
-.lcdp-box-fiche-parc__actions-list .lcdp-button,
-.lcdp-box-fiche-parc__actions-list .lcdp-box-fiche-parc__partage,
-.lcdp-fiche-parc__commande-detail .lcdp-box-calendrier-mois__actions-parc .lcdp-button,
-.lcdp-fiche-parc__commande-detail .lcdp-box-calendrier-mois__actions-parc .lcdp-box-fiche-parc__partage {
-  
-  
-  
-  
-  
-  
-  
-  
-}
 
 @media (min-width: 768px) {
 .lcdp-box-fiche-parc__actions-list,
@@ -3705,7 +3686,7 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
     flex-direction: row !important;
     align-items: center !important;
     flex-wrap: wrap !important;
-    gap: var(--lcdp-space-2) !important;
+    
   }
 
 }
@@ -5637,7 +5618,7 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 .lcdp-box-calendrier-jour__date-planning {
   margin: 0 0 var(--lcdp-space-3);
   color: var(--lcdp-color-text);
-  font-size: clamp(1.35rem, 5vw, 2rem);
+  
   line-height: 1.15;
   font-weight: 700;
   text-align: center;
