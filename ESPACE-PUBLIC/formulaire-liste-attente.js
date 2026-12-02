@@ -93,7 +93,7 @@
       id: "bouton-envoyer-liste-attente",
       type: "button",
       label: "Pré-inscription",
-      style: "lcdp-button-orange lcdp-button--haut-etroit"
+      style: "lcdp-button-primary lcdp-button--haut-etroit"
     },
     noteHtml: `
       <span class="lcdp-box-champ-formulaire__required">*</span> Votre réponse est nécessaire pour enregistrer votre pré-inscription.<br>
