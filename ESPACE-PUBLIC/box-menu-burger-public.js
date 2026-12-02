@@ -117,7 +117,7 @@
   }
 
   function construireUrlScriptMenuMembre() {
-    return construireUrlMembre("/ESPACE-MEMBRE/box-menu-burger-membre.js?v=20261202-galerie-centrage-v3");
+    return construireUrlMembre("/ESPACE-MEMBRE/box-menu-burger-membre.js?v=20261202-galerie-baseline-v1");
   }
 
   let chargementScriptMenuMembre = null;
@@ -412,7 +412,7 @@
       if (!window.LCDP_chargementGalerieCommune) {
         window.LCDP_chargementGalerieCommune = new Promise((resolve, reject) => {
           const script = document.createElement("script");
-          script.src = window.SITE_CONFIG.objetUrl("/JSBASE/bandeau-image.js?v=20261202-galerie-centrage-v3");
+          script.src = window.SITE_CONFIG.objetUrl("/JSBASE/bandeau-image.js?v=20261202-galerie-baseline-v1");
           script.onload = () => typeof window.LCDP_BANDEAU_IMAGE?.ouvrirGalerie === "function"
             ? resolve() : reject(new Error("Galerie indisponible."));
           script.onerror = () => { script.remove(); reject(new Error("Galerie indisponible.")); };
