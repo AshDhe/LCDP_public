@@ -1714,10 +1714,15 @@ body.lcdp-security-tunnel #preparation-contenu { text-align: left; }
 }
 
 /* CARROUSEL — titres et légendes, hors structure et commandes. */
-:where(html[data-lcdp-css~="c085"]) .lcdp-app-wrapper .lcdp-editorial-card > .lcdp-box-carousel__title {
+:where(html[data-lcdp-css~="c085"]) .lcdp-app-wrapper .lcdp-editorial-card > .lcdp-box-carousel__title,
+:where(html[data-lcdp-css~="c085"]) body.lcdp-typographie-editoriale-commune .lcdp-app-wrapper .lcdp-editorial-card > .lcdp-box-carousel__title,
+:where(html[data-lcdp-css~="c085"]) body.lcdp-typographie-editoriale-commune .lcdp-app-wrapper .lcdp-editorial-feature > :is(.lcdp-box-carousel__title) {
   margin: 0;
   color: #0f172a;
   font-size: 18px;
+}
+
+:where(html[data-lcdp-css~="c085"]) .lcdp-app-wrapper .lcdp-editorial-card > .lcdp-box-carousel__title {
   line-height: 1.4;
   font-weight: 700;
   letter-spacing: -.025em;
@@ -1726,10 +1731,7 @@ body.lcdp-security-tunnel #preparation-contenu { text-align: left; }
 
 :where(html[data-lcdp-css~="c085"]) body.lcdp-typographie-editoriale-commune .lcdp-app-wrapper .lcdp-editorial-card > .lcdp-box-carousel__title,
 :where(html[data-lcdp-css~="c085"]) body.lcdp-typographie-editoriale-commune .lcdp-app-wrapper .lcdp-editorial-feature > :is(.lcdp-box-carousel__title) {
-  margin: 0;
   padding: 0;
-  color: #0f172a;
-  font-size: 18px;
   font-weight: 800;
   line-height: 1.35;
   letter-spacing: normal;
@@ -1755,14 +1757,20 @@ body.lcdp-security-tunnel #preparation-contenu { text-align: left; }
   letter-spacing: -.025em;
 }
 
-.lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__overlay-title {
+.lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__overlay-title,
+.lcdp-box-carousel__overlay-title {
   position: absolute;
   z-index: 2;
+  max-width: none;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__overlay-title {
   left: 20px;
   right: 20px;
   bottom: 20px;
   width: auto;
-  max-width: none;
   margin: 0;
   padding: 0;
   color: #fff;
@@ -1770,8 +1778,6 @@ body.lcdp-security-tunnel #preparation-contenu { text-align: left; }
   letter-spacing: -.025em;
   text-align: left;
   text-shadow: none;
-  overflow-wrap: normal;
-  word-break: normal;
 }
 
 .lcdp-box-carousel__title {
@@ -1784,12 +1790,9 @@ body.lcdp-security-tunnel #preparation-contenu { text-align: left; }
 }
 
 .lcdp-box-carousel__overlay-title {
-  position: absolute;
-  z-index: 2;
   left: clamp(16px, 5%, 76px);
   bottom: clamp(18px, 6%, 64px);
   width: calc(100% - 2 * clamp(16px, 5%, 76px));
-  max-width: none;
   margin: 0;
   color: #fff;
   font-family: Georgia, "Times New Roman", serif;
@@ -1799,8 +1802,6 @@ body.lcdp-security-tunnel #preparation-contenu { text-align: left; }
   letter-spacing: -0.025em;
   text-align: left;
   text-wrap: wrap;
-  overflow-wrap: normal;
-  word-break: normal;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.24);
   pointer-events: none;
 }
