@@ -5252,10 +5252,10 @@
       }
     ],
     "groups_reviewed_for_transfer": 44,
-    "groups_processed": 41,
-    "groups_split": 23,
-    "groups_reassigned_whole": 18,
-    "central_rules_removed": 37,
+    "groups_processed": 44,
+    "groups_split": 25,
+    "groups_reassigned_whole": 19,
+    "central_rules_removed": 39,
     "moved": [
       {
         "file": "lcdp-wrapper",
@@ -6148,47 +6148,7 @@
         ]
       }
     ],
-    "blocked": [
-      {
-        "file": "lcdp-wrapper",
-        "line": 495,
-        "selector": ":where(html[data-lcdp-css~=\"c085\"]) button,:where(html[data-lcdp-css~=\"c085\"]) input,:where(html[data-lcdp-css~=\"c085\"]) textarea,:where(html[data-lcdp-css~=\"c085\"]) select",
-        "ctx": [],
-        "collisions": [
-          {
-            "file": "lcdp-wrapper",
-            "line": 499,
-            "selector": ":where(html[data-lcdp-css~=\"c085\"]) button"
-          }
-        ]
-      },
-      {
-        "file": "lcdp-central-mobile-first",
-        "line": 597,
-        "selector": ".lcdp-workflow-abonnement-box .lcdp-box-dialogue-bouton__title,\n.lcdp-workflow-abonnement-box .lcdp-box-dialogue-bouton__text,\n.lcdp-workflow-abonnement-box .lcdp-box-dialogue-champ-inviter__title,\n.lcdp-workflow-abonnement-box .lcdp-box-calendrier-an__title,\n.lcdp-workflow-abonnement-box .lcdp-box-calendrier-an__meta,\n.lcdp-workflow-abonnement-box .lcdp-box-calendrier-mois__title,\n.lcdp-workflow-abonnement-box .lcdp-box-calendrier-mois__meta",
-        "ctx": [],
-        "collisions": [
-          {
-            "file": "lcdp-central-mobile-first",
-            "line": 626,
-            "selector": ".lcdp-workflow-abonnement-box .lcdp-box-dialogue-bouton__text"
-          }
-        ]
-      },
-      {
-        "file": "lcdp-central-mobile-first",
-        "line": 12040,
-        "selector": ":where(html[data-lcdp-css~=\"c076\"]) .lcdp-workflow-abonnement-box .lcdp-box-dialogue-bouton__title,:where(html[data-lcdp-css~=\"c076\"]) .lcdp-workflow-abonnement-box .lcdp-box-dialogue-bouton__text,:where(html[data-lcdp-css~=\"c076\"]) .lcdp-workflow-abonnement-box .lcdp-box-dialogue-champ-inviter__title,:where(html[data-lcdp-css~=\"c076\"]) .lcdp-workflow-abonnement-box .lcdp-box-calendrier-an__title,:where(html[data-lcdp-css~=\"c076\"]) .lcdp-workflow-abonnement-box .lcdp-box-calendrier-an__meta,:where(html[data-lcdp-css~=\"c076\"]) .lcdp-workflow-abonnement-box .lcdp-box-calendrier-mois__title,:where(html[data-lcdp-css~=\"c076\"]) .lcdp-workflow-abonnement-box .lcdp-box-calendrier-mois__meta",
-        "ctx": [],
-        "collisions": [
-          {
-            "file": "lcdp-central-mobile-first",
-            "line": 12056,
-            "selector": ":where(html[data-lcdp-css~=\"c076\"]) .lcdp-workflow-abonnement-box .lcdp-box-dialogue-bouton__text"
-          }
-        ]
-      }
-    ],
+    "blocked": [],
     "doctrine": [
       "Le sélecteur cible et sa fonction déterminent le propriétaire ; le contexte ne change pas cette propriété.",
       "Les commandes de fermeture, de sélection et de navigation restent ensemble dans bouton-lien-picto.",
@@ -6202,12 +6162,86 @@
       "central_deletions_only": true,
       "central_rules_added": 0,
       "html_js_unchanged": true,
-      "visual_tests": false
+      "visual_tests": false,
+      "blocked_groups_resolved": 3
     },
     "limitations": [
       "Inventaire quantitatif des groupes séparés par des virgules de premier niveau ; classification ciblée, non exhaustive pour les sélecteurs complexes, attributs et :is().",
-      "Les trois groupes avec sélecteurs concurrents identiques sont conservés sans modification.",
-      "Ordre inter-feuilles modifié ; aucune garantie de rendu identique sans tests navigateur. Les conflits entre sélecteurs différents mais recouvrants ne sont pas exclus."
-    ]
+      "Ordre inter-feuilles modifié ; aucune garantie de rendu identique sans tests navigateur. Les conflits entre sélecteurs différents mais recouvrants ne sont pas exclus.",
+      "Les trois groupes précédemment bloqués partagent des sélecteurs mais pas des propriétés avec les règles signalées ; les sélecteurs et déclarations sont conservés. Le contrôle visuel reste nécessaire."
+    ],
+    "blocked_resolved": [
+      {
+        "file": "lcdp-wrapper",
+        "line": 495,
+        "selector": ":where(html[data-lcdp-css~=\"c085\"]) button,:where(html[data-lcdp-css~=\"c085\"]) input,:where(html[data-lcdp-css~=\"c085\"]) textarea,:where(html[data-lcdp-css~=\"c085\"]) select",
+        "ctx": [],
+        "body": "{\n  font: inherit;\n}",
+        "destinations": [
+          {
+            "file": "cssbase",
+            "selectors": [
+              ":where(html[data-lcdp-css~=\"c085\"]) button",
+              ":where(html[data-lcdp-css~=\"c085\"]) input",
+              ":where(html[data-lcdp-css~=\"c085\"]) textarea",
+              ":where(html[data-lcdp-css~=\"c085\"]) select"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "lcdp-central-mobile-first",
+        "line": 546,
+        "selector": ".lcdp-workflow-abonnement-box .lcdp-box-dialogue-bouton__title,\n.lcdp-workflow-abonnement-box .lcdp-box-dialogue-bouton__text,\n.lcdp-workflow-abonnement-box .lcdp-box-dialogue-champ-inviter__title,\n.lcdp-workflow-abonnement-box .lcdp-box-calendrier-an__title,\n.lcdp-workflow-abonnement-box .lcdp-box-calendrier-an__meta,\n.lcdp-workflow-abonnement-box .lcdp-box-calendrier-mois__title,\n.lcdp-workflow-abonnement-box .lcdp-box-calendrier-mois__meta",
+        "ctx": [],
+        "body": "{\n  padding-inline: 42px;\n  box-sizing: border-box;\n}",
+        "destinations": [
+          {
+            "file": "lcdp-boite-dialogue",
+            "selectors": [
+              ".lcdp-workflow-abonnement-box .lcdp-box-dialogue-bouton__title",
+              ".lcdp-workflow-abonnement-box .lcdp-box-dialogue-bouton__text",
+              ".lcdp-workflow-abonnement-box .lcdp-box-dialogue-champ-inviter__title"
+            ]
+          },
+          {
+            "file": "lcdp-objets-specifiques",
+            "selectors": [
+              ".lcdp-workflow-abonnement-box .lcdp-box-calendrier-an__title",
+              ".lcdp-workflow-abonnement-box .lcdp-box-calendrier-an__meta",
+              ".lcdp-workflow-abonnement-box .lcdp-box-calendrier-mois__title",
+              ".lcdp-workflow-abonnement-box .lcdp-box-calendrier-mois__meta"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "lcdp-central-mobile-first",
+        "line": 11767,
+        "selector": ":where(html[data-lcdp-css~=\"c076\"]) .lcdp-workflow-abonnement-box .lcdp-box-dialogue-bouton__title,:where(html[data-lcdp-css~=\"c076\"]) .lcdp-workflow-abonnement-box .lcdp-box-dialogue-bouton__text,:where(html[data-lcdp-css~=\"c076\"]) .lcdp-workflow-abonnement-box .lcdp-box-dialogue-champ-inviter__title,:where(html[data-lcdp-css~=\"c076\"]) .lcdp-workflow-abonnement-box .lcdp-box-calendrier-an__title,:where(html[data-lcdp-css~=\"c076\"]) .lcdp-workflow-abonnement-box .lcdp-box-calendrier-an__meta,:where(html[data-lcdp-css~=\"c076\"]) .lcdp-workflow-abonnement-box .lcdp-box-calendrier-mois__title,:where(html[data-lcdp-css~=\"c076\"]) .lcdp-workflow-abonnement-box .lcdp-box-calendrier-mois__meta",
+        "ctx": [],
+        "body": "{\n  padding-inline: 42px;\n  box-sizing: border-box;\n}",
+        "destinations": [
+          {
+            "file": "lcdp-boite-dialogue",
+            "selectors": [
+              ":where(html[data-lcdp-css~=\"c076\"]) .lcdp-workflow-abonnement-box .lcdp-box-dialogue-bouton__title",
+              ":where(html[data-lcdp-css~=\"c076\"]) .lcdp-workflow-abonnement-box .lcdp-box-dialogue-bouton__text",
+              ":where(html[data-lcdp-css~=\"c076\"]) .lcdp-workflow-abonnement-box .lcdp-box-dialogue-champ-inviter__title"
+            ]
+          },
+          {
+            "file": "lcdp-objets-specifiques",
+            "selectors": [
+              ":where(html[data-lcdp-css~=\"c076\"]) .lcdp-workflow-abonnement-box .lcdp-box-calendrier-an__title",
+              ":where(html[data-lcdp-css~=\"c076\"]) .lcdp-workflow-abonnement-box .lcdp-box-calendrier-an__meta",
+              ":where(html[data-lcdp-css~=\"c076\"]) .lcdp-workflow-abonnement-box .lcdp-box-calendrier-mois__title",
+              ":where(html[data-lcdp-css~=\"c076\"]) .lcdp-workflow-abonnement-box .lcdp-box-calendrier-mois__meta"
+            ]
+          }
+        ]
+      }
+    ],
+    "resolution_commit_parent": "8ee8cdff7207d0f77afa68fa531d40fdcf6f9eac"
   }
 }
