@@ -51,151 +51,6 @@
 }
 .lcdp-alerte-accueil-ouvrir [data-lcdp-alerte-ok]:hover {
   background: var(--lcdp-color-blue-hover); border-color: var(--lcdp-color-blue-hover); color: #fff;
-}/* ===================================================================
-   OBJET : DIALOGUE BOUTON
-   SOURCE INTÉGRÉE : 02-box-dialogue-bouton.css
-   Présentation intégrée — aucun chargement externe nécessaire.
-   =================================================================== */
-
-
-
-
-
-
-/* ===================================================================
-   OBJET : CARD ABONNEMENT
-   SOURCE INTÉGRÉE : 04-box-card-abonnement.css
-   Présentation intégrée — aucun chargement externe nécessaire.
-   =================================================================== */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-
-/* Ajustements card abonnement - libellés sobres, valeurs en gras */
-
-
-
-
-
-  
-
-  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* Alignement de la ligne période avec les micro-actions. */
-
-  
-
-  
-
-
-
-
-
-
-
-/* ===================================================================
-   OBJET : CARD RECAPORDER
-   SOURCE INTÉGRÉE : 04-box-card-recaporder.css
-   Présentation intégrée — aucun chargement externe nécessaire.
-   =================================================================== */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-.lcdp-workflow-choice-zone,
-.lcdp-workflow-paiement {
-  width: 100%;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--lcdp-space-2);
-  justify-items: center;
 }
 
 
@@ -214,39 +69,7 @@
 
 
 
-/* ===================================================================
-   OBJET : WORKFLOW ABONNEMENT
-   SOURCE INTÉGRÉE : 04-box-workflow-abonnement.css
-   Présentation intégrée — aucun chargement externe nécessaire.
-   =================================================================== */
 
-
-
-
-
-/* Croix de fermeture : dans le workflow, les composants sont injectés dans
-   une coque commune. On sort donc les croix du contenu utile de chaque box
-   pour éviter qu'elles rognent sur les titres ou les boutons en mobile. */
-
-
-/* Même règle explicitement rappelée pour la box Paiement : la croix reste
-   dans la coque workflow, mais hors de la zone utile du contenu. */
-
-
-
-
-
-
-
-
-.lcdp-workflow-abonnement-box .lcdp-button:disabled,
-.lcdp-workflow-abonnement-box .lcdp-button[aria-disabled="true"],
-.lcdp-workflow-abonnement-alerte .lcdp-button:disabled,
-.lcdp-workflow-abonnement-alerte .lcdp-button[aria-disabled="true"] {
-  
-  cursor: not-allowed;
-  pointer-events: none;
-}
 
 
 
@@ -3774,21 +3597,9 @@ body.lcdp-page-reserver {
   }
 }
 
-/* OBJET : 04-QUESTIONNAIRE | CSS source rationalise */
-/* OBJET / BOX — présentation générique d'un questionnaire en dialogue.
-   S'appuie sur CSSBASE, 04-box-workflow-abonnement et 03-box-formulaire.
-   Mobile-first, sans framework ni styles de champs dupliqués. */
 
-.lcdp-box-workflow-abonnement--questionnaire .lcdp-box-workflow-abonnement__card {
-  width: min(100%, 760px);
-  max-height: calc(100dvh - 36px);
-  padding: clamp(18px, 4vw, 34px);
-  overscroll-behavior: contain;
-}
 
-.lcdp-box-workflow-abonnement--questionnaire-formulaire .lcdp-box-workflow-abonnement__card {
-  width: min(100%, 700px);
-}
+
 
 .lcdp-box-questionnaire {
   display: grid;
@@ -3873,15 +3684,9 @@ body.lcdp-page-reserver {
 }
 
 @media (max-width: 480px) {
-  .lcdp-box-workflow-abonnement--questionnaire {
-    padding: 10px;
-  }
+  
 
-  .lcdp-box-workflow-abonnement--questionnaire .lcdp-box-workflow-abonnement__card {
-    max-height: calc(100dvh - 20px);
-    padding: 18px 14px;
-    border-radius: var(--lcdp-radius-medium, 16px);
-  }
+  
 
   .lcdp-box-questionnaire__entete {
     padding-right: 30px;
@@ -10107,11 +9912,7 @@ body.lcdp-page-reserver {
 
 
 
-:where(html[data-lcdp-css~="c076"]) .lcdp-workflow-abonnement-box .lcdp-button:disabled,:where(html[data-lcdp-css~="c076"]) .lcdp-workflow-abonnement-box .lcdp-button[aria-disabled="true"],:where(html[data-lcdp-css~="c076"]) .lcdp-workflow-abonnement-alerte .lcdp-button:disabled,:where(html[data-lcdp-css~="c076"]) .lcdp-workflow-abonnement-alerte .lcdp-button[aria-disabled="true"] {
-  
-  cursor: not-allowed;
-  pointer-events: none;
-}
+
 
 
 
@@ -11787,13 +11588,7 @@ body.lcdp-page-reserver {
 
 
 
-:where(html[data-lcdp-css~="c062"]) .lcdp-workflow-choice-zone,:where(html[data-lcdp-css~="c062"]) .lcdp-workflow-paiement {
-  width: 100%;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--lcdp-space-2);
-  justify-items: center;
-}
+
 
 
 
