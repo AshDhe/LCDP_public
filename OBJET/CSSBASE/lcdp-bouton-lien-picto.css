@@ -5291,7 +5291,7 @@ html .lcdp-app-wrapper .lcdp-button.lcdp-button--deux-niveaux.lcdp-editorial-act
 
 
 /* Composants communs extraits de l'ancienne feuille centrale ; mêmes règles et adaptations responsive. */
-:where(html[data-lcdp-css~="c085"]) .lcdp-actions-centrees {
+:where(html) .lcdp-actions-centrees {
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -8110,4 +8110,11 @@ body.lcdp-page-reserver .lcdp-paiement-refonte .lcdp-box-card-recaporder__links 
     display: none !important;
   }
 
+}
+
+/* BON DE COMMANDE — disposition des actions sur très petit écran. */
+@media (max-width: 370px) {
+  body.lcdp-page-reserver .lcdp-paiement-refonte .lcdp-box-card-recaporder__actions { grid-template-columns: 1fr !important; }
+  body.lcdp-page-reserver .lcdp-paiement-refonte .lcdp-box-card-recaporder__actions [data-lcdp-recaporder-cancel] { grid-row: 2; }
+  body.lcdp-page-reserver .lcdp-paiement-refonte .lcdp-box-card-recaporder__actions [data-lcdp-recaporder-pay] { grid-column: 1; }
 }

@@ -124,17 +124,17 @@ html[data-lcdp-espace="coach"] {
   --lcdp-color-paiement-lien-focus: var(--lcdp-color-espace-accent-hover);
 }
 
-/* Règles historiques restantes, uniquement hors gabarit moderne c085. */
+/* Fondations communes ; les variantes historiques gardent leur condition propre. */
 /* RESET GLOBAL */
 
-:where(html:not([data-lcdp-css~="c085"])), :where(html:not([data-lcdp-css~="c085"])) *,
-:where(html:not([data-lcdp-css~="c085"]))::before, :where(html:not([data-lcdp-css~="c085"])) *::before,
-:where(html:not([data-lcdp-css~="c085"]))::after, :where(html:not([data-lcdp-css~="c085"])) *::after {
+:where(html:not([data-lcdp-css~="c085"])), :where(html) *,
+:where(html:not([data-lcdp-css~="c085"]))::before, :where(html) *::before,
+:where(html:not([data-lcdp-css~="c085"]))::after, :where(html) *::after {
   box-sizing: border-box;
 }
 
-html:where(html:not([data-lcdp-css~="c085"])),
-:where(html:not([data-lcdp-css~="c085"])) body {
+html,
+:where(html) body {
   min-height: 100%;
   margin: 0;
   padding: 0;
@@ -142,7 +142,7 @@ html:where(html:not([data-lcdp-css~="c085"])),
   background: var(--lcdp-color-bg);
 }
 
-:where(html:not([data-lcdp-css~="c085"])) body {
+:where(html) body {
   font-family: var(--lcdp-font-main);
   font-size: 17px;
   line-height: 1.45;
@@ -151,32 +151,32 @@ html:where(html:not([data-lcdp-css~="c085"])),
 
 /* RESET TYPOGRAPHIQUE SANS EMPILEMENT DE MARGES */
 
-:where(html:not([data-lcdp-css~="c085"])) h1,
-:where(html:not([data-lcdp-css~="c085"])) h2,
-:where(html:not([data-lcdp-css~="c085"])) h3,
-:where(html:not([data-lcdp-css~="c085"])) h4,
-:where(html:not([data-lcdp-css~="c085"])) h5,
-:where(html:not([data-lcdp-css~="c085"])) h6,
-:where(html:not([data-lcdp-css~="c085"])) p,
-:where(html:not([data-lcdp-css~="c085"])) figure,
-:where(html:not([data-lcdp-css~="c085"])) blockquote,
-:where(html:not([data-lcdp-css~="c085"])) ul,
-:where(html:not([data-lcdp-css~="c085"])) ol,
-:where(html:not([data-lcdp-css~="c085"])) li {
+:where(html) h1,
+:where(html) h2,
+:where(html) h3,
+:where(html) h4,
+:where(html) h5,
+:where(html) h6,
+:where(html) p,
+:where(html) figure,
+:where(html) blockquote,
+:where(html) ul,
+:where(html) ol,
+:where(html) li {
   margin-top: 0;
   margin-bottom: 0;
 }
 
-:where(html:not([data-lcdp-css~="c085"])) ul,
-:where(html:not([data-lcdp-css~="c085"])) ol {
+:where(html) ul,
+:where(html) ol {
   padding-left: 1.25rem;
 }
 
-:where(html:not([data-lcdp-css~="c085"])) ul {
+:where(html) ul {
   list-style-image: image-set(url("../../favicon-32x32.png") 2x);
 }
 
-:where(html:not([data-lcdp-css~="c085"])) ol {
+:where(html) ol {
   list-style-image: none;
 }
 
@@ -187,19 +187,19 @@ html:where(html:not([data-lcdp-css~="c085"])),
   font: inherit;
 }
 
-:where(html:not([data-lcdp-css~="c085"])) button {
+:where(html) button {
   border-radius: 0;
 }
 
-:where(html:not([data-lcdp-css~="c085"])) a {
+:where(html) a {
   color: inherit;
 }
 
-:where(html:not([data-lcdp-css~="c085"])) img,
-:where(html:not([data-lcdp-css~="c085"])) picture,
-:where(html:not([data-lcdp-css~="c085"])) svg,
-:where(html:not([data-lcdp-css~="c085"])) video,
-:where(html:not([data-lcdp-css~="c085"])) canvas {
+:where(html) img,
+:where(html) picture,
+:where(html) svg,
+:where(html) video,
+:where(html) canvas {
   max-width: 100%;
   height: auto;
   display: block;
@@ -270,11 +270,11 @@ html:where(html:not([data-lcdp-css~="c085"])),
 
 
 
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-hidden {
+:where(html) .lcdp-hidden {
   display: none !important;
 }
 
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-sr-only {
+:where(html) .lcdp-sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -313,13 +313,7 @@ html:where(html:not([data-lcdp-css~="c085"])),
 
 /* ACCUEIL PUBLIC - BOUTONS PRINCIPAUX */
 
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-public .lcdp-accueil-main {
-  flex: 1 0 auto;
-  display: flex;
-  align-items: stretch;
-  justify-content: center;
-  padding-bottom: 0;
-}
+
 
 :where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-public .lcdp-accueil-section {
   flex: 1 1 auto;
@@ -342,13 +336,7 @@ html:where(html:not([data-lcdp-css~="c085"])),
   justify-content: center;
 }
 
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-public .lcdp-accueil-content {
-  max-width: 460px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  gap: var(--lcdp-space-4);
-}
+
 
 :where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-public #lcdp-menu-central-slot {
   align-items: flex-start;
@@ -410,7 +398,7 @@ html:where(html:not([data-lcdp-css~="c085"])),
 /* RESPONSIVE */
 
 @media (min-width: 768px) {
-  :where(html:not([data-lcdp-css~="c085"])) body {
+  :where(html) body {
     font-size: 18px;
   }
 
@@ -584,13 +572,7 @@ html:where(html:not([data-lcdp-css~="c085"])).lcdp-compte-bloque body > *:not(#l
   scroll-margin-top: 88px;
 }
 
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-actions-centrees {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--lcdp-space-2);
-}
+
 
 
 
