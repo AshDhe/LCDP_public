@@ -69,7 +69,7 @@
         type: "email",
         id: "emailparrain",
         name: "emailparrain",
-        label: "Êtes-vous invité(e) par un membre ?",
+        label: "Êtes-vous invité(e) par un membre ?",
         required: false,
         placeholder: "E-mail du membre qui vous invite",
         autocomplete: "email",
@@ -105,7 +105,7 @@
       style: "lcdp-button-primary lcdp-button--haut-etroit"
     },
     noteHtml: `
-      * Votre réponse nécessaire.<br>
+      <span class="lcdp-box-champ-formulaire__required">*</span> Votre réponse nécessaire.<br>
       Ce formulaire est soumis au règlement du club<br>
       et au règlement de l'application.
     `
@@ -142,7 +142,8 @@
       if (!zone) continue;
       if (input.type !== "checkbox") {
         const label = zone.querySelector("label");
-        if (label) input.setAttribute("aria-label", label.textContent.trim());
+        if (label) input.setAttribute("aria-label", label.textContent.replace(/\s*\*\s*$/, "").trim());
+        input.setAttribute("aria-required", "true");
       }
       zone.hidden = true;
     }

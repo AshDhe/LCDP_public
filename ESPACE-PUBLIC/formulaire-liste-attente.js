@@ -20,7 +20,7 @@
         name: "nom",
         label: "Votre NOM",
         required: true,
-        placeholder: "...",
+        placeholder: "Votre NOM *",
         autocomplete: "family-name"
       },
       {
@@ -29,7 +29,7 @@
         name: "prenom",
         label: "Votre prénom",
         required: true,
-        placeholder: "...",
+        placeholder: "Votre prénom *",
         autocomplete: "given-name"
       },
       {
@@ -46,7 +46,7 @@
         type: "number",
         id: "age",
         name: "age",
-        label: "Voulez-vous dire votre âge ?",
+        label: "Voulez-vous dire votre âge ?",
         required: false,
         placeholder: "Par exemple : 40",
         inputmode: "numeric",
@@ -77,7 +77,7 @@
         id: "responsable_parc",
         name: "responsable_parc",
         label: "Responsable de parc",
-        checkboxLabel: "Êtes-vous responsable de parc et souhaitez-vous être contacté(e) ?",
+        checkboxLabel: "Êtes-vous responsable de parc et souhaitez-vous être contacté(e) ?",
         required: false
       },
       {
@@ -85,7 +85,7 @@
         id: "responsable_activite",
         name: "responsable_activite",
         label: "Responsable d'activité",
-        checkboxLabel: "Êtes-vous coach d'activité et souhaitez-vous être contacté(e) ?",
+        checkboxLabel: "Êtes-vous coach d'activité et souhaitez-vous être contacté(e) ?",
         required: false
       }
     ],
@@ -96,7 +96,7 @@
       style: "lcdp-button-orange lcdp-button--haut-etroit"
     },
     noteHtml: `
-      * Votre réponse est nécessaire pour enregistrer votre pré-inscription.<br>
+      <span class="lcdp-box-champ-formulaire__required">*</span> Votre réponse est nécessaire pour enregistrer votre pré-inscription.<br>
       Les informations que vous partagez dans ce formulaire sont soumises à l'application des <a href="#mentions-legales" data-lcdp-ouvrir-mentions-legales>mentions légales</a> et sont exclusivement réservées au club La Clé du Parc.
     `
   };
@@ -126,6 +126,17 @@
       "lcdp-formulaire-liste-attente-slot",
       FORMULAIRE_LISTE_ATTENTE_CONFIG
     );
+
+    // Les libellés visuels passent dans les placeholders ; les labels restent associés.
+    for (const id of ["nom", "prenom"]) {
+      const input = document.getElementById(id);
+      const zone = input?.closest(".lcdp-box-champ-formulaire")?.querySelector("[data-lcdp-champ-label-zone]");
+      if (!input || !zone) continue;
+      const label = zone.querySelector("label");
+      if (label) input.setAttribute("aria-label", label.textContent.replace(/\s*\*\s*$/, "").trim());
+      input.setAttribute("aria-required", "true");
+      zone.hidden = true;
+    }
 
     await initialiserFormulaireListeAttente();
   }
