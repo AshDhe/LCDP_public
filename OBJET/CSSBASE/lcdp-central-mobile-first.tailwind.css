@@ -50,7 +50,7 @@
 }
 @keyframes  lcdp-actu-remonte {from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @keyframes  lcdp-actu-liste-apparition {from{opacity:0}to{opacity:1}}
-@keyframes  lcdp-acces-tourne{to{transform:rotate(360deg)}}
+
 
 
 /* LCDP_admin/ESPACE-ADMIN/B_ADMIN/admin-actualite.css */
@@ -1623,12 +1623,10 @@ padding: var(--lcdp-space-2) var(--lcdp-space-2)
 
 
 
-:where(html[data-lcdp-css~="c020"]) #lcdp-accueil-attente:not([hidden]){
-  @apply fixed; inset: 0; z-index: 10000; @apply flex;
-@apply justify-center; @apply items-center; background: #fff;
-}
-:where(html[data-lcdp-css~="c020"]) #lcdp-accueil-attente[hidden],:where(html[data-lcdp-css~="c020"]) #lcdp-accueil-contenu[hidden],:where(html[data-lcdp-css~="c020"]) #lcdp-accueil-erreur[hidden]{ display: none !important; }
-:where(html[data-lcdp-css~="c020"]) .lcdp-pro-logo-attente{ @apply block; width: 64px; height: 64px; @apply object-contain; }
+
+:where(html[data-lcdp-css~="c020"]) #lcdp-accueil-contenu[hidden],
+:where(html[data-lcdp-css~="c020"]) #lcdp-accueil-erreur[hidden] { display: none !important; }
+
 :where(html[data-lcdp-css~="c020"]) .lcdp-page-accueil-coach .lcdp-site-main .lcdp-page-container{
   @apply box-border; width: min(100% - 40px, 1000px);
   max-width: 1000px; margin-inline: auto;
@@ -1783,15 +1781,10 @@ padding: var(--lcdp-space-2) var(--lcdp-space-2)
 :where(html[data-lcdp-css~="c026"]) .lcdp-box-shift-detail-parc--page .lcdp-box-shift-detail-parc__close,:where(html[data-lcdp-css~="c026"]) .lcdp-box-shift-detail-parc--page .lcdp-box-fiche-parc__close{
   @apply hidden;
 }
-:where(html[data-lcdp-css~="c026"]) .lcdp-fiche-parc-public__attente{
-  min-height: min(70dvh, 660px);
-  @apply flex;
-  @apply items-center;
-  @apply justify-center;
-}
-:where(html[data-lcdp-css~="c026"]) .lcdp-fiche-parc-public__attente img{ @apply block; width: 64px; height: 64px; @apply object-contain; }
-:where(html[data-lcdp-css~="c026"]) .lcdp-fiche-parc-public__en-chargement .lcdp-box-shift-detail-parc__content{ @apply hidden; }
-:where(html[data-lcdp-css~="c026"]) .lcdp-fiche-parc-public__en-chargement .lcdp-fiche-parc-public__attente{ @apply flex; }
+
+
+
+
 /* LCDP_public/OBJET/BOX/04-box-card-produit-in-facture.css */
 :where(html[data-lcdp-css~="c061"]) .lcdp-box-card-produit-in-facture__title{
   margin: 0 0 0.5rem;
@@ -2891,12 +2884,8 @@ padding: var(--lcdp-space-2) var(--lcdp-space-2)
   @apply max-w-none;
   margin-top: 0;
 }
-:where(html[data-lcdp-css~="c077"]) .lcdp-box-workflow-reservation--loading .lcdp-box-workflow-reservation__content{
-  opacity: 0.78;
-}
-:where(html[data-lcdp-css~="c077"]) .lcdp-box-workflow-reservation--loading .lcdp-box-calendrier-mois__nav-button{
-  cursor: progress;
-}
+
+
 :where(html[data-lcdp-css~="c077"]) .lcdp-workflow-reservation-box .lcdp-button:disabled,:where(html[data-lcdp-css~="c077"]) .lcdp-workflow-reservation-box .lcdp-button[aria-disabled="true"],:where(html[data-lcdp-css~="c077"]) .lcdp-workflow-reservation-box .lcdp-box-calendrier-mois__nav-button:disabled,:where(html[data-lcdp-css~="c077"]) .lcdp-workflow-reservation-box .lcdp-box-calendrier-mois__nav-button[aria-disabled="true"]{
   
   cursor: not-allowed;
@@ -3015,24 +3004,10 @@ padding: var(--lcdp-space-2) var(--lcdp-space-2)
 :where(html[data-lcdp-css~="c077"]) .lcdp-panier-planning__offre{ @apply text-left; padding: var(--lcdp-space-3, 1rem); margin-bottom: var(--lcdp-space-2, .5rem); border: 1px solid var(--lcdp-color-border); border-radius: var(--lcdp-radius-small); background: var(--lcdp-color-surface); }
 :where(html[data-lcdp-css~="c077"]) .lcdp-panier-planning__offre h3{ margin: 0 0 .5rem; font-size: 1rem; }
 :where(html[data-lcdp-css~="c077"]) .lcdp-panier-planning__offre p{ margin: .5rem 0; font-size: .9rem; }
-html[data-lcdp-css~="c077"]:not(.lcdp-planifier-pret) .lcdp-site-page{ visibility: hidden !important; }
-html[data-lcdp-css~="c077"]:not(.lcdp-planifier-pret) #lcdp-planifier-attente-initiale{ visibility: visible !important; }
-:where(html[data-lcdp-css~="c077"]) #lcdp-planifier-attente-initiale{
-      @apply fixed;
-      inset: 0;
-      z-index: 2147483646;
-      @apply flex;
-      @apply items-center;
-      @apply justify-center;
-      background: #ffffff;
-    }
-:where(html[data-lcdp-css~="c077"]) #lcdp-planifier-attente-initiale img{
-      @apply block;
-      width: 64px;
-      height: 64px;
-      @apply max-w-none;
-      @apply object-contain;
-    }
+
+
+
+
 :where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-box-calendrier-jour__grid{
       @apply grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 142px), 1fr));
@@ -3212,22 +3187,18 @@ html[data-lcdp-css~="c077"]:not(.lcdp-planifier-pret) #lcdp-planifier-attente-in
 :where(html[data-lcdp-css~="c077"]) body.lcdp-page-reserver #lcdp-lightbox-slot [data-lcdp-box-shift-detail-parc]{ z-index: 5500; }
 :where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-card .lcdp-box-dialogue-champ__title{ margin-bottom:4px; }
 :where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-departement{ @apply block; @apply text-center; font-weight:400; margin:0 0 var(--lcdp-space-2); }
-:where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-chargement{ @apply flex; @apply items-center; @apply justify-center; min-height:110px; }
+
 :where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-card #bouton-voir-carte{ color:#fff; }
 :where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-card #bouton-voir-carte:hover{ color:#fff; }
-:where(html[data-lcdp-css~="c077"]) #lcdp-planifier-attente-initiale{
-      @apply fixed; inset: 0; z-index: 7000;
-      @apply flex; @apply justify-center; @apply items-center;
-      background: var(--lcdp-color-bg, #fff);
-    }
-:where(html[data-lcdp-css~="c077"]) #lcdp-planifier-attente-initiale img{ width: 64px; height: 64px; @apply object-contain; }
-:where(html[data-lcdp-css~="c077"]) .lcdp-planifier-partage-attente{ @apply fixed; inset:0; z-index:9500; @apply flex; @apply items-center; @apply justify-center; background:rgba(255,255,255,.88); }
+
+
+
 :where(html[data-lcdp-css~="c077"]) .lcdp-planifier-partage-confirmation [data-lcdp-alerte-message]{ font-size:1.5rem !important; line-height:1.25; font-weight:700; }
 :where(html[data-lcdp-css~="c077"]) .lcdp-planifier-partage-confirmation [data-lcdp-alerte-ok]{ background:#55733f !important; border-color:#55733f !important; color:#fff !important; }
 :where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-carte{ @apply relative; min-width:0; @apply w-full; }
 :where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-carte[hidden],:where(html[data-lcdp-css~="c077"]) .lcdp-planifier-carte-cartouche[hidden]{ display:none !important; }
 :where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-card #lcdp-liste-card-parcs-slot[hidden]{ display:none !important; }
-:where(html[data-lcdp-css~="c077"]) .lcdp-planifier-carte-attente{ @apply relative; aspect-ratio:1; min-height:0; }
+
 :where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-carte.is-loading .lcdp-planifier-carte-hote{ @apply absolute; inset:0; }
 :where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-carte .lcdp-carte-dynamique__map-shell{
       aspect-ratio:1; @apply h-auto; min-height:0; max-height:none; @apply box-border;
@@ -3242,30 +3213,10 @@ html[data-lcdp-css~="c077"]:not(.lcdp-planifier-pret) #lcdp-planifier-attente-in
     }
 :where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-carte .lcdp-carte-dynamique__marker:focus-visible{ stroke-width:4; }
 :where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-box-shift-detail-parc--preparation .lcdp-box-shift-detail-parc__card{ min-height:min(76dvh,740px); }
-:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-fiche-parc__chargement-plein{ min-height:min(68dvh,660px); @apply flex; @apply flex-col; @apply items-stretch; gap:12px; }
+
 :where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver [data-lcdp-box-alerte] [data-lcdp-alerte-message]{ font-size:1.3rem; }
-:where(html[data-lcdp-css~="c077"]) #lcdp-retour-accueil-attente{
-  position: fixed !important;
-  inset: 0 !important;
-  width: 100vw !important;
-  height: 100vh !important;
-  z-index: 2147483647 !important;
-  background: #fff !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  margin: 0 !important;
-  padding: 0 !important;
-}
-:where(html[data-lcdp-css~="c077"]) #lcdp-retour-accueil-attente img{
-  display: block !important;
-  width: 64px !important;
-  height: 64px !important;
-  max-width: none !important;
-  object-fit: contain !important;
-  position: static !important;
-  margin: 0 !important;
-}
+
+
 :where(html[data-lcdp-css~="c077"]) .lcdp-planifier-carte-hote--masque{ @apply invisible; }
 :where(html[data-lcdp-css~="c077"]) #lcdp-planifier-fiche-overlay-slot > [data-lcdp-box-shift-detail-parc]{ z-index: 5500; }
 :where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver [data-lcdp-card-jour-mois-slot][hidden]{ display: none !important; }
@@ -5795,10 +5746,7 @@ font-size: 1.45rem;
   font-size: 1rem;
   line-height: 1.25;
 }
-:where(html[data-lcdp-css~="c046"]) .lcdp-box-calendrier-mois__grid--loading{
-  opacity: 0.72;
-  @apply pointer-events-none;
-}
+
 :where(html[data-lcdp-css~="c046"]) .lcdp-box-calendrier-mois__actions-parc{
   @apply w-full;
   margin-top: var(--lcdp-space-2);
@@ -7040,19 +6988,7 @@ font-size: 1.45rem;
 @media  (prefers-reduced-motion: reduce) {:where(html[data-lcdp-css~="c075"]) .lcdp-box-shift-detail-parc__content{
     transition: none;
   }}
-:where(html[data-lcdp-css~="c075"]) .lcdp-planifier-fiche-attente{
-  @apply absolute;
-  inset: 0;
-  z-index: 30;
-  @apply flex;
-  @apply items-center;
-  @apply justify-center;
-  @apply w-full;
-  @apply h-full;
-  background: var(--lcdp-color-surface, #fff);
-  border-radius: 0;
-  @apply overflow-hidden;
-}
+
 /* LCDP_public/OBJET/BOX/04-box-card-listinvites-oui-non.css */
 :where(html[data-lcdp-css~="c054"]) .lcdp-box-card-listinvites-oui-non{
   @apply fixed;
@@ -9238,8 +9174,8 @@ line-height: 1.35;
 @media  (max-width: 359px) {:where(html[data-lcdp-css~="c021"]) .lcdp-acces{ padding-left: 18px; padding-right: 18px; }
 :where(html[data-lcdp-css~="c021"]) .lcdp-acces-titre{ font-size: 21px; }}
 :where(html[data-lcdp-css~="c021"]) .lcdp-acces-video{@apply block;@apply w-full;max-width:420px;max-height:55vh;@apply object-contain;background:#000;margin:0 auto;}
-:where(html[data-lcdp-css~="c021"]) .lcdp-acces-spinner{width:32px;height:32px;border:4px solid #ddd;border-top-color:currentColor;border-radius:50%;margin:1rem auto;animation:lcdp-acces-tourne 1s linear infinite;}
-@media (prefers-reduced-motion:reduce){:where(html[data-lcdp-css~="c021"]) .lcdp-acces-spinner{animation:none;}}
+
+
 :where(html[data-lcdp-css~="c021"]) .lcdp-presence-image{@apply block;@apply w-full;max-width:480px;max-height:80vh;@apply object-contain;margin:auto;}
 :where(html[data-lcdp-css~="c021"]) .lcdp-acces-invites-form label{@apply flex;@apply items-center;gap:.75rem;padding:.5rem 0;}
 :where(html[data-lcdp-css~="c021"]) .lcdp-acces-invites-form input[type=checkbox]{width:24px;height:24px;@apply shrink-0;}
@@ -10383,45 +10319,10 @@ font-weight: 700;
     }
 /* INLINE LCDP_coach/ESPACE-COACH/accueil-coach.html */
 :where(html[data-lcdp-css~="p06912beca6de"]) #lcdp-accueil-contenu[hidden],:where(html[data-lcdp-css~="p06912beca6de"]) #lcdp-accueil-erreur[hidden]{ display: none !important; }
-:where(html[data-lcdp-css~="p06912beca6de"]) #lcdp-accueil-attente{
-      position: fixed !important;
-      inset: 0 !important;
-      z-index: 10000;
-      @apply box-border;
-      @apply w-full;
-      height: 100vh;
-      height: 100dvh;
-      margin: 0 !important;
-      padding: 0 !important;
-      @apply items-center;
-      @apply justify-center;
-      background: var(--lcdp-color-surface, #fff);
-    }
-:where(html[data-lcdp-css~="p06912beca6de"]) #lcdp-accueil-attente > img{
-      @apply block;
-      flex: 0 0 64px;
-      width: 64px;
-      height: 64px;
-      margin: 0;
-    }
-:where(html[data-lcdp-css~="p06912beca6de"]) #lcdp-navigation-attente:not([hidden]){
-      @apply fixed;
-      inset: 0;
-      z-index: 10000;
-      @apply w-full;
-      min-height: 100vh;
-      min-height: 100dvh;
-      padding: 16px;
-      @apply box-border;
-      background: var(--lcdp-color-surface, #fff);
-      @apply flex;
-      @apply flex-col;
-      @apply items-center;
-      @apply justify-center;
-    }
-:where(html[data-lcdp-css~="p06912beca6de"]) #lcdp-navigation-attente[hidden]{
-      display: none !important;
-    }
+
+
+
+
 /* INLINE LCDP_coach/ESPACE-COACH/accueil-coach.html */
 :where(html[data-lcdp-css~="p06912beca6de"]) .lcdp-page-accueil-membre #lcdp-menu-central-slot,:where(html[data-lcdp-css~="p06912beca6de"]) .lcdp-page-accueil-membre #lcdp-menu-central-slot > *,:where(html[data-lcdp-css~="p06912beca6de"]) .lcdp-page-accueil-membre #lcdp-menu-central-slot .lcdp-accueil-actions{
       @apply w-full;
@@ -10432,45 +10333,10 @@ font-weight: 700;
 
 /* INLINE LCDP_membre/ESPACE-MEMBRE/accueil-membre.html */
 :where(html[data-lcdp-css~="pd802b67dbe10"]) #lcdp-accueil-contenu[hidden],:where(html[data-lcdp-css~="pd802b67dbe10"]) #lcdp-accueil-erreur[hidden]{ display: none !important; }
-:where(html[data-lcdp-css~="pd802b67dbe10"]) #lcdp-accueil-attente{
-      position: fixed !important;
-      inset: 0 !important;
-      z-index: 10000;
-      @apply box-border;
-      @apply w-full;
-      height: 100vh;
-      height: 100dvh;
-      margin: 0 !important;
-      padding: 0 !important;
-      @apply items-center;
-      @apply justify-center;
-      background: var(--lcdp-color-surface, #fff);
-    }
-:where(html[data-lcdp-css~="pd802b67dbe10"]) #lcdp-accueil-attente > img{
-      @apply block;
-      flex: 0 0 64px;
-      width: 64px;
-      height: 64px;
-      margin: 0;
-    }
-:where(html[data-lcdp-css~="pd802b67dbe10"]) #lcdp-navigation-attente:not([hidden]){
-      @apply fixed;
-      inset: 0;
-      z-index: 10000;
-      @apply w-full;
-      min-height: 100vh;
-      min-height: 100dvh;
-      padding: 16px;
-      @apply box-border;
-      background: var(--lcdp-color-surface, #fff);
-      @apply flex;
-      @apply flex-col;
-      @apply items-center;
-      @apply justify-center;
-    }
-:where(html[data-lcdp-css~="pd802b67dbe10"]) #lcdp-navigation-attente[hidden]{
-      display: none !important;
-    }
+
+
+
+
 /* INLINE LCDP_membre/ESPACE-MEMBRE/accueil-membre.html */
 :where(html[data-lcdp-css~="pd802b67dbe10"]) .lcdp-page-accueil-membre #lcdp-menu-central-slot,:where(html[data-lcdp-css~="pd802b67dbe10"]) .lcdp-page-accueil-membre #lcdp-menu-central-slot > *,:where(html[data-lcdp-css~="pd802b67dbe10"]) .lcdp-page-accueil-membre #lcdp-menu-central-slot .lcdp-accueil-actions{
       @apply w-full;
@@ -10564,45 +10430,10 @@ html:where([data-lcdp-css~="pb7e3b489417d"] ){font-family:system-ui,Arial,sans-s
 :where(html[data-lcdp-css~="pb7e3b489417d"]) form{margin-top:20px;}
 /* INLINE LCDP_parc/ESPACE-PARC/accueil-parc.html */
 :where(html[data-lcdp-css~="p590d24011e87"]) #lcdp-accueil-contenu[hidden],:where(html[data-lcdp-css~="p590d24011e87"]) #lcdp-accueil-erreur[hidden]{ display: none !important; }
-:where(html[data-lcdp-css~="p590d24011e87"]) #lcdp-accueil-attente{
-      position: fixed !important;
-      inset: 0 !important;
-      z-index: 10000;
-      @apply box-border;
-      @apply w-full;
-      height: 100vh;
-      height: 100dvh;
-      margin: 0 !important;
-      padding: 0 !important;
-      @apply items-center;
-      @apply justify-center;
-      background: var(--lcdp-color-surface, #fff);
-    }
-:where(html[data-lcdp-css~="p590d24011e87"]) #lcdp-accueil-attente > img{
-      @apply block;
-      flex: 0 0 64px;
-      width: 64px;
-      height: 64px;
-      margin: 0;
-    }
-:where(html[data-lcdp-css~="p590d24011e87"]) #lcdp-navigation-attente:not([hidden]){
-      @apply fixed;
-      inset: 0;
-      z-index: 10000;
-      @apply w-full;
-      min-height: 100vh;
-      min-height: 100dvh;
-      padding: 16px;
-      @apply box-border;
-      background: var(--lcdp-color-surface, #fff);
-      @apply flex;
-      @apply flex-col;
-      @apply items-center;
-      @apply justify-center;
-    }
-:where(html[data-lcdp-css~="p590d24011e87"]) #lcdp-navigation-attente[hidden]{
-      display: none !important;
-    }
+
+
+
+
 /* INLINE LCDP_public/ESPACE-PUBLIC/FAQ-public.html */
 :where(html[data-lcdp-css~="p0fdefe76cf13"]) .lcdp-mise-a-jour{
       @apply flex;
@@ -10937,15 +10768,15 @@ html.lcdp-controle-cle-en-cours body{visibility:hidden!important}html.lcdp-compt
 
 /* Etats sans styles inline JS. */
 .lcdp-diginum-scroll-verrouille {overflow:hidden !important}
-.lcdp-accueil-navigation-en-attente {position:fixed !important;inset:0 !important;width:100% !important;height:100dvh !important;min-height:100vh !important;z-index:2147483647 !important;box-sizing:border-box !important;display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;background:var(--lcdp-color-surface,#fff) !important;padding:16px !important}
+
 .lcdp-camera-selfie-miroir {transform:scaleX(-1)}
 
 .lcdp-shadow-dialogue-confirmation, .lcdp-shadow-dialogue-formulaire {display:flex !important;align-items:center !important;justify-content:center !important}
 
 /* Etats de présentation migrés hors du JavaScript */
-.lcdp-planifier-parcs-chargement{@apply fixed;inset:0;@apply flex;@apply items-center;@apply justify-center;min-height:0;z-index:10000;background:rgba(255,255,255,.92)}
-.lcdp-retour-accueil-masque{@apply fixed;inset:0;@apply w-screen;height:100dvh;z-index:2147483647;@apply flex;@apply items-center;@apply justify-center;margin:0;padding:0;background:rgba(255,255,255,.94)}
-.lcdp-retour-accueil-gif{@apply block;width:64px;height:64px;@apply object-contain;margin:0;flex:none}
+
+
+
 .lcdp-acces-presence-sans-image{@apply relative;@apply isolate;@apply overflow-hidden}.lcdp-acces-presence-fond{@apply absolute;inset:0;@apply w-full;@apply h-full;@apply pointer-events-none;z-index:0}.lcdp-acces-presence-sans-image>p{@apply relative;z-index:1}
 .lcdp-planning-parc-admin__scroll-haut-interieur{width:max-content;min-width:100%;height:1px}
 .lcdp-fiche-transition{overflow-anchor:none}
@@ -11698,18 +11529,7 @@ html.lcdp-controle-cle-en-cours body{visibility:hidden!important}html.lcdp-compt
 :where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-box-calendrier-mois__card {
   @apply relative;
 }
-:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-planifier-attente-mois {
-  @apply absolute;
-  inset: 0;
-  z-index: 30;
-  @apply flex;
-  @apply items-center;
-  @apply justify-center;
-  border-radius: inherit;
-  background: rgba(255, 255, 255, .94);
-  @apply pointer-events-auto;
-  min-height: 160px;
-}
+
 
 /* LCDP_membre/ESPACE-MEMBRE/lcdp-da-membre.css — intégration ciblée */
 /* La Clé du Parc — DA membre : styles dans CSSBASE.
@@ -11853,47 +11673,13 @@ html.lcdp-controle-cle-en-cours body{visibility:hidden!important}html.lcdp-compt
 .lcdp-da-membre-alerte--confirmation .lcdp-box-alerte__card { padding-top: 23px; }
 
 /* Spinner de transmission DA : dessiné/animé en CSS, aucune image ni fragment. */
-.lcdp-da-transmission-attente {
-  @apply fixed;
-  inset: 0;
-  z-index: 7000;
-  @apply flex;
-  @apply items-center;
-  @apply justify-center;
-  @apply w-full;
-  min-height: 100svh;
-  background: rgba(255, 255, 255, .94);
-  @apply pointer-events-auto;
-}
-.lcdp-da-transmission-spinner {
-  @apply relative;
-  @apply block;
-  width: 64px;
-  height: 64px;
-}
-.lcdp-da-transmission-spinner > span {
-  @apply absolute;
-  left: calc(50% - 3px);
-  top: 3px;
-  width: 6px;
-  height: 13px;
-  border-radius: 4px;
-  background: #719a54;
-  transform-origin: 3px 29px;
-  transform: rotate(calc(var(--lcdp-rayon) * 30deg));
-  animation: lcdp-da-spinner-pulse 1.08s linear infinite;
-  animation-delay: calc(var(--lcdp-rayon) * -90ms);
-}
-.lcdp-da-transmission-spinner > span:nth-child(3n + 1) { background: #a4ba87; }
-.lcdp-da-transmission-spinner > span:nth-child(11),
-.lcdp-da-transmission-spinner > span:nth-child(12) { background: #e59834; }
-@keyframes lcdp-da-spinner-pulse {
-  0% { opacity: 1; }
-  100% { opacity: .22; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .lcdp-da-transmission-spinner > span { animation: none; opacity: .86; }
-}
+
+
+
+
+
+
+
 
 /* Conserver une teinte neutre/verte lors de l'autoremplissage du navigateur. */
 #lcdp-da-membre-overlay-slot .lcdp-da-formulaire-section input:-webkit-autofill,

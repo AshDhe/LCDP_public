@@ -285,24 +285,12 @@
 
 
 
-:where(html[data-lcdp-css~="c020"]) #lcdp-accueil-attente:not([hidden]) {
-  position: fixed;
-  inset: 0;
-  z-index: 10000;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: #fff;
-}
-:where(html[data-lcdp-css~="c020"]) #lcdp-accueil-attente[hidden],:where(html[data-lcdp-css~="c020"]) #lcdp-accueil-contenu[hidden],:where(html[data-lcdp-css~="c020"]) #lcdp-accueil-erreur[hidden] {
+
+:where(html[data-lcdp-css~="c020"]) #lcdp-accueil-contenu[hidden],
+:where(html[data-lcdp-css~="c020"]) #lcdp-accueil-erreur[hidden] {
   display: none !important;
 }
-:where(html[data-lcdp-css~="c020"]) .lcdp-pro-logo-attente {
-  display: block;
-  width: 64px;
-  height: 64px;
-  object-fit: contain;
-}
+
 :where(html[data-lcdp-css~="c020"]) .lcdp-page-accueil-coach .lcdp-site-main .lcdp-page-container {
   box-sizing: border-box;
   width: min(100% - 40px, 1000px);
@@ -523,24 +511,10 @@
 :where(html[data-lcdp-css~="c026"]) .lcdp-box-shift-detail-parc--page .lcdp-box-shift-detail-parc__close,:where(html[data-lcdp-css~="c026"]) .lcdp-box-shift-detail-parc--page .lcdp-box-fiche-parc__close {
   display: none;
 }
-:where(html[data-lcdp-css~="c026"]) .lcdp-fiche-parc-public__attente {
-  min-height: min(70dvh, 660px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-:where(html[data-lcdp-css~="c026"]) .lcdp-fiche-parc-public__attente img {
-  display: block;
-  width: 64px;
-  height: 64px;
-  object-fit: contain;
-}
-:where(html[data-lcdp-css~="c026"]) .lcdp-fiche-parc-public__en-chargement .lcdp-box-shift-detail-parc__content {
-  display: none;
-}
-:where(html[data-lcdp-css~="c026"]) .lcdp-fiche-parc-public__en-chargement .lcdp-fiche-parc-public__attente {
-  display: flex;
-}
+
+
+
+
 :where(html[data-lcdp-css~="c061"]) .lcdp-box-card-produit-in-facture__title {
   margin: 0 0 0.5rem;
   font-size: 0.98rem;

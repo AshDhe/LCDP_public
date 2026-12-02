@@ -113,12 +113,8 @@
   max-width: none;
   margin-top: 0;
 }
-:where(html[data-lcdp-css~="c077"]) .lcdp-box-workflow-reservation--loading .lcdp-box-workflow-reservation__content {
-  opacity: 0.78;
-}
-:where(html[data-lcdp-css~="c077"]) .lcdp-box-workflow-reservation--loading .lcdp-box-calendrier-mois__nav-button {
-  cursor: progress;
-}
+
+
 :where(html[data-lcdp-css~="c077"]) .lcdp-workflow-reservation-box .lcdp-button:disabled,:where(html[data-lcdp-css~="c077"]) .lcdp-workflow-reservation-box .lcdp-button[aria-disabled="true"],:where(html[data-lcdp-css~="c077"]) .lcdp-workflow-reservation-box .lcdp-box-calendrier-mois__nav-button:disabled,:where(html[data-lcdp-css~="c077"]) .lcdp-workflow-reservation-box .lcdp-box-calendrier-mois__nav-button[aria-disabled="true"] {
   opacity: 0.48;
   cursor: not-allowed;
@@ -343,23 +339,10 @@
   margin: .5rem 0;
   font-size: .9rem;
 }
-html[data-lcdp-css~="c077"]:not(.lcdp-planifier-pret) .lcdp-site-page {
-  visibility: hidden !important;
-}
-html[data-lcdp-css~="c077"]:not(.lcdp-planifier-pret) #lcdp-planifier-attente-initiale {
-  visibility: visible !important;
-}
-:where(html[data-lcdp-css~="c077"]) #lcdp-planifier-attente-initiale {
-  position: fixed;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-:where(html[data-lcdp-css~="c077"]) #lcdp-planifier-attente-initiale img {
-  display: block;
-  max-width: none;
-  object-fit: contain;
-}
+
+
+
+
 :where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-box-calendrier-jour__grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 142px), 1fr));
@@ -636,41 +619,16 @@ html[data-lcdp-css~="c077"]:not(.lcdp-planifier-pret) #lcdp-planifier-attente-in
   font-weight: 400;
   margin: 0 0 var(--lcdp-space-2);
 }
-:where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-chargement {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 110px;
-}
+
 :where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-card #bouton-voir-carte {
   color: #fff;
 }
 :where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-card #bouton-voir-carte:hover {
   color: #fff;
 }
-:where(html[data-lcdp-css~="c077"]) #lcdp-planifier-attente-initiale {
-  position: fixed;
-  inset: 0;
-  z-index: 7000;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: var(--lcdp-color-bg, #fff);
-}
-:where(html[data-lcdp-css~="c077"]) #lcdp-planifier-attente-initiale img {
-  width: 64px;
-  height: 64px;
-  object-fit: contain;
-}
-:where(html[data-lcdp-css~="c077"]) .lcdp-planifier-partage-attente {
-  position: fixed;
-  inset: 0;
-  z-index: 9500;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(255,255,255,.88);
-}
+
+
+
 :where(html[data-lcdp-css~="c077"]) .lcdp-planifier-partage-confirmation [data-lcdp-alerte-message] {
   font-size: 1.5rem !important;
   line-height: 1.25;
@@ -692,11 +650,7 @@ html[data-lcdp-css~="c077"]:not(.lcdp-planifier-pret) #lcdp-planifier-attente-in
 :where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-card #lcdp-liste-card-parcs-slot[hidden] {
   display: none !important;
 }
-:where(html[data-lcdp-css~="c077"]) .lcdp-planifier-carte-attente {
-  position: relative;
-  aspect-ratio: 1;
-  min-height: 0;
-}
+
 :where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-carte.is-loading .lcdp-planifier-carte-hote {
   position: absolute;
   inset: 0;
@@ -734,38 +688,12 @@ html[data-lcdp-css~="c077"]:not(.lcdp-planifier-pret) #lcdp-planifier-attente-in
 :where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-box-shift-detail-parc--preparation .lcdp-box-shift-detail-parc__card {
   min-height: min(76dvh,740px);
 }
-:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-fiche-parc__chargement-plein {
-  min-height: min(68dvh,660px);
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 12px;
-}
+
 :where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver [data-lcdp-box-alerte] [data-lcdp-alerte-message] {
   font-size: 1.3rem;
 }
-:where(html[data-lcdp-css~="c077"]) #lcdp-retour-accueil-attente {
-  position: fixed !important;
-  inset: 0 !important;
-  width: 100vw !important;
-  height: 100vh !important;
-  z-index: 2147483647 !important;
-  background: #fff !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  margin: 0 !important;
-  padding: 0 !important;
-}
-:where(html[data-lcdp-css~="c077"]) #lcdp-retour-accueil-attente img {
-  display: block !important;
-  width: 64px !important;
-  height: 64px !important;
-  max-width: none !important;
-  object-fit: contain !important;
-  position: static !important;
-  margin: 0 !important;
-}
+
+
 :where(html[data-lcdp-css~="c077"]) .lcdp-planifier-carte-hote--masque {
   visibility: hidden;
 }
