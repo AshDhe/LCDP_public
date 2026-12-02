@@ -3271,5 +3271,102 @@
       "final_value_changes": 0,
       "visual_tests": false
     }
+  },
+  "cross_owner_lot_1": {
+    "source_commit": "f7feb36db6eddabbf935c84cb71f304c0f8ce34c",
+    "scope": "Barre de commandes et commandes du calendrier mensuel. Contrôle du bouton Inscription et des formulaires public/membre.",
+    "moved": [
+      {
+        "selector": ".lcdp-box-commande-bar__actions .lcdp-button",
+        "media": null,
+        "source_line": 2550
+      },
+      {
+        "selector": ".lcdp-box-commande-bar__icone",
+        "media": null,
+        "source_line": 2576
+      },
+      {
+        "selector": ".lcdp-box-commande-bar__actions #bouton-changer-departement:not(:has(.lcdp-box-commande-bar__icone))::before,\n.lcdp-box-commande-bar__actions #bouton-demander-ia:not(:has(.lcdp-box-commande-bar__icone))::before",
+        "media": null,
+        "source_line": 2584
+      },
+      {
+        "selector": ".lcdp-box-commande-bar__actions #bouton-changer-departement:not(:has(.lcdp-box-commande-bar__icone))::before",
+        "media": null,
+        "source_line": 2597
+      },
+      {
+        "selector": ".lcdp-box-commande-bar__actions #bouton-demander-ia:not(:has(.lcdp-box-commande-bar__icone))::before",
+        "media": null,
+        "source_line": 2601
+      },
+      {
+        "selector": ".lcdp-box-commande-bar__libelle",
+        "media": null,
+        "source_line": 2605
+      },
+      {
+        "selector": ".lcdp-box-commande-bar__actions .lcdp-button-primary .lcdp-box-commande-bar__icone,\n.lcdp-box-commande-bar__actions .lcdp-button-orange .lcdp-box-commande-bar__icone",
+        "media": null,
+        "source_line": 2609
+      },
+      {
+        "selector": ".lcdp-box-commande-bar__actions #bouton-demander-ia,\n.lcdp-box-commande-bar__actions #bouton-demander-ia:hover,\n.lcdp-box-commande-bar__actions #bouton-demander-ia:focus,\n.lcdp-box-commande-bar__actions #bouton-demander-ia:active,\n.lcdp-actions-footer-reserver .lcdp-button-orange,\n.lcdp-actions-footer-reserver .lcdp-button-orange:hover,\n.lcdp-actions-footer-reserver .lcdp-button-orange:focus,\n.lcdp-actions-footer-reserver .lcdp-button-orange:active",
+        "media": null,
+        "source_line": 2631
+      },
+      {
+        "selector": ".lcdp-box-commande-bar__actions #bouton-demander-ia svg,\n.lcdp-actions-footer-reserver .lcdp-button-orange svg",
+        "media": null,
+        "source_line": 2643
+      },
+      {
+        "selector": ".lcdp-box-calendrier-mois__nav-button",
+        "media": null,
+        "source_line": 4562
+      },
+      {
+        "selector": ".lcdp-box-calendrier-mois__nav-button:hover,\n.lcdp-box-calendrier-mois__close:hover",
+        "media": null,
+        "source_line": 4577
+      },
+      {
+        "selector": ".lcdp-box-calendrier-mois__nav-button:disabled,\n.lcdp-box-calendrier-mois__nav-button[aria-disabled=\"true\"]",
+        "media": null,
+        "source_line": 4582
+      },
+      {
+        "selector": ".lcdp-box-calendrier-mois__nav-button",
+        "media": "@media (min-width: 768px)",
+        "source_line": 4641
+      },
+      {
+        "selector": ".lcdp-planifier-parcs-card .lcdp-box-commande-bar__actions > .lcdp-button",
+        "media": "@media (max-width: 767px)",
+        "source_line": 5910
+      },
+      {
+        "selector": ".lcdp-planifier-parcs-card .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] > button,\n.lcdp-planifier-parcs-card .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] > button .lcdp-box-commande-bar__libelle",
+        "media": null,
+        "source_line": 6410
+      },
+      {
+        "selector": ".lcdp-planifier-parcs-card .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] > button .lcdp-box-commande-bar__icone",
+        "media": null,
+        "source_line": 6415
+      }
+    ],
+    "inscription": {
+      "button_id": "bouton-envoyer-inscription",
+      "style": "lcdp-button lcdp-button-primary lcdp-button--haut-etroit",
+      "disabled_text": "var(--lcdp-color-text-muted, #5f6861)",
+      "enabled_text": "#fff",
+      "finding": "Pas de déclaration concurrente de couleur identifiée dans le propriétaire Formulaire pour ce bouton. Aucun changement de sa palette."
+    },
+    "limitations": [
+      "Transfert sans changement des déclarations et des conditions media; ordre relatif par rapport aux autres propriétaires modifié.",
+      "Pas de validation navigateur."
+    ]
   }
 }

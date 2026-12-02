@@ -5327,3 +5327,136 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) :is(#lcdp-planifier-fiche-ove
   margin: 0 !important;
   float: none !important;
 }
+
+/* Commandes des barres et du calendrier : apparence des boutons et pictogrammes. */
+.lcdp-box-commande-bar__actions .lcdp-button {
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  flex: 0 0 auto !important;
+  min-height: 40px !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 7px 12px !important;
+  border-radius: 8px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  font-family: var(--lcdp-font-main) !important;
+  font-size: 0.82rem !important;
+  line-height: 1.15 !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  overflow-wrap: normal;
+  text-wrap: balance;
+  box-sizing: border-box;
+}
+
+.lcdp-box-commande-bar__icone {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  display: block;
+  object-fit: contain;
+}
+
+.lcdp-box-commande-bar__actions #bouton-changer-departement:not(:has(.lcdp-box-commande-bar__icone))::before,
+.lcdp-box-commande-bar__actions #bouton-demander-ia:not(:has(.lcdp-box-commande-bar__icone))::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  display: block;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  filter: brightness(0) invert(1);
+}
+
+.lcdp-box-commande-bar__actions #bouton-changer-departement:not(:has(.lcdp-box-commande-bar__icone))::before {
+  background-image: url("../IMAG/PICTO/picto-changer-donnees.svg");
+}
+
+.lcdp-box-commande-bar__actions #bouton-demander-ia:not(:has(.lcdp-box-commande-bar__icone))::before {
+  background-image: url("../IMAG/PICTO/picto-recherche-ia.svg");
+}
+
+.lcdp-box-commande-bar__libelle {
+  min-width: 0;
+}
+
+.lcdp-box-commande-bar__actions .lcdp-button-primary .lcdp-box-commande-bar__icone,
+.lcdp-box-commande-bar__actions .lcdp-button-orange .lcdp-box-commande-bar__icone {
+  filter: brightness(0) invert(1);
+}
+
+.lcdp-box-commande-bar__actions #bouton-demander-ia,
+.lcdp-box-commande-bar__actions #bouton-demander-ia:hover,
+.lcdp-box-commande-bar__actions #bouton-demander-ia:focus,
+.lcdp-box-commande-bar__actions #bouton-demander-ia:active,
+.lcdp-actions-footer-reserver .lcdp-button-orange,
+.lcdp-actions-footer-reserver .lcdp-button-orange:hover,
+.lcdp-actions-footer-reserver .lcdp-button-orange:focus,
+.lcdp-actions-footer-reserver .lcdp-button-orange:active {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.lcdp-box-commande-bar__actions #bouton-demander-ia svg,
+.lcdp-actions-footer-reserver .lcdp-button-orange svg {
+  color: inherit !important;
+}
+
+.lcdp-box-calendrier-mois__nav-button {
+  width: 38px;
+  height: 38px;
+  min-height: 38px;
+  padding: 0;
+  border: 1px solid var(--lcdp-color-border);
+  border-radius: 999px;
+  background: var(--lcdp-color-surface);
+  color: var(--lcdp-color-text);
+  font: inherit;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lcdp-box-calendrier-mois__nav-button:hover,
+.lcdp-box-calendrier-mois__close:hover {
+  background: var(--lcdp-color-surface-soft);
+}
+
+.lcdp-box-calendrier-mois__nav-button:disabled,
+.lcdp-box-calendrier-mois__nav-button[aria-disabled="true"] {
+  
+  cursor: default;
+  pointer-events: none;
+  background: var(--lcdp-color-surface-soft);
+  color: var(--lcdp-color-text-muted);
+}
+
+@media (min-width: 768px) {
+.lcdp-box-calendrier-mois__nav-button {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    font-size: 1.35rem;
+  }
+}
+
+@media (max-width: 767px) {
+.lcdp-planifier-parcs-card .lcdp-box-commande-bar__actions > .lcdp-button { width: 100% !important; }
+}
+
+.lcdp-planifier-parcs-card .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] > button,
+.lcdp-planifier-parcs-card .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] > button .lcdp-box-commande-bar__libelle {
+  color: #fff !important;
+}
+
+.lcdp-planifier-parcs-card .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] > button .lcdp-box-commande-bar__icone {
+  filter: brightness(0) invert(1);
+}
