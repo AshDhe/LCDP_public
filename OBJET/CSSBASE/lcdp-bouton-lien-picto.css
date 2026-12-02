@@ -3734,7 +3734,7 @@ body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot
   color: var(--lcdp-color-text);
 }
 
-.lcdp-box-formulaire__actions .lcdp-button {
+.lcdp-box-formulaire__actions .lcdp-button:where(:not(.lcdp-button--haut-etroit)) {
   box-sizing: border-box;
   width: 100%;
   max-width: none;
@@ -3763,7 +3763,7 @@ body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot
   height: 16px;
 }
 
-.lcdp-box-formulaire__actions .lcdp-button:hover {
+.lcdp-box-formulaire__actions .lcdp-button:where(:not(.lcdp-button--haut-etroit)):hover {
   background: var(--lcdp-form-action-hover, #3d522c);
   color: #fff;
 }
@@ -3773,7 +3773,7 @@ body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot
 }
 
 @media (min-width:768px) {
-.lcdp-box-formulaire__actions .lcdp-button {
+.lcdp-box-formulaire__actions .lcdp-button:where(:not(.lcdp-button--haut-etroit)) {
     width: 100%;
     max-width: none;
     min-width: 0;
@@ -4212,7 +4212,7 @@ body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot
   cursor: pointer;
 }
 
-.lcdp-formulaire-encadre .lcdp-box-formulaire__actions > :is(button[type="submit"],input[type="submit"],.lcdp-button) {
+.lcdp-formulaire-encadre .lcdp-box-formulaire__actions > :is(button[type="submit"],input[type="submit"],.lcdp-button):where(:not(.lcdp-button--haut-etroit)) {
   box-sizing: border-box;
   display: block;
   width: 100%;
@@ -4233,16 +4233,16 @@ body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot
   transition: background-color .2s ease,transform .2s ease;
 }
 
-.lcdp-formulaire-encadre .lcdp-box-formulaire__actions > :is(button[type="submit"],input[type="submit"],.lcdp-button):hover {
+.lcdp-formulaire-encadre .lcdp-box-formulaire__actions > :is(button[type="submit"],input[type="submit"],.lcdp-button):where(:not(.lcdp-button--haut-etroit)):hover {
   background: #3d522c;
   color: #fff;
 }
 
-.lcdp-formulaire-encadre .lcdp-box-formulaire__actions > :is(button[type="submit"],input[type="submit"],.lcdp-button):active {
+.lcdp-formulaire-encadre .lcdp-box-formulaire__actions > :is(button[type="submit"],input[type="submit"],.lcdp-button):where(:not(.lcdp-button--haut-etroit)):active {
   transform: scale(.99);
 }
 
-.lcdp-formulaire-encadre.lcdp-formulaire-encadre--compact .lcdp-box-formulaire__actions > :is(button[type="submit"],input[type="submit"],.lcdp-button) {
+.lcdp-formulaire-encadre.lcdp-formulaire-encadre--compact .lcdp-box-formulaire__actions > :is(button[type="submit"],input[type="submit"],.lcdp-button):where(:not(.lcdp-button--haut-etroit)) {
   min-height: 44px;
   padding: 10px 16px;
 }
@@ -4259,8 +4259,8 @@ body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot
 
 
 /* Même métrique pour les commandes de formulaire et de saisie en dialogue. */
-body.lcdp-formulaire-public-unifie .lcdp-box-formulaire__actions .lcdp-button,
-body.lcdp-formulaire-unifie .lcdp-box-formulaire__actions .lcdp-button:is(.lcdp-button-primary,.lcdp-button-secondary),
+body.lcdp-formulaire-public-unifie .lcdp-box-formulaire__actions .lcdp-button:where(:not(.lcdp-button--haut-etroit)),
+body.lcdp-formulaire-unifie .lcdp-box-formulaire__actions .lcdp-button:is(.lcdp-button-primary,.lcdp-button-secondary):where(:not(.lcdp-button--haut-etroit)),
 :is(body.lcdp-formulaire-public-unifie, body.lcdp-formulaire-unifie) .lcdp-box-dialogue-champ__actions .lcdp-button:is(.lcdp-button-primary,.lcdp-button-secondary) {
   min-height: var(--lcdp-form-action-height, 46px);
   padding: var(--lcdp-form-action-padding, 14px 16px);
@@ -4268,15 +4268,15 @@ body.lcdp-formulaire-unifie .lcdp-box-formulaire__actions .lcdp-button:is(.lcdp-
   line-height: 1.3;
   border-radius: var(--lcdp-form-action-radius, 12px);
 }
-body.lcdp-formulaire-public-unifie .lcdp-box-formulaire__actions .lcdp-button,
-body.lcdp-formulaire-unifie .lcdp-box-formulaire__actions .lcdp-button-primary,
+body.lcdp-formulaire-public-unifie .lcdp-box-formulaire__actions .lcdp-button:where(:not(.lcdp-button--haut-etroit)),
+body.lcdp-formulaire-unifie .lcdp-box-formulaire__actions .lcdp-button-primary:where(:not(.lcdp-button--haut-etroit)),
 :is(body.lcdp-formulaire-public-unifie, body.lcdp-formulaire-unifie) .lcdp-box-dialogue-champ__actions .lcdp-button-primary {
   background: var(--lcdp-form-action-background, #4e6838);
   border-color: var(--lcdp-form-action-background, #4e6838);
   color: #fff;
 }
-body.lcdp-formulaire-public-unifie .lcdp-box-formulaire__actions .lcdp-button:hover,
-body.lcdp-formulaire-unifie .lcdp-box-formulaire__actions .lcdp-button-primary:not(:disabled):hover,
+body.lcdp-formulaire-public-unifie .lcdp-box-formulaire__actions .lcdp-button:where(:not(.lcdp-button--haut-etroit)):hover,
+body.lcdp-formulaire-unifie .lcdp-box-formulaire__actions .lcdp-button-primary:where(:not(.lcdp-button--haut-etroit)):not(:disabled):hover,
 :is(body.lcdp-formulaire-public-unifie, body.lcdp-formulaire-unifie) .lcdp-box-dialogue-champ__actions .lcdp-button-primary:not(:disabled):hover {
   background: var(--lcdp-form-action-hover, #3d522c);
   border-color: var(--lcdp-form-action-hover, #3d522c);
@@ -6975,7 +6975,7 @@ html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-hom
 .lcdp-box-formulaire--lecture-compacte .lcdp-box-formulaire__options--lecture > a.lcdp-ui-badge--action:is(:hover,:focus-visible) {
   color: #fff;
 }
-:is(body.lcdp-formulaire-public-unifie, body.lcdp-formulaire-unifie) .lcdp-box-formulaire--lecture-compacte .lcdp-box-formulaire__actions > .lcdp-button-secondary {
+:is(body.lcdp-formulaire-public-unifie, body.lcdp-formulaire-unifie) .lcdp-box-formulaire--lecture-compacte .lcdp-box-formulaire__actions > .lcdp-button-secondary:where(:not(.lcdp-button--haut-etroit)) {
   width: auto;
   max-width: 100%;
   min-height: 36px;
@@ -6989,7 +6989,7 @@ html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-hom
   letter-spacing: normal;
   text-transform: none;
 }
-:is(body.lcdp-formulaire-public-unifie, body.lcdp-formulaire-unifie) .lcdp-box-formulaire--lecture-compacte .lcdp-box-formulaire__actions > .lcdp-button-secondary:not(:disabled):hover {
+:is(body.lcdp-formulaire-public-unifie, body.lcdp-formulaire-unifie) .lcdp-box-formulaire--lecture-compacte .lcdp-box-formulaire__actions > .lcdp-button-secondary:where(:not(.lcdp-button--haut-etroit)):not(:disabled):hover {
   background: #f8fafc;
   border-color: var(--lcdp-color-espace-accent,#4e6838);
 }
