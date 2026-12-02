@@ -6,7 +6,7 @@
     ariaLabel: "Formulaire de pré-inscription",
     titre: "Pré-inscription",
     sousTitre: "La Clé du Parc",
-    sousTitreClasse: "lcdp-text-muted",
+    sousTitreClasse: "lcdp-formulaire-liste-attente__subtitle--orange",
     introHtml: `
       <p>
         Partagez dès maintenant votre passion du plein air d'exception et soyez informé(e) de l'actualité du club avant l'ouverture de la prochaine saison.
@@ -36,7 +36,7 @@
         type: "text",
         id: "departement",
         name: "departement",
-        label: "Votre département de coeur ou de résidence",
+        label: "Votre département",
         required: true,
         placeholder: "Le numéro (par exemple : 08)",
         inputmode: "text",
@@ -68,7 +68,7 @@
         type: "textarea",
         id: "texte_libre",
         name: "texte_libre",
-        label: "Votre passion pour le plein air d'exception",
+        label: "Votre passion pour le plein air",
         required: false,
         placeholder: "Dîtes-en nous un peu plus sur votre passion du plein air d'exception et votre motivation à bénéficier de La Clé du Parc."
       },
