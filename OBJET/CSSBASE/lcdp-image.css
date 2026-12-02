@@ -885,22 +885,24 @@ img.lcdp-box-galerie__image {
   display:block; width:calc(var(--lcdp-bandeau-taille) * 1672 / 941); min-width:calc(var(--lcdp-bandeau-taille) * 1672 / 941); max-width:none; height:var(--lcdp-bandeau-taille); aspect-ratio:1672 / 941; object-fit:contain;
 }
 
-.lcdp-bandeau-image__image[data-index-bandeau]:not([src]) {
+.lcdp-bandeau-image__image[data-index-bandeau]:not([src]),
+.lcdp-bandeau-image__galerie-emplacement[data-etat="chargement"] .lcdp-bandeau-image__galerie-photo {
   visibility:hidden;
 }
 
 
 /* Galerie du bandeau en plein écran */
+.lcdp-bandeau-image__galerie-photo,
+.lcdp-bandeau-image__galerie-emplacement .lcdp-bandeau-image__galerie-photo {
+  width:100%;
+}
+
 .lcdp-bandeau-image__galerie-photo {
-  display:block; width:100%; height:auto; border-radius:6px;
+  display:block; height:auto; border-radius:6px;
 }
 
 .lcdp-bandeau-image__galerie-emplacement .lcdp-bandeau-image__galerie-photo {
-  width:100%; height:100%; object-fit:contain;
-}
-
-.lcdp-bandeau-image__galerie-emplacement[data-etat="chargement"] .lcdp-bandeau-image__galerie-photo {
-  visibility:hidden;
+  height:100%; object-fit:contain;
 }
 
 
