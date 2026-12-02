@@ -700,6 +700,20 @@
       "css": "lcdp-commande.css",
       "charge_par": "lcdp-central-mobile-first.css",
       "statut": "Coque, transitions, placement des étapes et interfaces avec PLANIFIER ; les cartes relèvent d’OBJETS-SPÉCIFIQUES."
+    },
+    "progression": {
+      "css": "lcdp-bouton-lien-picto.css",
+      "charge_par": "lcdp-central-mobile-first.css ou import direct",
+      "statut": "Indicateurs graphiques communs : barre, pastille d’étape et progression segmentée des accès ; variantes visuelles et états conservés."
+    },
+    "carte-suivi": {
+      "css": "lcdp-objets-specifiques.css",
+      "charge_par": "lcdp-central-mobile-first.css",
+      "dependances": {
+        "lcdp-bouton-lien-picto.css": "indicateurs graphiques de progression",
+        "lcdp-box-texte.css": "libellés, compteurs et légendes"
+      },
+      "statut": "Carte de suivi ABO-RÉZA générée dynamiquement par aboreza-membre.js ; structure et enveloppe uniquement. Aucun changement de logique métier."
     }
   }
 }
