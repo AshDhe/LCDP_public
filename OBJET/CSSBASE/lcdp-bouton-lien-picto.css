@@ -4691,23 +4691,21 @@ input[type="file"]::file-selector-button {min-height:36px;margin-right:var(--lcd
   min-height: 34px;
   margin-top: 0;
   padding: 6px 14px;
-  border-radius: 999px;
+  border-radius: var(--lcdp-radius-button);
   font-size: 0.9rem;
   line-height: 1.1;
-  background: #ffffff;
-  border-color: var(--lcdp-color-orange);
-  color: var(--lcdp-color-orange);
 }
 
-#mention-suspension-abonnement-membre .lcdp-button:hover,
-#mention-suspension-abonnement-membre .lcdp-button-secondary:hover,
-#mention-suspension-abonnement-membre .lcdp-workflow-micro-action:hover,
-.lcdp-mention-suspension-abonnement .lcdp-button:hover,
-.lcdp-mention-suspension-abonnement .lcdp-button-secondary:hover,
-.lcdp-mention-suspension-abonnement .lcdp-workflow-micro-action:hover {
-  background: var(--lcdp-color-orange);
-  border-color: var(--lcdp-color-orange);
-  color: #ffffff;
+:is(#mention-suspension-abonnement-membre, .lcdp-mention-suspension-abonnement) :is(.lcdp-button, .lcdp-button-secondary, .lcdp-workflow-micro-action):not(.lcdp-workflow-micro-action--paiement-depasse) {
+  background: #fff1f2;
+  border-color: #be123c;
+  color: #be123c;
+}
+
+:is(#mention-suspension-abonnement-membre, .lcdp-mention-suspension-abonnement) :is(.lcdp-button, .lcdp-button-secondary, .lcdp-workflow-micro-action):not(.lcdp-workflow-micro-action--paiement-depasse):is(:hover, :focus-visible) {
+  background: #ffe4e6;
+  border-color: #9f1239;
+  color: #9f1239;
 }
 
 /* Commandes des formulaires d'invitation et de consultation. */
