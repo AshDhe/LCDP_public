@@ -293,7 +293,7 @@
         const actuel = new URL(lien.href,document.baseURI);
         return actuel.origin === cible.origin && (actuel.pathname === cible.pathname || actuel.pathname.endsWith('/lcdp-central-mobile-first.css'));
       })) return Promise.resolve();
-      const href=new URL(objet('/CSSBASE/'+nom+'?v=20261202-galerie-alignement-v2'),document.baseURI);
+      const href=new URL(objet('/CSSBASE/'+nom+'?v=20261202-galerie-hierarchie-v1'),document.baseURI);
       return new Promise((resolve,reject)=>{
         const lien=el('link');lien.rel='stylesheet';lien.href=href.href;
         lien.onload=resolve;lien.onerror=()=>{lien.remove();reject(Error('Style de la galerie indisponible : '+nom));};
