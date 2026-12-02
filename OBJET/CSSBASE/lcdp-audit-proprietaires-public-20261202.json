@@ -11745,5 +11745,36 @@
       "Conservation du gabarit visuel actuel et des variantes non data ; le montage dépend désormais du chargement du fragment HTML commun.",
       "L’assemblage historique du CSS central reste désynchronisé et n’a pas été exécuté ; aucun test navigateur du parcours déployé."
     ]
+  },
+  "cross_owner_lot_9_4": {
+    "scope": "BANDEAU IMAGE : objet spécifique distinct du carrousel, avec galerie plein écran optionnelle.",
+    "source_commit": "cf9c7d36da39dcab6cc271dd5842cbb5e3aa040d",
+    "html": "OBJET/HTMLBASE/01-box-bandeau-image.html",
+    "js": "OBJET/JSBASE/bandeau-image.js",
+    "data": "OBJET/IMAG/BANDEAU-IMAGE/bandeau-image.json",
+    "images": 17,
+    "proprietaires": [
+      "lcdp-objets-specifiques.css",
+      "lcdp-image.css",
+      "lcdp-box-texte.css",
+      "lcdp-bouton-lien-picto.css",
+      "lcdp-boite-dialogue.css",
+      "lcdp-wrapper.css"
+    ],
+    "historical_cleanup": {
+      "module": "OBJET/CSSBASE/lcdp-central-module-12-gabarit-composants.css",
+      "regles_ou_groupes_cibles": 8
+    },
+    "verification": {
+      "javascript_syntax": true,
+      "css_braces_balanced": true,
+      "owner_registry_json_valid": true,
+      "images_unchanged": true,
+      "browser_test": false
+    },
+    "limitations": [
+      "Le montage du bandeau devient asynchrone, avec chargement du fragment HTML commun ; rendre() renvoie une promesse.",
+      "Le rendu réel, la cascade complète et la galerie depuis chaque espace restent à vérifier."
+    ]
   }
 }
