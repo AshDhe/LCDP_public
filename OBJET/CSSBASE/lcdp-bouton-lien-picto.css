@@ -8080,3 +8080,34 @@ body.lcdp-page-reserver .lcdp-paiement-refonte .lcdp-box-card-recaporder__links 
   border: 0 !important;
   font-size: .72rem !important;
 }
+
+/* FACTURE ET AVOIR — disposition et masquage des commandes à l’impression. */
+.lcdp-box-facture-a4__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin: 0 0 0.9rem;
+}
+
+@media print {
+  .lcdp-box-facture-a4 .lcdp-no-print,
+  .lcdp-box-facture-a4__actions {
+    display: none !important;
+  }
+
+}
+
+.lcdp-box-facture__actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.75rem;
+}
+
+@media print {
+  body.lcdp-print-facture-active .lcdp-no-print,
+  body.lcdp-print-facture-active .lcdp-box-facture__close,
+  body.lcdp-print-facture-active .lcdp-box-facture__actions {
+    display: none !important;
+  }
+
+}

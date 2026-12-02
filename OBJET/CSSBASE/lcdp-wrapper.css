@@ -1310,13 +1310,7 @@ body.lcdp-page-reserver.lcdp-reserver-actions-footer-active .lcdp-site-main {
 /* Origine : lcdp-central-mobile-first.css, ligne 6019 */
 
 
-/* Origine : lcdp-central-mobile-first.css, ligne 12996 */
-@media print {
-:where(html[data-lcdp-css~="c069"]) body.lcdp-print-facture-active .lcdp-site-page > *:not(#lcdp-lightbox-slot),
-:where(html[data-lcdp-css~="c069"]) body.lcdp-print-facture-active .lcdp-site-main {
-    display: none !important;
-  }
-}
+
 
 /* Origine : lcdp-central-mobile-first.css, ligne 14615 */
 
@@ -1406,4 +1400,68 @@ html body :is(.lcdp-app-wrapper,.lcdp-site-page) > :is(main,.lcdp-site-main,#lcd
   border-radius:0;
   box-shadow:none;
   overflow:visible;
+}
+
+/* FACTURE ET AVOIR — gabarits d’impression et neutralisation du wrapper. */
+@page lcdp-facture-a4 {
+  size:A4 portrait;
+  margin:8mm;
+}
+
+@page lcdp-facture-popup {
+  size:A4 portrait;
+  margin:6mm;
+}
+
+body.lcdp-page-facture-a4 {
+  page:lcdp-facture-a4;
+}
+
+body.lcdp-print-facture-active {
+  page:lcdp-facture-popup;
+}
+
+@media print {
+  html:has(> body.lcdp-page-facture-a4),
+  body.lcdp-page-facture-a4 {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    overflow: visible !important;
+  }
+
+  html:has(> body.lcdp-print-facture-active),
+  body.lcdp-print-facture-active {
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: 0 !important;
+    max-height: 297mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: #fff !important;
+  }
+
+  body.lcdp-print-facture-active .lcdp-site-page,
+  body.lcdp-print-facture-active #lcdp-lightbox-slot {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+
+  body.lcdp-print-facture-active .lcdp-site-page > *:not(#lcdp-lightbox-slot),
+  body.lcdp-print-facture-active #lcdp-bandeau-slot,
+  body.lcdp-print-facture-active #lcdp-footer-slot,
+  body.lcdp-print-facture-active .lcdp-site-main {
+    display: none !important;
+  }
+
 }
