@@ -1840,10 +1840,15 @@ body.lcdp-security-tunnel .lcdp-step-progress[aria-valuenow="3"] {--lcdp-step-pr
   margin-top: 24px;
 }
 
-#lcdp-actualite-bandeau nav.lcdp-boxtext__text--center {
+#lcdp-actualite-bandeau nav.lcdp-boxtext__text--center,
+#lcdp-actualite-bandeau .lcdp-actu-bandeau-titre,
+#lcdp-actualite-bandeau .lcdp-actu-bandeau-ligne {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+#lcdp-actualite-bandeau nav.lcdp-boxtext__text--center {
   box-sizing: border-box;
   height: 4.5em;
   min-height: 4.5em;
@@ -1854,9 +1859,6 @@ body.lcdp-security-tunnel .lcdp-step-progress[aria-valuenow="3"] {--lcdp-step-pr
 }
 
 #lcdp-actualite-bandeau .lcdp-actu-bandeau-titre {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   box-sizing: border-box;
   min-width: 0;
   max-width: 100%;
@@ -1868,11 +1870,8 @@ body.lcdp-security-tunnel .lcdp-step-progress[aria-valuenow="3"] {--lcdp-step-pr
 }
 
 #lcdp-actualite-bandeau .lcdp-actu-bandeau-ligne {
-  display: flex;
   flex-direction: column;
   flex-wrap: nowrap;
-  align-items: center;
-  justify-content: center;
   min-width: 0;
   max-width: 100%;
 }
@@ -1940,13 +1939,18 @@ body.lcdp-security-tunnel .lcdp-step-progress[aria-valuenow="3"] {--lcdp-step-pr
   width: 100%;
 }
 
-:where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau nav.lcdp-boxtext__text--center {
+:where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau nav.lcdp-boxtext__text--center,
+:where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau .lcdp-actu-bandeau-titre,
+:where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau .lcdp-actu-bandeau-ligne {
   display: flex;
   width: 100%;
+  justify-content: center;
+}
+
+:where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau nav.lcdp-boxtext__text--center {
   height: auto;
   min-height: 0;
   padding: 0;
-  justify-content: center;
   align-items: center;
   overflow: visible;
   border: 0;
@@ -1954,27 +1958,23 @@ body.lcdp-security-tunnel .lcdp-step-progress[aria-valuenow="3"] {--lcdp-step-pr
   box-shadow: none;
 }
 
-:where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau .lcdp-actu-bandeau-titre {
-  display: flex;
-  width: 100%;
+:where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau .lcdp-actu-bandeau-titre,
+:where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau .lcdp-actu-bandeau-ligne {
   min-width: 0;
-  max-height: none;
   max-width: 100%;
-  justify-content: center;
+}
+
+:where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau .lcdp-actu-bandeau-titre {
+  max-height: none;
   overflow: visible;
   padding: 0;
   flex-wrap: wrap;
 }
 
 :where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau .lcdp-actu-bandeau-ligne {
-  display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   gap: .75rem;
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
   padding: 0;
 }
 
@@ -2000,6 +2000,7 @@ body.lcdp-security-tunnel .lcdp-step-progress[aria-valuenow="3"] {--lcdp-step-pr
   min-height: 4rem;
   max-height: 4rem;
   overflow: hidden;
+  margin: .75rem 0 0;
 }
 
 :where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau .lcdp-actu-bandeau-placeholder {
@@ -2011,10 +2012,6 @@ body.lcdp-security-tunnel .lcdp-step-progress[aria-valuenow="3"] {--lcdp-step-pr
   display: block;
   width: 100%;
   max-width: 100%;
-}
-
-:where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau .lcdp-actu-bandeau-texte {
-  margin: .75rem 0 0;
 }
 
 :where(html[data-lcdp-css~="c085"]) .public-home__actualite {
