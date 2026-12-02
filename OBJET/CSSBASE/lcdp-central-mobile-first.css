@@ -2,18 +2,19 @@
 @import url("./lcdp-bandeau-nav.css?v=20261201-tunnel-autonome-v2");
 @import url("./lcdp-menu-burger.css?v=20261201-tunnel-autonome-v2");
 @import url("./lcdp-footer.css?v=20261201-footer-grid");
-@import url("./lcdp-wrapper.css?v=20261202-da-formulaire-commun-v1");
+@import url("./lcdp-wrapper.css?v=20261202-paiement-convergence-v1");
 @import url("./lcdp-bouton-lien-picto.css?v=20261202-etat-attente-v2");
 @import url("./lcdp-boite-dialogue.css?v=20261202-da-formulaire-commun-v1");
-@import url("./lcdp-formulaire.css?v=20261202-formulaire-proprietaires-v4");
+@import url("./lcdp-formulaire.css?v=20261202-paiement-convergence-v1");
 @import url("./lcdp-invitation-abonnement.css");
 @import url("./lcdp-liste-commandes.css");
-@import url("./lcdp-box-texte.css?v=20261202-da-formulaire-commun-v1");
-@import url("./lcdp-objets-specifiques.css?v=20261202-da-formulaire-commun-v1");
-@import url("./lcdp-image.css?v=20261202-galerie-centrage-v3");
+@import url("./lcdp-box-texte.css?v=20261202-paiement-convergence-v1");
+@import url("./lcdp-objets-specifiques.css?v=20261202-paiement-convergence-v1");
+@import url("./lcdp-image.css?v=20261202-paiement-convergence-v1");
 @import url("./lcdp-attente.css?v=20261202-etat-attente-v2");
 @import url("./lcdp-commande.css?v=20261202-commande-convergence-v1");
 @import url("./lcdp-planning.css");
+@import url("./lcdp-paiement.css?v=20261202-paiement-convergence-v1");
 /* ======================================================================
    OBJETS GENERIQUES ET COMPOSANTS — PRESENTATION CENTRALISEE
    29 feuilles CSS génériques précédemment séparées, ordre d’origine de PLANIFIER conservé.
@@ -11977,65 +11978,6 @@ html:where([data-lcdp-css~="p34e91f4dcc86"] ) {
 
 
 
-:where(html[data-lcdp-css~="p46d7f39dd376"]) body {
-  min-height: 100vh;
-  margin: 0;
-  background: var(--lcdp-color-background, #f7f4ee);
-  color: var(--lcdp-color-text, #1f2a24);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  box-sizing: border-box;
-}
-:where(html[data-lcdp-css~="p46d7f39dd376"]) .lcdp-paiement-cb {
-  width: min(100%, 680px);
-  background: var(--lcdp-color-surface, #fff);
-  border: 1px solid var(--lcdp-color-border, #ddd6cc);
-  border-radius: var(--lcdp-radius-large, 18px);
-  box-shadow: 0 20px 45px rgba(31, 42, 36, 0.12);
-  padding: clamp(24px, 5vw, 40px);
-  text-align: center;
-  box-sizing: border-box;
-}
-:where(html[data-lcdp-css~="p46d7f39dd376"]) .lcdp-paiement-cb h1 {
-  margin: 0 0 14px;
-  font-size: clamp(1.55rem, 4vw, 2rem);
-  line-height: 1.1;
-  color: var(--lcdp-color-title, #31473a);
-}
-:where(html[data-lcdp-css~="p46d7f39dd376"]) .lcdp-paiement-cb__text,:where(html[data-lcdp-css~="p46d7f39dd376"]) .lcdp-paiement-cb__message {
-  margin: 0 auto 18px;
-  line-height: 1.55;
-  color: var(--lcdp-color-text, #1f2a24);
-}
-:where(html[data-lcdp-css~="p46d7f39dd376"]) .lcdp-paiement-cb__details {
-  width: min(100%, 520px);
-  margin: 18px auto;
-  padding: 14px 16px;
-  border: 1px solid var(--lcdp-color-border, #ddd6cc);
-  border-radius: var(--lcdp-radius-medium, 12px);
-  background: var(--lcdp-color-surface-soft, #fbfaf7);
-  text-align: left;
-  font-size: 0.95rem;
-  box-sizing: border-box;
-}
-:where(html[data-lcdp-css~="p46d7f39dd376"]) .lcdp-paiement-cb__actions {
-  width: min(100%, 460px);
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-  margin: 24px auto 0;
-  align-items: stretch;
-}
-@media (min-width: 640px) {
-  :where(html[data-lcdp-css~="p46d7f39dd376"]) .lcdp-paiement-cb__actions {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  :where(html[data-lcdp-css~="p46d7f39dd376"]) .lcdp-paiement-cb__actions [data-lcdp-paiement-cb-payer] {
-    grid-column: 1 / -1;
-  }
-}
 html:where([data-lcdp-css~="pb7e3b489417d"] ) {
   font-family: var(--lcdp-font-main);
   background: #17191a;

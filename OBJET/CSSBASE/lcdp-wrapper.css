@@ -1333,6 +1333,75 @@ body.lcdp-page-reserver.lcdp-reserver-actions-footer-active .lcdp-site-main {
   isolation:isolate;
 }
 
+/* PAIEMENT — règles transférées du tunnel, sélecteurs et valeurs conservés. */
+.lcdp-stripe-page:where(:not(.lcdp-app-page)) { box-sizing:border-box; margin:0; min-height:0; background:#f5f5f4; color:#292524; padding:24px 12px; font-family:inherit; }
+.lcdp-stripe-page *,.lcdp-stripe-page *::before,.lcdp-stripe-page *::after {box-sizing:border-box}
 
+@media(max-width:480px) {
+  .lcdp-stripe-page:where(:not(.lcdp-app-page)) {padding:0;background:#fff}
+}
 
+.lcdp-paiement-elements-actif {
+  display:flex !important;
+  flex-direction:column !important;
+  min-height:0;
+}
+.lcdp-paiement-elements-actif > [data-lcdp-paiement-elements-masque] {
+  display:none !important;
+}
+.lcdp-paiement-elements-actif > main[data-lcdp-paiement-elements-main] {
+  display:block !important;
+  position:relative !important;
+  flex:1 1 0% !important;
+  align-self:stretch;
+  box-sizing:border-box;
+  width:100% !important;
+  min-width:0 !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  margin:0 !important;
+  padding:0 !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  overscroll-behavior-y:auto !important;
+  touch-action:auto !important;
+  -webkit-overflow-scrolling:touch;
+  background:#fff;
+  scrollbar-width:thin;
+}
+.lcdp-paiement-elements-actif > main[data-lcdp-paiement-elements-main]::before,
+.lcdp-paiement-elements-actif > main[data-lcdp-paiement-elements-main]::after {
+  content:none !important;display:none !important;
+}
+[data-lcdp-paiement-elements-main] > [data-lcdp-paiement-elements].lcdp-stripe-page {
+  display:block;
+  width:100%;
+  height:auto;
+  min-height:0;
+  max-height:none;
+  margin:0;
+  padding:0;
+  background:#fff;
+}
 
+html body :is(.lcdp-app-wrapper,.lcdp-site-page) > :is(main,.lcdp-site-main,#lcdp-accueil-contenu) > [data-lcdp-paiement-impaye-parcours]:has([data-lcdp-impaye-liste]) {
+  align-items:flex-start;
+}
+
+html body :is(.lcdp-app-wrapper,.lcdp-site-page) > :is(main,.lcdp-site-main,#lcdp-accueil-contenu) > [data-lcdp-paiement-impaye-parcours]:has([data-lcdp-impaye-liste]) > .lcdp-impaye-conteneur {
+  max-width:680px;
+}
+
+/* Ancien écran CB : portée historique conservée. */
+:where(html[data-lcdp-css~="p46d7f39dd376"]) body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--lcdp-color-background, #f7f4ee);
+  color: var(--lcdp-color-text, #1f2a24);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+}
