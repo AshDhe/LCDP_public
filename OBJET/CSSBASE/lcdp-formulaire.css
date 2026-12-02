@@ -1367,6 +1367,7 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
 
 .lcdp-box-formulaire__actions[hidden],
 .lcdp-box-formulaire__fields[hidden],
+.lcdp-box-champ-formulaire__control[hidden],
 .lcdp-box-champ-formulaire[hidden],
 .lcdp-box-champ-formulaire__lecture[hidden],
 .lcdp-box-champ-formulaire__badge[hidden] {
@@ -1990,7 +1991,7 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   --lcdp-champ-action-right: 12px;
   --lcdp-champ-action-transform: translateY(-50%);
 }
-.lcdp-box-formulaire--lecture-compacte .lcdp-box-champ-formulaire--etat[data-lcdp-box-champ-formulaire] {
+.lcdp-box-formulaire--lecture-compacte .lcdp-box-champ-formulaire--etat[data-lcdp-box-champ-formulaire]:not(:has(> .lcdp-box-champ-formulaire__control[hidden])) {
   grid-template-columns: minmax(0,1fr) minmax(0,auto);
   align-items: start;
 }
@@ -2013,7 +2014,7 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   --lcdp-lecture-ligne-bordure: #a7f3d0;
 }
 @media (max-width: 359px) {
-  .lcdp-box-formulaire--lecture-compacte .lcdp-box-champ-formulaire--etat[data-lcdp-box-champ-formulaire] {
+  .lcdp-box-formulaire--lecture-compacte .lcdp-box-champ-formulaire--etat[data-lcdp-box-champ-formulaire]:not(:has(> .lcdp-box-champ-formulaire__control[hidden])) {
     grid-template-columns: minmax(0,1fr);
   }
   .lcdp-box-formulaire--lecture-compacte .lcdp-box-champ-formulaire--etat .lcdp-box-champ-formulaire__control {
@@ -2543,7 +2544,8 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   resize: vertical;
 }
 
-.lcdp-box-champ-formulaire__label-zone.lcdp-box-champ-formulaire__label-zone--sans-retour {
+.lcdp-box-champ-formulaire__label-zone.lcdp-box-champ-formulaire__label-zone--sans-retour,
+.lcdp-box-formulaire--lecture-compacte .lcdp-box-champ-formulaire__label-zone:has(> .lcdp-ui-badge--action:not([hidden])) {
   flex-wrap: nowrap;
 }
 .lcdp-box-champ-formulaire__label-zone--sans-retour > .lcdp-box-champ-formulaire__label {
