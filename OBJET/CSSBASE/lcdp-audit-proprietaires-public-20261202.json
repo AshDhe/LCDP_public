@@ -11720,5 +11720,30 @@
       "Les contextes et couches de positionnement fonctionnels restent distincts. Les boutons à fond coloré conservent une animation d’anneau contrastée. Le style ancien de maintenance c084 conserve son rythme spécifique mais réutilise la même animation de rotation.",
       "Aucun audit exhaustif de tous les CSS inline et JS des cinq dépôts ni test de parcours connecté. Le déploiement effectif et la cascade globale ne sont pas validés."
     ]
+  },
+  "cross_owner_lot_9_3": {
+    "scope": "CARROUSEL, premier objet spécifique traité selon l’ordre d’apparition sur Hello. Structure dans lcdp-objets-specifiques.css ; image, texte et commandes dans leurs propriétaires.",
+    "source_commit": "be94c94ef9355d31730da13448d27904c4a9c0d0",
+    "html": "OBJET/HTMLBASE/01-box-carrousel.html",
+    "js": "OBJET/JSBASE/01-carrousel.js",
+    "data": "OBJET/IMAG/CARROUSEL/carrousels.json",
+    "historical_rules_removed": {
+      "lcdp-central-module-04.css": 1,
+      "lcdp-central-module-09-fondations.css": 1,
+      "lcdp-central-module-12-gabarit-composants.css": 25,
+      "lcdp-central-mobile-first.tailwind.css": 15
+    },
+    "verification": {
+      "javascript_syntax": true,
+      "css_braces_balanced": true,
+      "owner_registry_json_valid": true,
+      "hello_and_club_shared_fragment": true,
+      "images_and_manifest_unchanged": true,
+      "browser_test": false
+    },
+    "limitations": [
+      "Conservation du gabarit visuel actuel et des variantes non data ; le montage dépend désormais du chargement du fragment HTML commun.",
+      "L’assemblage historique du CSS central reste désynchronisé et n’a pas été exécuté ; aucun test navigateur du parcours déployé."
+    ]
   }
 }

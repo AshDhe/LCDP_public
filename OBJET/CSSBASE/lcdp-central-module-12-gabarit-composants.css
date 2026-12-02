@@ -468,186 +468,31 @@ html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-hom
 
 
 
-:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel[data-lcdp-box-carousel] {
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-  margin: 0;
-  padding: 0 0 8px;
-  background: #fff;
-  border: 0;
-  overflow: hidden;
-  border-radius: 24px;
-  box-shadow: 0 20px 25px -5px rgb(15 23 42 / 9%),0 8px 10px -6px rgb(15 23 42 / 5%);
-}
-:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel__eyebrow {
-  display: block;
-  margin: 0 0 2px;
-  color: #e59834;
-  text-align: center;
-  font: 700 10px/1.5 Arial,system-ui,sans-serif;
-  text-transform: uppercase;
-  letter-spacing: .1em;
-}
-:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__title {
-  color: #0f172a;
-  text-align: center;
-  margin: 20px 20px 0;
-  font: 900 18px/1.4 Arial,system-ui,sans-serif;
-  letter-spacing: -.025em;
-}
-:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel[data-lcdp-box-carousel] > .lcdp-box-carousel__title:empty {
-  display: none;
-}
-:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__frame {
-  position: relative;
-  width: 100%;
-  min-width: 0;
-}
-:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__viewport {
-  width: 100%;
-  height: 240px;
-  min-height: 0;
-  aspect-ratio: auto;
-  overflow: hidden;
-  border-radius: 24px 24px 0 0;
-  background: #f1f5f9;
-  box-shadow: none;
-}
-:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel[data-lcdp-box-carousel] > .lcdp-box-carousel__title:not(:empty) + .lcdp-box-carousel__frame .lcdp-box-carousel__viewport {
-  border-radius: 0;
-}
-:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel[data-lcdp-box-carousel] > .lcdp-box-carousel__slide-titles {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-self: center;
-  width: calc(100% - 40px);
-  min-width: 0;
-  margin: -8px 0 0;
-}
-:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__slide-titles > .lcdp-box-carousel__slide-title {
-  grid-area: 1 / 1;
-  align-self: start;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  color: var(--lcdp-color-text, #1f2a24);
-  font: 900 22px/1.2 Arial,system-ui,sans-serif;
-  letter-spacing: -.025em;
-  text-align: left;
-  overflow-wrap: anywhere;
-  opacity: 0;
-  transition: opacity 1.2s ease;
-  pointer-events: none;
-}
-:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__slide-titles > .lcdp-box-carousel__slide-title.is-active {
-  opacity: 1;
-}
-:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel[data-lcdp-box-carousel] > .lcdp-box-carousel__slide-titles + .lcdp-box-carousel__navigation {
-  margin-top: -12px;
-}
-@media (prefers-reduced-motion: reduce) {
-  :where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__slide-titles > .lcdp-box-carousel__slide-title {
-    transition: none;
-  }
-}
-:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel[data-lcdp-box-carousel][data-lcdp-carousel-slide-titles] .lcdp-box-carousel__viewport {
-  border-radius: 6px;
-}
-:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel[data-lcdp-box-carousel][data-lcdp-carousel-slide-titles] .lcdp-box-carousel__item--with-title::after {
-  content: none;
-}
-:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel[data-lcdp-box-carousel][data-lcdp-carousel-slide-titles] .lcdp-box-carousel__overlay-title {
-  display: none;
-}
-:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__item {
-  overflow: hidden;
-}
-:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__image {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  transition: transform .7s ease;
-}
-@media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  :where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__viewport:hover .lcdp-box-carousel__item.is-active .lcdp-box-carousel__image {
-    transform: scale(1.05);
-  }
-}
-:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__item--with-title::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  background: linear-gradient(to top,rgb(2 6 23 / 80%) 0%,rgb(2 6 23 / 20%) 53%,transparent 100%);
-}
-:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__overlay-title {
-  position: absolute;
-  z-index: 2;
-  left: 20px;
-  right: 20px;
-  bottom: 20px;
-  width: auto;
-  max-width: none;
-  margin: 0;
-  padding: 0;
-  color: #fff;
-  font: 900 24px/1.15 Arial,system-ui,sans-serif;
-  letter-spacing: -.025em;
-  text-align: left;
-  text-shadow: none;
-  overflow-wrap: normal;
-  word-break: normal;
-}
-:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__navigation {
-  display: grid;
-  grid-template-columns: 24px minmax(0, 1fr) 24px;
-  align-items: center;
-  align-self: center;
-  gap: 8px;
-  width: calc(100% - 40px);
-  min-width: 0;
-  margin-top: -10px;
-  border-top: 1px solid #e2e8f0;
-  padding-top: 4px;
-}
-:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__dots {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 16px;
-  margin: 0;
-  flex-wrap: wrap;
-  min-width: 0;
-  padding: 0;
-}
-:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-image-legend {
-  box-sizing: border-box;
-  display: block;
-  width: 100%;
-  margin: 0;
-  padding: 0 20px;
-  text-align: right;
-  color: #94a3b8;
-  font: italic 400 10px/1.5 Arial,system-ui,sans-serif;
-}
-:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__frame + .lcdp-image-legend {
-  margin-top: -12px;
-}
-@media (prefers-reduced-motion:reduce) {
-  :where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__image {
-    transition: none;
-    transform: none;
-  }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

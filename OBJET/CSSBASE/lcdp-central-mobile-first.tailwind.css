@@ -4171,7 +4171,6 @@ border: 1px solid var(--lcdp-color-border);
   outline: 2px solid rgba(35, 68, 56, 0.22);
   outline-offset: 2px;
 }
-/* LCDP_public/OBJET/BOX/01-box-carrousel.css */
 
 
 
@@ -4179,14 +4178,7 @@ border: 1px solid var(--lcdp-color-border);
 
 
 
-:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel__image{
-  @apply w-full;
-  @apply h-full;
-  @apply object-contain;
-  object-position: center center;
-  background: var(--lcdp-color-surface-soft);
-  @apply block;
-}
+
 
 
 
@@ -9980,9 +9972,7 @@ font-weight: 700;
 :where(html[data-lcdp-css~="c085"]) .lcdp-formulaire-encadre .lcdp-box-formulaire-page__inner{
   margin: 0 auto;
 }
-:where(html[data-lcdp-css~="c085"]) .lcdp-contenu-editorial.lcdp-stack-large > .lcdp-box-carousel:not(:first-child){
-  margin-top: 12px;
-}
+
 @media  (max-width: 767px) {:where(html[data-lcdp-css~="c085"]) :is(.lcdp-page-accueil-public, .lcdp-page-accueil-membre)
     .lcdp-site-main > .lcdp-page-section{
     padding-top: calc(var(--lcdp-space-5) * 0.42);
@@ -10989,62 +10979,19 @@ html.lcdp-controle-cle-en-cours body{visibility:hidden!important}html.lcdp-compt
 }
 
 
-/* c031 — Carrousel générique modernisé (visuel Tailwind, navigation JS inchangée).
-   Seul [data-lcdp-box-carousel] reçoit la carte ; les wrappers éditoriaux ne changent pas. */
-:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel[data-lcdp-box-carousel] {
-  @apply box-border; @apply flex; @apply flex-col; gap:16px;
-  @apply w-full; min-width:0; @apply max-w-full; margin:0; padding:20px;
-  background:#fff; border:1px solid #f1f5f9; border-radius:24px;
-  box-shadow:0 20px 25px -5px rgb(15 23 42 / 9%),0 8px 10px -6px rgb(15 23 42 / 5%);
-}
-:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel__eyebrow {
-  @apply block; margin:0 0 2px; color:#e59834; @apply text-center;
-  font:700 10px/1.5 Arial,system-ui,sans-serif; text-transform:uppercase; letter-spacing:.1em;
-}
-:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__title {
-  color:#0f172a; @apply text-center; margin:0;
-  font:900 18px/1.4 Arial,system-ui,sans-serif; letter-spacing:-.025em;
-}
-:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__frame {
-  @apply relative; @apply w-full; min-width:0;
-}
-:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__viewport {
-  @apply w-full; height:240px; min-height:0; aspect-ratio:auto;
-  @apply overflow-hidden; border-radius:16px; background:#f1f5f9;
-  box-shadow:0 4px 6px -1px rgb(15 23 42 / 10%),0 2px 4px -2px rgb(15 23 42 / 10%);
-}
-:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__item {
-  @apply overflow-hidden;
-}
-:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__image {
-  @apply block; @apply w-full; @apply h-full; @apply object-cover; object-position:center;
-  transition:transform .7s ease;
-}
-@media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  :where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__viewport:hover .lcdp-box-carousel__item.is-active .lcdp-box-carousel__image {transform:scale(1.05);}
-}
-:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__item--with-title::after {
-  content:""; @apply absolute; inset:0; @apply pointer-events-none; z-index:1;
-  background:linear-gradient(to top,rgb(2 6 23 / 80%) 0%,rgb(2 6 23 / 20%) 53%,transparent 100%);
-}
-:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__overlay-title {
-  @apply absolute; z-index:2; left:20px; right:20px; bottom:20px;
-  @apply w-auto; @apply max-w-none; margin:0; padding:0;
-  color:#fff; font:900 24px/1.15 Arial,system-ui,sans-serif;
-  letter-spacing:-.025em; @apply text-left; text-shadow:none;
-  overflow-wrap:normal; word-break:normal;
-}
-:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__dots {
-  @apply flex; @apply items-center; @apply justify-center; gap:8px;
-  min-height:16px; margin:0; padding-top:4px;
-}
-:where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-image-legend {
-  @apply block; @apply w-full; margin:0; padding:0; @apply text-center;
-  color:#94a3b8; font:italic 400 10px/1.5 Arial,system-ui,sans-serif;
-}
-@media (prefers-reduced-motion:reduce) {
-  :where(html[data-lcdp-css~="c031"]) .lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__image {transition:none; transform:none;}
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* c040 / c041 — Composants génériques de formulaire, présentation modernisée.
    Variante de carte déjà déclarée dans le HTML : .lcdp-formulaire-encadre.
