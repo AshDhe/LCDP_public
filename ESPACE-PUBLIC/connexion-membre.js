@@ -282,7 +282,7 @@
     appliquerRoutesSite(slot);
     await new Promise((resolve, reject) => {
       const script = document.createElement("script");
-      script.src = construireUrlPublique("/ESPACE-PUBLIC/box-menu-burger-public.js?v=20261202-dialogues-v1");
+      script.src = construireUrlPublique("/ESPACE-PUBLIC/box-menu-burger-public.js?v=20261202-burger-immediat-v1");
       script.onload = resolve;
       script.onerror = () => reject(new Error("Menu public indisponible."));
       document.body.appendChild(script);

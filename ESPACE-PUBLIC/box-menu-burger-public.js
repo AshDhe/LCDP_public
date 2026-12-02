@@ -2,6 +2,7 @@
   "use strict";
 
   let initialisationEnCours = null;
+  let modeleBurgerAttente = null;
 
   const siteBase = (
     window.SITE_BASE ||
@@ -117,7 +118,7 @@
   }
 
   function construireUrlScriptMenuMembre() {
-    return construireUrlMembre("/ESPACE-MEMBRE/box-menu-burger-membre.js?v=20261202-galerie-baseline-v1");
+    return construireUrlMembre("/ESPACE-MEMBRE/box-menu-burger-membre.js?v=20261202-burger-immediat-v1");
   }
 
   let chargementScriptMenuMembre = null;
@@ -187,7 +188,7 @@
       return true;
     } catch (erreur) {
       console.error("Menu membre indisponible sur la page publique :", erreur);
-      slot.replaceChildren();
+      slot.replaceChildren(modeleBurgerAttente.cloneNode(true));
       throw erreur;
     }
   }
@@ -488,14 +489,20 @@
     }
 
     initialisationEnCours = (async () => {
-      // Une seule sélection de menu pour toutes les pages portant le header public.
-      slot.replaceChildren();
+      // Le pictogramme du bandeau est déjà visible, mais inactif tant que la session
+      // n’est pas vérifiée. Aucun lien membre ou public n’est exposé prématurément.
+      const attente = slot.querySelector("[data-lcdp-burger-attente]");
+      if (attente) {
+        modeleBurgerAttente = attente.cloneNode(true);
+      } else if (modeleBurgerAttente) {
+        // Restauration depuis le cache de navigation : neutraliser l’ancien menu.
+        slot.replaceChildren(modeleBurgerAttente.cloneNode(true));
+      } else {
+        throw new Error("Structure du burger dans le bandeau public absente.");
+      }
       if (await essayerInitialiserMenuMembre(slot)) return;
       const logo = slot.closest("[data-lcdp-box-bandeau-nav]")?.querySelector(".lcdp-box-bandeau-nav__logo-link");
       if (logo) logo.href = construireUrlSite("/ESPACE-PUBLIC/accueil-public.html");
-
-      const fragment = await chargerFragment("/OBJET/HTMLBASE/02-menu-burger.html");
-      slot.appendChild(fragment);
 
       const boutonBurger = slot.querySelector("[data-lcdp-burger-button]");
       const navBurger = slot.querySelector("[data-lcdp-burger-nav]");
@@ -587,6 +594,11 @@
         }
       });
 
+      const racine = slot.querySelector("[data-lcdp-box-menu-burger]");
+      racine?.removeAttribute("data-lcdp-burger-attente");
+      racine?.removeAttribute("aria-busy");
+      boutonBurger.setAttribute("aria-label", "Ouvrir le menu");
+      boutonBurger.disabled = false;
       slot.dataset.lcdpBurgerType = "public";
       slot.dataset.lcdpBurgerInitialise = "true";
     })();
