@@ -490,6 +490,43 @@
     return form;
   }
 
+  // Objet de consultation indépendant : conserve les champs et leurs écouteurs.
+  function rendreRubriqueRepliable(rubrique, { deployee = false } = {}) {
+    if (!rubrique || rubrique.hasAttribute("data-lcdp-rubrique-repliable")) return;
+    const titre = rubrique.querySelector(":scope > .lcdp-boxtext__title");
+    if (!titre?.id) return;
+
+    const contenu = document.createElement("div");
+    contenu.id = titre.id + "-contenu";
+    contenu.className = "lcdp-box-formulaire__fields lcdp-box-formulaire__contenu-repliable";
+
+    const libelle = document.createElement("span");
+    libelle.id = titre.id + "-libelle";
+    libelle.append(...titre.childNodes);
+    const bouton = document.createElement("button");
+    bouton.type = "button";
+    bouton.className = "lcdp-button--repli";
+    bouton.setAttribute("aria-controls", contenu.id);
+    rubrique.setAttribute("aria-labelledby", libelle.id);
+    titre.append(libelle, bouton);
+
+    function actualiserEtat(ouvert) {
+      contenu.hidden = !ouvert;
+      bouton.setAttribute("aria-expanded", String(ouvert));
+      bouton.setAttribute("aria-label", (ouvert ? "Replier " : "Déplier ") + libelle.textContent.trim());
+      bouton.textContent = ouvert ? "−" : "+";
+    }
+    actualiserEtat(deployee === true);
+    for (const element of Array.from(rubrique.childNodes)) {
+      if (element !== titre) contenu.appendChild(element);
+    }
+    rubrique.appendChild(contenu);
+    rubrique.setAttribute("data-lcdp-rubrique-repliable", "");
+    bouton.addEventListener("click", () => actualiserEtat(contenu.hidden));
+    return bouton;
+  }
+
+  window.LCDP_rendreRubriqueRepliable = rendreRubriqueRepliable;
   window.LCDP_creerFormulaire = creerFormulaire;
   window.LCDP_construireUrlSite = construireUrlSite;
   window.LCDP_construireUrlObjet = construireUrlObjet;
