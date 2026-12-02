@@ -1353,9 +1353,10 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   border-radius: 999px;
   background: transparent;
   position: absolute;
-  top: 50%;
+  top: var(--lcdp-champ-badge-top, 50%);
+  bottom: var(--lcdp-champ-badge-bottom, auto);
   left: var(--lcdp-champ-badge-offset);
-  transform: translateY(-50%);
+  transform: var(--lcdp-champ-badge-transform, translateY(-50%));
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1877,9 +1878,18 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   grid-template-columns: minmax(0,1fr);
   position: relative;
   align-items: start;
+  align-content: space-between;
   gap: 2px;
+  --lcdp-champ-action-top: auto;
+  --lcdp-champ-action-bottom: 0px;
+  --lcdp-champ-action-right: 0px;
+  --lcdp-champ-action-transform: none;
+  --lcdp-champ-badge-top: auto;
+  --lcdp-champ-badge-bottom: 0px;
+  --lcdp-champ-badge-transform: none;
 }
 .lcdp-box-formulaire--lecture-compacte .lcdp-box-champ-formulaire__label-zone {
+  align-self: start;
   box-sizing: border-box;
   min-width: 0;
   margin: 0;
@@ -1902,15 +1912,12 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   overflow-wrap: anywhere;
   word-break: normal;
 }
-.lcdp-box-formulaire--lecture-compacte .lcdp-box-champ-formulaire--modifiable:not(.lcdp-box-champ-formulaire--portrait) .lcdp-box-champ-formulaire__control {
+.lcdp-box-formulaire--lecture-compacte .lcdp-box-champ-formulaire:not(.lcdp-box-champ-formulaire--portrait) > .lcdp-box-champ-formulaire__control {
   position: relative;
-  min-height: var(--lcdp-champ-modifiable-action-size);
+  min-height: max(var(--lcdp-form-field-height, 20px), var(--lcdp-champ-modifiable-action-size, 0px), var(--lcdp-champ-badge-size, 0px));
   display: flex;
   align-items: flex-end;
-  --lcdp-champ-action-top: auto;
-  --lcdp-champ-action-bottom: 0px;
-  --lcdp-champ-action-right: 0px;
-  --lcdp-champ-action-transform: none;
+  align-self: end;
 }
 .lcdp-box-formulaire--lecture-compacte .lcdp-box-champ-formulaire__control > :is(.lcdp-box-champ-formulaire__lecture,.lcdp-box-formulaire__options--lecture) {
   min-width: 0;
@@ -1963,15 +1970,13 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
 .lcdp-box-formulaire--lecture-compacte .lcdp-box-champ-formulaire--portrait .lcdp-box-champ-formulaire__control {
   display: grid;
   grid-template-columns: minmax(54px,1fr) var(--lcdp-champ-modifiable-action-size);
+  align-self: end;
   align-items: end;
   justify-items: center;
   gap: 10px;
   min-height: 54px;
   padding: 0;
   --lcdp-champ-action-position: static;
-  --lcdp-champ-action-top: auto;
-  --lcdp-champ-action-bottom: 0px;
-  --lcdp-champ-action-transform: none;
 }
 .lcdp-box-formulaire--lecture-compacte .lcdp-box-champ-formulaire--etat[data-lcdp-box-champ-formulaire] {
   grid-template-columns: minmax(0,1fr) minmax(0,auto);
