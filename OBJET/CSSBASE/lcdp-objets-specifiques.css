@@ -6040,6 +6040,8 @@ body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :i
   position: relative;
   width: min(100%, 680px);
   max-height: calc(100vh - (var(--lcdp-space-3) * 2));
+  max-height: calc(100svh - (var(--lcdp-space-3) * 2));
+  overflow-wrap: anywhere;
   overflow: auto;
   padding: var(--lcdp-space-4);
   border: 1px solid var(--lcdp-color-border);
@@ -6074,8 +6076,8 @@ body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :i
 }
 .lcdp-box-card-recaporder__row dt {
   font-weight: 400;
-  
 }
+.lcdp-box-card-recaporder__row dt:not(.lcdp-text-muted) { color: var(--lcdp-color-text-muted); }
 .lcdp-box-card-recaporder__row dd {
   margin: 0;
   color: var(--lcdp-color-text);
@@ -6133,24 +6135,12 @@ body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :i
   margin-top: 0;
 }
 @media (min-width: 768px) {
-.lcdp-box-card-recaporder__card {
-    padding: var(--lcdp-space-4);
-  }
-.lcdp-box-card-recaporder__row {
-    grid-template-columns: 1fr;
-    align-items: start;
-  }
+.lcdp-box-card-recaporder__row { align-items: start; }
 .lcdp-box-card-recaporder__code-zone {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
   }
-.lcdp-box-card-recaporder__links {
-    flex-direction: row;
-    gap: var(--lcdp-space-4);
-  }
-.lcdp-box-card-recaporder__actions {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.lcdp-box-card-recaporder__links { gap: var(--lcdp-space-4); }
 .lcdp-box-card-recaporder__actions .lcdp-button {
     max-width: none;
   }
@@ -6161,19 +6151,7 @@ body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :i
 .lcdp-box-card-recaporder[hidden] {
   display: none !important;
 }
-.lcdp-box-card-recaporder__card {
-  position: relative;
-  width: min(100%, 680px);
-  max-height: calc(100vh - (var(--lcdp-space-3) * 2));
-  max-height: calc(100svh - (var(--lcdp-space-3) * 2));
-  overflow-wrap: anywhere;
-  overflow: auto;
-  padding: var(--lcdp-space-4);
-  border: 1px solid var(--lcdp-color-border);
-  border-radius: var(--lcdp-radius-large);
-  background: var(--lcdp-color-surface);
-  box-shadow: 0 18px 50px rgba(31, 42, 36, 0.18);
-}
+
 .lcdp-box-card-recaporder :is(button, a):focus-visible {
   outline: 3px solid #b98c31;
   outline-offset: 3px;
@@ -6224,7 +6202,11 @@ body.lcdp-print-facture-active {page:lcdp-facture-popup;}
   background: #fff;
   padding: 0.85rem;
 }
-.lcdp-box-card-coordonnees-facture__title {
+.lcdp-box-card-coordonnees-facture__title,
+.lcdp-box-card-facture__section-title,
+.lcdp-box-card-paiement-in-facture__title,
+.lcdp-box-card-prix-in-facture__title,
+.lcdp-box-card-produit-in-facture__title {
   margin: 0 0 0.5rem;
   font-size: 0.98rem;
   font-weight: 650;
@@ -6289,13 +6271,7 @@ body.lcdp-print-facture-active {page:lcdp-facture-popup;}
   display: grid;
   gap: 0.8rem;
 }
-.lcdp-box-card-facture__section-title {
-  margin: 0 0 0.5rem;
-  font-size: 0.98rem;
-  font-weight: 650;
-  line-height: 1.2;
-  color: #567a41;
-}
+
 @media (min-width: 760px) {
 .lcdp-box-card-facture__bottom {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -6343,19 +6319,14 @@ body.lcdp-print-facture-active {page:lcdp-facture-popup;}
     break-inside: avoid !important;
   }
 }
-.lcdp-box-card-paiement-in-facture {
+.lcdp-box-card-paiement-in-facture,
+.lcdp-box-card-prix-in-facture {
   border: 1px solid rgba(31, 44, 36, 0.13);
   border-radius: 0.72rem;
   padding: 0.75rem;
   background: rgba(250, 251, 249, 0.72);
 }
-.lcdp-box-card-paiement-in-facture__title {
-  margin: 0 0 0.5rem;
-  font-size: 0.98rem;
-  font-weight: 650;
-  line-height: 1.2;
-  color: #567a41;
-}
+
 .lcdp-box-card-paiement-in-facture .lcdp-box-card-facture__list,
 .lcdp-box-card-paiement-in-facture__echeances {
   display: grid;
@@ -6440,19 +6411,8 @@ body.lcdp-print-facture-active {page:lcdp-facture-popup;}
     font-weight: 400 !important;
   }
 }
-.lcdp-box-card-prix-in-facture {
-  border: 1px solid rgba(31, 44, 36, 0.13);
-  border-radius: 0.72rem;
-  padding: 0.75rem;
-  background: rgba(250, 251, 249, 0.72);
-}
-.lcdp-box-card-prix-in-facture__title {
-  margin: 0 0 0.5rem;
-  font-size: 0.98rem;
-  font-weight: 650;
-  line-height: 1.2;
-  color: #567a41;
-}
+
+
 .lcdp-box-card-prix-in-facture .lcdp-box-card-facture__list,
 .lcdp-box-card-prix-in-facture__remises {
   display: grid;
@@ -6529,13 +6489,7 @@ body.lcdp-print-facture-active {page:lcdp-facture-popup;}
     border-top: 0.35pt solid rgba(31, 44, 36, 0.2) !important;
   }
 }
-.lcdp-box-card-produit-in-facture__title {
-  margin: 0 0 0.5rem;
-  font-size: 0.98rem;
-  font-weight: 650;
-  line-height: 1.2;
-  color: #567a41;
-}
+
 .lcdp-box-card-produit-in-facture .lcdp-box-card-facture__list {
   display: grid;
   gap: 0;
