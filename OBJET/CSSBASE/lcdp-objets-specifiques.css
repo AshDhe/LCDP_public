@@ -1402,12 +1402,8 @@ body.lcdp-page-reserver .lcdp-planifier-wrapper .lcdp-page-header
 }
 
 /* MES ACCÈS — règles Tailwind de vue en calque ; cible uniquement cette page. */
-body.lcdp-mes-acces-page > .lcdp-app-wrapper > .lcdp-site-main {
-  position: relative;
-}
-body.lcdp-mes-acces-page.lcdp-mes-acces-calque-fiche-actif > .lcdp-app-wrapper > .lcdp-site-main > .lcdp-page-section {
-  display: none !important;
-}
+
+
 body.lcdp-mes-acces-page > .lcdp-app-wrapper > .lcdp-site-main > #lcdp-mes-acces-fiche-slot {
   /* Le main du wrapper défile déjà. Ce calque n'a AUCUN scroll propre. */
   position: relative;
@@ -1503,22 +1499,9 @@ body.lcdp-mes-acces-page #lcdp-mes-acces-fiche-slot .lcdp-box-shift-detail-parc[
       }
 
 /* OBJET : VUE INTÉGRÉE DANS LE WRAPPER */
-:where(body.lcdp-mes-acces-page) .lcdp-page-content:has(> .lcdp-page-header > #mention-statut-membre) {
-        box-sizing:border-box;
-        width:100%;
-        min-width:0;
-        padding:18px 16px 24px;
-      }
 
-:where(body.lcdp-mes-acces-page) .lcdp-page-content:has(> .lcdp-page-header > #mention-statut-membre) > .lcdp-page-header {
-        display:flex;
-        justify-content:center;
-        align-items:center;
-        box-sizing:border-box;
-        width:100%;
-        margin:0 0 20px;
-        padding:0;
-      }
+
+
 
 :where(body.lcdp-mes-acces-page) .lcdp-page-content:has(> .lcdp-page-header > #mention-statut-membre) #mention-statut-membre {
         margin:0;
