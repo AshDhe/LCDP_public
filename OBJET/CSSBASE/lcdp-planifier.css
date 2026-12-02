@@ -40,7 +40,7 @@ body.lcdp-planifier-commande-active
     }
 
 /* PLANIFIER : masquage du contenu uniquement sur ce parcours, jamais dans le CSS global. */
-html:not(.lcdp-planifier-pret) .lcdp-site-page { visibility: hidden !important; }
+
 
 /* LA CLÉ DU PARC — PLANIFIER
    Styles dédiés au calendrier mensuel de l'espace membre.
@@ -48,146 +48,33 @@ html:not(.lcdp-planifier-pret) .lcdp-site-page { visibility: hidden !important; 
    Chargement APRÈS les CSS des composants et sans impact sur leurs autres usages. */
 
 /* Attente d'ouverture de PLANIFIER. */
-#lcdp-planifier-attente-initiale {
-  position: fixed;
-  inset: 0;
-  z-index: 2147483646;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #fff;
-}
+
 /* Spinner commun de l’accueil : deux cercles SVG superposés, rotation orange et point vert.
    Règles locales : aucune dépendance à l’activation du CSS central. */
-.lcdp-page-reserver .lcdp-planifier-spinner,
-#lcdp-planifier-attente-initiale .lcdp-loading-spinner,
-.lcdp-planifier-attente-svg .lcdp-planifier-spinner,
-.lcdp-planifier-attente-mois .lcdp-planifier-spinner,
-.lcdp-planifier-fiche-attente .lcdp-planifier-spinner,
-.lcdp-planifier-parcs-chargement .lcdp-planifier-spinner,
-.lcdp-planifier-partage-attente .lcdp-planifier-spinner,
-#lcdp-retour-accueil-attente .lcdp-planifier-spinner {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.lcdp-planifier-spinner .lcdp-loading-spinner,
-#lcdp-retour-accueil-attente .lcdp-loading-spinner {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  position: relative;
-  width: 64px;
-  height: 64px;
-  flex: 0 0 auto;
-}
-.lcdp-planifier-spinner .lcdp-loading-spinner > svg,
-#lcdp-retour-accueil-attente .lcdp-loading-spinner > svg {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.lcdp-planifier-spinner .lcdp-loading-spinner__track,
-#lcdp-retour-accueil-attente .lcdp-loading-spinner__track { color: rgba(6, 95, 70, .10); }
-.lcdp-planifier-spinner .lcdp-loading-spinner__arc,
-#lcdp-retour-accueil-attente .lcdp-loading-spinner__arc {
-  color: #e59834;
-  animation: lcdp-planifier-spinner-tourne .8s linear infinite;
-}
-.lcdp-planifier-spinner .lcdp-loading-spinner__dot,
-#lcdp-retour-accueil-attente .lcdp-loading-spinner__dot {
-  width: 8px;
-  height: 8px;
-  flex: 0 0 auto;
-  border-radius: 50%;
-  background: var(--lcdp-color-espace-accent, #4e6838);
-}
-@keyframes lcdp-planifier-spinner-tourne { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) {
-  .lcdp-planifier-spinner .lcdp-loading-spinner__arc,
-  #lcdp-retour-accueil-attente .lcdp-loading-spinner__arc { animation: none; }
-}
+
+
+
+
+
+
+
+
 
 
 
 /* 2026-11-05 — Spinners auparavant écrits dans le HTML : CSS source externe. */
-#lcdp-planifier-attente-initiale .lcdp-loading-spinner {
-position: relative; display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; box-sizing: border-box;
 
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  width: 64px;
-  height: 64px;
-}
-#lcdp-planifier-attente-initiale .lcdp-loading-spinner > svg {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-#lcdp-planifier-attente-initiale .lcdp-loading-spinner__track { color: rgba(6,95,70,.10); }
-#lcdp-planifier-attente-initiale .lcdp-loading-spinner__arc {
-  color: #e59834;
-  animation: lcdp-planifier-spinner-tourne .8s linear infinite;
-}
-#lcdp-planifier-attente-initiale .lcdp-loading-spinner__dot {
-width: 8px; height: 8px; border-radius: 50%; background: #4e6838;
 
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--lcdp-color-espace-accent, #4e6838);
-}
-body > .lcdp-planifier-partage-attente:has(> .lcdp-loading-spinner) {
-  position: fixed;
-  inset: 0;
-  z-index: 2147483000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(255,255,255,.92);
-}
-.lcdp-planifier-partage-attente > .lcdp-loading-spinner {
-  position: relative;
-  box-sizing: border-box;
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  width: 64px;
-  height: 64px;
-}
-.lcdp-planifier-partage-attente > .lcdp-loading-spinner > svg {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.lcdp-planifier-partage-attente .lcdp-loading-spinner__track { color: rgba(6,95,70,.10); }
-.lcdp-planifier-partage-attente .lcdp-loading-spinner__arc {
-  color: #e59834;
-  animation: lcdp-planifier-spinner-tourne .8s linear infinite;
-}
-.lcdp-planifier-partage-attente .lcdp-loading-spinner__dot {
-width: 8px; height: 8px; border-radius: 50%; background: #4e6838;
 
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--lcdp-color-espace-accent, #4e6838);
-}
-@media (prefers-reduced-motion: reduce) {
-  #lcdp-planifier-attente-initiale .lcdp-loading-spinner__arc,
-  .lcdp-planifier-partage-attente .lcdp-loading-spinner__arc { animation: none; }
-}
+
+
+
+
+
+
+
+
+
 
 /* Cadre du calendrier et véritable en-tête, compact par défaut. */
 :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__card {
@@ -540,22 +427,8 @@ width: 8px; height: 8px; border-radius: 50%; background: #4e6838;
 }
 
 /* Spinner pendant les appels asynchrones, entièrement dans la card mensuelle. */
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-planifier-attente-mois {
-  position: absolute;
-  inset: 0;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: inherit;
-  background: rgba(255,255,255,.93);
-  pointer-events: auto;
-}
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-planifier-attente-mois .lcdp-planifier-spinner {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+
+
 
 /* Améliorations progressives sur tablette (et non l'inverse). */
 @media (min-width: 600px) {
@@ -1618,52 +1491,17 @@ body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-box-dialogue-champ__cont
   min-width: 0;
   margin: 0;
 }
-body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-parcs-chargement {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 200px;
-  width: 100%;
-  background: transparent;
-}
+
 /* Transition DIAPORAMA -> CARTE : le spinner est centré dans la surface
    réelle de la carte, au sein du wrapper PLANIFIER (mobile et PC). */
 body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-parcs-carte.is-loading {
   position: relative;
   min-height: 326px;
 }
-body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-parcs-carte .lcdp-planifier-carte-attente {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-height: 0;
-  margin: 0;
-  padding: 0;
-}
-body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-carte-attente .lcdp-planifier-spinner {
-  width: 64px;
-  height: 64px;
-  flex: 0 0 64px;
-  margin: auto;
-}
-body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-carte-attente .lcdp-loading-spinner {
-  position: relative;
-  width: 64px;
-  height: 64px;
-  flex: 0 0 64px;
-}
-body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-carte-attente .lcdp-loading-spinner > svg {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  transform-origin: 50% 50%;
-}
+
+
+
+
 /* Deux commandes sur une seule ligne dans le wrapper mobile, même sur PC. */
 body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] {
   display: grid !important;

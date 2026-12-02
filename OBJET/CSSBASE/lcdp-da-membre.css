@@ -142,57 +142,13 @@
 .lcdp-da-membre-alerte--confirmation .lcdp-box-alerte__card {
   padding-top: 23px;
 }
-.lcdp-da-transmission-attente {
-  position: fixed;
-  inset: 0;
-  z-index: 7000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-height: 100svh;
-  background: rgba(255, 255, 255, .94);
-  pointer-events: auto;
-}
-.lcdp-da-transmission-spinner {
-  position: relative;
-  display: block;
-  width: 64px;
-  height: 64px;
-}
-.lcdp-da-transmission-spinner > span {
-  position: absolute;
-  left: calc(50% - 3px);
-  top: 3px;
-  width: 6px;
-  height: 13px;
-  border-radius: 4px;
-  background: #719a54;
-  transform-origin: 3px 29px;
-  transform: rotate(calc(var(--lcdp-rayon) * 30deg));
-  animation: lcdp-da-spinner-pulse 1.08s linear infinite;
-  animation-delay: calc(var(--lcdp-rayon) * -90ms);
-}
-.lcdp-da-transmission-spinner > span:nth-child(3n + 1) {
-  background: #a4ba87;
-}
-.lcdp-da-transmission-spinner > span:nth-child(11), .lcdp-da-transmission-spinner > span:nth-child(12) {
-  background: #e59834;
-}
-@keyframes lcdp-da-spinner-pulse {
-  0% {
-    opacity: 1;
-  }
-  100% {
-    opacity: .22;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .lcdp-da-transmission-spinner > span {
-    animation: none;
-    opacity: .86;
-  }
-}
+
+
+
+
+
+
+
 #lcdp-da-membre-overlay-slot .lcdp-da-formulaire-section input:-webkit-autofill, #lcdp-da-membre-overlay-slot .lcdp-da-formulaire-section input:-webkit-autofill:hover, #lcdp-da-membre-overlay-slot .lcdp-da-formulaire-section input:-webkit-autofill:focus {
   -webkit-box-shadow: 0 0 0 100px #f7faf5 inset !important;
   -webkit-text-fill-color: #23362b !important;

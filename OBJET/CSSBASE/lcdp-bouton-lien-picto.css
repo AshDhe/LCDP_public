@@ -1228,52 +1228,19 @@ html .lcdp-app-wrapper .lcdp-button:is(.lcdp-button--deux-niveaux,[data-lcdp-bou
   --lcdp-button-fleche-color: #e0ebcf;
 }
 
-html .lcdp-button[aria-busy="true"] {
-  --lcdp-button-spinner-color: #4b6333;
-  --lcdp-button-spinner-track: rgba(75, 99, 51, .22);
-  position: relative;
-  color: transparent !important;
-  -webkit-text-fill-color: transparent !important;
-  text-shadow: none !important;
-  cursor: wait;
-}
 
-html .lcdp-button:is(.lcdp-button-primary,.lcdp-button-orange,.lcdp-button-accueil-blue)[aria-busy="true"] {
-  --lcdp-button-spinner-color: #fff;
-  --lcdp-button-spinner-track: rgba(255, 255, 255, .30);
-}
 
-html .lcdp-button[aria-busy="true"] > * {
-  opacity: 0 !important;
-}
 
-html .lcdp-button[aria-busy="true"]::before {
-  opacity: 0 !important;
-}
 
-html .lcdp-button[aria-busy="true"]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  box-sizing: border-box;
-  width: 20px;
-  height: 20px;
-  border: 2px solid var(--lcdp-button-spinner-track);
-  border-top-color: var(--lcdp-button-spinner-color);
-  border-radius: 50%;
-  background: none;
-  pointer-events: none;
-  animation: lcdp-button-spinner-tourne .8s linear infinite;
-}
 
-@keyframes lcdp-button-spinner-tourne {
-  to { transform: rotate(360deg); }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  html .lcdp-button[aria-busy="true"]::after { animation: none; }
-}
+
+
+
+
+
+
+
 
 .lcdp-button.lcdp-button-compte {
   background: var(--lcdp-compte-color);
@@ -4759,7 +4726,7 @@ input[type="file"]::file-selector-button {min-height:36px;margin-right:var(--lcd
 .lcdp-picto--16 {display:inline-flex;width:16px;height:16px;}
 .lcdp-button__compteur {border-radius:999px;background:rgba(75,99,51,.1);padding:1px 6px;font-size:.85em;}
 .lcdp-button--consultable {pointer-events:auto!important;}
-.lcdp-picto--attente-32 {width:32px;height:32px;}
+
 #lcdp-attente-arrivee button {font:inherit;padding:10px 18px;cursor:pointer;}
 
 /* Variante de commande de navigation à deux niveaux : boutique. */
