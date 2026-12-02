@@ -1,3 +1,131 @@
+/* Texte des documents légaux en dialogue : règles de contenu transférées du propriétaire Dialogue. */
+.lcdp-page-document-legal .lcdp-boxtext__content,
+.lcdp-restricted-legal-card .lcdp-boxtext__content {
+  display: block;
+  font-size: clamp(0.98rem, 1.5vw, 1.06rem);
+  line-height: 1.62;
+  overflow-wrap: anywhere;
+}
+
+.lcdp-page-document-legal .lcdp-boxtext__content > p,
+.lcdp-page-document-legal .lcdp-boxtext__content > ul,
+.lcdp-page-document-legal .lcdp-boxtext__content > ol,
+.lcdp-restricted-legal-card .lcdp-boxtext__content > p,
+.lcdp-restricted-legal-card .lcdp-boxtext__content > ul,
+.lcdp-restricted-legal-card .lcdp-boxtext__content > ol {
+  margin: 0;
+}
+
+.lcdp-page-document-legal .lcdp-boxtext__content > * + *,
+.lcdp-restricted-legal-card .lcdp-boxtext__content > * + * {
+  margin-top: 1rem;
+}
+
+.lcdp-page-document-legal .lcdp-boxtext__content > ul,
+.lcdp-page-document-legal .lcdp-boxtext__content > ol,
+.lcdp-restricted-legal-card .lcdp-boxtext__content > ul,
+.lcdp-restricted-legal-card .lcdp-boxtext__content > ol {
+  padding-left: 1.55rem;
+}
+
+.lcdp-page-document-legal .lcdp-boxtext__content li,
+.lcdp-restricted-legal-card .lcdp-boxtext__content li {
+  padding-left: 0.15rem;
+}
+
+.lcdp-page-document-legal .lcdp-boxtext__content li + li,
+.lcdp-restricted-legal-card .lcdp-boxtext__content li + li {
+  margin-top: 0.34rem;
+}
+
+.lcdp-page-document-legal .lcdp-boxtext__content br:not([data-lcdp-soft-break="true"]),
+.lcdp-restricted-legal-card .lcdp-boxtext__content br:not([data-lcdp-soft-break="true"]) {
+  display: block;
+  content: "";
+  margin-top: 1rem;
+}
+
+.lcdp-page-document-legal .lcdp-boxtext__content br[data-lcdp-soft-break="true"],
+.lcdp-restricted-legal-card .lcdp-boxtext__content br[data-lcdp-soft-break="true"] {
+  display: inline;
+  margin: 0;
+}
+
+.lcdp-restricted-legal-card [data-mentions-legales-list] {
+  display: grid;
+  gap: 1rem;
+}
+
+.lcdp-restricted-legal-card [data-mentions-legales-list] > .lcdp-boxtext {
+  margin: 0;
+  padding: clamp(1rem, 2.5vw, 1.6rem);
+  border: 1px solid var(--lcdp-color-border);
+  border-radius: var(--lcdp-radius-medium);
+  background: var(--lcdp-color-surface);
+  box-shadow: none;
+}
+
+.lcdp-restricted-legal-card .lcdp-boxtext__title {
+  margin: 0 0 0.8rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--lcdp-color-border);
+}
+
+@media (min-width: 768px) {
+.lcdp-page-document-legal .lcdp-boxtext__content,
+  .lcdp-restricted-legal-card .lcdp-boxtext__content {
+    font-size: var(--lcdp-font-size-paragraph-desktop);
+  }
+}
+
+.lcdp-page-document-legal .lcdp-boxtext__content p,
+.lcdp-restricted-legal-card .lcdp-boxtext__content p {
+  margin: 0 0 1rem !important;
+}
+
+.lcdp-page-document-legal .lcdp-boxtext__content ul,
+.lcdp-page-document-legal .lcdp-boxtext__content ol,
+.lcdp-restricted-legal-card .lcdp-boxtext__content ul,
+.lcdp-restricted-legal-card .lcdp-boxtext__content ol {
+  margin: 0 0 1rem !important;
+}
+
+.lcdp-page-document-legal .lcdp-boxtext__content > :last-child,
+.lcdp-restricted-legal-card .lcdp-boxtext__content > :last-child {
+  margin-bottom: 0 !important;
+}
+
+:where(html[data-lcdp-css~="c027"]) .lcdp-restricted-legal-card [data-mentions-legales-list] {
+  display: block;
+  gap: 0;
+}
+
+:where(html[data-lcdp-css~="c027"]) .lcdp-restricted-legal-card [data-mentions-legales-list] > .lcdp-boxtext {
+  margin: 0;
+  padding: 0;
+}
+
+:where(html[data-lcdp-css~="c027"]) .lcdp-restricted-legal-card [data-mentions-legales-list] > .lcdp-boxtext + .lcdp-boxtext {
+  margin-top: 1.5rem;
+}
+
+:where(html[data-lcdp-css~="c027"]) .lcdp-restricted-legal-card .lcdp-boxtext__title {
+  margin: 0 0 0.65rem;
+}
+
+:where(html[data-lcdp-css~="c027"]) .lcdp-restricted-legal-card .lcdp-boxtext__content {
+  margin: 0;
+  padding: 0;
+}
+
+:where(html[data-lcdp-css~="c027"]) .lcdp-restricted-legal-card .lcdp-boxtext__content > p {
+  margin: 0;
+}
+
+:where(html[data-lcdp-css~="c027"]) .lcdp-restricted-legal-card .lcdp-boxtext__content > p + p {
+  margin-top: 0.9rem;
+}
+
 /* Fiche Parc : composant partagé, styles de base. */
 .lcdp-box-fiche-parc .lcdp-box-fiche-parc__card--organisee > .lcdp-box-fiche-parc__section > h3 {
       margin: 0 0 12px;
