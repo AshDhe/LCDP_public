@@ -1713,3 +1713,126 @@ body.lcdp-security-tunnel #preparation-contenu { text-align: left; }
   box-shadow: none;
 }
 
+/* CARROUSEL — titres et légendes, hors structure et commandes. */
+:where(html[data-lcdp-css~="c085"]) .lcdp-app-wrapper .lcdp-editorial-card > .lcdp-box-carousel__title {
+  margin: 0;
+  color: #0f172a;
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: -.025em;
+  text-align: left;
+}
+
+:where(html[data-lcdp-css~="c085"]) body.lcdp-typographie-editoriale-commune .lcdp-app-wrapper .lcdp-editorial-card > .lcdp-box-carousel__title,
+:where(html[data-lcdp-css~="c085"]) body.lcdp-typographie-editoriale-commune .lcdp-app-wrapper .lcdp-editorial-feature > :is(.lcdp-box-carousel__title) {
+  margin: 0;
+  padding: 0;
+  color: #0f172a;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: normal;
+  text-align: center;
+  text-transform: none;
+}
+
+.lcdp-box-carousel__eyebrow {
+  display: block;
+  margin: 0 0 2px;
+  color: #e59834;
+  text-align: center;
+  font: 700 10px/1.5 Arial,system-ui,sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+
+.lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__title {
+  color: #0f172a;
+  text-align: center;
+  margin: 20px 20px 0;
+  font: 900 18px/1.4 Arial,system-ui,sans-serif;
+  letter-spacing: -.025em;
+}
+
+.lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__overlay-title {
+  position: absolute;
+  z-index: 2;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  color: #fff;
+  font: 900 24px/1.15 Arial,system-ui,sans-serif;
+  letter-spacing: -.025em;
+  text-align: left;
+  text-shadow: none;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.lcdp-box-carousel__title {
+  margin: 0;
+  font-size: clamp(26px, 6vw, 34px);
+  line-height: 1.18;
+  font-weight: 600;
+  text-align: left;
+  color: var(--lcdp-color-text);
+}
+
+.lcdp-box-carousel__overlay-title {
+  position: absolute;
+  z-index: 2;
+  left: clamp(16px, 5%, 76px);
+  bottom: clamp(18px, 6%, 64px);
+  width: calc(100% - 2 * clamp(16px, 5%, 76px));
+  max-width: none;
+  margin: 0;
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(17.28px, 3.712vw, 48.64px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-align: left;
+  text-wrap: wrap;
+  overflow-wrap: normal;
+  word-break: normal;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.24);
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+.lcdp-box-carousel__overlay-title {
+    left: 5%;
+    bottom: 7%;
+    width: 90%;
+    max-width: none;
+    font-size: clamp(21.85px, 6.27vw, 43.7px);
+    line-height: 1.1;
+  }
+}
+
+:where(html[data-lcdp-css~="c085"]) .lcdp-app-wrapper .lcdp-box-carousel > .lcdp-box-carousel__title {
+  margin: 0;
+  color: #0f172a;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.lcdp-box-carousel__title.lcdp-actu-article-titre {
+  font-size: clamp(22.1px, 5.1vw, 28.9px);
+}
+
+.lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__slide-titles > .lcdp-box-carousel__slide-title {
+  color: var(--lcdp-color-text, #1f2a24);
+  font: 900 22px/1.2 Arial,system-ui,sans-serif;
+  letter-spacing: -.025em;
+  text-align: left;
+  overflow-wrap: anywhere;
+}

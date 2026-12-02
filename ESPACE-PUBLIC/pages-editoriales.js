@@ -343,68 +343,13 @@ window.SITE_BASE = window.SITE_CONFIG?.publicBaseUrl || window.SITE_CONFIG?.site
       titreGeneral.hidden = !titreGeneral.textContent.trim();
     }
 
-    slot.innerHTML =
-      '<section class="lcdp-component lcdp-box-carousel" data-lcdp-box-carousel>' +
-        '<div class="lcdp-box-carousel__frame" data-lcdp-carousel-frame>' +
-          '<div class="lcdp-box-carousel__viewport">' +
-            '<div class="lcdp-box-carousel__list" data-lcdp-carousel-list></div>' +
-          '</div>' +
-          '<button class="lcdp-box-carousel__button lcdp-box-carousel__button--prev" type="button" aria-label="Image précédente" data-lcdp-carousel-prev>‹</button>' +
-          '<button class="lcdp-box-carousel__button lcdp-box-carousel__button--next" type="button" aria-label="Image suivante" data-lcdp-carousel-next>›</button>' +
-        '</div>' +
-        '<p class="lcdp-image-legend" data-lcdp-carousel-legend>Illustration IA</p>' +
-        '<div class="lcdp-box-carousel__dots" aria-label="Navigation carrousel" data-lcdp-carousel-dots></div>' +
-      '</section>';
-
-    const carrousel = slot.querySelector("[data-lcdp-box-carousel]");
-    const liste = slot.querySelector("[data-lcdp-carousel-list]");
-
-    if (liste) {
-      configCarrousel.images.forEach((image, index) => {
-        const figure = document.createElement("figure");
-        figure.className = "lcdp-box-carousel__item";
-        figure.dataset.lcdpSlideLegend = String(image.legende || "");
-
-        if (index === 0) {
-          figure.classList.add("is-active");
-          figure.setAttribute("aria-hidden", "false");
-        } else {
-          figure.setAttribute("aria-hidden", "true");
-        }
-
-        const img = document.createElement("img");
-        img.className = "lcdp-box-carousel__image";
-        img.alt = image.alt || "";
-        img.decoding = "async";
-        appliquerFallbackImage(img, image.src);
-
-        if (index === 0) {
-          img.loading = "eager";
-          img.setAttribute("fetchpriority", "high");
-        } else {
-          img.loading = "lazy";
-        }
-
-        figure.appendChild(img);
-
-        // Titre éditorial de l'image.
-        // Le contenu est inséré comme texte, jamais comme HTML.
-        const titre = String(image.texte || "").trim();
-        if (titre) {
-          const legende = document.createElement("figcaption");
-          legende.className = "lcdp-box-carousel__overlay-title";
-          legende.textContent = titre;
-          figure.appendChild(legende);
-          figure.classList.add("lcdp-box-carousel__item--with-title");
-        }
-
-        liste.appendChild(figure);
-      });
+    const fragment = await chargerFragmentObjet("/HTMLBASE/01-box-carrousel.html");
+    if (typeof window.LCDP_monterCarrousel !== "function") {
+      throw new Error("Moteur carrousel indisponible");
     }
-
-    if (carrousel && typeof window.LCDP_initialiserCarrousels === "function") {
-      window.LCDP_initialiserCarrousels(slot);
-    }
+    window.LCDP_monterCarrousel(slot, fragment, configCarrousel.images, {
+      appliquerImage: appliquerFallbackImage
+    });
   }
 
   function construireVariantesImage(src) {

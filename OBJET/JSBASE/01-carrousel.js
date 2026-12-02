@@ -47,16 +47,7 @@
     svg.setAttribute("height", "10");
     svg.setAttribute("aria-hidden", "true");
     svg.setAttribute("focusable", "false");
-    Object.assign(svg.style, {
-      position: "absolute",
-      top: "50%",
-      left: "50%",
-      width: "10px",
-      height: "10px",
-      display: "block",
-      transform: "translate(-50%, -50%)",
-      pointerEvents: "none"
-    });
+    svg.classList.add("lcdp-box-carousel__chevron");
     const trace = document.createElementNS(ns, "path");
     trace.setAttribute("d", direction === "prev" ? "M 8 2 L 4 6 L 8 10" : "M 4 2 L 8 6 L 4 10");
     trace.setAttribute("fill", "none");
@@ -303,6 +294,73 @@
     afficherIndex(0);
     lancerAutoplay();
   }
+
+
+  // Montage réutilisable : le fragment HTML est la seule source du balisage.
+  window.LCDP_monterCarrousel = function (slot, fragment, images, options = {}) {
+    if (!slot || !fragment || !Array.isArray(images)) throw new TypeError("Carrousel : données de montage invalides");
+    const carrousel = fragment.querySelector("[data-lcdp-box-carousel]");
+    const liste = carrousel?.querySelector("[data-lcdp-carousel-list]");
+    if (!carrousel || !liste || !carrousel.querySelector("[data-lcdp-carousel-prev]") ||
+        !carrousel.querySelector("[data-lcdp-carousel-next]") || !carrousel.querySelector("[data-lcdp-carousel-dots]")) {
+      throw new Error("Fragment carrousel incomplet");
+    }
+    const titreGeneral = carrousel.querySelector("[data-lcdp-carousel-title]");
+    if (titreGeneral) {
+      titreGeneral.textContent = String(options.titre || "");
+      // Conserver l'absence de titre interne quand la page fournit son propre titre.
+      if (!titreGeneral.textContent.trim()) titreGeneral.remove();
+    }
+    const appliquerImage = typeof options.appliquerImage === "function"
+      ? options.appliquerImage : (img, src) => { img.src = src; };
+    liste.replaceChildren();
+    if (liste) {
+      images.forEach((image, index) => {
+        const figure = document.createElement("figure");
+        figure.className = "lcdp-box-carousel__item";
+        figure.dataset.lcdpSlideLegend = String(image.legende || "");
+
+        if (index === 0) {
+          figure.classList.add("is-active");
+          figure.setAttribute("aria-hidden", "false");
+        } else {
+          figure.setAttribute("aria-hidden", "true");
+        }
+
+        const img = document.createElement("img");
+        img.className = "lcdp-box-carousel__image";
+        img.alt = image.alt || "";
+        img.decoding = "async";
+        appliquerImage(img, image.src);
+
+        if (index === 0) {
+          img.loading = "eager";
+          img.setAttribute("fetchpriority", "high");
+        } else {
+          img.loading = "lazy";
+        }
+
+        figure.appendChild(img);
+
+        // Titre éditorial de l'image.
+        // Le contenu est inséré comme texte, jamais comme HTML.
+        const titre = String(image.texte || "").trim();
+        if (titre) {
+          const legende = document.createElement("figcaption");
+          legende.className = "lcdp-box-carousel__overlay-title";
+          legende.textContent = titre;
+          figure.appendChild(legende);
+          figure.classList.add("lcdp-box-carousel__item--with-title");
+        }
+
+        liste.appendChild(figure);
+      });
+    }
+
+    slot.replaceChildren(fragment);
+    initialiserCarrousel(carrousel);
+    return carrousel;
+  };
 
   window.LCDP_initialiserCarrousels = function (racine = document) {
     racine.querySelectorAll("[data-lcdp-box-carousel]").forEach(initialiserCarrousel);
