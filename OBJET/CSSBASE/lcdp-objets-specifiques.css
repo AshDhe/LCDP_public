@@ -6809,30 +6809,16 @@ section[aria-labelledby="lcdp-cout-titre"] > .lcdp-cout-abonnement__intro{margin
 
 /* LCDP — objet spécifique TABLOABO : cartouches des abonnements et grille de privilèges.
    Textes, dialogues, commandes et attente dans leurs propriétaires respectifs. */
-.lcdp-offre-abonnement,.lcdp-offre-abonnement *{box-sizing:border-box;}
 .lcdp-offre-abonnement{
   width:100%;max-width:32rem;min-width:0;margin-inline:auto;padding:.25rem 1rem .25rem;
-  font-family:var(--lcdp-font-main);
   font-size:1rem;line-height:1.5;text-align:left;color:#111827;
 }
 .lcdp-offre-abonnement__scroll{width:100%;min-width:0;max-height:none;overflow:visible;}
 .lcdp-offre-abonnement__scroll[hidden]{display:none!important;}
 .lcdp-offre-abonnement__table{width:100%;min-width:0;}
-.lcdp-offre-abonnement__entete{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
-.lcdp-offre-abonnement__liste{overflow:hidden;display:flex;flex-direction:column;gap:.5rem;}
-.lcdp-offre-abonnement__liste .lcdp-offre-abonnement__ligne{
-  display:flex;flex-direction:column;padding:.5rem .75rem;background:#fff;
-  border:1px solid #e5e7eb;border-radius:.75rem;
-  transition:background-color 150ms cubic-bezier(.4,0,.2,1);
-}
-@media(hover:hover){.lcdp-offre-abonnement__liste .lcdp-offre-abonnement__ligne:hover{background:#f6f8f5;}}
+.lcdp-offre-abonnement__liste{overflow:hidden;gap:.5rem;}
 .lcdp-offre-abonnement__abonnement{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.25rem;min-width:0;}
 .lcdp-offre-abonnement__demarrage{min-width:0;margin-bottom:.375rem;}
 .lcdp-offre-abonnement__privileges{min-width:0;padding-top:.375rem;border-top:1px solid #f3f4f6;}
-.lcdp-offre-abonnement__quotas{display:grid;grid-template-columns:minmax(0,1.65fr) repeat(3,minmax(0,1fr));gap:.125rem .2rem;text-align:center;align-items:center;}
-/* Quatre colonnes de privilèges : DUO, DUO+, FAMILLE et Max Duo. */
-.lcdp-offre-abonnement__quotas--duoplus{grid-template-columns:minmax(0,1.65fr) repeat(4,minmax(0,1fr));}
+.lcdp-offre-abonnement__quotas{display:grid;grid-template-columns:minmax(0,1.65fr) repeat(4,minmax(0,1fr));gap:.125rem .2rem;text-align:center;align-items:center;}
 .lcdp-offre-abonnement__quota{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.25rem;min-width:0;}
-
-
-@media(prefers-reduced-motion:reduce){.lcdp-offre-abonnement__liste .lcdp-offre-abonnement__ligne{transition:none;}}
