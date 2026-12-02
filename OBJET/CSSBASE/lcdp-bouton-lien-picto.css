@@ -2466,15 +2466,22 @@ body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot
 
 .lcdp-actualite-picto svg {display:block;width:18px;height:18px;pointer-events:none;}
 
+.lcdp-box-carousel__button,
+.lcdp-box-carousel__dot {
+  padding: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
 .lcdp-box-carousel__button {
   position: absolute;
   top: 50%;
   z-index: 2;
   width: 36px;
   height: 36px;
-  padding: 0;
   border: 1px solid rgba(31, 42, 36, 0.18);
-  border-radius: 999px;
   background: rgba(255, 255, 255, 0.92);
   color: var(--lcdp-color-text);
   font-family: var(--lcdp-font-main);
@@ -2484,10 +2491,7 @@ body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot
   align-items: center;
   justify-content: center;
   transform: translateY(-50%);
-  cursor: pointer;
   box-shadow: 0 2px 8px rgba(31, 42, 36, 0.14);
-  appearance: none;
-  -webkit-appearance: none;
 }
 
 .lcdp-box-carousel__button--prev {
@@ -2510,14 +2514,9 @@ body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot
 .lcdp-box-carousel__dot {
   width: 9px;
   height: 9px;
-  padding: 0;
   border: 1px solid rgba(31, 42, 36, 0.18);
-  border-radius: 999px;
   background: rgba(31, 42, 36, 0.35);
-  cursor: pointer;
   box-shadow: 0 1px 4px rgba(31, 42, 36, 0.12);
-  appearance: none;
-  -webkit-appearance: none;
 }
 
 .lcdp-box-carousel__dot.is-active {
@@ -2531,21 +2530,15 @@ body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot
     height: 44px;
     font-size: 34px;
   }
-}
 
-@media (min-width: 768px) {
 .lcdp-box-carousel__button--prev {
     left: 16px;
   }
-}
 
-@media (min-width: 768px) {
 .lcdp-box-carousel__button--next {
     right: 16px;
   }
-}
 
-@media (min-width: 768px) {
 .lcdp-box-carousel__dot {
     width: 10px;
     height: 10px;
@@ -3218,6 +3211,12 @@ body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot
   border-color: #4e6838;
 }
 
+.lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__dot,
+.lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__dot.is-active {
+  border: 0;
+  box-shadow: none;
+}
+
 .lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__dot {
   box-sizing: border-box;
   flex: 0 0 8px;
@@ -3228,18 +3227,14 @@ body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot
   max-width: 8px;
   max-height: 8px;
   padding: 0;
-  border: 0;
   border-radius: 50%;
   background: #e2e8f0;
-  box-shadow: none;
   cursor: pointer;
   transition: background-color .2s ease, transform .2s ease;
 }
 
 .lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__dot.is-active {
-  border: 0;
   background: #4e6838;
-  box-shadow: none;
   transform: scale(1.25);
 }
 
