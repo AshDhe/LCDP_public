@@ -22,11 +22,11 @@
 @media(hover:hover){.lcdp-offre-abonnement__liste .lcdp-offre-abonnement__ligne:hover{background:#f6f8f5;}}
 .lcdp-offre-abonnement__abonnement{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.25rem;min-width:0;}
 .lcdp-offre-abonnement__nom{font-size:1rem;line-height:1.5rem;font-weight:700;color:#111827;overflow-wrap:anywhere;}
-.lcdp-offre-abonnement__code{margin-left:.375rem;font-size:.75rem;line-height:1rem;font-weight:500;color:#111827;white-space:nowrap;}
+.lcdp-offre-abonnement__code{margin-left:.375rem;font-size:1rem;line-height:1.5rem;font-weight:700;color:#111827;white-space:nowrap;}
 .lcdp-offre-abonnement__duree{display:inline-block;padding:.125rem .625rem;font-size:.75rem;line-height:1rem;font-weight:600;border-radius:9999px;background:#eef2ec;color:#4f6342;white-space:nowrap;flex-shrink:0;}
 .lcdp-offre-abonnement__demarrage{min-width:0;margin-bottom:.375rem;}
 .lcdp-offre-abonnement__label-mobile{display:block;font-size:.75rem;line-height:1rem;color:#6b7280;font-weight:400;}
-.lcdp-offre-abonnement__detail{display:block;font-size:.75rem;line-height:1rem;color:#6b7280;white-space:pre-line;margin-top:.125rem;}
+.lcdp-offre-abonnement__detail{display:block;font-size:.75rem;line-height:1rem;color:#6b7280;white-space:pre-line;margin:0 0 .125rem;}
 .lcdp-offre-abonnement__debut{display:block;font-size:.875rem;line-height:1.25rem;font-weight:600;color:#1f2937;white-space:pre-line;}
 .lcdp-offre-abonnement__privileges{min-width:0;padding-top:.375rem;border-top:1px solid #f3f4f6;}
 .lcdp-offre-abonnement__quotas{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(3,minmax(0,1fr));gap:.125rem .25rem;text-align:center;align-items:center;}
@@ -37,14 +37,14 @@
 #lcdp-afficher-tableaux-abonnements[aria-busy="true"]{cursor:progress;opacity:.75;transition:opacity 150ms ease;}
 @media(prefers-reduced-motion:reduce){.lcdp-offre-abonnement__dialogue > .lcdp-dialogue-ref__card{animation:none;}.lcdp-offre-abonnement__liste .lcdp-offre-abonnement__ligne,#lcdp-afficher-tableaux-abonnements[aria-busy="true"]{transition:none;}}
 
-/* Deux lignes de privilèges, sans réduire la taille des caractères du modèle. */
-.lcdp-offre-abonnement__dialogue .lcdp-dialogue-ref__titre{color:var(--lcdp-color-blue,#2f6fb3);}
+/* Privilèges : distinction entre invités par accès et invités distincts par abonnement. */
+.lcdp-offre-abonnement__dialogue .lcdp-dialogue-ref__titre{margin:0 auto;padding:0 1rem;color:var(--lcdp-color-blue,#2f6fb3);font-size:1rem;font-weight:700;line-height:1.4;text-align:center;}
 .lcdp-offre-abonnement__libelle{font-size:.75rem;line-height:1rem;font-weight:500;text-align:left;overflow-wrap:normal;}
 .lcdp-offre-abonnement__extension{font-size:.75rem;line-height:1rem;font-weight:600;color:var(--lcdp-color-orange,#f2a23a);}
 .lcdp-offre-abonnement__note{margin:.5rem 0 0;font-size:.75rem;line-height:1rem;color:#6b7280;}
 
-/* Information discrète sous le titre du dialogue. */
-.lcdp-offre-abonnement .lcdp-offre-abonnement__intro{margin:0 0 .75rem;font-family:inherit;font-size:.875rem;line-height:1.4;font-weight:400;color:#6b7280;text-align:center;}
+/* Sous-titre des privilèges, sous le titre bleu. */
+.lcdp-offre-abonnement .lcdp-offre-abonnement__intro{margin:0 0 .75rem;font-family:inherit;font-size:.75rem;line-height:1.4;font-weight:400;color:#6b7280;text-align:center;text-transform:uppercase;}
 
 /* Bouton bleu sur deux lignes : dimensions de la variante commune haut-etroit. */
 .lcdp-offre-abonnement .lcdp-offre-abonnement__actions{display:flex;justify-content:center;margin:1.5rem 0 .5rem;}
