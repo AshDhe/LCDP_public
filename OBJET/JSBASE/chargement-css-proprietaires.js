@@ -7,7 +7,7 @@
     "lcdp-wrapper.css","lcdp-attente.css","lcdp-bouton-lien-picto.css",
     "lcdp-boite-dialogue.css","lcdp-formulaire.css","lcdp-box-texte.css","lcdp-image.css",
     "lcdp-objets-specifiques.css","lcdp-invitation-abonnement.css",
-    "lcdp-liste-commandes.css","lcdp-tunnel-commande.css"
+    "lcdp-liste-commandes.css","lcdp-commande.css"
   ]);
   const enCours = new Map();
   function chargerCssProprietaireUneFois(href) {
