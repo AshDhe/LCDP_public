@@ -1955,15 +1955,20 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
 }
 .lcdp-box-formulaire--lecture-compacte .lcdp-box-champ-formulaire--portrait[data-lcdp-box-champ-formulaire] {
   --lcdp-lecture-label-reserve: 0px;
-  grid-template-columns: minmax(0,1fr) minmax(94px,auto);
+  grid-template-columns: minmax(0,max-content) minmax(96px,1fr);
   align-items: center;
-  gap: 8px;
+  gap: 12px;
 }
 .lcdp-box-formulaire--lecture-compacte .lcdp-box-champ-formulaire--portrait .lcdp-box-champ-formulaire__control {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(54px,1fr) var(--lcdp-champ-modifiable-action-size);
   align-items: center;
+  justify-items: center;
+  gap: 10px;
   min-height: 54px;
-  padding-right: calc(var(--lcdp-champ-modifiable-action-size) + 8px);
+  padding: 0;
+  --lcdp-champ-action-position: static;
+  --lcdp-champ-action-transform: none;
 }
 .lcdp-box-formulaire--lecture-compacte .lcdp-box-champ-formulaire--etat[data-lcdp-box-champ-formulaire] {
   grid-template-columns: minmax(0,1fr) minmax(0,auto);

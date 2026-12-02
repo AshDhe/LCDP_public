@@ -562,7 +562,7 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__ferm
   border-radius: 999px;
   background: var(--lcdp-color-orange);
   color: #ffffff;
-  position: absolute;
+  position: var(--lcdp-champ-action-position, absolute);
   top: var(--lcdp-champ-action-top, 50%);
   right: var(--lcdp-champ-action-right, var(--lcdp-champ-modifiable-action-offset));
   transform: var(--lcdp-champ-action-transform, translateY(-50%));
@@ -1992,7 +1992,7 @@ body.lcdp-page-hello > dialog.lcdp-contact-info[data-lcdp-contact-info="juridiqu
   }
 }
 
-#zone-selfie #selfie-badge {
+#zone-selfie #selfie-badge:not(.lcdp-dactif-portrait) {
   display: block;
   width: 48px;
   height: 48px;
