@@ -660,19 +660,7 @@
         "lcdp-formulaire.css": "disposition du champ de remise",
         "lcdp-bouton-lien-picto.css": "liens, actions et focus"
       },
-      "statut": "Composition et variantes structurelles de la carte dans OBJETS-SPÉCIFIQUES ; textes et actions dans leurs propriétaires. COMMANDE organise uniquement le parcours et son intégration."
-    },
-    "carte-commande": {
-      "html": "OBJET/HTMLBASE/objet-bon-de-commande.html",
-      "css": "lcdp-objets-specifiques.css",
-      "charge_par": "lcdp-central-mobile-first.css",
-      "dependances": {
-        "lcdp-boite-dialogue.css": "enveloppe de consultation",
-        "lcdp-box-texte.css": "titres, libellés, montants et message",
-        "lcdp-formulaire.css": "disposition du champ de remise",
-        "lcdp-bouton-lien-picto.css": "liens, actions et focus"
-      },
-      "statut": "Composition et variantes structurelles de la carte dans OBJETS-SPÉCIFIQUES ; textes et actions dans leurs propriétaires. COMMANDE organise uniquement le parcours et son intégration."
+      "statut": "Objet canonique unique du récapitulatif avant paiement. Les sélecteurs recaporder sont conservés comme contrat technique ; le tunnel COMMANDE organise les étapes précédentes."
     },
     "carte-abonnement": {
       "html": "OBJET/HTMLBASE/04-card-abonnement.html",
@@ -713,7 +701,36 @@
         "lcdp-bouton-lien-picto.css": "indicateurs graphiques de progression",
         "lcdp-box-texte.css": "libellés, compteurs et légendes"
       },
-      "statut": "Carte de suivi ABO-RÉZA générée dynamiquement par aboreza-membre.js ; structure et enveloppe uniquement. Aucun changement de logique métier."
+      "statut": "Gabarit commun de suivi et progression réutilisé dans le calendrier et dans le panier.",
+      "html": "OBJET/HTMLBASE/04-card-suivi.html"
+    },
+    "panier": {
+      "html": "OBJET/HTMLBASE/04-card-panier.html",
+      "css": "lcdp-objets-specifiques.css",
+      "charge_par": "lcdp-central-mobile-first.css",
+      "dependances": {
+        "lcdp-boite-dialogue.css": "dialogue hôte",
+        "lcdp-bouton-lien-picto.css": "actions et progression",
+        "lcdp-box-texte.css": "libellés",
+        "lcdp-commande.css": "enchaînement du tunnel"
+      },
+      "composition": [
+        "carte-abonnement",
+        "carte-suivi"
+      ],
+      "statut": "Objet spécifique de reprise de commande ; compose les fragments abonnement et suivi, sans dupliquer leurs données. DFA selon parcours métier existant."
+    },
+    "catalogue-abonnements": {
+      "html": "OBJET/HTMLBASE/04-catalogue-abonnements.html",
+      "css": "lcdp-objets-specifiques.css",
+      "charge_par": "lcdp-central-mobile-first.css",
+      "dependances": {
+        "lcdp-box-texte.css": "titres et descriptions",
+        "lcdp-bouton-lien-picto.css": "commandes",
+        "lcdp-formulaire.css": "sélection",
+        "lcdp-commande.css": "placement dans le tunnel"
+      },
+      "statut": "Gabarit de liste et sections d’offres compatibles ou incompatibles ; options et actions alimentées dynamiquement."
     }
   }
 }
