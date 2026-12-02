@@ -1,3 +1,64 @@
+/* Lot 8 bis — conteneur générique de boutons, extrait de lcdp-menu-burger.css. */
+:where(html:not([data-lcdp-css~="c085"])) .lcdp-box-menu-bouton__list {
+  width: 100%;
+  max-width: 520px;
+  margin-top: 0;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--lcdp-space-2);
+  align-items: center;
+  justify-items: center;
+}
+
+:where(html:not([data-lcdp-css~="c085"])) .lcdp-box-menu-bouton__list--single {
+  max-width: 420px;
+}
+
+:where(html:not([data-lcdp-css~="c085"])) .lcdp-text-strong-lead + .lcdp-box-menu-bouton__list,
+:where(html:not([data-lcdp-css~="c085"])) .lcdp-text-strong-lead + .lcdp-box-menu-bouton__list--single {
+  margin-top: calc(var(--lcdp-space-2) * -1);
+  margin-bottom: var(--lcdp-space-3);
+}
+
+@media (min-width: 768px) {
+:where(html:not([data-lcdp-css~="c085"])) .lcdp-box-menu-bouton__list,
+:where(html:not([data-lcdp-css~="c085"])) .lcdp-box-menu-bouton__list--single {
+    max-width: var(--lcdp-button-menu-width-desktop);
+    align-items: center;
+    justify-items: center;
+  }
+}
+
+:where(html[data-lcdp-css~="c085"]) .lcdp-text-strong-lead + .lcdp-box-menu-bouton__list,:where(html[data-lcdp-css~="c085"]) .lcdp-text-strong-lead + .lcdp-box-menu-bouton__list--single {
+  margin-top: calc(var(--lcdp-space-2) * -1);
+  margin-bottom: var(--lcdp-space-3);
+}
+
+:where(html[data-lcdp-css~="c085"]) .lcdp-box-menu-bouton__list {
+  width: 100%;
+  max-width: 520px;
+  margin-top: 0;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--lcdp-space-2);
+  align-items: center;
+  justify-items: center;
+}
+
+:where(html[data-lcdp-css~="c085"]) .lcdp-box-menu-bouton__list--single {
+  max-width: 420px;
+}
+
+@media (min-width: 768px) {
+:where(html[data-lcdp-css~="c085"]) .lcdp-box-menu-bouton__list,:where(html[data-lcdp-css~="c085"]) .lcdp-box-menu-bouton__list--single {
+    max-width: var(--lcdp-button-menu-width-desktop);
+    align-items: center;
+    justify-items: center;
+  }
+}
+
 
 /* Audit transversal — lot 8 : navigation, menus et footer. */
 /* Origine : lcdp-bandeau-nav.css, ligne 234 */
@@ -2835,42 +2896,13 @@ body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot
   cursor: pointer;
 }
 
-:where(html[data-lcdp-css~="c003"]) .lcdp-menu-gauche-admin .lcdp-box-menu-bouton__list > .lcdp-button {
-  width: 100%;
-  max-width: none;
-  min-width: 0;
-  min-height: 40px;
-  margin: 0;
-  padding: 8px 12px;
-  justify-content: flex-start;
-  font-size: 0.9rem;
-  line-height: 1.15;
-  text-align: left;
-}
 
-:where(html[data-lcdp-css~="c003"]) .lcdp-menu-gauche-admin .lcdp-button[aria-pressed="true"],
-:where(html[data-lcdp-css~="c003"]) .lcdp-menu-gauche-admin .lcdp-button[aria-current="page"] {
-  background: var(--lcdp-color-primary);
-  border-color: var(--lcdp-color-primary);
-  box-shadow: 0 6px 16px var(--lcdp-color-shadow);
-}
 
-:where(html[data-lcdp-css~="c004"]) .lcdp-mini-galerie-menu-centre-admin__button {
-  width: 100%;
-  max-width: none;
-  min-width: 0;
-  min-height: 0;
-  aspect-ratio: 1 / 1;
-  margin: 0;
-  padding: 8px;
-  font-size: 0.8rem;
-  line-height: 1.1;
-}
 
-:where(html[data-lcdp-css~="c004"]) .lcdp-mini-galerie-menu-centre-admin__button[aria-disabled="true"] {
 
-  cursor: default;
-}
+
+
+
 
 :where(html[data-lcdp-css~="c000"]) .lcdp-editeur-contenu__petit-bouton {
   min-height: 34px;
@@ -3035,54 +3067,17 @@ body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot
   outline-offset: 2px;
 }
 
-:where(html[data-lcdp-css~="c001"]) .lcdp-menu-gauche-admin .lcdp-box-menu-bouton__list > .lcdp-button {
-  width: 100%;
-  max-width: none;
-  min-width: 0;
-  min-height: 40px;
-  margin: 0;
-  padding: 8px 12px;
-  justify-content: flex-start;
-  font-size: 0.9rem;
-  line-height: 1.15;
-  text-align: left;
-}
 
-:where(html[data-lcdp-css~="c001"]) .lcdp-menu-gauche-admin .lcdp-button[aria-pressed="true"],
-:where(html[data-lcdp-css~="c001"]) .lcdp-menu-gauche-admin .lcdp-button[aria-current="page"] {
-  background: var(--lcdp-color-primary);
-  border-color: var(--lcdp-color-primary);
-  box-shadow: 0 6px 16px var(--lcdp-color-shadow);
-}
 
-:where(html[data-lcdp-css~="c001"]) .lcdp-mini-galerie-menu-centre-admin__button {
-  width: 100%;
-  max-width: none;
-  min-width: 0;
-  min-height: 0;
-  aspect-ratio: 1 / 1;
-  margin: 0;
-  padding: 8px;
-  font-size: 0.8rem;
-  line-height: 1.1;
-}
 
-:where(html[data-lcdp-css~="c001"]) .lcdp-mini-galerie-menu-centre-admin__button[aria-disabled="true"] {
 
-  cursor: default;
-}
 
-:where(html[data-lcdp-css~="c001"]) .lcdp-mini-galerie-menu-centre-admin__grid > .lcdp-mini-galerie-menu-centre-admin__button:nth-child(n+17):nth-child(-n+24) {
-  background: var(--lcdp-color-orange);
-  border-color: var(--lcdp-color-orange);
-  color: var(--lcdp-color-text);
-}
 
-:where(html[data-lcdp-css~="c001"]) .lcdp-mini-galerie-menu-centre-admin__grid > .lcdp-mini-galerie-menu-centre-admin__button:nth-child(n+17):nth-child(-n+24):hover {
-  background: var(--lcdp-color-orange-hover);
-  border-color: var(--lcdp-color-orange-hover);
-  color: var(--lcdp-color-text);
-}
+
+
+
+
+
 
 :where(html[data-lcdp-css~="c085"]) .lcdp-restricted-legal-close {
   position: absolute;
