@@ -632,22 +632,26 @@ html:where([data-lcdp-css~="c085"] ),:where(html[data-lcdp-css~="c085"]) body {
 
 
 }
-body.lcdp-formulaire-public-unifie .lcdp-site-main .lcdp-page-section {
+/* Gabarit des formulaires PUBLIC et de la consultation MON COMPTE.
+   Les parcours de saisie sécurisés conservent leur propre largeur compacte. */
+body.lcdp-formulaire-public-unifie .lcdp-site-main .lcdp-page-section,
+body.lcdp-page-mon-compte.lcdp-formulaire-unifie .lcdp-site-main > .lcdp-page-section {
   padding-top: var(--lcdp-space-3);
   padding-bottom: var(--lcdp-space-5);
 }
 
-body.lcdp-formulaire-public-unifie .lcdp-site-main .lcdp-page-container {
+body.lcdp-formulaire-public-unifie .lcdp-site-main .lcdp-page-container,
+body.lcdp-page-mon-compte.lcdp-formulaire-unifie .lcdp-site-main > .lcdp-page-section > .lcdp-page-container {
   width: 100%;
   max-width: 680px;
   margin-inline: auto;
 }
 
 @media (min-width: 768px) {
-body.lcdp-formulaire-public-unifie .lcdp-site-main .lcdp-page-section {
+  body.lcdp-formulaire-public-unifie .lcdp-site-main .lcdp-page-section,
+  body.lcdp-page-mon-compte.lcdp-formulaire-unifie .lcdp-site-main > .lcdp-page-section {
     padding-top: var(--lcdp-space-4);
   }
-
 }
 
 /* Accueil public autonome — règles historiques transférées du central, sans refonte graphique. */
@@ -773,21 +777,16 @@ body.lcdp-page-mon-compte .lcdp-site-main {
   background: var(--compte-fond-page);
 }
 
-body.lcdp-page-mon-compte .lcdp-site-main > .lcdp-page-section {
-  padding: 20px 0 38px;
-}
-
-body.lcdp-page-mon-compte .lcdp-site-main .lcdp-page-container {
-  padding-inline: 20px;
+body.lcdp-page-mon-compte .lcdp-site-main > .lcdp-page-section > .lcdp-page-container {
+  padding-inline: 0;
 }
 
 body.lcdp-page-mon-compte .lcdp-site-main .lcdp-page-content.lcdp-stack-large {
   width: 100%;
-  max-width: 448px;                              
   margin-inline: auto;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: var(--lcdp-form-gap, 20px);
 }
 
 body.lcdp-page-mon-compte .lcdp-page-header {
