@@ -25,6 +25,7 @@
   }
   const autorisees = new Set(["P", "BR", "STRONG", "EM", "UL", "OL", "LI", "A"]);
   const dangereuses = new Set(["SCRIPT", "STYLE", "IFRAME", "OBJECT", "EMBED", "SVG", "MATH", "FORM", "INPUT", "BUTTON", "TEXTAREA", "SELECT", "TEMPLATE"]);
+  const classeBoutonFAQ = "lcdp-button lcdp-button--haut-etroit lcdp-button-orange lcdp-editorial-action-button lcdp-button--deux-niveaux";
   function nettoyer(value) {
     const template = document.createElement("template");
     template.innerHTML = String(value || "");
@@ -47,9 +48,27 @@
           if (!/[\x00-\x20\x7f]/.test(href) && /^(https?:\/\/|mailto:|tel:|\/(?!\/)|#)/i.test(href)) {
             element.setAttribute("href", href);
             if (/^https?:/i.test(href)) element.setAttribute("rel", "noopener noreferrer");
+            // Recréer exclusivement le bouton éditorial standard, jamais du HTML arbitraire.
+            if (node.getAttribute("class") === classeBoutonFAQ && node.children.length === 1 && node.firstElementChild.tagName === "SPAN" && node.childNodes.length === 1) {
+              const span = node.firstElementChild;
+              const br = span.querySelector("br");
+              const strong = span.querySelector("strong");
+              if (br && strong && span.childNodes.length === 3 && span.firstChild.nodeType === 3 && span.childNodes[1] === br && span.lastChild === strong && strong.childNodes.length === 1 && strong.firstChild.nodeType === 3) {
+                const ligne1 = span.firstChild.textContent.trim(), ligne2 = strong.textContent.trim();
+                if (ligne1 && ligne2) {
+                  element.className = classeBoutonFAQ;
+                  const texte = document.createElement("span");
+                  const gras = document.createElement("strong"); gras.textContent = ligne2;
+                  texte.append(document.createTextNode(ligne1), document.createElement("br"), gras);
+                  element.appendChild(texte); cible.appendChild(element); continue;
+                }
+              }
+            }
           }
         }
-        copier(node, element); cible.appendChild(element);
+        copier(node, element);
+        if (element.tagName === "P" && element.childNodes.length === 1 && element.firstElementChild?.className === classeBoutonFAQ) element.classList.add("lcdp-actions-centrees");
+        cible.appendChild(element);
       }
     }
     const fragment = document.createDocumentFragment();
