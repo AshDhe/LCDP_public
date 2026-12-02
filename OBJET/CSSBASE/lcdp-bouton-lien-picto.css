@@ -416,17 +416,17 @@ body.lcdp-connexion-membre #lcdp-bandeau-slot .lcdp-box-bandeau-nav__logo-link {
   align-items: flex-start;
 }
 
-/* Hello : commande du footer sans surbrillance tactile native. */
-.lcdp-page-hello .lcdp-box-footer__inner > button.lcdp-box-footer__protection {
+/* Commandes du footer commun sans surbrillance tactile native. */
+.lcdp-box-footer .lcdp-box-footer__inner > :is(a, button) {
   -webkit-tap-highlight-color: transparent;
 }
-.lcdp-page-hello .lcdp-box-footer__inner > button.lcdp-box-footer__protection:active,
-.lcdp-page-hello .lcdp-box-footer__inner > button.lcdp-box-footer__protection:focus:not(:focus-visible) {
+.lcdp-box-footer .lcdp-box-footer__inner > :is(a, button):active,
+.lcdp-box-footer .lcdp-box-footer__inner > :is(a, button):focus:not(:focus-visible) {
   background: transparent;
   box-shadow: none;
   outline: none;
 }
-.lcdp-page-hello .lcdp-box-footer__inner > button.lcdp-box-footer__protection:focus-visible {
+.lcdp-box-footer .lcdp-box-footer__inner > :is(a, button):focus-visible {
   outline: 2px solid var(--lcdp-color-primary);
   outline-offset: 2px;
 }
