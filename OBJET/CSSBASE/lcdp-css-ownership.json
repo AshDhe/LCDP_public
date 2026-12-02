@@ -355,16 +355,6 @@
       "source_unique": false
     },
     {
-      "source": "lcdp-da-membre.css",
-      "responsabilite": "DA — source unique",
-      "provenances": [
-        "LCDP_membre/ESPACE-MEMBRE/lcdp-da-membre.css"
-      ],
-      "modules_actives": [],
-      "ligne_css": 225,
-      "source_unique": true
-    },
-    {
       "source": "lcdp-central-module-16-compte-rdv.css",
       "responsabilite": "Compte rdv",
       "provenances": [],
@@ -390,12 +380,12 @@
   },
   "regles_de_propriete": {
     "central": "tokens, composants partagés, variantes activées par data-lcdp-css",
-    "da": "spécifique au flux DA; injecté également dans le CSS central pour compatibilité d anciens consommateurs",
+    "da": "Formulaire commun sans feuille dédiée ni surcharge de présentation. Dialogues et attente relèvent des objets partagés.",
     "compte": "Mon compte : aucune feuille de page ; formulaire, textes, commandes, images, wrapper, dialogues et attente dans leurs feuilles propriétaires.",
     "priorite": "central avant CSS page; pas de nouvelles surcharges !important sans examen",
     "regle_cascade": "ne jamais trier les modules par thème sans valider la cascade",
     "assemblage": "node lcdp-assembler-css.mjs --check|--write ; modules classiques au même niveau que CSS central",
-    "source_autoritaire": "lcdp-central-module-*.css + lcdp-da-membre.css ; modifier les modules et non le CSS central généré"
+    "source_autoritaire": "lcdp-central-module-*.css ; modifier les modules et non le CSS central généré"
   },
   "objets_canoniques": {
     "bandeau-nav": {
@@ -556,11 +546,10 @@
         "lcdp-attente.css",
         "lcdp-objets-specifiques.css"
       ],
-      "statut": "12 feuilles propriétaires au chargement ; parcours ALERTE PLANIFIER et DA intégrés aux propriétaires, activation data-lcdp-compte-css-autonome. Les feuilles historiques restent nécessaires aux consommateurs non migrés. Validation navigateur à effectuer.",
+      "statut": "12 feuilles propriétaires au chargement ; formulaire DA sans CSS dédié, sur le référentiel commun. ALERTE PLANIFIER conserve sa compatibilité historique. Validation navigateur à effectuer.",
       "css_a_la_demande": [],
       "compatibilite_autres_pages": [
-        "lcdp-alerte-planifier.css",
-        "lcdp-da-membre.css"
+        "lcdp-alerte-planifier.css"
       ],
       "variante_consultation": {
         "classe": "lcdp-box-formulaire--lecture-compacte",

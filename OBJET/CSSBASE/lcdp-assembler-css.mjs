@@ -19,13 +19,6 @@ const prefix='/*! tailwindcss v4.1.10 | MIT License | https://tailwindcss.com */
 // Mention de licence conservée car les déclarations proviennent de la première compilation.
 const modules=owner.modules_central.map(item=>{
   const src=read(item.source);
-  // La DA est également un CSS autonome, dont l'en-tête doit être omis
-  // lorsqu'on insère la même source dans le CSS central de compatibilité.
-  if(item.source_unique){
-    if(item.source!=='lcdp-da-membre.css')throw Error('Source canonique non reconnue : '+item.source);
-    if(!src.startsWith(prefix))throw Error('En-tête de licence DA inattendu');
-    return src.slice(prefix.length);
-  }
   if(src.startsWith(prefix))throw Error('Une source de module ne doit pas contenir un en-tête de compilation : '+item.source);
   return src;
 });

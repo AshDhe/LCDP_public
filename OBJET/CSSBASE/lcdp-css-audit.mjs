@@ -4,7 +4,7 @@
  * Aucun de ces outils n'est chargé dans le navigateur.
  *
  * Vérifications : CSS syntaxiquement valide, imports source dans l'ordre,
- * source DA unique, recouvrement entre propriétaires, nouveaux conflits de cascade,
+ * absence de CSS spécifique au formulaire DA, recouvrement entre propriétaires, nouveaux conflits de cascade,
  * régressions sur !important. Les conflits existants figurent dans le registre.
  */
 import fs from 'node:fs';
@@ -18,7 +18,7 @@ catch { console.error('Installez postcss pour l\'audit : npm install --no-save p
 const folder=path.dirname(fileURLToPath(import.meta.url));
 const load=name=>fs.readFileSync(path.join(folder,name),'utf8');
 const owner=JSON.parse(load('lcdp-css-ownership.json'));
-const files=['lcdp-central-mobile-first','lcdp-da-membre','lcdp-mon-compte'];
+const files=['lcdp-central-mobile-first','lcdp-mon-compte'];
 const records={};const errors=[];
 const normalized = value => value.replace(/\s+/g,' ').trim();
 // La feuille propriétaire des commandes ne doit jamais redéfinir un sélecteur
@@ -66,18 +66,18 @@ for(const filename of files){
 }
 const expectedImports=owner.modules_central.map(x=>x.source);
 const actualImports=expectedImports;
-if(actualImports.length!==16)errors.push('16 modules attendus dans le registre de version');
-if(actualImports.filter(x=>x==='lcdp-da-membre.css').length!==1)errors.push('source DA doit être incluse exactement une fois dans le registre');
+if(actualImports.length!==15)errors.push('15 modules attendus dans le registre de version');
+if(actualImports.includes('lcdp-da-membre.css')||fs.existsSync(path.join(folder,'lcdp-da-membre.css')))errors.push('La feuille spécifique DA ne doit plus exister');
 for(const m of owner.modules_central){
  if(!fs.existsSync(path.join(folder,m.source)))errors.push('source manquante '+m.source);
- if(m.source!=='lcdp-da-membre.css'&&load(m.source).includes('#lcdp-da-membre-overlay-slot'))errors.push('DA dupliquée dans '+m.source);
+ if(load(m.source).includes('#lcdp-da-membre-overlay-slot'))errors.push('DA dupliquée dans '+m.source);
 }
 // L'assemblage source est la validation de référence du CSS central.
 const license='/*! tailwindcss v4.1.10 | MIT License | https://tailwindcss.com */\n';
 const assembled=license+owner.modules_central.map(m=>m.source_unique?load(m.source).slice(license.length):load(m.source)).join('');
 if(assembled!==load('lcdp-central-mobile-first.css'))errors.push("le CSS central ne correspond pas à l'assemblage des modules");
 const overlapping={};
-for(const name of ['lcdp-da-membre','lcdp-mon-compte']){
+for(const name of ['lcdp-mon-compte']){
  const central=records['lcdp-central-mobile-first']?.selectorKeys||new Set();
  const other=records[name]?.selectorKeys||new Set();
  overlapping[name]=[...other].filter(key=>central.has(key)).sort();
@@ -113,7 +113,7 @@ if(process.argv.includes('--snapshot')){
    if(newConflicts.length)errors.push(f+': '+newConflicts.length+' nouveau(x) conflit(s) de cascade');
    if((current.selectors_by_owner[f].important||0)>(baseline.selectors_by_owner[f]?.important||0))errors.push(f+': augmentation de !important');
   }
-  for(const f of ['lcdp-da-membre','lcdp-mon-compte']){
+  for(const f of ['lcdp-mon-compte']){
    const known=new Set(baseline.overlaps[f]||[]);
    const delta=overlapping[f].filter(x=>!known.has(x));
    if(delta.length)errors.push(f+': '+delta.length+' nouveau(x) chevauchement(s) avec le central');
@@ -125,6 +125,6 @@ for(const name of files){
  const fallbackCount = [...r.conflicts].filter(isViewportFallback).length;
  console.log(`${name}.css : ${r.rules} règles, ${r.declarations} déclarations, ${r.important} !important, ${r.conflicts.size-fallbackCount} conflits non expliqués, ${fallbackCount} replis viewport, ${r.repeatedValues.size} répétitions identiques`);
 }
-console.log(`Central : ${actualImports.length} sources CSS classiques dont la DA partagée ; CSS classique sans compilation Tailwind`);
+console.log(`Central : ${actualImports.length} sources CSS classiques ; CSS classique sans compilation Tailwind`);
 if(errors.length){for(const e of errors) console.error('ÉCHEC : '+e);process.exit(1);}
 console.log('AUDIT OK — aucun nouveau conflit, ordre des modules respecté.');
