@@ -149,7 +149,7 @@ button.lcdp-action-attente[aria-busy="true"]::before {content:"";width:20px;heig
 /* Voile initial des pages : les contrôleurs ne pilotent que hidden. */
 :is(#lcdp-attente-arrivee,#lcdp-attente-page-membre,#lcdp-mon-compte-attente-initiale,#lcdp-compte-attente-accessoires):not([hidden]) { position:fixed;inset:0;z-index:2147483646;display:flex;align-items:center;justify-content:center;background:#fff; }
 :is(#lcdp-attente-arrivee,#lcdp-attente-page-membre,#lcdp-mon-compte-attente-initiale,#lcdp-compte-attente-accessoires)[hidden] {display:none!important;}
-:is(#lcdp-attente-arrivee,#lcdp-attente-page-membre,#lcdp-mon-compte-attente-initiale,#lcdp-compte-attente-accessoires).lcdp-attente-arrivee--masque-page {font-family:Arial,sans-serif;}
+:is(#lcdp-attente-arrivee,#lcdp-attente-page-membre,#lcdp-mon-compte-attente-initiale,#lcdp-compte-attente-accessoires).lcdp-attente-arrivee--masque-page {font-family:var(--lcdp-font-main);}
 :is(#lcdp-attente-arrivee,#lcdp-attente-page-membre,#lcdp-mon-compte-attente-initiale,#lcdp-compte-attente-accessoires).lcdp-attente-arrivee--masque-page:not([hidden]) ~ .lcdp-app-wrapper {visibility:hidden;}
 :is(#lcdp-attente-arrivee,#lcdp-attente-page-membre,#lcdp-mon-compte-attente-initiale,#lcdp-compte-attente-accessoires).lcdp-attente-arrivee--surface-claire:not([hidden]) {z-index:10000;background:#f8fafc;}
 
@@ -239,7 +239,7 @@ html[data-lcdp-geo-loading] .lcdp-app-wrapper {visibility:hidden!important;}
   position: fixed; inset: 0; z-index: 99999;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 18px; background: rgba(255,255,255,.95);
-  color: #334155; font: 600 15px/1.35 Arial,system-ui,sans-serif;
+  color: #334155; font: 600 15px/1.35 var(--lcdp-font-main);
 }
 
 .lcdp-verification-bouton-attente {
@@ -364,7 +364,7 @@ html[data-lcdp-geo-loading] .lcdp-app-wrapper {visibility:hidden!important;}
   box-sizing: border-box;
   padding: 1rem;
   background: #f8fafc;
-  font-family: Arial, sans-serif;
+  font-family: var(--lcdp-font-main);
 }
 
 :where(html[data-lcdp-css~="c085"]) .public-home__loading-inner {
