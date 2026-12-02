@@ -11456,10 +11456,27 @@
       "visual_tests": false
     },
     "limitations": [
-      "Les trois anciennes feuilles locales ADMIN restent en place à titre de compatibilité, leurs éventuels chargements directs ne sont pas intégralement vérifiés.",
       "Les modules historiques, feuilles non incluses dans cet audit et versions des imports ne sont pas modifiés.",
       "Les media queries existantes restent intactes, y compris dans ADMIN ; aucune refonte PC et aucun test navigateur.",
-      "Le chargement de css-admin.css est confirmé sur l'accueil et plusieurs pages ADMIN, pas sur l'intégralité des pages."
-    ]
+      "Le chargement de css-admin.css est confirmé sur l'accueil et plusieurs pages ADMIN, pas sur l'intégralité des pages.",
+      "Les trois anciennes feuilles locales ADMIN sont supprimées. Les 80 pages HTML des rubriques et 25 fichiers supplémentaires ne contiennent aucune référence explicite aux anciens noms. Le contrôle exhaustif des autres JS/CSS et le rendu navigateur restent à effectuer."
+    ],
+    "admin_cleanup": {
+      "commit": "6aa8b1a8a34f6f109ab16cefee2d7abf7dde03c0",
+      "deleted_files": [
+        "menu-centre-admin.css",
+        "menu-gauche-admin.css",
+        "mini-galerie-menu-centre-admin.css"
+      ],
+      "legacy_blocks": 21,
+      "already_present": 19,
+      "residual_blocks_preserved": 2,
+      "admin_menu_total": 73,
+      "html_pages_in_admin_sections_checked": 80,
+      "additional_admin_files_checked": 25,
+      "explicit_old_filename_references_found": 0,
+      "complete_js_css_reference_scan": false,
+      "central_dependencies_deferred": "Audit ADMIN en dernier, sur directive utilisateur."
+    }
   }
 }
