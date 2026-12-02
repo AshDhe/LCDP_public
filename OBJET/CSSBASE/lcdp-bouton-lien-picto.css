@@ -7010,3 +7010,8 @@ html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-hom
   border-color: #be123c;
 }
 
+/* TABLOABO — commandes et état de chargement. */
+#lcdp-afficher-tableaux-abonnements[aria-busy="true"]{cursor:progress;opacity:.75;transition:opacity 150ms ease;}
+.lcdp-offre-abonnement .lcdp-offre-abonnement__actions{display:flex;justify-content:center;margin:1.5rem 0 .5rem;}
+#lcdp-demarrer-abonnement[aria-busy="true"]{cursor:progress;}
+@media(prefers-reduced-motion:reduce){#lcdp-afficher-tableaux-abonnements[aria-busy="true"]{transition:none;}}
