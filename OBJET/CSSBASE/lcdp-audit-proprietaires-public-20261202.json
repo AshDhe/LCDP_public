@@ -11776,5 +11776,19 @@
       "Le montage du bandeau devient asynchrone, avec chargement du fragment HTML commun ; rendre() renvoie une promesse.",
       "Le rendu réel, la cascade complète et la galerie depuis chaque espace restent à vérifier."
     ]
+  },
+  "cross_owner_lot_9_4_correctif_galerie": {
+    "scope": "Correctif lot 9.4 : la galerie plein écran appartient à l'objet spécifique BANDEAU IMAGE, et non au propriétaire des boîtes de dialogue.",
+    "regles_transferees": 5,
+    "source": "lcdp-boite-dialogue.css",
+    "destination": "lcdp-objets-specifiques.css",
+    "dependance_css_supprimee_du_moteur": true,
+    "html_natif_conserve": true,
+    "verification": {
+      "aucune_occurrence_galerie_dans_css_boite_dialogue": true,
+      "javascript_syntax": true,
+      "owner_registry_json_valid": true,
+      "browser_test": false
+    }
   }
 }
