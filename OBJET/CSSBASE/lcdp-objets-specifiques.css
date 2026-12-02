@@ -1797,9 +1797,7 @@ body.lcdp-security-tunnel .lcdp-step-progress[aria-valuenow="3"] {--lcdp-step-pr
   color: inherit;
 }
 
-#lcdp-actualite-bandeau .lcdp-actu-bandeau-titre {
-  font-weight: 400;
-}
+
 
 @media (max-width:600px) {
   .lcdp-actu-liste .lcdp-actualite-lien-groupe {
@@ -1831,6 +1829,7 @@ body.lcdp-security-tunnel .lcdp-step-progress[aria-valuenow="3"] {--lcdp-step-pr
 
 
 
+/* OBJET : BANDEAU ACTUALITÉS — structure, états et animations ; textes et commandes dans leurs propriétaires. */
 #lcdp-actualite-bandeau {
   margin-top: 24px;
 }
@@ -1842,8 +1841,6 @@ body.lcdp-security-tunnel .lcdp-step-progress[aria-valuenow="3"] {--lcdp-step-pr
   box-sizing: border-box;
   height: 4.5em;
   min-height: 4.5em;
-  line-height: 1.5;
-  text-align: center;
   overflow: hidden;
   border: 0;
   background: transparent;
@@ -1859,15 +1856,6 @@ body.lcdp-security-tunnel .lcdp-step-progress[aria-valuenow="3"] {--lcdp-step-pr
   max-width: 100%;
   max-height: 4.5em;
   overflow: hidden;
-  font-size: inherit;
-  line-height: 1.5;
-  text-align: center;
-  color: var(--lcdp-color-green,#57754c);
-  border: 0;
-  outline-offset: 4px;
-  box-shadow: none;
-  background: transparent;
-  text-decoration: none;
   transform: none;
   animation: none;
   transition: none;
@@ -1890,26 +1878,19 @@ body.lcdp-security-tunnel .lcdp-step-progress[aria-valuenow="3"] {--lcdp-step-pr
   justify-content: center;
   margin: 0;
   vertical-align: middle;
-  font-size: 1.088rem;
 }
 
 #lcdp-actualite-bandeau .lcdp-actu-bandeau-texte {
-  color: var(--lcdp-color-blue, #2f6fb3);
   display: block;
   flex: 0 1 auto;
   min-width: 0;
   max-width: 100%;
   overflow: hidden;
-  white-space: nowrap;
-  overflow-wrap: normal;
-  line-height: 1.5;
-  text-overflow: ellipsis;
 }
 
 .lcdp-actu-bandeau-placeholder {
   height: 4.5em;
   min-height: 4.5em;
-  line-height: 1.5;
   overflow: hidden;
 }
 
@@ -1920,7 +1901,6 @@ body.lcdp-security-tunnel .lcdp-step-progress[aria-valuenow="3"] {--lcdp-step-pr
 
 #lcdp-actualite-bandeau .lcdp-actu-texte-anime {
   display: inline-block;
-  white-space: pre;
   transition: transform 120ms linear;
 }
 
@@ -1936,17 +1916,7 @@ body.lcdp-security-tunnel .lcdp-step-progress[aria-valuenow="3"] {--lcdp-step-pr
 @media (prefers-reduced-motion: reduce) {
   #lcdp-actualite-bandeau .lcdp-actu-texte-anime,#lcdp-actualite-bandeau .lcdp-actu-lettre {
     transition: none;
-  }
 }
-
-@media (max-width: 767px) {
-  #lcdp-actualite-bandeau .lcdp-actu-bandeau-ligne .lcdp-actualite-groupe[data-groupe="APROPOS"] {
-    font-size: 0.8704rem;
-  }
-}
-
-#lcdp-actualite-bandeau .lcdp-actu-bandeau-texte {
-  font-size: 1.2em;
 }
 
 #lcdp-actualite-bandeau .lcdp-actu-bandeau-ligne {
@@ -1954,18 +1924,14 @@ body.lcdp-security-tunnel .lcdp-step-progress[aria-valuenow="3"] {--lcdp-step-pr
 }
 
 @media (min-width: 768px) {
-  #lcdp-actualite-bandeau .lcdp-actu-bandeau-texte {
-    font-size: 1.5em;
-  }
   #lcdp-actualite-bandeau .lcdp-actu-bandeau-ligne {
     gap: 10px;
-  }
+}
 }
 
 :where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau {
   margin-top: 0;
   width: 100%;
-  text-align: center;
 }
 
 :where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau nav.lcdp-boxtext__text--center {
@@ -1990,11 +1956,7 @@ body.lcdp-security-tunnel .lcdp-step-progress[aria-valuenow="3"] {--lcdp-step-pr
   max-width: 100%;
   justify-content: center;
   overflow: visible;
-  color: inherit;
-  text-decoration: none;
   padding: 0;
-  line-height: inherit;
-  white-space: normal;
   flex-wrap: wrap;
 }
 
@@ -2016,20 +1978,6 @@ body.lcdp-security-tunnel .lcdp-step-progress[aria-valuenow="3"] {--lcdp-step-pr
   min-height: 0;
   margin: 0;
   padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  color: inherit;
-  font: inherit;
-  line-height: inherit;
-  letter-spacing: normal;
-  text-transform: lowercase;
-  white-space: nowrap;
-}
-
-:where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau .lcdp-actu-bandeau-ligne .lcdp-actualite-groupe[data-groupe]::first-letter {
-  text-transform: uppercase;
 }
 
 
@@ -2046,13 +1994,6 @@ body.lcdp-security-tunnel .lcdp-step-progress[aria-valuenow="3"] {--lcdp-step-pr
   min-height: 4rem;
   max-height: 4rem;
   overflow: hidden;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  word-break: normal;
-  text-align: center;
-  text-overflow: clip;
-
-
 }
 
 :where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau .lcdp-actu-bandeau-placeholder {
@@ -2064,21 +2005,10 @@ body.lcdp-security-tunnel .lcdp-step-progress[aria-valuenow="3"] {--lcdp-step-pr
   display: block;
   width: 100%;
   max-width: 100%;
-  white-space: normal;
-  overflow-wrap: break-word;
-  word-break: normal;
-  text-align: center;
-  line-height: inherit;
-  color: inherit;
 }
 
-:where(html[data-lcdp-css~="c085"]) .public-home__heading, :where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau .lcdp-actu-bandeau-texte {
+:where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau .lcdp-actu-bandeau-texte {
   margin: .75rem 0 0;
-  color: var(--home-slate-900);
-  font-size: 1.5rem;
-  font-weight: 900;
-  line-height: 2rem;
-  letter-spacing: -.025em;
 }
 
 :where(html[data-lcdp-css~="c085"]) .public-home__actualite {
@@ -2123,24 +2053,6 @@ html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-hom
   max-height: none;
   margin: 0;
   padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  color: var(--home-slate-900,#0f172a);
-  font-family: Arial, system-ui, sans-serif;
-  font-size: 1.5rem;
-  font-weight: 400;
-  line-height: 2rem;
-  letter-spacing: -.025em;
-  text-align: center;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  text-decoration: none;
-}
-
-html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-home__phrase[data-type="apropos"] {
-  font-weight: 700;
 }
 
 html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-home__phrase.is-entering {
@@ -2150,12 +2062,6 @@ html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-hom
 html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-home__phrase.is-leaving {
   animation: lcdp-public-phrase-out 875ms cubic-bezier(0.85, 0, 0.67, 1) both;
 }
-
-html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-home__phrases-pause {
-  display: none;
-}
-
-
 
 @keyframes lcdp-public-phrase-in {
   from { opacity: 0; }
@@ -2169,29 +2075,9 @@ html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-hom
 
 @media (prefers-reduced-motion:reduce) {
   html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-home__phrase.is-entering,
-  html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-home__phrase.is-leaving { animation: none; }
+  html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-home__phrase.is-leaving {
+ animation: none; 
 }
-
-html[data-lcdp-css~="c085"] body.public-home .public-home__phrases-track {
-  display: grid;
-  width: 100%;
-  min-width: 0;
-  align-items: center;
-}
-
-html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-home__phrases-track > .public-home__phrase {
-  grid-area: 1/1;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-home__phrases-track > .public-home__phrase.is-active {
-  visibility: visible;
-  pointer-events: auto;
-}
-
-html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-home__phrases-track > .public-home__phrase.is-leaving {
-  visibility: visible;
 }
 
 :where(html[data-lcdp-css~="c085"]) .public-home__actualite .lcdp-page-container, :where(html[data-lcdp-css~="c085"]) .public-home__actualite .lcdp-page-content {

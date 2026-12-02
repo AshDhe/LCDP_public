@@ -1842,3 +1842,130 @@ body.lcdp-security-tunnel #preparation-contenu { text-align: left; }
 .lcdp-bandeau-image__galerie-titre { margin:0; font:700 clamp(.75rem,2.6vw,1.125rem)/1.3 Arial,sans-serif; }
 .lcdp-bandeau-image__galerie-legende { margin:0; font-size:clamp(.625rem,2.2vw,.85rem); font-weight:400; line-height:1.45; }
 .lcdp-bandeau-image__galerie-emplacement[data-etat="echec"] { font-size:.85rem; color:#525b50; text-align:center; }
+
+/* BANDEAU ACTUALITÉS — typographie et variantes éditoriales. */
+#lcdp-actualite-bandeau .lcdp-actu-bandeau-titre {
+  font-weight: 400;
+}
+#lcdp-actualite-bandeau nav.lcdp-boxtext__text--center {
+  line-height: 1.5;
+  text-align: center;
+}
+
+#lcdp-actualite-bandeau .lcdp-actu-bandeau-titre {
+  font-size: inherit;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--lcdp-color-green,#57754c);
+}
+
+
+#lcdp-actualite-bandeau .lcdp-actu-bandeau-ligne .lcdp-actualite-groupe {
+  font-size: 1.088rem;
+}
+
+#lcdp-actualite-bandeau .lcdp-actu-bandeau-texte {
+  color: var(--lcdp-color-blue, #2f6fb3);
+  white-space: nowrap;
+  overflow-wrap: normal;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+}
+
+.lcdp-actu-bandeau-placeholder {
+  line-height: 1.5;
+}
+
+#lcdp-actualite-bandeau .lcdp-actu-texte-anime {
+  white-space: pre;
+}
+
+@media (max-width: 767px) {
+  #lcdp-actualite-bandeau .lcdp-actu-bandeau-ligne .lcdp-actualite-groupe[data-groupe="APROPOS"] {
+    font-size: 0.8704rem;
+}}
+
+#lcdp-actualite-bandeau .lcdp-actu-bandeau-texte {
+  font-size: 1.2em;
+}
+
+@media (min-width: 768px) {
+  #lcdp-actualite-bandeau .lcdp-actu-bandeau-texte {
+    font-size: 1.5em;
+}}
+
+:where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau {
+  text-align: center;
+}
+
+:where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau .lcdp-actu-bandeau-titre {
+  color: inherit;
+  line-height: inherit;
+  white-space: normal;
+}
+
+
+:where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau .lcdp-actu-bandeau-ligne .lcdp-actualite-groupe[data-groupe] {
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  letter-spacing: normal;
+  text-transform: lowercase;
+  white-space: nowrap;
+}
+
+:where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau .lcdp-actu-bandeau-ligne .lcdp-actualite-groupe[data-groupe]::first-letter {
+  text-transform: uppercase;
+}
+
+
+:where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau .lcdp-actu-bandeau-texte {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  text-align: center;
+  text-overflow: clip;
+}
+
+:where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau .lcdp-actu-texte-anime {
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: normal;
+  text-align: center;
+  line-height: inherit;
+  color: inherit;
+}
+
+:where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau .lcdp-actu-bandeau-texte {
+  color: var(--home-slate-900);
+  font-size: 1.5rem;
+  font-weight: 900;
+  line-height: 2rem;
+  letter-spacing: -.025em;
+}
+
+html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-home__phrase {
+  color: var(--home-slate-900,#0f172a);
+  font-family: Arial, system-ui, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 2rem;
+  letter-spacing: -.025em;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-home__phrase[data-type="apropos"] {
+  font-weight: 700;
+}
+:where(html[data-lcdp-css~="c085"]) .public-home__heading {
+  margin: .75rem 0 0;
+  color: var(--home-slate-900);
+  font-size: 1.5rem;
+  font-weight: 900;
+  line-height: 2rem;
+  letter-spacing: -.025em;
+}
+#lcdp-actualite-bandeau .lcdp-actu-bandeau-texte[data-type="apropos"] {font-weight:700;}
+#lcdp-actualite-bandeau .lcdp-actu-bandeau-texte[data-type="actualite"] {font-weight:400;}
