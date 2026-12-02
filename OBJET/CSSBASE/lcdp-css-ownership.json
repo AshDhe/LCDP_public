@@ -233,13 +233,12 @@
       "modules_actives": [
         "c001",
         "c021",
-        "c022",
         "c050",
         "c060",
         "c068",
         "c083"
       ],
-      "ligne_css": 1535,
+      "ligne_css": 923,
       "source_unique": false
     },
     {
@@ -650,6 +649,19 @@
       "charge_par": "lcdp-central-mobile-first.css ; chargement autonome via le chargeur canonique",
       "statut": "Stripe Elements autonome et intégré : uniquement la composition de l’en-tête et du corps. Structure, focus, formulaires, texte, logo et cartes dans leurs propriétaires.",
       "exceptions": "Anciens chemins et ancien écran CB supprimés ; paiement CB actuel via la boîte de dialogue de référence ; dimensions et visibilité Stripe mutualisées ; récapitulatif de commande dans COMMANDE ; contrôle statique, validation visuelle non effectuée."
+    },
+    "bon-de-commande": {
+      "html": "OBJET/HTMLBASE/objet-bon-de-commande.html",
+      "css": "lcdp-objets-specifiques.css",
+      "charge_par": "lcdp-central-mobile-first.css",
+      "dependances": {
+        "lcdp-boite-dialogue.css": "enveloppe de consultation",
+        "lcdp-box-texte.css": "titres, libellés, montants et message",
+        "lcdp-formulaire.css": "disposition du champ de remise",
+        "lcdp-bouton-lien-picto.css": "liens, actions et focus",
+        "lcdp-commande.css": "variantes du parcours ABO-RÉZA"
+      },
+      "statut": "Composition spécifique conservée ; ancien écran de synthèse paiement-bon retiré ; contrôle statique, validation navigateur non effectuée."
     }
   }
 }

@@ -2763,3 +2763,17 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__option-prix--echeances {
   padding-block-start:32px !important;
   padding-block-end:0 !important;
 }
+
+/* BON DE COMMANDE — champ de remise. */
+.lcdp-box-card-recaporder__code-zone {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--lcdp-space-2);
+}
+
+@media (min-width: 768px) {
+.lcdp-box-card-recaporder__code-zone {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+}

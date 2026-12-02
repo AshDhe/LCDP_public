@@ -1470,24 +1470,6 @@ body.lcdp-page-cle-du-parc .lcdp-acces[data-screen="codr_entry"] .lcdp-acces-for
 }
 
 
-/* Commandes — synthèse de commande. */
-
-.lcdp-paiement-bon-fermer {font:inherit;font-size:1.8rem;border:0;background:transparent;color:#59635a;width:36px;height:36px;line-height:1;cursor:pointer;flex:none}
-
-.lcdp-paiement-bon-actions button {font:inherit;font-weight:680;font-size:.87rem;min-height:42px;padding:10px 15px;border-radius:7px;cursor:pointer}
-
-.lcdp-paiement-bon-retour {background:#fff;border:1px solid #becbc1;color:var(--lcdp-color-paiement-retour)}
-
-.lcdp-paiement-bon-valider {background:var(--lcdp-color-paiement-action);border:1px solid var(--lcdp-color-paiement-action);color:#fff}
-
-.lcdp-paiement-bon-valider:disabled {opacity:.52;cursor:not-allowed}
-
-.lcdp-paiement-bon-actions button:focus-visible,.lcdp-paiement-bon-fermer:focus-visible {outline:2px solid var(--lcdp-color-paiement-focus);outline-offset:2px}
-
-@media (max-width:520px) {
-.lcdp-paiement-bon-actions button {width:100%}
-}
-
 .lcdp-paiement-retractation-info__lien {
   width:fit-content;max-width:100%;border:0;padding:4px 0;
   background:none;color:var(--lcdp-color-paiement-lien);font:inherit;font-weight:650;
@@ -8041,4 +8023,47 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-sl
   min-height: 40px;
   margin: 0;
   white-space: nowrap;
+}
+
+/* BON DE COMMANDE — liens, actions et focus. */
+.lcdp-box-card-recaporder__links {
+  margin-top: var(--lcdp-space-3);
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--lcdp-space-2);
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.lcdp-box-card-recaporder__links a,
+.lcdp-box-card-recaporder__links span {
+  color: var(--lcdp-color-logo-green);
+  font-weight: 700;
+}
+
+.lcdp-box-card-recaporder__actions {
+  margin-top: var(--lcdp-space-3);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--lcdp-space-2);
+  justify-items: center;
+}
+.lcdp-box-card-recaporder__actions .lcdp-button,
+.lcdp-box-card-recaporder__code-zone .lcdp-button {
+  width: 100%;
+  max-width: 320px;
+  margin-top: 0;
+}
+
+.lcdp-box-card-recaporder :is(button, a):focus-visible {
+  outline: 3px solid #b98c31;
+  outline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+.lcdp-box-card-recaporder__links { gap: var(--lcdp-space-4); }
+.lcdp-box-card-recaporder__actions .lcdp-button {
+    max-width: none;
+  }
 }
