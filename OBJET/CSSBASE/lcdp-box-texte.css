@@ -1847,15 +1847,13 @@ body.lcdp-security-tunnel #preparation-contenu { text-align: left; }
 .lcdp-bandeau-image__galerie-emplacement[data-etat="echec"] { font-size:.85rem; color:#525b50; text-align:center; }
 
 /* BANDEAU ACTUALITÉS — typographie et variantes éditoriales. */
-#lcdp-actualite-bandeau .lcdp-actu-bandeau-titre {
-  font-weight: 400;
-}
 #lcdp-actualite-bandeau nav.lcdp-boxtext__text--center {
   line-height: 1.5;
   text-align: center;
 }
 
 #lcdp-actualite-bandeau .lcdp-actu-bandeau-titre {
+  font-weight: 400;
   font-size: inherit;
   line-height: 1.5;
   text-align: center;
@@ -1922,19 +1920,20 @@ body.lcdp-security-tunnel #preparation-contenu { text-align: left; }
 }
 
 
-:where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau .lcdp-actu-bandeau-texte {
+:where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau .lcdp-actu-bandeau-texte,
+:where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau .lcdp-actu-texte-anime {
   white-space: normal;
-  overflow-wrap: anywhere;
   word-break: normal;
   text-align: center;
+}
+
+:where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau .lcdp-actu-bandeau-texte {
+  overflow-wrap: anywhere;
   text-overflow: clip;
 }
 
 :where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau .lcdp-actu-texte-anime {
-  white-space: normal;
   overflow-wrap: break-word;
-  word-break: normal;
-  text-align: center;
   line-height: inherit;
   color: inherit;
 }

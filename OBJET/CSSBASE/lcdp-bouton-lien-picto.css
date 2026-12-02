@@ -6721,30 +6721,25 @@ html[data-lcdp-css~="c085"] body.public-home :is(.public-home__editorial-links, 
 }
 
 /* BANDEAU ACTUALITÉS — apparence des commandes et liens. */
-#lcdp-actualite-bandeau .lcdp-actu-bandeau-titre {
-  border: 0;
-  outline-offset: 4px;
-  box-shadow: none;
-  background: transparent;
-  text-decoration: none;
-}
-
-:where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau .lcdp-actu-bandeau-titre {
-  text-decoration: none;
-}
-
-
-:where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau .lcdp-actu-bandeau-ligne .lcdp-actualite-groupe[data-groupe] {
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
+#lcdp-actualite-bandeau .lcdp-actu-bandeau-titre,
+:where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau .lcdp-actu-bandeau-ligne .lcdp-actualite-groupe[data-groupe],
 html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-home__phrase {
   border: 0;
-  border-radius: 0;
   background: transparent;
   box-shadow: none;
+}
+
+#lcdp-actualite-bandeau .lcdp-actu-bandeau-titre,
+:where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau .lcdp-actu-bandeau-titre,
+html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-home__phrase {
   text-decoration: none;
+}
+
+#lcdp-actualite-bandeau .lcdp-actu-bandeau-titre {
+  outline-offset: 4px;
+}
+
+:where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau .lcdp-actu-bandeau-ligne .lcdp-actualite-groupe[data-groupe],
+html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-home__phrase {
+  border-radius: 0;
 }
