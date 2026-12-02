@@ -21,13 +21,13 @@
   <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-boite-dialogue.css?v=20261202-bandeau-objet-v2">
   <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-formulaire.css?v=20261202-autonomie-public-v6">
   <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-box-texte.css?v=20261202-bandeau-objet-v1">
-  <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-objets-specifiques.css?v=20261202-citation-v1">
+  <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-objets-specifiques.css?v=20261202-carte-nationale-v1">
   <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-image.css?v=20261202-bandeau-objet-v1">
   <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-attente.css?v=20261202-autonomie-public-v6">
   <script src="../OBJET/JSBASE/bandeau-image.js?v=20261202-bandeau-objet-v2" defer></script>
   <script src="../OBJET/JSBASE/01-citation.js?v=20261202-citation-v1" defer></script>
   <script src="./boutique.js?v=20261130-lien-inscription" defer></script>
-  <script src="../OBJET/JSBASE/carte-presence.js?v=20261130-svg-visible" defer></script>
+  <script src="../OBJET/JSBASE/01-carte-nationale.js?v=20261202-carte-nationale-v1" defer></script>
 </head>
 
 <body data-lcdp-affichage-legal="nav-association" data-lcdp-affichage-legal-mode="auto" class="lcdp-app-page lcdp-typographie-editoriale-commune">
@@ -184,10 +184,7 @@
               <h2 class="lcdp-boxtext__title lcdp-boxtext__title--center" data-lcdp-boxtext-title id="lcdp-presence-titre">La Clé du Parc dans votre département</h2>
               <div class="lcdp-boxtext__content lcdp-editorial-copy" data-lcdp-boxtext-content>
                 <p>La Clé du Parc ouvre petit à petit les accès dans différents départements. Retrouvez les parcs du réseau dans l’ESPACE MEMBRES / PLANIFIER.</p>
-                <div class="lcdp-carte-presence" data-lcdp-carte-presence>
-                  <p class="lcdp-carte-presence__status" data-lcdp-presence-status role="status">Chargement de la carte…</p>
-                  <svg class="lcdp-carte-presence__svg" role="img" aria-label="Carte de présence de La Clé du Parc dans les départements de France métropolitaine et de Corse" hidden></svg>
-                </div>
+                <div data-lcdp-carte-nationale-slot></div>
               </div>
             </section>
           </div>

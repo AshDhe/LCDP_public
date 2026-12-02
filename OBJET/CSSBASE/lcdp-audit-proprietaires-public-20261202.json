@@ -11833,5 +11833,33 @@
       "Chargement du gabarit commun et, pour les pages éditoriales, des données JSON ; message d'indisponibilité en cas d'échec. Pas de rendu navigateur ni de vérification du déploiement.",
       "Sources Tailwind historiques conservées ; les modules CSS historiques de production consultés ne contiennent pas de règle cartouche-citation concurrente."
     ]
+  },
+  "cross_owner_lot_9_7": {
+    "scope": "Lot 9.7 — CARTE NATIONALE, sans affichage des départements ni statuts",
+    "source_commit": "4ba11403efbe2de7b62d0944423159406a3e93a1",
+    "gabarit": "OBJET/HTMLBASE/01-box-carte-nationale.html",
+    "moteur": "OBJET/JSBASE/01-carte-nationale.js",
+    "consommateurs": [
+      "ESPACE-PUBLIC/association.html",
+      "ESPACE-PUBLIC/le-club.html"
+    ],
+    "verification": {
+      "javascript_syntax": true,
+      "registre_json": true,
+      "svg_fixture_96_departements": true,
+      "fixture_etats_32_chacun": true,
+      "aucun_title_ou_texte_dans_svg": true,
+      "fixture_erreur_reference_incomplet": true,
+      "css_ancien_bloc_remplace": true,
+      "deux_pages_migrees": true,
+      "couleurs_presence_conservees": true,
+      "source_geographique_et_requete_identiques": true,
+      "browser_test": false
+    },
+    "limitations": [
+      "Test sur DOM simulé et géométries fictives, pas de test du navigateur ni de la base réelle.",
+      "Choix de présentation : fond transparent, départements non renseignés très légèrement teintés, largeur maximale 520 px, contours 0,8 px.",
+      "Ancien chemin JS maintenu en relais de compatibilité, aucun audit exhaustif des autres dépôts."
+    ]
   }
 }
