@@ -6820,5 +6820,11 @@ section[aria-labelledby="lcdp-cout-titre"] > .lcdp-cout-abonnement__intro{margin
 .lcdp-offre-abonnement__abonnement{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.25rem;min-width:0;}
 .lcdp-offre-abonnement__demarrage{min-width:0;margin-bottom:.375rem;}
 .lcdp-offre-abonnement__privileges{min-width:0;padding-top:.375rem;border-top:1px solid #f3f4f6;}
-.lcdp-offre-abonnement__quotas{display:grid;grid-template-columns:minmax(0,1.65fr) repeat(4,minmax(0,1fr));gap:.125rem .2rem;text-align:center;align-items:center;}
-.lcdp-offre-abonnement__quota{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.25rem;min-width:0;}
+/* Tableau natif : chaque rangée comporte exactement cinq cellules. */
+table.lcdp-tabloabo__grille{width:100%;table-layout:fixed;border-collapse:collapse;border-spacing:0;}
+.lcdp-tabloabo__grille col:first-child{width:34%;}
+.lcdp-tabloabo__grille col:not(:first-child){width:16.5%;}
+.lcdp-tabloabo__grille :is(th,td){padding:2px 1px;text-align:center;vertical-align:middle;overflow-wrap:normal;}
+.lcdp-tabloabo__grille tr > :first-child{text-align:left;}
+.lcdp-tabloabo__grille thead th{white-space:normal;}
+.lcdp-tabloabo__grille .lcdp-offre-abonnement__label-mobile{display:table-cell;font-size:.6875rem;line-height:1.15;}
