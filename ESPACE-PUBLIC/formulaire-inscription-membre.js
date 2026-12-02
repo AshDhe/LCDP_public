@@ -100,7 +100,7 @@
     ],
     bouton: {
       id: "bouton-envoyer-inscription",
-      type: "submit",
+      type: "button",
       label: "Inscription",
       style: "lcdp-button-primary lcdp-button--haut-etroit"
     },
@@ -210,7 +210,22 @@
 
     form.addEventListener("submit", envoyerFormulaire);
     submitButton.addEventListener("click", envoyerFormulaire);
-    submitButton.disabled=true;
+    function mettreBoutonEnAttente(libelle = "Vérification de sécurité en cours") {
+      submitButton.type = "button";
+      submitButton.disabled = false;
+      submitButton.setAttribute("aria-busy", "true");
+      submitButton.setAttribute("aria-label", libelle);
+    }
+
+    function terminerAttenteBouton(disponible) {
+      submitButton.removeAttribute("aria-busy");
+      submitButton.removeAttribute("aria-label");
+      submitButton.textContent = libelleBoutonInitial;
+      submitButton.type = disponible ? "submit" : "button";
+      submitButton.disabled = !disponible;
+    }
+
+    mettreBoutonEnAttente();
     try {
       invitation = await preparerInscriptionInvitee(form);
       const url=obtenirWorkerInscriptionMembreUrl();
@@ -241,15 +256,16 @@
       emplacement.setAttribute("aria-label","Protection du formulaire");
       submitButton.parentNode.insertBefore(emplacement,submitButton);
       widgetId=window.turnstile.render(emplacement,{sitekey:configuration.sitekey,action:"inscription-membre",appearance:"interaction-only",
-        callback(token){turnstileToken=token;if(!envoiEnCours)submitButton.disabled=false;},
-        "expired-callback"(){turnstileToken="";submitButton.disabled=true;},
-        "error-callback"(){turnstileToken="";submitButton.disabled=true;}
+        callback(token){turnstileToken=token;if(!envoiEnCours)terminerAttenteBouton(Boolean(token));},
+        "expired-callback"(){turnstileToken="";if(!envoiEnCours)mettreBoutonEnAttente();},
+        "error-callback"(){turnstileToken="";if(!envoiEnCours)terminerAttenteBouton(false);}
       });
     } catch (erreur) {
+      terminerAttenteBouton(false);
       await afficherAlerte(erreur?.message || "La protection du formulaire est indisponible. Rechargez la page pour réessayer.");
     }
     function renouvelerProtection(){
-      envoiEnCours=false;turnstileToken="";submitButton.disabled=true;submitButton.textContent=libelleBoutonInitial;
+      envoiEnCours=false;turnstileToken="";mettreBoutonEnAttente();
       if(widgetId!==null)window.turnstile.reset(widgetId);
     }
 
@@ -259,7 +275,7 @@
         event.stopPropagation();
       }
 
-      if (envoiEnCours || submitButton.disabled) return;
+      if (envoiEnCours || submitButton.disabled || submitButton.type !== "submit") return;
 
       if(!turnstileToken)return;
       const erreur = verifierFormulaire(form);
@@ -279,8 +295,7 @@
       }
 
       envoiEnCours = true;
-      submitButton.disabled = true;
-      submitButton.textContent = "Envoi en cours...";
+      mettreBoutonEnAttente("Envoi en cours");
 
       const data = {...lireDonneesFormulaire(form),turnstileToken};
       if(publications) {
