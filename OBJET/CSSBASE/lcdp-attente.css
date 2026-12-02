@@ -1,3 +1,24 @@
+/* LCDP — propriétaire unique des dispositifs d'attente.
+   Motif : anneau discret, arc orange et point vert.
+   Les contextes ne définissent que le gabarit et les conditions d'affichage. */
+:root {
+  --lcdp-attente-motif:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='16' fill='none' stroke='%23065f46' stroke-opacity='.1' stroke-width='3'/%3E%3Ccircle cx='18' cy='18' r='16' fill='none' stroke='%23e59834' stroke-width='3' stroke-linecap='round' stroke-dasharray='100' stroke-dashoffset='75'/%3E%3Ccircle cx='18' cy='18' r='2.25' fill='%234e6838'/%3E%3C/svg%3E");
+}
+@keyframes lcdp-attente-rotation {to {transform:rotate(360deg);}}
+.lcdp-loading-spinner {
+  position:relative;display:flex;align-items:center;justify-content:center;
+  box-sizing:border-box;flex:0 0 auto;
+  width:var(--lcdp-attente-taille,64px);height:var(--lcdp-attente-taille,64px);
+}
+.lcdp-loading-spinner > svg {position:absolute;inset:0;display:block;width:100%;height:100%;}
+.lcdp-loading-spinner__track {color:rgb(6 95 70 / 10%);}
+.lcdp-loading-spinner__arc {color:#e59834;animation:lcdp-attente-rotation .8s linear infinite;transform-origin:50% 50%;}
+.lcdp-loading-spinner__dot {width:12.5%;height:12.5%;flex:none;border-radius:50%;background:#4e6838;}
+.lcdp-loading-spinner.lcdp-picto--attente-32 {--lcdp-attente-taille:32px;}
+.lcdp-attente-plein-ecran .lcdp-loading-spinner {--lcdp-attente-taille:64px;margin:0;}
+@media (prefers-reduced-motion:reduce) {.lcdp-loading-spinner__arc {animation:none;}}
+/* hidden a priorité sur les gabarits flex des voiles et indicateurs. */
+:is(.lcdp-attente-plein-ecran,.lcdp-loading-spinner,.lcdp-attente-indicateur,.lcdp-planifier-partage-attente,#lcdp-retour-accueil-attente,#lcdp-planifier-attente-initiale,.lcdp-da-transmission-attente)[hidden] {display:none!important;}
 
 /* Lot 9.2 — règles d'attente transférées depuis lcdp-bouton-lien-picto.css. */
 html .lcdp-button[aria-busy="true"] {
@@ -32,16 +53,11 @@ html .lcdp-button[aria-busy="true"]::after {
   border-radius: 50%;
   background: none;
   pointer-events: none;
-  animation: lcdp-button-spinner-tourne .8s linear infinite;
-}
-@keyframes lcdp-button-spinner-tourne {
-  to { transform: rotate(360deg); }
+  animation: lcdp-attente-rotation .8s linear infinite;
 }
 @media (prefers-reduced-motion: reduce) {
 html .lcdp-button[aria-busy="true"]::after { animation: none; }
 }
-.lcdp-picto--attente-32 {width:32px;height:32px;}
-
 
 /* Lot 9.2 — règles d'attente transférées depuis lcdp-boite-dialogue.css. */
 body.lcdp-page-reserver #lcdp-planifier-dialogues-slot > :is(
@@ -59,7 +75,6 @@ body.lcdp-page-reserver #lcdp-planifier-dialogues-slot > :is(
   justify-content: center;
   pointer-events: auto;
 }
-
 
 /* Audit transversal — lot 8 : navigation, menus et footer. */
 /* Origine : lcdp-footer.css, ligne 293 */
@@ -109,20 +124,22 @@ body.lcdp-page-reserver #lcdp-planifier-dialogues-slot > :is(
 
 /* Objet d'attente LCDP — même cercle, arc orange et point vert que c085.
    Les boutons activent uniquement .lcdp-action-attente et aria-busy. */
+/* Indicateur sans balisage SVG : même motif que le composant commun. */
 button.lcdp-action-attente[aria-busy="true"]::before,
-.lcdp-attente-indicateur {
-  content:"";
+.lcdp-attente-indicateur,
+.lcdp-setup-loading__spinner,
+.lcdp-acces-spinner {
   display:inline-block;
   box-sizing:border-box;
-  vertical-align:middle;
-  background:center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='16' fill='none' stroke='%23065f46' stroke-opacity='.1' stroke-width='3'/%3E%3Ccircle cx='18' cy='18' r='16' fill='none' stroke='%23e59834' stroke-width='3' stroke-linecap='round' stroke-dasharray='100' stroke-dashoffset='75'/%3E%3Ccircle cx='18' cy='18' r='2.7' fill='%234e6838'/%3E%3C/svg%3E");
-  animation:lcdp-action-attente-tourne .8s linear infinite;
+  background:var(--lcdp-attente-motif) center / contain no-repeat;
+  animation:lcdp-attente-rotation .8s linear infinite;
 }
-button.lcdp-action-attente[aria-busy="true"]::before {width:20px;height:20px;flex:0 0 20px;margin-inline-end:8px;}
+button.lcdp-action-attente[aria-busy="true"]::before {content:"";width:20px;height:20px;flex:0 0 20px;margin-inline-end:8px;vertical-align:middle;}
 .lcdp-attente-indicateur {width:64px;height:64px;flex:0 0 64px;}
-@keyframes lcdp-action-attente-tourne {to {transform:rotate(360deg);}}
-@media(prefers-reduced-motion:reduce) {
-  button.lcdp-action-attente[aria-busy="true"]::before,.lcdp-attente-indicateur {animation:none;}
+.lcdp-setup-loading__spinner {width:48px;height:48px;}
+.lcdp-acces-spinner {width:32px;height:32px;margin:1rem auto;}
+@media (prefers-reduced-motion:reduce) {
+  button.lcdp-action-attente[aria-busy="true"]::before,.lcdp-attente-indicateur,.lcdp-setup-loading__spinner,.lcdp-acces-spinner {animation:none;}
 }
 
 /* Voile d'attente de l'envoi d'un formulaire. */
@@ -135,22 +152,11 @@ button.lcdp-action-attente[aria-busy="true"]::before {width:20px;height:20px;fle
 :is(#lcdp-attente-arrivee,#lcdp-attente-page-membre,#lcdp-mon-compte-attente-initiale,#lcdp-compte-attente-accessoires).lcdp-attente-arrivee--masque-page {font-family:Arial,sans-serif;}
 :is(#lcdp-attente-arrivee,#lcdp-attente-page-membre,#lcdp-mon-compte-attente-initiale,#lcdp-compte-attente-accessoires).lcdp-attente-arrivee--masque-page:not([hidden]) ~ .lcdp-app-wrapper {visibility:hidden;}
 :is(#lcdp-attente-arrivee,#lcdp-attente-page-membre,#lcdp-mon-compte-attente-initiale,#lcdp-compte-attente-accessoires).lcdp-attente-arrivee--surface-claire:not([hidden]) {z-index:10000;background:#f8fafc;}
-:is(#lcdp-attente-arrivee,#lcdp-attente-page-membre,#lcdp-mon-compte-attente-initiale,#lcdp-compte-attente-accessoires) .lcdp-loading-spinner {position:relative;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:4rem;height:4rem;}
-:is(#lcdp-attente-arrivee,#lcdp-attente-page-membre,#lcdp-mon-compte-attente-initiale,#lcdp-compte-attente-accessoires) .lcdp-loading-spinner > svg {position:absolute;inset:0;width:100%;height:100%;display:block;}
-:is(#lcdp-attente-arrivee,#lcdp-attente-page-membre,#lcdp-mon-compte-attente-initiale,#lcdp-compte-attente-accessoires) .lcdp-loading-spinner__track {color:rgb(6 95 70 / 10%);}
-:is(#lcdp-attente-arrivee,#lcdp-attente-page-membre,#lcdp-mon-compte-attente-initiale,#lcdp-compte-attente-accessoires) .lcdp-loading-spinner__arc {color:#e59834;animation:lcdp-action-attente-tourne .8s linear infinite;}
-:is(#lcdp-attente-arrivee,#lcdp-attente-page-membre,#lcdp-mon-compte-attente-initiale,#lcdp-compte-attente-accessoires) .lcdp-loading-spinner__dot {width:.5rem;height:.5rem;border-radius:50%;background:#4e6838;}
-:is(#lcdp-attente-arrivee,#lcdp-attente-page-membre,#lcdp-mon-compte-attente-initiale,#lcdp-compte-attente-accessoires).lcdp-attente-arrivee--simple .lcdp-loading-spinner {width:64px;height:64px;}
-:is(#lcdp-attente-arrivee,#lcdp-attente-page-membre,#lcdp-mon-compte-attente-initiale,#lcdp-compte-attente-accessoires).lcdp-attente-arrivee--simple .lcdp-loading-spinner__dot {width:8px;height:8px;}
-@media (prefers-reduced-motion:reduce) {:is(#lcdp-attente-arrivee,#lcdp-attente-page-membre,#lcdp-mon-compte-attente-initiale,#lcdp-compte-attente-accessoires) .lcdp-loading-spinner__arc {animation:none;}}
 
 #lcdp-attente-page-membre:not([hidden]) {box-sizing:border-box;width:100%;height:100vh;height:100dvh;}
 
 /* Accessoires d'accès : couverture initiale avant chargement du socle. */
 html[data-lcdp-accessoires-acces]:not(.lcdp-accessoires-prets) {background:#fff;}
-html[data-lcdp-accessoires-acces]:not(.lcdp-accessoires-prets)::before {content:"";position:fixed;inset:0;z-index:2147483644;background:#fff;}
-html[data-lcdp-accessoires-acces]:not(.lcdp-accessoires-prets)::after {content:"";position:fixed;z-index:2147483645;top:50%;left:50%;box-sizing:border-box;width:64px;height:64px;margin:-32px 0 0 -32px;border:3px solid rgba(6,95,70,.10);border-top-color:#e59834;border-radius:50%;background:radial-gradient(circle,#4e6838 0 4px,transparent 4.5px);animation:lcdp-action-attente-tourne .8s linear infinite;}
-@media (prefers-reduced-motion:reduce) {html[data-lcdp-accessoires-acces]:not(.lcdp-accessoires-prets)::after {animation:none;}}
 html[data-lcdp-accessoires-acces]:not(.lcdp-accessoires-prets) .lcdp-site-page {visibility:hidden;}
 html[data-lcdp-accessoires-acces] #lcdp-attente-arrivee:not([hidden]) {flex-direction:column;gap:16px;padding:24px;box-sizing:border-box;text-align:center;}
 html[data-lcdp-accessoires-acces] #lcdp-attente-arrivee [hidden] {display:none;}
@@ -168,36 +174,6 @@ html.lcdp-planning-membre-ready #lcdp-planning-attente { display: none; }
       display:flex; width:100%; min-height:55vh; align-items:center; justify-content:center;
     }
 
-#lcdp-planning-attente .lcdp-loading-spinner,
-    .lcdp-invitation-attente .lcdp-loading-spinner {
-      width:64px; height:64px; display:flex; position:relative; align-items:center; justify-content:center;
-    }
-
-#lcdp-planning-attente .lcdp-loading-spinner > svg,
-    .lcdp-invitation-attente .lcdp-loading-spinner > svg {
-      position:absolute; inset:0; width:100%; height:100%;
-    }
-
-#lcdp-planning-attente .lcdp-loading-spinner__track,
-    .lcdp-invitation-attente .lcdp-loading-spinner__track { color:rgba(6,95,70,.1); }
-
-#lcdp-planning-attente .lcdp-loading-spinner__arc,
-    .lcdp-invitation-attente .lcdp-loading-spinner__arc {
-      color:#e59834; animation:lcdp-planning-attente-tourne .8s linear infinite;
-    }
-
-#lcdp-planning-attente .lcdp-loading-spinner__dot,
-    .lcdp-invitation-attente .lcdp-loading-spinner__dot {
-      width:8px;height:8px;border-radius:50%;background:#4e6838;
-    }
-
-@keyframes lcdp-planning-attente-tourne { to { transform:rotate(360deg); } }
-
-@media (prefers-reduced-motion:reduce) {
-#lcdp-planning-attente .lcdp-loading-spinner__arc,
-      .lcdp-invitation-attente .lcdp-loading-spinner__arc { animation:none; }
-}
-
 /* Réactivation temporaire de l'attente lors de l'ouverture des invitations. */
 html.lcdp-planning-membre-ready #lcdp-planning-attente.lcdp-attente--active {display:flex;}
 
@@ -205,9 +181,6 @@ html.lcdp-planning-membre-ready #lcdp-planning-attente.lcdp-attente--active {dis
 #lcdp-attente-page-membre [hidden] {display:none!important;}
 
 /* Attente des mentions légales : seul l'indicateur extérieur est visible. */
-@keyframes lcdp-hello-legal-spinner-tourne {
-  to { transform: rotate(360deg); }
-}
 /* Spinner indépendant pendant le chargement des mentions légales depuis Hello.
    L'état de chargement est déjà placé dans le contenu par documents-legaux.js :
    aucune modification du composant commun ni des interactions de fermeture. */
@@ -218,17 +191,13 @@ body.lcdp-page-hello #lcdp-lightbox-slot > [data-lcdp-legal-lightbox]:has(.lcdp-
 body.lcdp-page-hello #lcdp-lightbox-slot > [data-lcdp-legal-lightbox]:has(.lcdp-legal-lightbox__status:not(.lcdp-legal-lightbox__status--error))::before {
   content: "";
   position: absolute;
-  top: calc(50% - 38px);
-  left: calc(50% - 38px);
+  top:calc(50% - 32px);
+  left:calc(50% - 32px);
   box-sizing: border-box;
-  width: 76px;
-  height: 76px;
-  border: 5px solid #dce8d9;
-  border-top-color: #e59834;
-  border-radius: 50%;
-  background: radial-gradient(circle at center, #4e6838 0 5px, #fff 5.5px);
-  box-shadow: 0 0 0 8px rgba(255,255,255,.17), 0 12px 28px rgba(0,0,0,.23);
-  animation: lcdp-hello-legal-spinner-tourne .8s linear infinite;
+  width:64px;
+  height:64px;
+  background:var(--lcdp-attente-motif) center / contain no-repeat;
+  animation:lcdp-attente-rotation .8s linear infinite;
   pointer-events: none;
   z-index: 1;
 }
@@ -249,41 +218,6 @@ body.lcdp-page-hello #lcdp-lightbox-slot > [data-lcdp-legal-lightbox]:has(.lcdp-
   justify-content: center;
   background: var(--lcdp-color-background, #f7f9fb);
 }
-#lcdp-mes-acces-fiche-slot .lcdp-mes-acces-calque-attente .lcdp-loading-spinner {
-  position: relative;
-  display: flex;
-  width: 64px;
-  height: 64px;
-  align-items: center;
-  justify-content: center;
-}
-#lcdp-mes-acces-fiche-slot .lcdp-mes-acces-calque-attente .lcdp-loading-spinner > svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-#lcdp-mes-acces-fiche-slot .lcdp-mes-acces-calque-attente .lcdp-loading-spinner__track {
-  color: rgba(6, 95, 70, .1);
-}
-#lcdp-mes-acces-fiche-slot .lcdp-mes-acces-calque-attente .lcdp-loading-spinner__arc {
-  color: #e59834;
-  animation: lcdp-mes-acces-calque-rotation .8s linear infinite;
-}
-#lcdp-mes-acces-fiche-slot .lcdp-mes-acces-calque-attente .lcdp-loading-spinner__dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #4e6838;
-}
-@keyframes lcdp-mes-acces-calque-rotation {
-  to { transform: rotate(360deg); }
-}
-@media (prefers-reduced-motion: reduce) {
-  #lcdp-mes-acces-fiche-slot .lcdp-mes-acces-calque-attente .lcdp-loading-spinner__arc {
-    animation: none;
-  }
-}
 
 /* Spinner des autres boxes du wrapper MES ACCÈS. */
 body.lcdp-mes-acces-page .lcdp-site-main > .lcdp-planning-vue-secondaire > .lcdp-mes-acces-calque-attente {
@@ -295,39 +229,6 @@ body.lcdp-mes-acces-page .lcdp-site-main > .lcdp-planning-vue-secondaire > .lcdp
   justify-content: center;
   background: var(--lcdp-color-background, #f7f9fb);
 }
-body.lcdp-mes-acces-page .lcdp-site-main > .lcdp-planning-vue-secondaire .lcdp-mes-acces-calque-attente .lcdp-loading-spinner {
-  position: relative;
-  display: flex;
-  width: 64px;
-  height: 64px;
-  align-items: center;
-  justify-content: center;
-}
-body.lcdp-mes-acces-page .lcdp-site-main > .lcdp-planning-vue-secondaire .lcdp-mes-acces-calque-attente .lcdp-loading-spinner > svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-body.lcdp-mes-acces-page .lcdp-site-main > .lcdp-planning-vue-secondaire .lcdp-mes-acces-calque-attente .lcdp-loading-spinner__track {
-  color: rgba(6, 95, 70, .1);
-}
-body.lcdp-mes-acces-page .lcdp-site-main > .lcdp-planning-vue-secondaire .lcdp-mes-acces-calque-attente .lcdp-loading-spinner__arc {
-  color: #e59834;
-  animation: lcdp-mes-acces-calque-rotation .8s linear infinite;
-}
-body.lcdp-mes-acces-page .lcdp-site-main > .lcdp-planning-vue-secondaire .lcdp-mes-acces-calque-attente .lcdp-loading-spinner__dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #4e6838;
-}
-@media (prefers-reduced-motion: reduce) {
-  body.lcdp-mes-acces-page .lcdp-site-main > .lcdp-planning-vue-secondaire .lcdp-mes-acces-calque-attente .lcdp-loading-spinner__arc {
-    animation: none;
-  }
-}
-
 
 /* ATTENTE : préparation de l’accès */
 html[data-lcdp-geo-loading] .lcdp-app-wrapper {visibility:hidden!important;}
@@ -340,13 +241,6 @@ html[data-lcdp-geo-loading] .lcdp-app-wrapper {visibility:hidden!important;}
   gap: 18px; background: rgba(255,255,255,.95);
   color: #334155; font: 600 15px/1.35 Arial,system-ui,sans-serif;
 }
-.lcdp-setup-loading__spinner {
-  width: 48px; height: 48px; border: 5px solid #dae4d4;
-  border-top-color: #55733f; border-right-color: #e69c34;
-  border-radius: 50%; animation: lcdp-setup-attente-rotation .85s linear infinite;
-}
-@keyframes lcdp-setup-attente-rotation { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion:reduce) { .lcdp-setup-loading__spinner { animation-duration: 2s; } }
 
 .lcdp-verification-bouton-attente {
   position: relative;
@@ -375,8 +269,6 @@ html[data-lcdp-geo-loading] .lcdp-app-wrapper {visibility:hidden!important;}
   justify-content: center;
 }
 
-
-
 .lcdp-verification-envoi-actif {
   display: flex !important;
 }
@@ -387,16 +279,6 @@ html[data-lcdp-geo-loading] .lcdp-app-wrapper {visibility:hidden!important;}
     transform: rotate(360deg);
   }
 }
-
-
-
-
-
-
-
-
-
-
 
 :where(html[data-lcdp-css~="c084"]) .lcdp-mise-a-jour {
   box-sizing: border-box;
@@ -410,8 +292,6 @@ html[data-lcdp-geo-loading] .lcdp-app-wrapper {visibility:hidden!important;}
   text-align: center;
 }
 
-
-
 :where(html[data-lcdp-css~="c084"]) .lcdp-mise-a-jour .rotation {
   transform-origin: 96px 96px;
   animation: tourner 3.36s steps(12, end) infinite;
@@ -422,40 +302,6 @@ html[data-lcdp-geo-loading] .lcdp-app-wrapper {visibility:hidden!important;}
     animation: none;
   }
 
-}
-:where(html[data-lcdp-css~="c085"]) .lcdp-loading-spinner {
-  position: relative;
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  width: 4rem;
-  height: 4rem;
-}
-
-:where(html[data-lcdp-css~="c085"]) .lcdp-loading-spinner > svg {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-:where(html[data-lcdp-css~="c085"]) .lcdp-loading-spinner__track {
-  color: rgb(6 95 70 / 10%);
-}
-
-:where(html[data-lcdp-css~="c085"]) .lcdp-loading-spinner__arc {
-  color: #e59834;
-  animation: lcdp-loading-spinner-tourne .8s linear infinite;
-}
-
-:where(html[data-lcdp-css~="c085"]) .lcdp-loading-spinner__dot {
-  width: .5rem;
-  height: .5rem;
-  border-radius: 50%;
-  background: #4e6838;
 }
 
 :where(html[data-lcdp-css~="c085"]) .lcdp-mise-a-jour {
@@ -469,14 +315,9 @@ html[data-lcdp-geo-loading] .lcdp-app-wrapper {visibility:hidden!important;}
   text-align: center;
 }
 
-:where(html[data-lcdp-css~="c085"]) .lcdp-mise-a-jour .lcdp-loading-spinner {
-  width: clamp(160px, 42vw, 224px);
-  height: clamp(160px, 42vw, 224px);
-}
-
-:where(html[data-lcdp-css~="c085"]) .lcdp-mise-a-jour .lcdp-loading-spinner__dot {
-  width: clamp(20px, 5.25vw, 28px);
-  height: clamp(20px, 5.25vw, 28px);
+/* Une page de maintenance conserve une taille illustrative distincte. */
+:where(.lcdp-mise-a-jour) .lcdp-loading-spinner {
+  --lcdp-attente-taille:clamp(160px,42vw,224px);
 }
 
 :where(html[data-lcdp-css~="c084"]) .lcdp-mise-a-jour h1,
@@ -503,24 +344,6 @@ html[data-lcdp-geo-loading] .lcdp-app-wrapper {visibility:hidden!important;}
   background: #fff;
 }
 
-.lcdp-attente-plein-ecran > .lcdp-loading-spinner,
-.lcdp-attente-plein-ecran .public-home__loading-inner > .lcdp-loading-spinner {
-  position: relative;
-  flex: 0 0 64px;
-  box-sizing: border-box;
-  width: 64px;
-  height: 64px;
-  margin: 0;
-}
-
-.lcdp-attente-plein-ecran > .lcdp-loading-spinner > svg {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
 .lcdp-attente-plein-ecran .public-home__loading-inner {
   display: flex;
   align-items: center;
@@ -529,42 +352,6 @@ html[data-lcdp-geo-loading] .lcdp-app-wrapper {visibility:hidden!important;}
   width: 100%;
   margin: 0;
   padding: 0;
-}
-
-@keyframes lcdp-loading-spinner-tourne {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-:where(html[data-lcdp-css~="c085"]) .lcdp-loading-spinner__arc {
-    animation: none;
-  }
-
-}
-.lcdp-attente-plein-ecran:not([hidden]) .lcdp-loading-spinner {
-  position: relative; display: flex; align-items: center; justify-content: center;
-  box-sizing: border-box; width: 64px; height: 64px; flex: 0 0 64px; margin: 0;
-}
-
-.lcdp-attente-plein-ecran:not([hidden]) .lcdp-loading-spinner > svg {
-  position: absolute; inset: 0; display: block; width: 100%; height: 100%;
-}
-
-.lcdp-attente-plein-ecran:not([hidden]) .lcdp-loading-spinner__track { color: rgba(6,95,70,.10); }
-
-.lcdp-attente-plein-ecran:not([hidden]) .lcdp-loading-spinner__arc {
-  color: #e59834; animation: lcdp-loading-spinner-tourne .8s linear infinite;
-}
-
-.lcdp-attente-plein-ecran:not([hidden]) .lcdp-loading-spinner__dot {
-  width: 8px; height: 8px; border-radius: 50%; background: #4e6838;
-}
-
-@media (prefers-reduced-motion: reduce) {
-.lcdp-attente-plein-ecran:not([hidden]) .lcdp-loading-spinner__arc { animation: none; }
-
 }
 
 /* Accueil public autonome — règles historiques transférées du central, sans refonte graphique. */
@@ -623,61 +410,28 @@ html[data-lcdp-geo-loading] .lcdp-app-wrapper {visibility:hidden!important;}
 /* Le même spinner SVG que le chargement des pages, à taille réduite
    uniquement dans le bouton Mettre à jour (pas de nouveau pictogramme). */
 [data-lcdp-invitation-envoyer] .lcdp-loading-spinner {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  flex: 0 0 20px;
-  margin-left: 8px;
+  --lcdp-attente-taille:20px;
+  display:inline-flex;
+  margin-left:8px;
 }
-[data-lcdp-invitation-envoyer] .lcdp-loading-spinner > svg {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-[data-lcdp-invitation-envoyer] .lcdp-loading-spinner__track { color: rgba(6,95,70,.1); }
-[data-lcdp-invitation-envoyer] .lcdp-loading-spinner__arc {
-  color: #e59834;
-  animation: lcdp-button-logo-loading .8s linear infinite;
-}
-[data-lcdp-invitation-envoyer] .lcdp-loading-spinner__dot {
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: #4e6838;
-}
-@media (prefers-reduced-motion: reduce) {
-  [data-lcdp-invitation-envoyer] .lcdp-loading-spinner__arc { animation: none; }
-}
-
 
 /* Lecture compacte et composants associés — règles de référence. */
 /* Couverture immédiate de l'écran, avant config.js et les CSS distants.
        Ces pseudo-éléments empêchent tout affichage transitoire de contrôles
        et donnent un indicateur dès le premier rendu du document. */
-    html[data-lcdp-attente-compte]:not(.lcdp-compte-pret)::before {
-      content: "";
-      position: fixed; inset: 0; z-index: 2147483644;
-      background: #fff; pointer-events: none;
-    }
-    html[data-lcdp-attente-compte]:not(.lcdp-compte-pret)::after {
-      content: "";
-      position: fixed; top: 50%; left: 50%; z-index: 2147483645;
-      box-sizing: border-box; width: 64px; height: 64px;
-      margin: -32px 0 0 -32px;
-      border: 3px solid rgba(6,95,70,.10);
-      border-top-color: #e59834; border-radius: 50%;
-      background: radial-gradient(circle, #4e6838 0 4px, transparent 4.5px);
-      animation: lcdp-action-attente-tourne .8s linear infinite;
-      pointer-events: none;
-    }
-    body.lcdp-page-mon-compte:not(.lcdp-compte-pret) > .lcdp-site-page { visibility: hidden; }
-
-@media (prefers-reduced-motion: reduce) { html[data-lcdp-attente-compte]:not(.lcdp-compte-pret)::after { animation: none; } }
+/* Avant initialisation : voile et motif commun pour compte et accessoires. */
+:is(html[data-lcdp-attente-compte]:not(.lcdp-compte-pret),html[data-lcdp-accessoires-acces]:not(.lcdp-accessoires-prets))::before {
+  content:"";position:fixed;inset:0;z-index:2147483644;background:#fff;pointer-events:none;
+}
+:is(html[data-lcdp-attente-compte]:not(.lcdp-compte-pret),html[data-lcdp-accessoires-acces]:not(.lcdp-accessoires-prets))::after {
+  content:"";position:fixed;top:50%;left:50%;z-index:2147483645;width:64px;height:64px;margin:-32px 0 0 -32px;
+  background:var(--lcdp-attente-motif) center / contain no-repeat;
+  animation:lcdp-attente-rotation .8s linear infinite;pointer-events:none;
+}
+body.lcdp-page-mon-compte:not(.lcdp-compte-pret) > .lcdp-site-page {visibility:hidden;}
+@media (prefers-reduced-motion:reduce) {
+  :is(html[data-lcdp-attente-compte]:not(.lcdp-compte-pret),html[data-lcdp-accessoires-acces]:not(.lcdp-accessoires-prets))::after {animation:none;}
+}
 
 /* Chargement et états des formulaires publics de contact. */
 :where(html[data-lcdp-css~="p8ffe07172f8c"], html[data-lcdp-css~="p155c9e29c5ec"]) #lcdp-contact-attente:not([hidden]) {
@@ -703,23 +457,6 @@ html[data-lcdp-geo-loading] .lcdp-app-wrapper {visibility:hidden!important;}
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.lcdp-fiche-parc-public__attente .lcdp-loading-spinner { position:relative; box-sizing:border-box; width:64px; height:64px; display:flex; align-items:center; justify-content:center; }
-
-.lcdp-fiche-parc-public__attente .lcdp-loading-spinner > svg { position:absolute; inset:0; width:100%; height:100%; display:block; }
-
-.lcdp-fiche-parc-public__attente .lcdp-loading-spinner__track { color:rgba(6,95,70,.10); }
-
-.lcdp-fiche-parc-public__attente .lcdp-loading-spinner__arc { color:#e59834; animation:lcdp-fiche-parc-rotation .8s linear infinite; }
-
-.lcdp-fiche-parc-public__attente .lcdp-loading-spinner__dot { width:8px; height:8px; border-radius:50%; background:#4e6838; }
-
-@keyframes lcdp-fiche-parc-rotation { to { transform:rotate(360deg); } }
-
-@media (prefers-reduced-motion: reduce) {
-.lcdp-fiche-parc-public__attente .lcdp-loading-spinner__arc { animation:none; }
-
 }
 
 .lcdp-fiche-parc-public__en-chargement .lcdp-box-shift-detail-parc__content { display: none; }
@@ -762,44 +499,6 @@ html[data-lcdp-geo-loading] .lcdp-app-wrapper {visibility:hidden!important;}
   background: rgba(255, 255, 255, 0.94);
   pointer-events: auto;
 }
-.lcdp-box-workflow-abonnement--aboreza-continu .lcdp-box-workflow-abonnement__attente .lcdp-loading-spinner {
-  position: relative;
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  width: 64px;
-  height: 64px;
-}
-.lcdp-box-workflow-abonnement--aboreza-continu .lcdp-box-workflow-abonnement__attente .lcdp-loading-spinner > svg {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.lcdp-box-workflow-abonnement--aboreza-continu .lcdp-box-workflow-abonnement__attente .lcdp-loading-spinner__track {
-  color: rgba(6, 95, 70, 0.10);
-}
-.lcdp-box-workflow-abonnement--aboreza-continu .lcdp-box-workflow-abonnement__attente .lcdp-loading-spinner__arc {
-  color: #e59834;
-  animation: lcdp-aboreza-spinner-tourne 0.8s linear infinite;
-}
-.lcdp-box-workflow-abonnement--aboreza-continu .lcdp-box-workflow-abonnement__attente .lcdp-loading-spinner__dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #4e6838;
-}
-@keyframes lcdp-aboreza-spinner-tourne {
-  to { transform: rotate(360deg); }
-}
-@media (prefers-reduced-motion: reduce) {
-.lcdp-box-workflow-abonnement--aboreza-continu .lcdp-box-workflow-abonnement__attente .lcdp-loading-spinner__arc {
-    animation: none;
-  }
-}
 .lcdp-planifier-fiche-attente {
   position: absolute;
   inset: 0;
@@ -820,15 +519,6 @@ html[data-lcdp-geo-loading] .lcdp-app-wrapper {visibility:hidden!important;}
   cursor: progress;
 }
 html:not(.lcdp-planifier-pret) #lcdp-planifier-attente-initiale { visibility: visible !important; }
-#lcdp-planifier-attente-initiale {
-      
-      
-      z-index: 2147483646;
-      
-      
-      
-      background: #ffffff;
-    }
 #lcdp-planifier-attente-initiale img {
       display: block;
       
@@ -837,11 +527,6 @@ html:not(.lcdp-planifier-pret) #lcdp-planifier-attente-initiale { visibility: vi
       
     }
 .lcdp-planifier-parcs-chargement {    min-height:110px; }
-#lcdp-planifier-attente-initiale {
-      position: fixed; inset: 0; z-index: 7000;
-      display: flex; justify-content: center; align-items: center;
-      background: var(--lcdp-color-bg, #fff);
-    }
 #lcdp-planifier-attente-initiale img { width: 64px; height: 64px; object-fit: contain; }
 .lcdp-planifier-partage-attente { position:fixed; inset:0; z-index:9500; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,.88); }
 .lcdp-planifier-carte-attente { position:relative; aspect-ratio:1; min-height:0; }
@@ -868,11 +553,6 @@ html:not(.lcdp-planifier-pret) #lcdp-planifier-attente-initiale { visibility: vi
   position: static !important;
   margin: 0 !important;
 }
-@keyframes lcdp-acces-tourne {
-  to {
-    transform: rotate(360deg);
-  }
-}
 :where(html[data-lcdp-css~="c020"]) #lcdp-accueil-attente:not([hidden]) {
   position: fixed;
   inset: 0;
@@ -891,29 +571,11 @@ html:not(.lcdp-planifier-pret) #lcdp-planifier-attente-initiale { visibility: vi
   height: 64px;
   object-fit: contain;
 }
-:where(html[data-lcdp-css~="c026"]) .lcdp-fiche-parc-public__attente {
-  min-height: min(70dvh, 660px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
 :where(html[data-lcdp-css~="c026"]) .lcdp-fiche-parc-public__attente img {
   display: block;
   width: 64px;
   height: 64px;
   object-fit: contain;
-}
-:where(html[data-lcdp-css~="c026"]) .lcdp-fiche-parc-public__en-chargement .lcdp-box-shift-detail-parc__content {
-  display: none;
-}
-:where(html[data-lcdp-css~="c026"]) .lcdp-fiche-parc-public__en-chargement .lcdp-fiche-parc-public__attente {
-  display: flex;
-}
-:where(html[data-lcdp-css~="c077"]) .lcdp-box-workflow-reservation--loading .lcdp-box-workflow-reservation__content {
-  opacity: 0.78;
-}
-:where(html[data-lcdp-css~="c077"]) .lcdp-box-workflow-reservation--loading .lcdp-box-calendrier-mois__nav-button {
-  cursor: progress;
 }
 html[data-lcdp-css~="c077"]:not(.lcdp-planifier-pret) .lcdp-site-page {
   visibility: hidden !important;
@@ -921,222 +583,25 @@ html[data-lcdp-css~="c077"]:not(.lcdp-planifier-pret) .lcdp-site-page {
 html[data-lcdp-css~="c077"]:not(.lcdp-planifier-pret) #lcdp-planifier-attente-initiale {
   visibility: visible !important;
 }
-:where(html[data-lcdp-css~="c077"]) #lcdp-planifier-attente-initiale img {
-  display: block;
-  max-width: none;
-  
-}
-:where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-chargement {
-  
-  
-  
-  min-height: 110px;
-}
-:where(html[data-lcdp-css~="c077"]) #lcdp-planifier-attente-initiale {
-  position: fixed;
-  inset: 0;
-  z-index: 7000;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: var(--lcdp-color-bg, #fff);
-}
-:where(html[data-lcdp-css~="c077"]) #lcdp-planifier-attente-initiale img {
-  width: 64px;
-  height: 64px;
-  object-fit: contain;
-}
-:where(html[data-lcdp-css~="c077"]) .lcdp-planifier-partage-attente {
-  position: fixed;
-  inset: 0;
-  z-index: 9500;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(255,255,255,.88);
-}
-:where(html[data-lcdp-css~="c077"]) .lcdp-planifier-carte-attente {
-  position: relative;
-  aspect-ratio: 1;
-  min-height: 0;
-}
-:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-fiche-parc__chargement-plein {
-  min-height: min(68dvh,660px);
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 12px;
-}
-:where(html[data-lcdp-css~="c077"]) #lcdp-retour-accueil-attente {
-  position: fixed !important;
-  inset: 0 !important;
-  width: 100vw !important;
-  height: 100vh !important;
-  z-index: 2147483647 !important;
-  background: #fff !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  margin: 0 !important;
-  padding: 0 !important;
-}
-:where(html[data-lcdp-css~="c077"]) #lcdp-retour-accueil-attente img {
-  display: block !important;
-  width: 64px !important;
-  height: 64px !important;
-  max-width: none !important;
-  object-fit: contain !important;
-  position: static !important;
-  margin: 0 !important;
-}
 :where(html[data-lcdp-css~="c046"]) .lcdp-box-calendrier-mois__grid--loading {
   opacity: 0.72;
   pointer-events: none;
 }
-:where(html[data-lcdp-css~="c075"]) .lcdp-planifier-fiche-attente {
-  position: absolute;
-  inset: 0;
-  z-index: 30;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  background: var(--lcdp-color-surface, #fff);
-  border-radius: 0;
-  overflow: hidden;
+/* Les anciens identifiants de pages partagent les mêmes règles. */
+:where(html[data-lcdp-css~="p06912beca6de"],html[data-lcdp-css~="pd802b67dbe10"],html[data-lcdp-css~="p590d24011e87"]) #lcdp-accueil-attente {
+  position:fixed!important;inset:0!important;z-index:10000;box-sizing:border-box;
+  width:100%;height:100vh;height:100dvh;margin:0!important;padding:0!important;
+  align-items:center;justify-content:center;background:var(--lcdp-color-surface,#fff);
 }
-:where(html[data-lcdp-css~="c021"]) .lcdp-acces-spinner {
-  width: 32px;
-  height: 32px;
-  border: 4px solid #ddd;
-  border-top-color: currentColor;
-  border-radius: 50%;
-  margin: 1rem auto;
-  animation: lcdp-acces-tourne 1s linear infinite;
+:where(html[data-lcdp-css~="p06912beca6de"],html[data-lcdp-css~="pd802b67dbe10"],html[data-lcdp-css~="p590d24011e87"]) #lcdp-accueil-attente > img {
+  display:block;flex:0 0 64px;width:64px;height:64px;margin:0;
 }
-@media (prefers-reduced-motion:reduce) {
-:where(html[data-lcdp-css~="c021"]) .lcdp-acces-spinner {
-    animation: none;
-  }
+:where(html[data-lcdp-css~="p06912beca6de"],html[data-lcdp-css~="pd802b67dbe10"],html[data-lcdp-css~="p590d24011e87"]) #lcdp-navigation-attente:not([hidden]) {
+  position:fixed;inset:0;z-index:10000;width:100%;min-height:100vh;min-height:100dvh;
+  padding:16px;box-sizing:border-box;background:var(--lcdp-color-surface,#fff);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
 }
-:where(html[data-lcdp-css~="p06912beca6de"]) #lcdp-accueil-attente {
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 10000;
-  box-sizing: border-box;
-  width: 100%;
-  height: 100vh;
-  height: 100dvh;
-  margin: 0 !important;
-  padding: 0 !important;
-  align-items: center;
-  justify-content: center;
-  background: var(--lcdp-color-surface, #fff);
-}
-:where(html[data-lcdp-css~="p06912beca6de"]) #lcdp-accueil-attente > img {
-  display: block;
-  flex: 0 0 64px;
-  width: 64px;
-  height: 64px;
-  margin: 0;
-}
-:where(html[data-lcdp-css~="p06912beca6de"]) #lcdp-navigation-attente:not([hidden]) {
-  position: fixed;
-  inset: 0;
-  z-index: 10000;
-  width: 100%;
-  min-height: 100vh;
-  min-height: 100dvh;
-  padding: 16px;
-  box-sizing: border-box;
-  background: var(--lcdp-color-surface, #fff);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-:where(html[data-lcdp-css~="p06912beca6de"]) #lcdp-navigation-attente[hidden] {
-  display: none !important;
-}
-:where(html[data-lcdp-css~="pd802b67dbe10"]) #lcdp-accueil-attente {
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 10000;
-  box-sizing: border-box;
-  width: 100%;
-  height: 100vh;
-  height: 100dvh;
-  margin: 0 !important;
-  padding: 0 !important;
-  align-items: center;
-  justify-content: center;
-  background: var(--lcdp-color-surface, #fff);
-}
-:where(html[data-lcdp-css~="pd802b67dbe10"]) #lcdp-accueil-attente > img {
-  display: block;
-  flex: 0 0 64px;
-  width: 64px;
-  height: 64px;
-  margin: 0;
-}
-:where(html[data-lcdp-css~="pd802b67dbe10"]) #lcdp-navigation-attente:not([hidden]) {
-  position: fixed;
-  inset: 0;
-  z-index: 10000;
-  width: 100%;
-  min-height: 100vh;
-  min-height: 100dvh;
-  padding: 16px;
-  box-sizing: border-box;
-  background: var(--lcdp-color-surface, #fff);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-:where(html[data-lcdp-css~="pd802b67dbe10"]) #lcdp-navigation-attente[hidden] {
-  display: none !important;
-}
-:where(html[data-lcdp-css~="p590d24011e87"]) #lcdp-accueil-attente {
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 10000;
-  box-sizing: border-box;
-  width: 100%;
-  height: 100vh;
-  height: 100dvh;
-  margin: 0 !important;
-  padding: 0 !important;
-  align-items: center;
-  justify-content: center;
-  background: var(--lcdp-color-surface, #fff);
-}
-:where(html[data-lcdp-css~="p590d24011e87"]) #lcdp-accueil-attente > img {
-  display: block;
-  flex: 0 0 64px;
-  width: 64px;
-  height: 64px;
-  margin: 0;
-}
-:where(html[data-lcdp-css~="p590d24011e87"]) #lcdp-navigation-attente:not([hidden]) {
-  position: fixed;
-  inset: 0;
-  z-index: 10000;
-  width: 100%;
-  min-height: 100vh;
-  min-height: 100dvh;
-  padding: 16px;
-  box-sizing: border-box;
-  background: var(--lcdp-color-surface, #fff);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-:where(html[data-lcdp-css~="p590d24011e87"]) #lcdp-navigation-attente[hidden] {
-  display: none !important;
-}
+#lcdp-navigation-attente[hidden] {display:none!important;}
 .lcdp-accueil-navigation-en-attente {
   position: fixed !important;
   inset: 0 !important;
@@ -1199,9 +664,7 @@ body > .lcdp-attente-plein-ecran.lcdp-planifier-partage-attente:not([hidden]) {
   background: #fff;
 }
 
-
 /* Lot 9.2 — règles d'attente transférées depuis lcdp-planifier.css. */
-html[data-lcdp-css~="c077"]:not(.lcdp-planifier-pret) .lcdp-site-page { visibility: hidden !important; }
 #lcdp-planifier-attente-initiale {
   position: fixed;
   inset: 0;
@@ -1211,88 +674,8 @@ html[data-lcdp-css~="c077"]:not(.lcdp-planifier-pret) .lcdp-site-page { visibili
   justify-content: center;
   background: #fff;
 }
-.lcdp-page-reserver .lcdp-planifier-spinner,
-#lcdp-planifier-attente-initiale .lcdp-loading-spinner,
-.lcdp-planifier-attente-svg .lcdp-planifier-spinner,
-.lcdp-planifier-attente-mois .lcdp-planifier-spinner,
-.lcdp-planifier-fiche-attente .lcdp-planifier-spinner,
-.lcdp-planifier-parcs-chargement .lcdp-planifier-spinner,
-.lcdp-planifier-partage-attente .lcdp-planifier-spinner,
-#lcdp-retour-accueil-attente .lcdp-planifier-spinner {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.lcdp-planifier-spinner .lcdp-loading-spinner,
-#lcdp-retour-accueil-attente .lcdp-loading-spinner {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  position: relative;
-  width: 64px;
-  height: 64px;
-  flex: 0 0 auto;
-}
-.lcdp-planifier-spinner .lcdp-loading-spinner > svg,
-#lcdp-retour-accueil-attente .lcdp-loading-spinner > svg {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.lcdp-planifier-spinner .lcdp-loading-spinner__track,
-#lcdp-retour-accueil-attente .lcdp-loading-spinner__track { color: rgba(6, 95, 70, .10); }
-.lcdp-planifier-spinner .lcdp-loading-spinner__arc,
-#lcdp-retour-accueil-attente .lcdp-loading-spinner__arc {
-  color: #e59834;
-  animation: lcdp-planifier-spinner-tourne .8s linear infinite;
-}
-.lcdp-planifier-spinner .lcdp-loading-spinner__dot,
-#lcdp-retour-accueil-attente .lcdp-loading-spinner__dot {
-  width: 8px;
-  height: 8px;
-  flex: 0 0 auto;
-  border-radius: 50%;
-  background: var(--lcdp-color-espace-accent, #4e6838);
-}
-@keyframes lcdp-planifier-spinner-tourne { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) {
-.lcdp-planifier-spinner .lcdp-loading-spinner__arc,
-#lcdp-retour-accueil-attente .lcdp-loading-spinner__arc { animation: none; }
-}
-#lcdp-planifier-attente-initiale .lcdp-loading-spinner {
-position: relative; display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; box-sizing: border-box;
-
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  width: 64px;
-  height: 64px;
-}
-#lcdp-planifier-attente-initiale .lcdp-loading-spinner > svg {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-#lcdp-planifier-attente-initiale .lcdp-loading-spinner__track { color: rgba(6,95,70,.10); }
-#lcdp-planifier-attente-initiale .lcdp-loading-spinner__arc {
-  color: #e59834;
-  animation: lcdp-planifier-spinner-tourne .8s linear infinite;
-}
-#lcdp-planifier-attente-initiale .lcdp-loading-spinner__dot {
-width: 8px; height: 8px; border-radius: 50%; background: #4e6838;
-
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--lcdp-color-espace-accent, #4e6838);
-}
+/* Les enveloppes PLANIFIER ne définissent plus le dessin du spinner. */
+.lcdp-planifier-spinner {display:flex;align-items:center;justify-content:center;}
 body > .lcdp-planifier-partage-attente:has(> .lcdp-loading-spinner) {
   position: fixed;
   inset: 0;
@@ -1301,40 +684,6 @@ body > .lcdp-planifier-partage-attente:has(> .lcdp-loading-spinner) {
   align-items: center;
   justify-content: center;
   background: rgba(255,255,255,.92);
-}
-.lcdp-planifier-partage-attente > .lcdp-loading-spinner {
-  position: relative;
-  box-sizing: border-box;
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  width: 64px;
-  height: 64px;
-}
-.lcdp-planifier-partage-attente > .lcdp-loading-spinner > svg {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.lcdp-planifier-partage-attente .lcdp-loading-spinner__track { color: rgba(6,95,70,.10); }
-.lcdp-planifier-partage-attente .lcdp-loading-spinner__arc {
-  color: #e59834;
-  animation: lcdp-planifier-spinner-tourne .8s linear infinite;
-}
-.lcdp-planifier-partage-attente .lcdp-loading-spinner__dot {
-width: 8px; height: 8px; border-radius: 50%; background: #4e6838;
-
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--lcdp-color-espace-accent, #4e6838);
-}
-@media (prefers-reduced-motion: reduce) {
-#lcdp-planifier-attente-initiale .lcdp-loading-spinner__arc,
-.lcdp-planifier-partage-attente .lcdp-loading-spinner__arc { animation: none; }
 }
 :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-planifier-attente-mois {
   position: absolute;
@@ -1346,11 +695,6 @@ width: 8px; height: 8px; border-radius: 50%; background: #4e6838;
   border-radius: inherit;
   background: rgba(255,255,255,.93);
   pointer-events: auto;
-}
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-planifier-attente-mois .lcdp-planifier-spinner {
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-parcs-chargement {
   display: flex;
@@ -1378,29 +722,6 @@ body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-carte-attente 
   flex: 0 0 64px;
   margin: auto;
 }
-body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-carte-attente .lcdp-loading-spinner {
-  position: relative;
-  width: 64px;
-  height: 64px;
-  flex: 0 0 64px;
-}
-body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-carte-attente .lcdp-loading-spinner > svg {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  transform-origin: 50% 50%;
-}
-
-
-/* Lot 9.2 — règles d'attente transférées depuis lcdp-ma-cle.css. */
-.lcdp-acces-spinner {width:32px;height:32px;border:4px solid #ddd;border-top-color:currentColor;border-radius:50%;margin:1rem auto;animation:lcdp-acces-tourne 1s linear infinite}
-@keyframes lcdp-acces-tourne{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){
-.lcdp-acces-spinner {animation:none}
-}
-
 
 /* Lot 9.2 — règles d'attente transférées depuis lcdp-da-membre.css. */
 .lcdp-da-transmission-attente {
@@ -1415,47 +736,6 @@ body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-carte-attente 
   background: rgba(255, 255, 255, .94);
   pointer-events: auto;
 }
-.lcdp-da-transmission-spinner {
-  position: relative;
-  display: block;
-  width: 64px;
-  height: 64px;
-}
-.lcdp-da-transmission-spinner > span {
-  position: absolute;
-  left: calc(50% - 3px);
-  top: 3px;
-  width: 6px;
-  height: 13px;
-  border-radius: 4px;
-  background: #719a54;
-  transform-origin: 3px 29px;
-  transform: rotate(calc(var(--lcdp-rayon) * 30deg));
-  animation: lcdp-da-spinner-pulse 1.08s linear infinite;
-  animation-delay: calc(var(--lcdp-rayon) * -90ms);
-}
-.lcdp-da-transmission-spinner > span:nth-child(3n + 1) {
-  background: #a4ba87;
-}
-.lcdp-da-transmission-spinner > span:nth-child(11),
-.lcdp-da-transmission-spinner > span:nth-child(12) {
-  background: #e59834;
-}
-@keyframes lcdp-da-spinner-pulse {
-  0% {
-    opacity: 1;
-  }
-  100% {
-    opacity: .22;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-.lcdp-da-transmission-spinner > span {
-    animation: none;
-    opacity: .86;
-  }
-}
-
 
 /* Lot 9.2 — accueil membre : premier rendu et navigation. */
 :where(body.lcdp-page-accueil-membre.public-home) #lcdp-accueil-attente,
@@ -1468,13 +748,6 @@ body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-carte-attente 
 :where(body.lcdp-page-accueil-membre.public-home) #lcdp-navigation-attente[hidden] {display:none!important;}
 :where(body.lcdp-page-accueil-membre.public-home) :is(#lcdp-accueil-attente,#lcdp-navigation-attente) .public-home__loading-inner {display:flex;align-items:center;justify-content:center;margin:0;padding:0;gap:0;}
 :where(body.lcdp-page-accueil-membre.public-home) :is(#lcdp-accueil-attente,#lcdp-navigation-attente) .lcdp-loading-spinner {position:relative;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:64px;height:64px;flex:0 0 64px;}
-:where(body.lcdp-page-accueil-membre.public-home) :is(#lcdp-accueil-attente,#lcdp-navigation-attente) .lcdp-loading-spinner > svg {position:absolute;inset:0;display:block;width:100%;height:100%;}
-:where(body.lcdp-page-accueil-membre.public-home) :is(#lcdp-accueil-attente,#lcdp-navigation-attente) .lcdp-loading-spinner__track {color:rgba(6,95,70,.10);}
-:where(body.lcdp-page-accueil-membre.public-home) :is(#lcdp-accueil-attente,#lcdp-navigation-attente) .lcdp-loading-spinner__arc {color:#e59834;animation:lcdp-action-attente-tourne .8s linear infinite;}
-:where(body.lcdp-page-accueil-membre.public-home) :is(#lcdp-accueil-attente,#lcdp-navigation-attente) .lcdp-loading-spinner__dot {width:8px;height:8px;border-radius:50%;background:#4e6838;}
-@media (prefers-reduced-motion:reduce) {
-  :where(body.lcdp-page-accueil-membre.public-home) :is(#lcdp-accueil-attente,#lcdp-navigation-attente) .lcdp-loading-spinner__arc {animation:none;}
-}
 
 /* Lot 9.2 — initialisation de la demande DA et du formulaire DFA. */
 #lcdp-attente-da-public {display:none;}
