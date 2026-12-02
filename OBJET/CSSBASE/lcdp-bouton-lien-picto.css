@@ -5143,6 +5143,14 @@ html[data-lcdp-css~="c085"] .lcdp-boutique-services > .public-home__action {
   color: #fff;
 }
 .lcdp-ui-badge--action[hidden] { display: none !important; }
+.lcdp-ui-badge--action.lcdp-ui-badge--blue {
+  background: #eaf2fb;
+  color: var(--lcdp-color-blue,#2f6fb3);
+}
+.lcdp-ui-badge--action.lcdp-ui-badge--blue:is(:hover,:focus-visible) {
+  background: var(--lcdp-color-blue,#2f6fb3);
+  color: #fff;
+}
 .lcdp-ui-badge--action.lcdp-ui-badge--amber {
   background: #fef3c7;
   color: #92400e;
@@ -7061,6 +7069,13 @@ html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-hom
   --lcdp-badge-fond: var(--lcdp-color-surface-soft,#f7f7f4);
   --lcdp-badge-bordure: var(--lcdp-color-border,rgba(31,42,36,.22));
   --lcdp-badge-texte: var(--lcdp-color-text-muted,#5f6861);
+}
+.lcdp-ui-badge--compact {
+  padding: 3px 7px;
+  font-size: .625rem;
+  line-height: 1.15;
+  letter-spacing: normal;
+  white-space: nowrap;
 }
 .lcdp-ui-badge--amber {
   --lcdp-badge-fond: #fff3d7;
