@@ -1840,6 +1840,7 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   --lcdp-form-title-font: 600 14px/1.4 var(--lcdp-font-main);
   --lcdp-form-title-color: #64748b;
   --lcdp-form-title-tracking: .045em;
+  --lcdp-form-label-line-height: .988rem;
   --lcdp-form-label-font: 500 .76rem/1.3 var(--lcdp-font-main);
   --lcdp-form-label-color: #68756c;
   --lcdp-form-label-tracking: .035em;
@@ -1877,6 +1878,7 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   display: grid;
   grid-template-columns: minmax(0,1fr);
   position: relative;
+  min-height: calc(var(--lcdp-form-field-height, 20px) + var(--lcdp-form-label-line-height) + 16px);
   align-items: start;
   align-content: stretch;
   gap: 2px;
@@ -1976,7 +1978,7 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   align-items: flex-end;
   justify-content: flex-start;
   gap: 10px;
-  min-height: var(--lcdp-champ-modifiable-action-size, 32px);
+  min-height: var(--lcdp-form-field-height, 20px);
   padding: 0;
   --lcdp-champ-action-position: absolute;
   --lcdp-champ-action-top: 50%;
