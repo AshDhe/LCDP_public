@@ -1070,32 +1070,6 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   font: 400 10px/1.5 var(--lcdp-font-main);
 }
 
-.lcdp-box-formulaire input[readonly],
-.lcdp-box-formulaire textarea[readonly],
-.lcdp-box-formulaire select[readonly],
-.lcdp-box-formulaire input:disabled,
-.lcdp-box-formulaire textarea:disabled,
-.lcdp-box-formulaire select:disabled,
-.lcdp-box-formulaire [aria-readonly="true"] {
-  background: var(--lcdp-form-lecture-fond, #f1f3f5) !important;
-  border-color: var(--lcdp-form-lecture-bordure, rgba(100, 116, 139, 0.34)) !important;
-  color: var(--lcdp-form-read-text, var(--lcdp-color-text)) !important;
-  -webkit-text-fill-color: var(--lcdp-form-read-text, var(--lcdp-color-text));
-  opacity: 1;
-}
-
-.lcdp-box-formulaire input[readonly]:focus,
-.lcdp-box-formulaire textarea[readonly]:focus,
-.lcdp-box-formulaire select[readonly]:focus,
-.lcdp-box-formulaire input:disabled:focus,
-.lcdp-box-formulaire textarea:disabled:focus,
-.lcdp-box-formulaire select:disabled:focus,
-.lcdp-box-formulaire [aria-readonly="true"]:focus {
-  border-color: var(--lcdp-form-lecture-bordure-focus, rgba(100, 116, 139, 0.42)) !important;
-  box-shadow: none !important;
-  outline: none;
-}
-
 .lcdp-box-formulaire-page--compact .lcdp-box-formulaire-page__inner {
   max-width: 440px;
 }
@@ -1206,34 +1180,21 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   resize: vertical;
 }
 
-.lcdp-box-formulaire--lecture .lcdp-box-champ-formulaire__lecture,
 .lcdp-box-champ-formulaire__lecture {
+  box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  min-height: 50px;
-  padding: 12px 14px;
-  border: 1px solid #d8c8b8;
-  border-radius: var(--lcdp-radius-medium);
-  background: #f3ede4;
-  box-shadow: inset 0 0 0 1px rgba(123, 105, 88, 0.10);
-  color: var(--lcdp-color-text);
-  font-family: var(--lcdp-font-main);
-  font-size: 1rem;
-  line-height: 1.35;
+  min-height: var(--lcdp-form-field-height, 46px);
+  padding: var(--lcdp-form-field-padding, 12px 16px);
+  border: var(--lcdp-form-read-border-width, 1px) solid var(--lcdp-form-read-border, var(--lcdp-form-field-border, #e2e8f0));
+  border-radius: var(--lcdp-form-read-radius, var(--lcdp-form-field-radius, 12px));
+  font: var(--lcdp-form-field-font, 400 14px/1.4 var(--lcdp-font-main));
   text-align: left;
   white-space: normal;
   overflow-wrap: anywhere;
   word-break: break-word;
   display: flex;
   align-items: center;
-}
-
-@media (min-width: 768px) {
-.lcdp-box-formulaire--lecture .lcdp-box-champ-formulaire__lecture {
-    min-height: 48px;
-    padding: 11px 14px;
-  }
-
 }
 
 .lcdp-box-champ-formulaire input::placeholder,.lcdp-box-champ-formulaire textarea::placeholder {
@@ -1287,9 +1248,9 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
 }
 
 .lcdp-box-champ-formulaire--modifiable {
-  --lcdp-champ-modifiable-action-size: 40px;
-  --lcdp-champ-modifiable-action-offset: 7px;
-  --lcdp-champ-modifiable-icon-size: 19px;
+  --lcdp-champ-modifiable-action-size: 32px;
+  --lcdp-champ-modifiable-action-offset: 5px;
+  --lcdp-champ-modifiable-icon-size: 16px;
 }
 
 .lcdp-box-champ-formulaire--modifiable .lcdp-box-champ-formulaire__control {
@@ -1309,12 +1270,6 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
 }
 
 @media (max-width: 380px) {
-.lcdp-box-champ-formulaire--modifiable {
-    --lcdp-champ-modifiable-action-size: 38px;
-    --lcdp-champ-modifiable-action-offset: 6px;
-    --lcdp-champ-modifiable-icon-size: 18px;
-  }
-
 .lcdp-box-champ-formulaire--modifiable input[type="text"],
   .lcdp-box-champ-formulaire--modifiable input[type="email"],
   .lcdp-box-champ-formulaire--modifiable input[type="password"],
@@ -1325,14 +1280,6 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   .lcdp-box-champ-formulaire--modifiable textarea,
   .lcdp-box-champ-formulaire--modifiable .lcdp-box-champ-formulaire__lecture {
     padding-right: calc(var(--lcdp-champ-modifiable-action-size) + var(--lcdp-space-2)) !important;
-  }
-
-}
-@media (min-width: 768px) {
-.lcdp-box-champ-formulaire--modifiable {
-    --lcdp-champ-modifiable-action-size: 44px;
-    --lcdp-champ-modifiable-action-offset: 8px;
-    --lcdp-champ-modifiable-icon-size: 21px;
   }
 
 }
@@ -1395,35 +1342,6 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   }
 
 }
-.lcdp-box-champ-formulaire input[type="text"][readonly],
-.lcdp-box-champ-formulaire input[type="email"][readonly],
-.lcdp-box-champ-formulaire input[type="password"][readonly],
-.lcdp-box-champ-formulaire input[type="tel"][readonly],
-.lcdp-box-champ-formulaire input[type="number"][readonly],
-.lcdp-box-champ-formulaire input[type="date"][readonly],
-.lcdp-box-champ-formulaire textarea[readonly],
-.lcdp-box-champ-formulaire input[type="text"]:read-only,
-.lcdp-box-champ-formulaire input[type="email"]:read-only,
-.lcdp-box-champ-formulaire input[type="password"]:read-only,
-.lcdp-box-champ-formulaire input[type="tel"]:read-only,
-.lcdp-box-champ-formulaire input[type="number"]:read-only,
-.lcdp-box-champ-formulaire input[type="date"]:read-only,
-.lcdp-box-champ-formulaire textarea:read-only {
-  border-color: var(--lcdp-form-lecture-bordure, #d8c8b8) !important;
-  background: var(--lcdp-form-lecture-fond, #f3ede4) !important;
-  color: var(--lcdp-form-read-text, var(--lcdp-color-text)) !important;
-  cursor: default;
-  box-shadow: var(--lcdp-form-lecture-ombre, inset 0 0 0 1px rgba(123, 105, 88, 0.10)) !important;
-}
-
-.lcdp-box-champ-formulaire input[readonly]:focus,
-.lcdp-box-champ-formulaire textarea[readonly]:focus,
-.lcdp-box-champ-formulaire input:read-only:focus,
-.lcdp-box-champ-formulaire textarea:read-only:focus {
-  border-color: var(--lcdp-form-lecture-bordure-focus, #c7b6a6) !important;
-  box-shadow: var(--lcdp-form-lecture-ombre, inset 0 0 0 1px rgba(123, 105, 88, 0.14)) !important;
-}
-
 .lcdp-box-champ-formulaire--badge .lcdp-box-champ-formulaire__control {
   position: relative;
 }
@@ -1807,29 +1725,23 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   }
 }
 
-/* Consultation : variante d'état et de commandes, sans géométrie de page. */
-:is(body.lcdp-formulaire-public-unifie, body.lcdp-formulaire-unifie) .lcdp-box-formulaire--lecture {
-  --lcdp-form-lecture-fond: var(--lcdp-form-read-background, #f1f5f9);
-  --lcdp-form-lecture-bordure: var(--lcdp-form-read-border, var(--lcdp-form-field-border, #e2e8f0));
-  --lcdp-form-lecture-bordure-focus: var(--lcdp-form-read-border-focus, var(--lcdp-form-field-focus, #94a3b8));
-  --lcdp-form-lecture-ombre: none;
+/* Lecture seule et indisponibilité : palette commune, sans variante de page.
+   Les tokens de consultation compacte restent personnalisables. */
+.lcdp-box-champ-formulaire__lecture,
+.lcdp-box-formulaire :is(input[readonly], textarea[readonly], select[readonly], input:disabled, textarea:disabled, select:disabled, [aria-readonly="true"]) {
+  background: var(--lcdp-form-read-background, #f1f5f9) !important;
+  border-color: var(--lcdp-form-read-border, var(--lcdp-form-field-border, #e2e8f0)) !important;
+  color: var(--lcdp-form-read-text, var(--lcdp-form-field-color, #1e293b)) !important;
+  -webkit-text-fill-color: var(--lcdp-form-read-text, var(--lcdp-form-field-color, #1e293b));
+  box-shadow: none !important;
+  opacity: 1;
 }
-:is(body.lcdp-formulaire-public-unifie, body.lcdp-formulaire-unifie) .lcdp-box-formulaire--lecture .lcdp-box-champ-formulaire__lecture,
-:is(body.lcdp-formulaire-public-unifie, body.lcdp-formulaire-unifie) .lcdp-box-formulaire--lecture .lcdp-box-champ-formulaire :is(input[readonly], textarea[readonly], [aria-readonly="true"]) {
-  box-sizing: border-box;
-  min-height: var(--lcdp-form-field-height, 46px);
-  padding: var(--lcdp-form-field-padding, 12px 16px);
-  border: var(--lcdp-form-read-border-width, 1px) solid var(--lcdp-form-lecture-bordure, #e2e8f0);
-  border-radius: var(--lcdp-form-read-radius, var(--lcdp-form-field-radius, 12px));
-  color: var(--lcdp-form-field-color, #1e293b);
-  font: var(--lcdp-form-field-font, 400 14px/1.4 var(--lcdp-font-main));
-  background: var(--lcdp-form-read-background, #f1f5f9);
-  box-shadow: none;
+.lcdp-box-formulaire :is(input[readonly], textarea[readonly], select[readonly], input:disabled, textarea:disabled, select:disabled, [aria-readonly="true"]):focus {
+  border-color: var(--lcdp-form-read-border-focus, var(--lcdp-form-field-focus, #94a3b8)) !important;
+  outline: none;
 }
-:is(body.lcdp-formulaire-public-unifie, body.lcdp-formulaire-unifie) .lcdp-box-formulaire--lecture .lcdp-box-champ-formulaire--modifiable {
-  --lcdp-champ-modifiable-action-size: 32px;
-  --lcdp-champ-modifiable-action-offset: 5px;
-  --lcdp-champ-modifiable-icon-size: 16px;
+.lcdp-box-formulaire :is(input[readonly], textarea[readonly], select[readonly]) {
+  cursor: default;
 }
 
 /* FORMULAIRE — variante de consultation compacte, issue des cartes de lecture historiques.
