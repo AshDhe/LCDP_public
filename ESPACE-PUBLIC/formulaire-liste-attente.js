@@ -91,7 +91,7 @@
     ],
     bouton: {
       id: "bouton-envoyer-liste-attente",
-      type: "submit",
+      type: "button",
       label: "Pré-inscription",
       style: "lcdp-button-orange lcdp-button--haut-etroit"
     },
@@ -174,8 +174,27 @@
       return;
     }
 
+    // Le spinner propriétaire se superpose au bouton orange. Le type button
+    // empêche la soumission native pendant l'attente, sans déclencher le CSS :disabled.
+    function mettreBoutonEnAttente(libelle = "Vérification de sécurité en cours") {
+      boutonEnvoyer.type = "button";
+      boutonEnvoyer.disabled = false;
+      boutonEnvoyer.setAttribute("aria-busy", "true");
+      boutonEnvoyer.setAttribute("aria-label", libelle);
+    }
+
+    function terminerAttenteBouton(disponible) {
+      boutonEnvoyer.removeAttribute("aria-busy");
+      boutonEnvoyer.removeAttribute("aria-label");
+      boutonEnvoyer.textContent = texteBoutonInitial;
+      boutonEnvoyer.type = disponible ? "submit" : "button";
+      boutonEnvoyer.disabled = !disponible;
+    }
+
+    mettreBoutonEnAttente();
+
     if (!endpoint) {
-      boutonEnvoyer.disabled = true;
+      terminerAttenteBouton(false);
 
       afficherInformationListeAttente(
         "Configuration manquante",
@@ -190,7 +209,6 @@
       await envoyerFormulaireListeAttente();
     });
 
-    boutonEnvoyer.disabled=true;
     for(const [id,max] of [["nom",120],["prenom",120],["email",254],["texte_libre",2000]])document.getElementById(id)?.setAttribute("maxlength",String(max));
     try{
       const reponse=await fetch(endpoint,{credentials:"omit",cache:"no-store"});
@@ -202,19 +220,20 @@
       boutonEnvoyer.parentNode.insertBefore(emplacement,boutonEnvoyer);
       widgetId=window.turnstile.render(emplacement,{sitekey:configuration.sitekey,action:"liste-attente",
         appearance:"interaction-only",
-        callback(token){turnstileToken=token;if(!envoiEnCours)boutonEnvoyer.disabled=false;},
-        "expired-callback"(){turnstileToken="";boutonEnvoyer.disabled=true;},
-        "error-callback"(){turnstileToken="";boutonEnvoyer.disabled=true;}
+        callback(token){turnstileToken=token;if(!envoiEnCours)terminerAttenteBouton(Boolean(token));},
+        "expired-callback"(){turnstileToken="";if(!envoiEnCours)mettreBoutonEnAttente();},
+        "error-callback"(){turnstileToken="";if(!envoiEnCours)terminerAttenteBouton(false);}
       });
     }catch{
+      terminerAttenteBouton(false);
       await afficherInformationListeAttente("","La protection du formulaire est indisponible. Rechargez la page pour réessayer.","erreur");
     }
     function renouvelerProtection(){
-      envoiEnCours=false;turnstileToken="";boutonEnvoyer.disabled=true;boutonEnvoyer.textContent=texteBoutonInitial;
+      envoiEnCours=false;turnstileToken="";mettreBoutonEnAttente();
       if(widgetId!==null)window.turnstile.reset(widgetId);
     }
     async function envoyerFormulaireListeAttente() {
-      if (envoiEnCours || boutonEnvoyer.disabled || !turnstileToken) return;
+      if (envoiEnCours || boutonEnvoyer.disabled || boutonEnvoyer.type !== "submit" || !turnstileToken) return;
 
       const payload = lireDonneesListeAttente();
       const erreur = validerPayloadListeAttente(payload);
@@ -228,8 +247,7 @@
       if(dernierPayload&&dernierPayload!==contenu)requestId=crypto.randomUUID();
       dernierPayload=contenu;
       envoiEnCours = true;
-      boutonEnvoyer.disabled = true;
-      boutonEnvoyer.textContent = "Envoi en cours...";
+      mettreBoutonEnAttente("Envoi en cours");
 
       try {
         const response = await fetch(endpoint, {
