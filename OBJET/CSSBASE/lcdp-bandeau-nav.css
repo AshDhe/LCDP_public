@@ -171,7 +171,11 @@ html .lcdp-box-bandeau-nav {
   flex: 0 0 68px;
   width: 100%;
   min-height: 68px;
-  background: var(--lcdp-color-espace-accent, #4e6838);
+}
+/* Réserver la hauteur sans afficher de bandeau coloré avant son insertion.
+    Le fond appartient au bandeau lui-même, pas à son emplacement vide. */
+.lcdp-app-wrapper > #lcdp-bandeau-slot:not(:has(.lcdp-box-bandeau-nav)) {
+  background: transparent;
 }
 .lcdp-app-wrapper .lcdp-box-bandeau-nav {
   position: relative;
