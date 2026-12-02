@@ -55,28 +55,6 @@
   opacity: 0;
 }
 
-/* OBJET : SUIVI DE COMMANDE ET RÉCAPITULATIF PANIER */
-
-
-body.lcdp-page-reserver .lcdp-box-calendrier-mois__card > .lcdp-aboreza-suivi {
-  box-sizing: border-box;
-  width: 100%;
-  margin: 4px 0 8px;
-  padding: 12px 16px 10px;
-  border: 1px solid #e7e5e4;
-  border-radius: 22px;
-  background: #fafaf9;
-  color: #292524;
-  font-family: var(--lcdp-font-main);
-}
-
-
-@media (max-width: 420px) {
-body.lcdp-page-reserver .lcdp-box-calendrier-mois__card > .lcdp-aboreza-suivi {
-    padding: 10px 12px 9px;
-  }
-}
-
 
 /* LOT 4 — règles aspirées du CSS central ; ordre historique avant PLANIFIER et paiement. */
 
@@ -230,18 +208,6 @@ body.lcdp-page-reserver .lcdp-box-calendrier-mois__card > .lcdp-aboreza-suivi {
 }
 
 
-#lcdp-lightbox-slot [data-lcdp-box-calendrier-mois] .lcdp-aboreza-bandeau {
-  display: grid;
-  gap: 10px;
-  margin: 30px 0 14px;
-  padding: 15px;
-  box-sizing: border-box;
-  border: 1px solid #d7e2d3;
-  border-radius: 16px;
-  background: #fbfcfa;
-}
-
-
 .lcdp-box-workflow-abonnement--aboreza-continu.lcdp-box-workflow-abonnement--choix-horaire .lcdp-box-workflow-abonnement__card {
   width: min(720px, 100%);
   height: auto;
@@ -267,8 +233,6 @@ body.lcdp-page-reserver .lcdp-box-calendrier-mois__card > .lcdp-aboreza-suivi {
 
 .lcdp-box-workflow-abonnement--aboreza-continu:has(.lcdp-aboreza-deuxieme-etape) .lcdp-box-workflow-abonnement__card { height: calc(100dvh - 18px); }
 
-
-#lcdp-lightbox-slot .lcdp-aboreza-bandeau { padding: 12px; }
 
 }
 
@@ -559,9 +523,6 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-preparation__r
 }
 
 
-/* ABO-RÉZA — préparation : espacement compact et alignements centrés. */
-
-
 /* PAIEMENT — récapitulatif client ABO-RÉZA 2026-11-11.
    Habillage local de la carte : aucune modification des données ni du tunnel Stripe. */
 body.lcdp-page-reserver .lcdp-box-workflow-abonnement--recapitulatif .lcdp-box-workflow-abonnement__card {
@@ -650,10 +611,6 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-recapitulatif 
 }
 
 
-/* Bon de commande : information préalable au règlement. */
-
-/* Récapitulatif : information sans case ni choix supplémentaire. */
-
 /* Mise en page des actions du tunnel abonnement et transitions. */
 .lcdp-workflow-abonnement__dialogue-actions {
   width: 100%;
@@ -735,8 +692,3 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-recapitulatif 
     opacity: 0;
   }
 }
-
-/* CARTE ABONNEMENT — variantes du parcours ABO-RÉZA. */
-
-
-/* CARTE COMMANDE — composition du récapitulatif dans le tunnel de paiement et ABO-RÉZA. */
