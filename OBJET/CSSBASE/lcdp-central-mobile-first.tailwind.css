@@ -3213,7 +3213,6 @@ html[data-lcdp-css~="c077"]:not(.lcdp-planifier-pret) #lcdp-planifier-attente-in
 :where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-card .lcdp-box-dialogue-champ__title{ margin-bottom:4px; }
 :where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-departement{ @apply block; @apply text-center; font-weight:400; margin:0 0 var(--lcdp-space-2); }
 :where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-chargement{ @apply flex; @apply items-center; @apply justify-center; min-height:110px; }
-:where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-chargement .lcdp-pictowait{ @apply flex; @apply items-center; @apply justify-center; }
 :where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-card #bouton-voir-carte{ color:#fff; }
 :where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-card #bouton-voir-carte:hover{ color:#fff; }
 :where(html[data-lcdp-css~="c077"]) #lcdp-planifier-attente-initiale{
@@ -3223,7 +3222,6 @@ html[data-lcdp-css~="c077"]:not(.lcdp-planifier-pret) #lcdp-planifier-attente-in
     }
 :where(html[data-lcdp-css~="c077"]) #lcdp-planifier-attente-initiale img{ width: 64px; height: 64px; @apply object-contain; }
 :where(html[data-lcdp-css~="c077"]) .lcdp-planifier-partage-attente{ @apply fixed; inset:0; z-index:9500; @apply flex; @apply items-center; @apply justify-center; background:rgba(255,255,255,.88); }
-:where(html[data-lcdp-css~="c077"]) .lcdp-planifier-partage-attente .lcdp-pictowait{ @apply flex; @apply items-center; @apply justify-center; }
 :where(html[data-lcdp-css~="c077"]) .lcdp-planifier-partage-confirmation [data-lcdp-alerte-message]{ font-size:1.5rem !important; line-height:1.25; font-weight:700; }
 :where(html[data-lcdp-css~="c077"]) .lcdp-planifier-partage-confirmation [data-lcdp-alerte-ok]{ background:#55733f !important; border-color:#55733f !important; color:#fff !important; }
 :where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-carte{ @apply relative; min-width:0; @apply w-full; }
@@ -3245,8 +3243,6 @@ html[data-lcdp-css~="c077"]:not(.lcdp-planifier-pret) #lcdp-planifier-attente-in
 :where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-carte .lcdp-carte-dynamique__marker:focus-visible{ stroke-width:4; }
 :where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-box-shift-detail-parc--preparation .lcdp-box-shift-detail-parc__card{ min-height:min(76dvh,740px); }
 :where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-fiche-parc__chargement-plein{ min-height:min(68dvh,660px); @apply flex; @apply flex-col; @apply items-stretch; gap:12px; }
-:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-fiche-parc__chargement-plein .lcdp-pictowait{ flex:1; @apply flex; @apply items-center; @apply justify-center; }
-:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-fiche-parc__chargement-plein .lcdp-pictowait__image{ @apply max-w-full; }
 :where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver [data-lcdp-box-alerte] [data-lcdp-alerte-message]{ font-size:1.3rem; }
 :where(html[data-lcdp-css~="c077"]) #lcdp-retour-accueil-attente{
   position: fixed !important;
@@ -6176,7 +6172,6 @@ font-size: 1.45rem;
 :where(html[data-lcdp-css~="c081"]) .lcdp-wraper-onglets__contenu{
     padding: var(--lcdp-space-4);
   }}
-/* LCDP_public/OBJET/BOX/pictowait.css */
 
 
 
@@ -7057,19 +7052,6 @@ font-size: 1.45rem;
   background: var(--lcdp-color-surface, #fff);
   border-radius: 0;
   @apply overflow-hidden;
-}
-:where(html[data-lcdp-css~="c075"]) .lcdp-planifier-fiche-attente .lcdp-pictowait{
-  @apply flex;
-  @apply items-center;
-  @apply justify-center;
-  @apply w-full;
-  @apply h-full;
-}
-:where(html[data-lcdp-css~="c075"]) .lcdp-planifier-fiche-attente .lcdp-pictowait__image{
-  @apply block;
-  width: 56px;
-  height: 56px;
-  @apply object-contain;
 }
 /* LCDP_public/OBJET/BOX/04-box-card-listinvites-oui-non.css */
 :where(html[data-lcdp-css~="c054"]) .lcdp-box-card-listinvites-oui-non{
@@ -10437,14 +10419,6 @@ font-weight: 700;
       @apply items-center;
       @apply justify-center;
     }
-:where(html[data-lcdp-css~="p06912beca6de"]) #lcdp-navigation-attente .lcdp-pictowait__image{
-      position: fixed !important;
-      top: 50% !important;
-      left: 50% !important;
-      transform: translate(-50%, -50%) !important;
-      margin: 0 !important;
-      @apply max-w-none;
-    }
 :where(html[data-lcdp-css~="p06912beca6de"]) #lcdp-navigation-attente[hidden]{
       display: none !important;
     }
@@ -10493,14 +10467,6 @@ font-weight: 700;
       @apply flex-col;
       @apply items-center;
       @apply justify-center;
-    }
-:where(html[data-lcdp-css~="pd802b67dbe10"]) #lcdp-navigation-attente .lcdp-pictowait__image{
-      position: fixed !important;
-      top: 50% !important;
-      left: 50% !important;
-      transform: translate(-50%, -50%) !important;
-      margin: 0 !important;
-      @apply max-w-none;
     }
 :where(html[data-lcdp-css~="pd802b67dbe10"]) #lcdp-navigation-attente[hidden]{
       display: none !important;
@@ -10633,14 +10599,6 @@ html:where([data-lcdp-css~="pb7e3b489417d"] ){font-family:system-ui,Arial,sans-s
       @apply flex-col;
       @apply items-center;
       @apply justify-center;
-    }
-:where(html[data-lcdp-css~="p590d24011e87"]) #lcdp-navigation-attente .lcdp-pictowait__image{
-      position: fixed !important;
-      top: 50% !important;
-      left: 50% !important;
-      transform: translate(-50%, -50%) !important;
-      margin: 0 !important;
-      @apply max-w-none;
     }
 :where(html[data-lcdp-css~="p590d24011e87"]) #lcdp-navigation-attente[hidden]{
       display: none !important;
@@ -11751,18 +11709,6 @@ html.lcdp-controle-cle-en-cours body{visibility:hidden!important}html.lcdp-compt
   background: rgba(255, 255, 255, .94);
   @apply pointer-events-auto;
   min-height: 160px;
-}
-:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-planifier-attente-mois .lcdp-pictowait {
-  @apply flex;
-  @apply items-center;
-  @apply justify-center;
-}
-:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-planifier-attente-mois .lcdp-pictowait__image {
-  @apply block;
-  width: 56px;
-  height: 56px;
-  @apply max-w-none;
-  @apply object-contain;
 }
 
 /* LCDP_membre/ESPACE-MEMBRE/lcdp-da-membre.css — intégration ciblée */
