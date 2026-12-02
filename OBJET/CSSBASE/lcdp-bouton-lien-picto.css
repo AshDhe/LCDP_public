@@ -8113,8 +8113,48 @@ body.lcdp-page-reserver .lcdp-paiement-refonte .lcdp-box-card-recaporder__links 
 }
 
 /* BON DE COMMANDE — disposition des actions sur très petit écran. */
+body.lcdp-page-reserver .lcdp-paiement-refonte .lcdp-box-card-recaporder__actions {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) !important;
+  justify-items: stretch !important;
+  gap: 13px !important;
+  margin: 0 !important;
+}
+
 @media (max-width: 370px) {
   body.lcdp-page-reserver .lcdp-paiement-refonte .lcdp-box-card-recaporder__actions { grid-template-columns: 1fr !important; }
   body.lcdp-page-reserver .lcdp-paiement-refonte .lcdp-box-card-recaporder__actions [data-lcdp-recaporder-cancel] { grid-row: 2; }
   body.lcdp-page-reserver .lcdp-paiement-refonte .lcdp-box-card-recaporder__actions [data-lcdp-recaporder-pay] { grid-column: 1; }
+}
+
+/* COMMANDE — dimensions des boutons du tunnel */
+.lcdp-workflow-abonnement__choice-zone .lcdp-button {
+  width: 100%;
+  max-width: 320px;
+  margin-top: 0;
+}
+
+.lcdp-workflow-abonnement__actions-row .lcdp-button {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin-top: 0;
+}
+
+.lcdp-workflow-abonnement__actions-full .lcdp-button {
+  width: 100%;
+  max-width: 320px;
+  margin-top: 0;
+}
+
+.lcdp-workflow-abonnement__emails-actions .lcdp-button {
+  margin-top: 0;
+}
+
+.lcdp-workflow-abonnement-alerte [data-lcdp-alerte-ok] {
+  width: min(100%, 220px);
+  min-width: 0;
+  max-width: 220px;
+  min-height: 46px;
+  margin-inline: auto;
 }

@@ -1,27 +1,5 @@
-
 /* Règles du parcours Réserver — ancien style HTML, avant variantes existantes. */
 
-.lcdp-aboreza-catalogue__liens-privileges {
-      display: flex;
-      flex-wrap: nowrap;
-      align-items: center;
-      column-gap: 14px;
-      margin-top: 5px;
-      white-space: nowrap;
-    }
-
-.lcdp-aboreza-suivi__details {
-      padding-right: 34px;
-    }
-
-.lcdp-aboreza-catalogue__option--indisponible .lcdp-aboreza-catalogue__option-ligne {
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-.lcdp-aboreza-catalogue__option--indisponible .lcdp-aboreza-catalogue__statut {
-      white-space: normal;
-    }
 
 /* TUNNEL DE COMMANDE — coque et transitions du parcours abonnement. */
 .lcdp-box-workflow-abonnement {
@@ -78,39 +56,7 @@
 }
 
 /* OBJET : SUIVI DE COMMANDE ET RÉCAPITULATIF PANIER */
-.lcdp-panier-existant .lcdp-panier-existant__recap {box-sizing:border-box;display:block;align-self:stretch;width:100%;min-width:0;max-width:none;margin:0 0 11px;padding:17px;border:1px solid #e7e5e4;border-radius:20px;background:#fafaf9;text-align:left}
 
-.lcdp-panier-existant__ligne {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:8px;padding-bottom:13px;border-bottom:1px solid #e7e5e4}
-
-.lcdp-panier-existant__col {min-width:0;text-align:center}
-
-.lcdp-panier-existant__col--date {text-align:center}
-
-.lcdp-panier-existant__legende {display:block;margin-bottom:6px;color:#a8a29e;font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap}
-
-.lcdp-panier-existant__valeur {display:block;color:#1c1917;font-size:15px;font-weight:850;line-height:1.3;white-space:nowrap}
-
-.lcdp-panier-existant__col--date .lcdp-panier-existant__valeur {color:#4b6333}
-
-.lcdp-panier-existant__progres {padding-top:12px}
-
-.lcdp-panier-existant__progres-ligne {display:flex;justify-content:space-between;gap:10px;font-size:13px;line-height:1.4}
-
-.lcdp-panier-existant__progres-ligne span {color:#57534e;font-weight:600}
-
-.lcdp-panier-existant__progres-ligne strong {color:#1c1917;font-weight:850}
-
-.lcdp-panier-existant__progres .lcdp-aboreza-suivi__mois {margin-top:8px}
-
-.lcdp-panier-existant .lcdp-panier-existant__progres .lcdp-aboreza-suivi__cases .lcdp-aboreza-suivi__case.lcdp-aboreza-suivi__case--faite {background-color:#4e6838!important;background:#4e6838!important;border-color:#4e6838!important;box-shadow:none!important}
-
-@media(max-width:480px) {
-.lcdp-panier-existant__recap {padding:14px 14px}
-}
-
-@media(max-width:480px) {
-.lcdp-panier-existant__valeur {font-size:13px}
-}
 
 body.lcdp-page-reserver .lcdp-box-calendrier-mois__card > .lcdp-aboreza-suivi {
   box-sizing: border-box;
@@ -124,160 +70,12 @@ body.lcdp-page-reserver .lcdp-box-calendrier-mois__card > .lcdp-aboreza-suivi {
   font-family: var(--lcdp-font-main);
 }
 
-body.lcdp-page-reserver .lcdp-aboreza-suivi__details {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0;
-  padding-bottom: 9px;
-  border-bottom: 1px solid #e7e5e4;
-}
-
-body.lcdp-page-reserver .lcdp-aboreza-suivi__champ {
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  gap: 3px;
-  align-items: center;
-  padding-left: 0;
-  text-align: center;
-}
-
-body.lcdp-page-reserver .lcdp-aboreza-suivi__libelle {
-  color: #a8a29e;
-  font-size: .7rem;
-  font-weight: 800;
-  letter-spacing: .045em;
-  text-transform: uppercase;
-}
-
-body.lcdp-page-reserver .lcdp-aboreza-suivi__valeur {
-  color: #292524;
-  font-size: .98rem;
-  font-weight: 800;
-  line-height: 1.25;
-  overflow-wrap: anywhere;
-}
-
-body.lcdp-page-reserver .lcdp-aboreza-suivi__champ + .lcdp-aboreza-suivi__champ .lcdp-aboreza-suivi__valeur {
-  color: var(--lcdp-color-espace-accent, #4b6333);
-}
-
-body.lcdp-page-reserver .lcdp-aboreza-suivi__progression {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 8px;
-  margin: 10px 0 7px;
-  font-size: .85rem;
-  line-height: 1.35;
-}
-
-body.lcdp-page-reserver .lcdp-aboreza-suivi__progression-libelle {
-  color: #57534e;
-  font-weight: 600;
-}
-
-body.lcdp-page-reserver .lcdp-aboreza-suivi__progression-valeur {
-  color: #292524;
-  font-weight: 800;
-  white-space: nowrap;
-}
-
-body.lcdp-page-reserver .lcdp-aboreza-suivi__barre {
-  box-sizing: border-box;
-  width: 100%;
-  height: 12px;
-  overflow: hidden;
-  border-radius: 999px;
-  background: #e7e5e4;
-  margin: 0 0 14px;
-}
-
-body.lcdp-page-reserver .lcdp-aboreza-suivi__barre-remplissage {
-  height: 100%;
-  width: 0;
-  border-radius: inherit;
-  background: var(--lcdp-color-espace-accent, #4e6838);
-  transition: width .2s ease;
-}
-
-@media (prefers-reduced-motion: reduce) {
-body.lcdp-page-reserver .lcdp-aboreza-suivi__barre-remplissage { transition: none; }
-}
-
-body.lcdp-page-reserver .lcdp-aboreza-suivi__mois {display: flex;
-  width: 100%;
-
-  gap: 5px;
-}
-
-body.lcdp-page-reserver .lcdp-aboreza-suivi__mois-groupe {
-  flex: 1 1 0;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-body.lcdp-page-reserver .lcdp-aboreza-suivi__cases {display: flex;
-  gap: 3px;
-
-  min-height: 13px;
-}
-
-body.lcdp-page-reserver .lcdp-aboreza-suivi__case {flex: 1 1 0;
-  min-width: 0;
-  border-radius: 5px;
-
-  height: 13px;
-  background: #e7e5e4;
-}
-
-body.lcdp-page-reserver .lcdp-aboreza-suivi__case--faite {
-
-  background: #fef3c7;
-}
-
-body.lcdp-page-reserver .lcdp-aboreza-suivi__mois-libelle {
-  color: #78716c;
-  font-size: .65rem;
-  font-weight: 650;
-  line-height: 1.2;
-  text-align: center;
-}
 
 @media (max-width: 420px) {
 body.lcdp-page-reserver .lcdp-box-calendrier-mois__card > .lcdp-aboreza-suivi {
     padding: 10px 12px 9px;
   }
 }
-
-@media (max-width: 420px) {
-body.lcdp-page-reserver .lcdp-aboreza-suivi__valeur {
-    font-size: .88rem;
-  }
-}
-
-body.lcdp-page-reserver .lcdp-aboreza-suivi__champ + .lcdp-aboreza-suivi__champ {
-  align-items: center;
-  padding-left: 0;
-  text-align: center;
-}
-
-body.lcdp-page-reserver .lcdp-aboreza-suivi__champ .lcdp-aboreza-suivi__libelle,
-body.lcdp-page-reserver .lcdp-aboreza-suivi__champ .lcdp-aboreza-suivi__valeur {
-  width: 100%;
-  text-align: center;
-}
-
-.lcdp-aboreza-suivi__mois-libelle {display:block;text-align:center;}
-
-.lcdp-aboreza-suivi__mois-libelle > span {display:block;}
-
-.lcdp-aboreza-suivi {border:2px solid #4e6838!important;border-radius:18px!important;box-sizing:border-box!important;margin-top:8px!important;}
-
-.lcdp-aboreza-suivi__case--faite {background-color:#4e6838!important;border-color:#4e6838!important;}
 
 
 /* LOT 4 — règles aspirées du CSS central ; ordre historique avant PLANIFIER et paiement. */
@@ -406,16 +204,6 @@ body.lcdp-page-reserver .lcdp-aboreza-suivi__champ .lcdp-aboreza-suivi__valeur {
 
 }
 
-.lcdp-aboreza-etape {
-  display: block;
-  margin: 0 0 12px;
-  color: #567246;
-  font-size: .84rem;
-  font-weight: 650;
-  letter-spacing: .09em;
-  line-height: 1.2;
-  text-transform: uppercase;
-}
 
 .lcdp-box-workflow-abonnement--aboreza-continu:has(.lcdp-aboreza-deuxieme-etape) .lcdp-box-workflow-abonnement__card,
 .lcdp-box-workflow-abonnement--aboreza-continu:has(.lcdp-aboreza-recap-final) .lcdp-box-workflow-abonnement__card {
@@ -441,38 +229,6 @@ body.lcdp-page-reserver .lcdp-aboreza-suivi__champ .lcdp-aboreza-suivi__valeur {
   margin: 0 auto;
 }
 
-.lcdp-aboreza-selection {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.lcdp-aboreza-selection__item {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  min-width: 0;
-  padding: 14px 17px;
-  border: 1px solid #dce4d8;
-  border-radius: 12px;
-  background: #f7f9f5;
-}
-
-.lcdp-aboreza-selection__libelle {
-  color: #627064;
-  font-size: .84rem;
-  line-height: 1.25;
-}
-
-.lcdp-aboreza-selection__valeur {
-  color: #253529;
-  font-size: 1.12rem;
-  font-weight: 700;
-  line-height: 1.3;
-  overflow-wrap: anywhere;
-}
 
 #lcdp-lightbox-slot [data-lcdp-box-calendrier-mois] .lcdp-aboreza-bandeau {
   display: grid;
@@ -485,30 +241,6 @@ body.lcdp-page-reserver .lcdp-aboreza-suivi__champ .lcdp-aboreza-suivi__valeur {
   background: #fbfcfa;
 }
 
-#lcdp-lightbox-slot .lcdp-aboreza-bandeau__etape {
-  font-size: .76rem;
-  font-weight: 700;
-  letter-spacing: .07em;
-  text-transform: uppercase;
-  color: #5b7552;
-}
-
-#lcdp-lightbox-slot .lcdp-aboreza-bandeau .lcdp-aboreza-selection__item {
-  border: 0;
-  padding: 0 8px 0 0;
-  background: none;
-}
-
-#lcdp-lightbox-slot .lcdp-aboreza-bandeau .lcdp-aboreza-selection__valeur { font-size: 1.02rem; }
-
-#lcdp-lightbox-slot .lcdp-aboreza-bandeau__progression {
-  margin: 2px 0;
-  font-size: .87rem;
-  line-height: 1.4;
-  color: #526052;
-}
-
-#lcdp-lightbox-slot .lcdp-aboreza-bandeau__nombre { color: #273d2c; font-weight: 700; }
 
 .lcdp-box-workflow-abonnement--aboreza-continu.lcdp-box-workflow-abonnement--choix-horaire .lcdp-box-workflow-abonnement__card {
   width: min(720px, 100%);
@@ -528,37 +260,6 @@ body.lcdp-page-reserver .lcdp-aboreza-suivi__champ .lcdp-aboreza-suivi__valeur {
 
 .lcdp-aboreza-choix-horaire__legende-item { display: inline-flex; align-items: center; gap: 5px; }
 
-.lcdp-aboreza-recap-final__liste {
-  display: grid;
-  gap: 6px;
-  max-height: min(280px, 38dvh);
-  overflow-y: auto;
-  padding: 6px 0;
-}
-
-.lcdp-aboreza-recap-final__acces {
-  display: grid;
-  gap: 3px;
-  padding: 10px 13px;
-  border: 1px solid #e0e7dc;
-  border-radius: 10px;
-  background: #fbfcfa;
-}
-
-.lcdp-aboreza-recap-final__date { font-size: .91rem; font-weight: 700; color: #293b2d; }
-
-.lcdp-aboreza-recap-final__detail { font-size: .85rem; color: #687269; }
-
-.lcdp-aboreza-recap-final__avenir {
-  margin: 0;
-  padding: 10px 12px;
-  border-radius: 9px;
-  background: #f4f6f2;
-  color: #59675a;
-  text-align: center;
-  font-size: .87rem;
-  line-height: 1.45;
-}
 
 @media (max-width: 767px) {
 .lcdp-box-workflow-abonnement--aboreza-continu:has(.lcdp-aboreza-modal-compact) .lcdp-box-workflow-abonnement__card,
@@ -566,9 +267,6 @@ body.lcdp-page-reserver .lcdp-aboreza-suivi__champ .lcdp-aboreza-suivi__valeur {
 
 .lcdp-box-workflow-abonnement--aboreza-continu:has(.lcdp-aboreza-deuxieme-etape) .lcdp-box-workflow-abonnement__card { height: calc(100dvh - 18px); }
 
-.lcdp-aboreza-selection { grid-template-columns: 1fr; }
-
-.lcdp-aboreza-selection__item { padding: 10px 13px; }
 
 #lcdp-lightbox-slot .lcdp-aboreza-bandeau { padding: 12px; }
 
@@ -655,8 +353,8 @@ body.lcdp-page-reserver .lcdp-aboreza-suivi__champ .lcdp-aboreza-suivi__valeur {
     max-height: calc(100dvh - 24px) !important;
     padding: 15px 12px 12px !important;
   }
-  
-  
+
+
 }
 
 /* ABO-RÉZA — Étape 3, choix de plage : validation explicite et visible.
@@ -678,7 +376,7 @@ body.lcdp-page-reserver .lcdp-aboreza-suivi__champ .lcdp-aboreza-suivi__valeur {
 }
 
 @media (max-width: 600px) {
-  
+
   #lcdp-planifier-jour-overlay-slot .lcdp-aboreza-choix-validation {
     margin-top: 12px;
   }
@@ -749,124 +447,8 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-catalogue .lcd
   padding: 0 !important;
   gap: 0 !important;
 }
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-catalogue__liste {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  min-width: 0;
-  width: 100%;
-  max-height: none;
-  padding: 0 2px 14px;
-  box-sizing: border-box;
-  overflow: visible;
-}
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-catalogue__section {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-  min-width: 0;
-}
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-catalogue__section-titre {
-  margin: 0 0 1px !important;
-  padding: 0 4px;
-  color: var(--lcdp-color-espace-accent, #4b6333);
-  font-size: .69rem !important;
-  font-weight: 800 !important;
-  line-height: 1.3;
-  letter-spacing: .075em;
-  text-align: left !important;
-  text-transform: uppercase;
-}
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-catalogue__section--indisponibles .lcdp-aboreza-catalogue__section-titre { color: #88918a; }
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-catalogue__options {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-width: 0;
-}
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-catalogue__option {
-  position: relative;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  box-sizing: border-box;
-  min-width: 0;
-  width: 100%;
-  min-height: 66px;
-  margin: 0;
-  padding: 13px 14px;
-  gap: 10px;
-  border: 2px solid #e4e7e2;
-  border-radius: 15px;
-  background: #fff;
-  color: #243128;
-  cursor: pointer;
-  text-align: left;
-}
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-catalogue__option-contenu {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-catalogue__option-ligne {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 7px;
-  min-width: 0;
-}
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-catalogue__nom {
-  display: inline;
-  color: #263128;
-  font-size: .96rem;
-  font-weight: 800;
-  line-height: 1.25;
-  overflow-wrap: normal;
-}
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-catalogue__statut {
-  display: inline-block;
-  max-width: 100%;
-  padding: 3px 7px;
-  border-radius: 6px;
-  background: #e6e8e5;
-  color: #6a756d;
-  font-size: .62rem;
-  font-weight: 800;
-  line-height: 1.2;
-  text-transform: uppercase;
-}
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-catalogue__statut--disponible {
-  border-radius: 999px;
-  background: #4b6333;
-  color: #fff;
-}
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-catalogue__description {
-  display: block;
-  margin: 0 !important;
-  color: #667067;
-  font-size: .75rem;
-  font-weight: 450;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-  text-align: left;
-}
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-catalogue__option--indisponible {
-  display: block !important;
-  min-height: 0;
-  padding: 12px 14px;
-  border: 1px solid #e1e5e0;
-  background: #f7f8f6;
-  color: #6e776f;
-  cursor: default;
-}
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-catalogue__option--indisponible .lcdp-aboreza-catalogue__nom { color: #737d75; font-size: .87rem; }
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-catalogue__option--indisponible .lcdp-aboreza-catalogue__description {
-  margin-top: 7px !important;
-  color: #858d86;
-}
+
+
 body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-catalogue__validation {
   flex: 0 0 auto;
   box-sizing: border-box;
@@ -936,30 +518,6 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage__bad
   text-transform: uppercase;
 }
 
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage__recap {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  box-sizing: border-box;
-  margin: 23px 17px 0;
-  padding: 14px;
-  border: 1px solid #bfe6d2;
-  border-radius: 15px;
-  background: #f1fbf5;
-  color: #344536;
-  text-align: left;
-}
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage__recap[hidden] { display: none !important; }
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage__recap-titre {
-  color: #25362a;
-  font-size: .8rem;
-  font-weight: 800;
-}
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage__recap-texte {
-  margin: 0 !important;
-  font-size: .78rem;
-  line-height: 1.45;
-}
 
 /* ABO-RÉZA — écran de préparation : présentation uniquement, sans effet sur le tunnel. */
 body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-preparation > .lcdp-box-workflow-abonnement__card {
@@ -1001,13 +559,7 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-preparation__r
 }
 
 
-
-
 /* ABO-RÉZA — préparation : espacement compact et alignements centrés. */
-
-
-
-
 
 
 /* PAIEMENT — récapitulatif client ABO-RÉZA 2026-11-11.
@@ -1022,119 +574,6 @@ body.lcdp-page-reserver .lcdp-box-workflow-abonnement--recapitulatif .lcdp-box-w
   background: #fff;
 }
 
-
-body.lcdp-page-reserver .lcdp-paiement-refonte__surtitre {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-body.lcdp-page-reserver .lcdp-paiement-refonte__quantite {
-  color: #a8a29e;
-  font-size: .79rem;
-  font-weight: 650;
-  text-align: right;
-}
-
-
-body.lcdp-page-reserver .lcdp-paiement-refonte__message[hidden] { display: none !important; }
-
-
-body.lcdp-page-reserver .lcdp-paiement-refonte__resume-champ {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  min-width: 0;
-  padding: 12px 13px;
-  border-right: 1px solid #e7e5e4;
-}
-body.lcdp-page-reserver .lcdp-paiement-refonte__resume-champ:last-child { border-right: 0; }
-body.lcdp-page-reserver .lcdp-paiement-refonte__resume-champ span {
-  color: #a8a29e;
-  font-size: .68rem;
-  font-weight: 750;
-  text-transform: uppercase;
-  letter-spacing: .03em;
-}
-body.lcdp-page-reserver .lcdp-paiement-refonte__resume-champ strong {
-  color: #292524;
-  font-size: .81rem;
-  font-weight: 800;
-  line-height: 1.35;
-}
-body.lcdp-page-reserver .lcdp-paiement-refonte__section {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-width: 0;
-}
-body.lcdp-page-reserver .lcdp-paiement-refonte__rubrique {
-  margin: 0 !important;
-  color: #a8a29e !important;
-  text-transform: uppercase;
-  font-size: .73rem !important;
-  font-weight: 850 !important;
-  line-height: 1.35 !important;
-  letter-spacing: .06em;
-  text-align: left;
-}
-
-
-body.lcdp-page-reserver .lcdp-paiement-refonte__acces-ligne:last-child { border-bottom: 0; }
-body.lcdp-page-reserver .lcdp-paiement-refonte__acces-detail { flex: 1; min-width: 0; }
-body.lcdp-page-reserver .lcdp-paiement-refonte__acces-haut {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 7px;
-  line-height: 1.4;
-  font-size: .82rem;
-}
-body.lcdp-page-reserver .lcdp-paiement-refonte__numero { color: var(--lcdp-color-espace-accent, #4b6333); font-weight: 850; }
-body.lcdp-page-reserver .lcdp-paiement-refonte__point { color: #d6d3d1; }
-body.lcdp-page-reserver .lcdp-paiement-refonte__date { color: #292524; font-weight: 750; }
-body.lcdp-page-reserver .lcdp-paiement-refonte__acces-sousligne {
-  margin: 3px 0 0 !important;
-  color: #78716c !important;
-  font-size: .76rem !important;
-  line-height: 1.4 !important;
-  overflow-wrap: anywhere;
-}
-body.lcdp-page-reserver .lcdp-paiement-refonte__statut {
-  flex: none;
-  padding: 4px 7px;
-  border: 1px solid #fde68a;
-  border-radius: 8px;
-  background: #fffbeb;
-  color: #92400e;
-  font-size: .64rem;
-  font-weight: 750;
-  line-height: 1.2;
-}
-body.lcdp-page-reserver .lcdp-paiement-refonte__statut--existant {
-  border-color: #d6e5d0;
-  background: #f1f7ef;
-  color: #4b6333;
-}
-body.lcdp-page-reserver .lcdp-paiement-refonte__inclusions {
-  padding: 10px 14px;
-  border: 1px solid #e7e5e4;
-  border-radius: 14px;
-  background: #fafaf9;
-}
-body.lcdp-page-reserver .lcdp-paiement-refonte__inclusions p {
-  margin: 4px 0 !important;
-  font-size: .8rem;
-  color: #57534e;
-}
-body.lcdp-page-reserver .lcdp-paiement-refonte__prix {
-  padding: 16px 18px;
-  border: 1px solid #e7e5e4;
-  border-radius: 18px;
-  background: #fafaf9;
-}
 
 body.lcdp-page-reserver .lcdp-paiement-refonte__paiement {
   gap: 12px;
@@ -1152,29 +591,17 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   padding: 15px 30px 24px;
   border-top: 1px solid #f0efed;
 }
-body.lcdp-page-reserver .lcdp-paiement-refonte .lcdp-box-card-recaporder__actions {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) !important;
-  justify-items: stretch !important;
-  gap: 13px !important;
-  margin: 0 !important;
-}
+
 
 @media (max-width: 560px) {
   body.lcdp-page-reserver .lcdp-box-workflow-abonnement--recapitulatif .lcdp-box-workflow-abonnement__card {
     max-height: calc(100dvh - 12px);
     border-radius: 22px;
   }
-  
-  
-  
-  body.lcdp-page-reserver .lcdp-paiement-refonte__resume { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  body.lcdp-page-reserver .lcdp-paiement-refonte__resume-champ:nth-child(2) { border-right: 0; }
-  body.lcdp-page-reserver .lcdp-paiement-refonte__resume-champ:nth-child(-n + 2) { border-bottom: 1px solid #e7e5e4; }
-  
+
+
   body.lcdp-page-reserver .lcdp-paiement-refonte__pied { padding: 12px 19px 20px; }
 }
-
 
 
 /* Récapitulatif de commande — présentation spécifique. */
@@ -1214,90 +641,6 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-recapitulatif 
       overflow: visible !important;
     }
 
-body.lcdp-page-reserver .lcdp-paiement-refonte__entete {
-padding: 25px 30px 22px;
-  border-bottom: 1px solid #f0efed;
-}
-
-body.lcdp-page-reserver .lcdp-paiement-refonte__abonnement {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      margin-top: 10px;
-      font-size: .94rem;
-      color: #57534e;
-    }
-
-body.lcdp-page-reserver .lcdp-paiement-refonte__abonnement strong {
-      font-size: 1.08rem;
-      color: #4e6838;
-      font-weight: 800;
-    }
-
-body.lcdp-page-reserver .lcdp-paiement-refonte__privileges {
-      display: flex;
-      flex-wrap: wrap;
-      column-gap: 18px;
-      row-gap: 5px;
-      margin-top: 8px;
-    }
-
-body.lcdp-page-reserver .lcdp-paiement-refonte__nombre-acces {
-      margin: 5px 0 0 !important;
-      color: #292524;
-      font-size: .9rem;
-      font-weight: 700;
-    }
-
-body.lcdp-page-reserver .lcdp-paiement-refonte__contenu {
-display: flex;
-  flex-direction: column;
-  gap: 23px;
-  padding: 24px 30px 16px;
-}
-
-body.lcdp-page-reserver .lcdp-paiement-refonte__resume {
-display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border: 1px solid #e7e5e4;
-  border-radius: 16px;
-  background: #fafaf9;
-  overflow: hidden;
-}
-
-body.lcdp-page-reserver .lcdp-paiement-refonte__acces {
-overflow: hidden;
-  border: 1px solid #e7e5e4;
-  border-radius: 17px;
-  background: #fff;
-}
-
-body.lcdp-page-reserver .lcdp-paiement-refonte__acces-ligne {
-      grid-template-columns: minmax(100px, 1.1fr) minmax(80px, .8fr) minmax(0, 1fr);
-      column-gap: 9px;
-      font-size: .76rem;
-      line-height: 1.35;
-display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
-  border-bottom: 1px solid #f5f5f4;
-}
-
-body.lcdp-page-reserver .lcdp-paiement-refonte__acces-ligne span {
-      min-width: 0;
-      overflow-wrap: anywhere;
-    }
-
-body.lcdp-page-reserver .lcdp-paiement-refonte__acces-heure {
-      color: #57534e;
-    }
-
-body.lcdp-page-reserver .lcdp-paiement-refonte__acces-parc {
-      color: #4e6838;
-      font-weight: 650;
-    }
 
 @media (max-width: 560px) {
 body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-recapitulatif > .lcdp-box-workflow-abonnement__card {
@@ -1306,160 +649,6 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-recapitulatif 
       }
 }
 
-@media (max-width: 560px) {
-body.lcdp-page-reserver .lcdp-paiement-refonte__entete {
-padding: 20px 19px 18px;
-}
-}
-
-@media (max-width: 560px) {
-body.lcdp-page-reserver .lcdp-paiement-refonte__contenu {
-padding: 19px 19px 15px; gap: 20px;
-}
-}
-
-@media (max-width: 560px) {
-body.lcdp-page-reserver .lcdp-paiement-refonte__acces-ligne {
-grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
-        row-gap: 2px;
-        font-size: .75rem;
-padding: 11px 12px; gap: 8px;
-}
-}
-
-@media (max-width: 560px) {
-body.lcdp-page-reserver .lcdp-paiement-refonte__acces-parc {
-        grid-column: 1 / -1;
-      }
-}
-
-body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__entete {
-      padding: 13px 18px 8px !important;
-    
-
-      position: relative;
-      padding-right: 52px !important;
-    }
-
-body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__abonnement {
-      margin-top: 4px;
-      line-height: 1.24;
-      font-size: .88rem;
-    }
-
-body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__nombre-acces {
-      margin: 3px 0 0 !important;
-      font-size: .85rem;
-      line-height: 1.3;
-    }
-
-body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__privileges {
-      margin-top: 4px;
-      row-gap: 2px;
-    }
-
-body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__contenu {
-      gap: 10px !important;
-      padding: 10px 18px 15px !important;
-    }
-
-body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__periode {
-      margin: 0 !important;
-      font-size: .83rem;
-      line-height: 1.4;
-      font-weight: 650;
-      color: #4e6838;
-    }
-
-body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__section {
-      gap: 6px !important;
-    }
-
-body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__acces-ligne {
-      padding: 5px 9px !important;
-      column-gap: 7px !important;
-      line-height: 1.3 !important;
-    
-
-      display: flex !important;
-      flex-direction: row !important;
-      flex-wrap: nowrap !important;
-      align-items: baseline !important;
-      justify-content: flex-start !important;
-      gap: 6px !important;
-      min-width: 0;
-      overflow-x: auto;
-      overflow-y: hidden;
-      scrollbar-width: thin;
-      white-space: nowrap !important;
-      font-size: clamp(.64rem, 1.7vw, .72rem) !important;
-    }
-
-body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__prix {
-      padding: 11px 12px !important;
-      border-radius: 12px;
-    }
-
-body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__echeance {
-      display: block;
-      line-height: 1.4;
-    }
-
-@media(max-width:560px) {
-body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__entete {
-        padding: 12px 13px 7px !important;
-      }
-}
-
-@media(max-width:560px) {
-body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__contenu {
-        padding: 9px 13px 14px !important;
-      }
-}
-
-@media(max-width:560px) {
-body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__acces-ligne {
-        padding: 4px 7px !important;
-        font-size: .71rem !important;
-      }
-}
-
-body.lcdp-page-reserver .lcdp-paiement-refonte__echeance {
-      display: flex !important;
-      gap: 8px;
-      justify-content: space-between;
-      align-items: baseline;
-      font-size: .76rem;
-    }
-
-body.lcdp-page-reserver .lcdp-paiement-refonte__echeance strong {
-      font-size: .76rem;
-      font-weight: 750;
-      white-space: nowrap;
-    }
-
-body.lcdp-page-reserver .lcdp-paiement-refonte__echeance--immediate strong {
-      color: #4e6838;
-      font-size: 1rem;
-      font-weight: 800;
-    }
-
-body.lcdp-page-reserver .lcdp-paiement-refonte__echeance--future,
-    body.lcdp-page-reserver .lcdp-paiement-refonte__echeance--future strong {
-      color: #78716c !important;
-    }
-
-
-body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__acces-ligne > * {
-      flex: 0 0 auto;
-      white-space: nowrap !important;
-      overflow-wrap: normal !important;
-      grid-column: auto !important;
-    }
-
-body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__acces-parc {
-      margin-left: 3px;
-    }
 
 /* Bon de commande : information préalable au règlement. */
 
@@ -1478,11 +667,6 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__acce
   justify-items: center;
 }
 
-.lcdp-workflow-abonnement__choice-zone .lcdp-button {
-  width: 100%;
-  max-width: 320px;
-  margin-top: 0;
-}
 
 .lcdp-workflow-abonnement__actions-row {
   width: 100%;
@@ -1493,12 +677,6 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__acce
   justify-items: stretch;
 }
 
-.lcdp-workflow-abonnement__actions-row .lcdp-button {
-  width: 100%;
-  min-width: 0;
-  max-width: none;
-  margin-top: 0;
-}
 
 .lcdp-workflow-abonnement__actions-full {
   width: 100%;
@@ -1506,11 +684,6 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__acce
   justify-content: center;
 }
 
-.lcdp-workflow-abonnement__actions-full .lcdp-button {
-  width: 100%;
-  max-width: 320px;
-  margin-top: 0;
-}
 
 .lcdp-workflow-abonnement__emails-actions {
   width: 100%;
@@ -1529,9 +702,6 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__acce
   width: min(100%, 520px);
 }
 
-.lcdp-workflow-abonnement__emails-actions .lcdp-button {
-  margin-top: 0;
-}
 
 .lcdp-workflow-abonnement-alerte [data-lcdp-box-alerte] {
   align-items: center;
@@ -1545,13 +715,6 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__acce
   width: 100%;
 }
 
-.lcdp-workflow-abonnement-alerte [data-lcdp-alerte-ok] {
-  width: min(100%, 220px);
-  min-width: 0;
-  max-width: 220px;
-  min-height: 46px;
-  margin-inline: auto;
-}
 
 @keyframes lcdp-workflow-abonnement-enter {
   from {
@@ -1574,162 +737,6 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__acce
 }
 
 /* CARTE ABONNEMENT — variantes du parcours ABO-RÉZA. */
-.lcdp-box-workflow-abonnement.lcdp-aboreza-etape2 .lcdp-aboreza-etape2-informations .lcdp-box-card-abonnement {
-  margin: 0 auto 10px;
-  max-width: 440px;
-}
 
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-preparation__resume.lcdp-box-card-abonnement {
-  box-sizing: border-box !important;
-  width: 100% !important;
-  max-width: none !important;
-  margin: 0 0 10px !important;
-  padding: 17px 18px !important;
-  border: 1px solid #e7e5e4 !important;
-  border-radius: 19px !important;
-  background: #fafaf9 !important;
-  box-shadow: 0 1px 2px rgba(0,0,0,.03) !important;
-}
-
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-preparation__resume .lcdp-box-card-abonnement__row--main {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
-  align-items: start !important;
-  gap: 0 !important;
-  width: 100% !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  background: transparent !important;
-}
-
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-preparation__resume .lcdp-box-card-abonnement__item {
-  box-sizing: border-box !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  gap: 6px !important;
-  min-width: 0 !important;
-  margin: 0 !important;
-  padding: 0 12px 0 0 !important;
-  text-align: center !important;
-  background: transparent !important;
-  border: 0 !important;
-  justify-content: center !important;
-}
-
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-preparation__resume .lcdp-box-card-abonnement__item--date {
-  padding: 0 0 0 18px !important;
-  border-left: 1px solid #e7e5e4 !important;
-}
-
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-preparation__resume .lcdp-box-card-abonnement__label {
-  margin: 0 !important;
-  color: #a8a29e !important;
-  font-size: .67rem !important;
-  font-weight: 800 !important;
-  letter-spacing: .06em;
-  line-height: 1.3 !important;
-  text-transform: uppercase;
-  display: block !important;
-  width: 100% !important;
-  text-align: center !important;
-}
-
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-preparation__resume .lcdp-box-card-abonnement__value {
-  color: #171717 !important;
-  font-size: 1.08rem !important;
-  font-weight: 800 !important;
-  line-height: 1.3 !important;
-  overflow-wrap: anywhere;
-  display: block !important;
-  width: 100% !important;
-  text-align: center !important;
-}
-
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-preparation__resume .lcdp-box-card-abonnement__item--date .lcdp-box-card-abonnement__value {
-  color: var(--lcdp-color-espace-accent, #4b6333) !important;
-}
-
-@media (max-width: 480px) {
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-preparation__resume.lcdp-box-card-abonnement {
-    padding: 15px 13px !important;
-  }
-
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-preparation__resume .lcdp-box-card-abonnement__item--date {
-    padding-left: 12px !important;
-  }
-
-}
 
 /* CARTE COMMANDE — composition du récapitulatif dans le tunnel de paiement et ABO-RÉZA. */
-body.lcdp-page-reserver .lcdp-paiement-refonte,
-body.lcdp-page-reserver .lcdp-paiement-refonte .lcdp-box-card-recaporder__card {
-  box-sizing: border-box;
-  width: 100% !important;
-  min-width: 0;
-  max-width: none !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: #fff !important;
-  box-shadow: none !important;
-  color: #292524;
-  font-family: var(--lcdp-font-main);
-}
-
-body.lcdp-page-reserver .lcdp-paiement-refonte__prix .lcdp-box-card-recaporder__list {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 8px !important;
-  width: 100%;
-  margin: 0 !important;
-}
-
-body.lcdp-page-reserver .lcdp-paiement-refonte__prix .lcdp-box-card-recaporder__row {
-  display: flex !important;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 14px !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  text-align: left !important;
-  font-size: .84rem;
-  line-height: 1.5;
-}
-
-body.lcdp-page-reserver .lcdp-paiement-refonte__prix .lcdp-box-card-recaporder__row[hidden] {
-  display: none !important;
-}
-
-
-body.lcdp-page-reserver .lcdp-paiement-refonte__prix .lcdp-box-card-recaporder__row--total {
-  padding-top: 13px !important;
-  margin-top: 6px !important;
-  border-top: 1px solid #e7e5e4 !important;
-  align-items: center;
-}
-
-
-
-
-body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__prix .lcdp-box-card-recaporder__list {
-      gap: 5px !important;
-    }
-
-body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__prix .lcdp-box-card-recaporder__row {
-      font-size: .76rem !important;
-      line-height: 1.35 !important;
-      gap: 8px !important;
-    }
-
-
-body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__prix .lcdp-box-card-recaporder__row:last-child {
-      margin-top: 5px !important;
-      padding-top: 7px !important;
-      border-top: 1px solid #e7e5e4 !important;
-      font-weight: 800;
-    }
