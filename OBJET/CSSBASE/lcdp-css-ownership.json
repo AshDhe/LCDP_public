@@ -615,6 +615,20 @@
         "ESPACE-PUBLIC/le-club.html"
       ],
       "statut": "Carte SVG non interactive ; trois états graphiques, aucun nom, numéro, infobulle ou légende affichés. Source cartographique, projection et couleurs de présence conservées. Ancien JS réduit à un relais de compatibilité."
+    },
+    "accordeon": {
+      "css": "lcdp-objets-specifiques.css",
+      "html": "OBJET/HTMLBASE/01-box-accordeon.html",
+      "js": "OBJET/JSBASE/01-accordeon.js",
+      "dependances": {
+        "lcdp-bouton-lien-picto.css": "bouton, chevron et focus",
+        "lcdp-box-texte.css": "typographie générique via data-lcdp-boxtext"
+      },
+      "consommateurs": [
+        "ESPACE-PUBLIC/FAQ-public.html"
+      ],
+      "donnees": "ESPACE-PUBLIC/faq.js — API FAQ et sélection par identifiant",
+      "statut": "Objet générique indépendant de la récupération FAQ ; gabarit d’item commun, un seul panneau ouvert, maintien de la position de la question, nettoyage HTML conservé. Ancien moteur synchrone et sélecteurs FAQ conservés pour FAQ MEMBRE (audit séparé)."
     }
   }
 }

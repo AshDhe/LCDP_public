@@ -11861,5 +11861,34 @@
       "Choix de présentation : fond transparent, départements non renseignés très légèrement teintés, largeur maximale 520 px, contours 0,8 px.",
       "Ancien chemin JS maintenu en relais de compatibilité, aucun audit exhaustif des autres dépôts."
     ]
+  },
+  "cross_owner_lot_9_8": {
+    "scope": "Lot 9.8 — ACCORDÉON générique et FAQ PUBLIC",
+    "source_commit": "ee8b8646c671a647fe49f13ce6c665b9330ec073",
+    "gabarit": "OBJET/HTMLBASE/01-box-accordeon.html",
+    "moteur": "OBJET/JSBASE/01-accordeon.js",
+    "consommateurs": [
+      "ESPACE-PUBLIC/FAQ-public.html"
+    ],
+    "verification": {
+      "javascript_syntax": true,
+      "registre_json": true,
+      "alias_css_structure": 12,
+      "alias_css_commandes": 7,
+      "declarations_css_inchangees": true,
+      "fixture_ouverture_cible": true,
+      "fixture_ouverture_exclusive": true,
+      "fixture_fermeture": true,
+      "fixture_cache_gabarit": true,
+      "fixture_etat_vide": true,
+      "nettoyage_html_conserve": true,
+      "faq_membre_ancien_moteur_inchange": true,
+      "browser_test": false
+    },
+    "limitations": [
+      "Tests fonctionnels DOM simulé ; aucun test navigateur ni API déployée.",
+      "FAQ MEMBRE appelle toujours le moteur synchrone historique ; les sélecteurs et sources historiques sont conservés pour compatibilité. Le contrôleur commun accepte les deux moteurs.",
+      "Le moteur générique nécessite le chargement du fragment HTML. Le contrôleur FAQ conserve son traitement des erreurs et de l’attente."
+    ]
   }
 }

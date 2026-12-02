@@ -88,7 +88,11 @@
     }
     await affichagePret;
     const cible = new URLSearchParams(location.search).get("faq");
-    const itemCible = window.LCDP_FAQ.afficher(document.getElementById("lcdp-faq-liste"), data.blocs, { ouvrirId: cible });
+    const moteur = window.LCDP_ACCORDEON || window.LCDP_FAQ;
+    if (!moteur || typeof moteur.afficher !== "function") throw Error("Accordéon indisponible.");
+    const itemCible = await moteur.afficher(document.getElementById("lcdp-faq-liste"), data.blocs, {
+      ouvrirId: cible, messageVide: "Aucune FAQ publiée pour le moment."
+    });
     status.textContent = ""; status.hidden = true;
     document.getElementById("lcdp-faq-liste").setAttribute("aria-busy", "false");
     clearTimeout(window.LCDP_FAQ_SECOURS);
