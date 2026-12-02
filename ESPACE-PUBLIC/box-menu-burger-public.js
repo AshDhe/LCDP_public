@@ -117,7 +117,7 @@
   }
 
   function construireUrlScriptMenuMembre() {
-    return construireUrlMembre("/ESPACE-MEMBRE/box-menu-burger-membre.js?v=20261202-dialogues-v1");
+    return construireUrlMembre("/ESPACE-MEMBRE/box-menu-burger-membre.js?v=20261202-choix-compte-v1");
   }
 
   let chargementScriptMenuMembre = null;
