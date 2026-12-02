@@ -1836,14 +1836,14 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   --lcdp-form-card-padding: 20px;
   --lcdp-form-card-padding-mobile: 16px;
   --lcdp-form-gap: 6px;
-  --lcdp-form-title-font: 700 14px/1.4 Arial, system-ui, sans-serif;
+  --lcdp-form-title-font: 600 14px/1.4 var(--lcdp-font-main);
   --lcdp-form-title-color: #64748b;
   --lcdp-form-title-tracking: .045em;
-  --lcdp-form-label-font: 500 12px/1.35 Arial, system-ui, sans-serif;
-  --lcdp-form-label-color: #64748b;
-  --lcdp-form-label-tracking: normal;
-  --lcdp-form-field-font: 700 13px/1.5 Arial, system-ui, sans-serif;
-  --lcdp-form-field-color: #1e293b;
+  --lcdp-form-label-font: 500 .76rem/1.3 var(--lcdp-font-main);
+  --lcdp-form-label-color: #68756c;
+  --lcdp-form-label-tracking: .035em;
+  --lcdp-form-field-font: 500 13px/1.5 var(--lcdp-font-main);
+  --lcdp-form-field-color: #475569;
   --lcdp-form-read-background: transparent;
   --lcdp-form-read-text: var(--lcdp-form-field-color);
   --lcdp-form-read-border-width: 0;
@@ -1852,8 +1852,8 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   --lcdp-form-read-border-focus: transparent;
   --lcdp-form-field-padding: 0;
   --lcdp-form-field-height: 20px;
-  --lcdp-lecture-ligne-fond: #f8fafc;
-  --lcdp-lecture-ligne-bordure: #e2e8f0;
+  --lcdp-lecture-ligne-fond: #fcfcfd;
+  --lcdp-lecture-ligne-bordure: #edf0f2;
 }
 .lcdp-box-formulaire--lecture-compacte > .lcdp-box-formulaire__fields {
   --lcdp-form-gap: 16px;
@@ -1891,7 +1891,7 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   gap: 6px;
 }
 .lcdp-box-formulaire--lecture-compacte .lcdp-box-champ-formulaire :is(.lcdp-box-champ-formulaire__label,.lcdp-box-champ-formulaire__heading) {
-  text-transform: none;
+  text-transform: uppercase;
   overflow-wrap: anywhere;
 }
 :is(body.lcdp-formulaire-public-unifie, body.lcdp-formulaire-unifie) .lcdp-box-formulaire--lecture-compacte .lcdp-box-champ-formulaire__lecture {
@@ -1915,7 +1915,7 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   min-width: 0;
 }
 .lcdp-box-formulaire--lecture-compacte .lcdp-box-champ-formulaire__lecture.lcdp-text-muted {
-  --lcdp-form-field-font: italic 500 12px/1.45 Arial, system-ui, sans-serif;
+  --lcdp-form-field-font: italic 400 12px/1.45 var(--lcdp-font-main);
   --lcdp-form-read-text: #64748b;
 }
 .lcdp-box-formulaire--lecture-compacte .lcdp-box-champ-formulaire__lecture:focus {
@@ -1993,6 +1993,48 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   .lcdp-box-formulaire--lecture-compacte .lcdp-box-champ-formulaire--etat .lcdp-box-champ-formulaire__control {
     justify-content: flex-start;
   }
+}
+
+/* Liste dépliée : panneau de consultation réutilisable, issu du modèle historique. */
+.lcdp-box-formulaire__liste-depliee {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  margin: -4px 0 2px;
+  padding: 8px 12px;
+  border: 1px solid var(--lcdp-lecture-ligne-bordure, #edf0f2);
+  border-radius: 0 0 var(--lcdp-form-field-radius, 12px) var(--lcdp-form-field-radius, 12px);
+  background: #fff;
+}
+.lcdp-box-formulaire__liste-depliee :is(ul,ol).lcdp-boxtext__content {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.lcdp-box-formulaire__liste-depliee :is(ul,ol).lcdp-boxtext__content > li {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+  padding: 8px 0;
+}
+.lcdp-box-formulaire__liste-depliee :is(ul,ol).lcdp-boxtext__content > li + li {
+  border-top: 1px solid var(--lcdp-lecture-ligne-bordure, #edf0f2);
+}
+.lcdp-box-formulaire__liste-depliee .lcdp-boxtext--portrait {
+  display: grid;
+  grid-template-columns: 54px minmax(0,1fr);
+  align-items: center;
+  gap: 8px 12px;
+  padding: 8px;
+  min-width: 0;
+  border: 1px solid var(--lcdp-lecture-ligne-bordure, #edf0f2);
+  border-radius: var(--lcdp-form-field-radius, 12px);
+  background: #fff;
+}
+.lcdp-box-formulaire__liste-depliee .lcdp-boxtext--portrait > .lcdp-box-formulaire__options {
+  grid-column: 1 / -1;
+  justify-content: flex-start;
 }
 
 /* Variantes historiques des connexions parc et coach ; activation conservée. */
