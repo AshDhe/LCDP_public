@@ -1384,13 +1384,7 @@ body.lcdp-page-hello > dialog.lcdp-contact-info[data-lcdp-contact-info="juridiqu
 
 /* Mon compte — validation et commandes sécurité */
 
-body.lcdp-security-tunnel .lcdp-setup-flow__phone-check .lcdp-setup-flow__toggle {
-  width: 100%;
-  font-size: 12px;
-  line-height: 1.45;
-  font-weight: 600;
-  color: #475569;
-}
+
 
 
 /* Fiche Parc publique — socle des boutons Card Parc (sans modifier les autres contextes) */
@@ -3924,26 +3918,9 @@ body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot
   border-color: #fff;
 }
 
-:where(html[data-lcdp-css~="c032"]) .lcdp-setup-flow__toggle {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 14px;
-  cursor: pointer;
-  text-align: left;
-}
 
-:where(html[data-lcdp-css~="c032"]) .lcdp-setup-flow__phone-check .lcdp-setup-flow__toggle {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: fit-content;
-  max-width: 100%;
-  margin: 0 auto;
-  color: #1f2a24;
-  font: 400 14px/1.5 Arial, system-ui, sans-serif;
-  text-align: left;
-}
+
+
 
 
 /* Même métrique pour les commandes de formulaire et de saisie en dialogue. */
@@ -6139,4 +6116,10 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) :is(#lcdp-planifier-fiche-ove
         height: 17px;
         flex: 0 0 17px;
       }
+}
+
+/* Commande dans un formulaire encadré : repère clavier. */
+.lcdp-formulaire-encadre button:focus-visible {
+  outline: 2px solid #4e6838;
+  outline-offset: 2px;
 }

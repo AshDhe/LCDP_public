@@ -1,3 +1,204 @@
+/* Champs et dispositions historiques, réattribués au propriétaire Formulaire. */
+:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-content--avec-entete > .lcdp-page-header + * .lcdp-box-formulaire-page,
+:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-content--avec-entete > .lcdp-page-header + .lcdp-box-formulaire-page {
+  padding-top: var(--lcdp-space-1);
+}
+
+@media (min-width: 768px) {
+:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-content--avec-entete > .lcdp-page-header + * .lcdp-box-formulaire-page,
+:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-content--avec-entete > .lcdp-page-header + .lcdp-box-formulaire-page {
+    padding-top: var(--lcdp-space-2);
+  }
+}
+
+:where(html:not([data-lcdp-css~="c085"])) .lcdp-formulaire-encadre .lcdp-box-formulaire-page {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+:where(html:not([data-lcdp-css~="c085"])) .lcdp-formulaire-encadre .lcdp-box-formulaire-page__inner {
+  margin: 0 auto;
+}
+
+body.lcdp-security-tunnel .lcdp-setup-flow__phone-check .lcdp-setup-flow__toggle {
+  width: 100%;
+  font-size: 12px;
+  line-height: 1.45;
+  font-weight: 600;
+  color: #475569;
+}
+
+:where(html[data-lcdp-css~="c032"]) .lcdp-setup-flow__toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  cursor: pointer;
+  text-align: left;
+}
+
+:where(html[data-lcdp-css~="c032"]) .lcdp-setup-flow__phone-check .lcdp-setup-flow__toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  color: #1f2a24;
+  font: 400 14px/1.5 Arial, system-ui, sans-serif;
+  text-align: left;
+}
+
+.lcdp-box-dialogue-champ__field {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--lcdp-space-1);
+}
+
+.lcdp-box-dialogue-champ__label {
+  font-weight: 600;
+  color: var(--lcdp-color-text);
+  text-align: left;
+}
+
+.lcdp-box-dialogue-champ__input,
+.lcdp-box-dialogue-champ__field select,
+.lcdp-box-dialogue-champ__field textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--lcdp-color-border);
+  border-radius: var(--lcdp-radius-small);
+  background: var(--lcdp-color-surface);
+  color: var(--lcdp-color-text);
+  font: inherit;
+}
+
+.lcdp-box-dialogue-champ__input,
+.lcdp-box-dialogue-champ__field select {
+  min-height: 48px;
+}
+
+.lcdp-box-dialogue-champ__field textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.lcdp-box-dialogue-champ__input:focus,
+.lcdp-box-dialogue-champ__field select:focus,
+.lcdp-box-dialogue-champ__field textarea:focus {
+  outline: none;
+  border-color: var(--lcdp-color-primary);
+  box-shadow: 0 0 0 3px rgba(85, 115, 63, 0.16);
+}
+
+.lcdp-box-dialogue-champ-inviter__label {
+  color: var(--lcdp-color-text);
+  font-weight: 700;
+}
+
+.lcdp-box-dialogue-champ-inviter__input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--lcdp-color-border);
+  border-radius: var(--lcdp-radius-medium);
+  background: var(--lcdp-color-surface);
+  color: var(--lcdp-color-text);
+  font: inherit;
+}
+
+.lcdp-box-dialogue-upload-img__field {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--lcdp-space-1);
+}
+
+.lcdp-box-dialogue-upload-img__label {
+  color: var(--lcdp-color-text);
+  font-weight: 600;
+  text-align: left;
+}
+
+.lcdp-box-dialogue-upload-img__select,
+.lcdp-box-dialogue-upload-img__input-file {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--lcdp-color-border);
+  border-radius: var(--lcdp-radius-small);
+  background: var(--lcdp-color-surface);
+  color: var(--lcdp-color-text);
+  font: inherit;
+}
+
+.lcdp-box-dialogue-upload-img__select:focus,
+.lcdp-box-dialogue-upload-img__input-file:focus {
+  outline: none;
+  border-color: var(--lcdp-color-primary);
+  box-shadow: 0 0 0 3px rgba(85, 115, 63, 0.16);
+}
+
+.lcdp-box-dialogue-upload-img__select:disabled {
+  background: #f1f3f5;
+  border-color: rgba(100, 116, 139, 0.34);
+  color: var(--lcdp-color-text);
+  opacity: 1;
+}
+
+.lcdp-box-dialogue-upload-img__select {
+  padding: 11px 14px;
+}
+
+.lcdp-box-dialogue-upload-img__input-file {
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+:where(body.lcdp-app-page) :is(
+  .lcdp-box-alerte,
+  .lcdp-box-dialogue-bouton,
+  .lcdp-box-dialogue-champ,
+  .lcdp-box-dialogue-champ-inviter,
+  .lcdp-box-dialogue-upload-img
+) :is(input,select,textarea):focus-visible {
+  outline: 3px solid var(--lcdp-modal-focus,var(--lcdp-dialogue-focus));
+  outline-offset: 3px;
+}
+
+:where(html[data-lcdp-css~="pc7d2c1f1f705"]) #identification-actualisation .lcdp-box-dialogue-champ__input {
+  box-sizing: border-box;
+}
+
+.lcdp-mineurs-ligne input[type=checkbox] { width:18px;height:18px;cursor:pointer; }
+
+:is(body.lcdp-formulaire-public-unifie, body.lcdp-formulaire-unifie) .lcdp-box-dialogue-champ__label {
+  color: var(--lcdp-form-label-color, #334155);
+  font: var(--lcdp-form-label-font, 700 13px/1.45 Arial, system-ui, sans-serif);
+  letter-spacing: var(--lcdp-form-label-tracking, .05em);
+  text-transform: uppercase;
+}
+
+:is(body.lcdp-formulaire-public-unifie, body.lcdp-formulaire-unifie) :is(.lcdp-box-dialogue-champ__input, .lcdp-box-dialogue-champ__field select, .lcdp-box-dialogue-champ__field textarea) {
+  box-sizing: border-box;
+  padding: var(--lcdp-form-field-padding, 12px 16px);
+  border: 1px solid var(--lcdp-form-field-border, #e2e8f0);
+  border-radius: var(--lcdp-form-field-radius, 12px);
+  background: var(--lcdp-form-field-background, #f8fafc);
+  color: var(--lcdp-form-field-color, #1e293b);
+  font: var(--lcdp-form-field-font, 400 14px/1.4 Arial, system-ui, sans-serif);
+}
+
+:is(body.lcdp-formulaire-public-unifie, body.lcdp-formulaire-unifie) :is(.lcdp-box-dialogue-champ__input, .lcdp-box-dialogue-champ__field select) {
+  min-height: var(--lcdp-form-field-height, 46px);
+}
+
+:is(body.lcdp-formulaire-public-unifie, body.lcdp-formulaire-unifie) :is(.lcdp-box-dialogue-champ__input, .lcdp-box-dialogue-champ__field select, .lcdp-box-dialogue-champ__field textarea):focus {
+  border-color: var(--lcdp-form-field-focus, #94a3b8);
+  background: #fff;
+}
+
 
 /* Règles du parcours Réserver — ancien style HTML, avant variantes existantes. */
 .lcdp-aboreza-options-choix .lcdp-aboreza-options-liste {
@@ -1450,7 +1651,7 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   font: 400 10px/1.5 Arial,system-ui,sans-serif;
 }
 
-.lcdp-formulaire-encadre :is(input,button):focus-visible {
+.lcdp-formulaire-encadre input:focus-visible {
   outline: 2px solid #4e6838;
   outline-offset: 2px;
 }
@@ -1717,4 +1918,77 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
 /* Sous-titre du formulaire de liste d'attente — extraction du CSS central, sélecteurs historiques conservés. */
 :where(html[data-lcdp-css~="c027"]) .lcdp-page-formulaire-liste-attente [data-lcdp-formulaire-subtitle].lcdp-formulaire-liste-attente__subtitle--orange {
   color: var(--lcdp-color-orange);
+}
+
+/* Champs des objets de recherche et listes ; notes de formulaire. */
+:is(body.lcdp-security-tunnel, div.lcdp-security-tunnel) #formulaire-code-securite > .lcdp-box-formulaire__note:not(.lcdp-security-rules) {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.lcdp-carte-dynamique__field {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.lcdp-carte-dynamique__label {
+  font-weight: 700;
+}
+
+.lcdp-carte-dynamique__input {
+  width: 100%;
+  min-height: 42px;
+  box-sizing: border-box;
+  padding: 9px 12px;
+  border: 1px solid #c9c9c4;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #172126;
+  font: inherit;
+}
+
+.lcdp-carte-dynamique__input:focus {
+  outline: 2px solid rgba(83, 116, 64, 0.24);
+  outline-offset: 1px;
+  border-color: #537440;
+}
+
+.lcdp-box-card-listemails__input {
+  width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+  border: 1px solid var(--lcdp-color-border);
+  border-radius: var(--lcdp-radius-small);
+  padding: 10px 12px;
+  font: inherit;
+  font-weight: 400;
+  color: var(--lcdp-color-text);
+  background: var(--lcdp-color-surface);
+}
+
+.lcdp-box-card-listemails__input:focus {
+  outline: 2px solid rgba(35, 68, 56, 0.22);
+  outline-offset: 2px;
+}
+
+.lcdp-box-card-listemails-item__input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid var(--lcdp-color-border);
+  border-radius: var(--lcdp-radius-medium);
+  background: var(--lcdp-color-surface);
+  color: var(--lcdp-color-text);
+  font: inherit;
+}
+
+.lcdp-box-card-listemails-item__input[readonly] {
+  background: transparent;
+  border-color: transparent;
+  font-weight: 700;
 }
