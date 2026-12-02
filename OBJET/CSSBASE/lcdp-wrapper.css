@@ -1334,12 +1334,7 @@ body.lcdp-page-reserver.lcdp-reserver-actions-footer-active .lcdp-site-main {
 }
 
 /* PAIEMENT — règles transférées du tunnel, sélecteurs et valeurs conservés. */
-.lcdp-stripe-page:where(:not(.lcdp-app-page)) { box-sizing:border-box; margin:0; min-height:0; background:#f5f5f4; color:#292524; padding:24px 12px; font-family:inherit; }
 .lcdp-stripe-page *,.lcdp-stripe-page *::before,.lcdp-stripe-page *::after {box-sizing:border-box}
-
-@media(max-width:480px) {
-  .lcdp-stripe-page:where(:not(.lcdp-app-page)) {padding:0;background:#fff}
-}
 
 .lcdp-paiement-elements-actif {
   display:flex !important;
@@ -1376,6 +1371,9 @@ body.lcdp-page-reserver.lcdp-reserver-actions-footer-active .lcdp-site-main {
 }
 [data-lcdp-paiement-elements-main] > [data-lcdp-paiement-elements].lcdp-stripe-page {
   display:block;
+  box-sizing:border-box;
+  color:#292524;
+  font-family:inherit;
   width:100%;
   height:auto;
   min-height:0;
@@ -1394,13 +1392,10 @@ html body :is(.lcdp-app-wrapper,.lcdp-site-page) > :is(main,.lcdp-site-main,#lcd
 }
 
 /* PAIEMENT — conteneur Stripe et visibilité des éléments. */
-.lcdp-stripe-page:where(:not(.lcdp-app-page)) .lcdp-stripe {width:min(100%,540px);margin:auto;background:#fff;border:1px solid #e7e5e4;border-radius:28px;overflow:hidden;box-shadow:0 18px 50px #1c19171a}
 .lcdp-stripe-page [hidden] {display:none!important}
-@media(max-width:480px) {
-  .lcdp-stripe-page:where(:not(.lcdp-app-page)) .lcdp-stripe {border:0;box-shadow:none;border-radius:0;min-height:0}
-}
 [data-lcdp-paiement-elements-main] .lcdp-stripe-page > .lcdp-stripe {
   display:block;
+  background:#fff;
   width:100%;
   max-width:none;
   height:auto;
