@@ -9,7 +9,7 @@
   // Le balisage de référence est chargé une fois ; aucune copie HTML dans le JS.
   function chargerGabarits(){
     if(!gabaritsEnCours)gabaritsEnCours=(async()=>{
-      const r=await fetch(objet('/HTMLBASE/01-box-bandeau-image.html?v=20261202-bandeau-objet-v2'),{cache:'no-cache'});
+      const r=await fetch(objet('/HTMLBASE/01-box-bandeau-image.html?v=20261202-croix-centree-v1'),{cache:'no-cache'});
       if(!r.ok)throw Error('Gabarit du bandeau indisponible');
       const fragment=document.createElement('template');fragment.innerHTML=await r.text();
       const piste=fragment.content.querySelector('template[data-lcdp-bandeau-gabarit="piste"]');
@@ -293,7 +293,7 @@
         const actuel = new URL(lien.href,document.baseURI);
         return actuel.origin === cible.origin && (actuel.pathname === cible.pathname || actuel.pathname.endsWith('/lcdp-central-mobile-first.css'));
       })) return Promise.resolve();
-      const href=new URL(objet('/CSSBASE/'+nom+'?v=20261202-galerie-entete-v1'),document.baseURI);
+      const href=new URL(objet('/CSSBASE/'+nom+'?v=20261202-croix-centree-v1'),document.baseURI);
       return new Promise((resolve,reject)=>{
         const lien=el('link');lien.rel='stylesheet';lien.href=href.href;
         lien.onload=resolve;lien.onerror=()=>{lien.remove();reject(Error('Style de la galerie indisponible : '+nom));};
