@@ -2755,3 +2755,13 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__option-prix--echeances {
 [data-lcdp-paiement-elements-main] #stripe-payment-element {width:100%;min-width:0;max-width:100%;height:auto;max-height:none;overflow:visible;}
 
 .lcdp-stripe-page #paiement-formulaire,.lcdp-stripe-page #stripe-payment-element {width:100%;min-width:0;max-width:100%;}
+
+/* Paiement Stripe — disposition de la zone d’action. */
+/* La zone d'action réserve un espace réel après les champs Stripe, même
+   si la page appelante réinitialise les marges des boutons centrés. */
+.lcdp-stripe-page #paiement-formulaire > .lcdp-actions-centrees {
+  box-sizing:border-box;
+  margin:0 !important;
+  padding-block-start:32px !important;
+  padding-block-end:0 !important;
+}
