@@ -526,65 +526,14 @@
    Présentation intégrée — aucun chargement externe nécessaire.
    =================================================================== */
 
-.lcdp-box-workflow-abonnement__content > .lcdp-box-dialogue-bouton,
-.lcdp-box-workflow-abonnement__content > .lcdp-box-dialogue-champ-inviter,
-.lcdp-box-workflow-abonnement__content > .lcdp-box-card-listemails,
-.lcdp-box-workflow-abonnement__content > .lcdp-box-calendrier-an,
-.lcdp-box-workflow-abonnement__content > .lcdp-box-calendrier-mois,
-.lcdp-box-workflow-abonnement__content > .lcdp-box-card-recaporder {
-  position: static;
-  inset: auto;
-  z-index: auto;
-  width: 100%;
-  padding: 0;
-  background: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  display: block;
-}
 
-.lcdp-box-workflow-abonnement__content .lcdp-box-dialogue-bouton__card,
-.lcdp-box-workflow-abonnement__content .lcdp-box-dialogue-champ-inviter__card,
-.lcdp-box-workflow-abonnement__content .lcdp-box-card-listemails__card,
-.lcdp-box-workflow-abonnement__content .lcdp-box-calendrier-an__card,
-.lcdp-box-workflow-abonnement__content .lcdp-box-calendrier-mois__card,
-.lcdp-box-workflow-abonnement__content .lcdp-box-card-recaporder__card {
-  width: 100%;
-  max-width: none;
-  max-height: none;
-  overflow: visible;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  position: static;
-}
+
+
 
 /* Croix de fermeture : dans le workflow, les composants sont injectés dans
    une coque commune. On sort donc les croix du contenu utile de chaque box
    pour éviter qu'elles rognent sur les titres ou les boutons en mobile. */
-.lcdp-box-workflow-abonnement__content .lcdp-box-dialogue-bouton__close,
-.lcdp-box-workflow-abonnement__content .lcdp-box-dialogue-champ-inviter__close,
-.lcdp-box-workflow-abonnement__content .lcdp-box-calendrier-an__close,
-.lcdp-box-workflow-abonnement__content .lcdp-box-calendrier-mois__close {
-  position: absolute;
-  inset: auto var(--lcdp-space-2) auto auto;
-  top: var(--lcdp-space-4);
-  z-index: 6;
-  float: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  min-width: 34px;
-  min-height: 34px;
-  margin: 0;
-  padding: 0;
-  border-radius: 999px;
-  line-height: 1;
-}
+
 
 /* Même règle explicitement rappelée pour la box Paiement : la croix reste
    dans la coque workflow, mais hors de la zone utile du contenu. */
@@ -630,15 +579,7 @@
   line-height: 1.3;
 }
 
-.lcdp-workflow-abonnement-box .lcdp-box-dialogue-champ-inviter__title,
-.lcdp-workflow-abonnement-box .lcdp-box-card-listemails__title,
-.lcdp-workflow-abonnement-box .lcdp-box-calendrier-an__title,
-.lcdp-workflow-abonnement-box .lcdp-box-calendrier-mois__title,
-.lcdp-workflow-abonnement-box .lcdp-box-card-recaporder__title {
-  font-size: clamp(1.28rem, 4vw, 1.68rem);
-  line-height: 1.14;
-  font-weight: 700;
-}
+
 
 .lcdp-workflow-abonnement-box--recapitulatif .lcdp-box-card-recaporder__title {
   text-transform: uppercase;
@@ -662,14 +603,7 @@
   margin-top: 0;
 }
 
-.lcdp-workflow-abonnement__choice-zone .lcdp-button[aria-pressed="true"],
-.lcdp-workflow-abonnement-box .lcdp-box-calendrier-an__month[aria-pressed="true"],
-.lcdp-workflow-abonnement-box .lcdp-box-calendrier-mois-abonnement__day[aria-pressed="true"] {
-  border-color: var(--lcdp-color-orange);
-  background: var(--lcdp-color-orange);
-  color: var(--lcdp-color-text);
-  box-shadow: inset 0 0 0 2px var(--lcdp-color-orange-hover);
-}
+
 
 .lcdp-workflow-abonnement__actions-row {
   width: 100%;
@@ -837,38 +771,13 @@
     padding: var(--lcdp-space-5);
   }
 
-  .lcdp-box-workflow-abonnement__content .lcdp-box-dialogue-bouton__close,
-  .lcdp-box-workflow-abonnement__content .lcdp-box-dialogue-champ-inviter__close,
-  .lcdp-box-workflow-abonnement__content .lcdp-box-calendrier-an__close,
-  .lcdp-box-workflow-abonnement__content .lcdp-box-calendrier-mois__close {
-    top: var(--lcdp-space-5);
-    right: var(--lcdp-space-3);
-  }
+  
 }
 
 @media (max-width: 420px) {
-  .lcdp-box-workflow-abonnement__content .lcdp-box-dialogue-bouton__close,
-  .lcdp-box-workflow-abonnement__content .lcdp-box-dialogue-champ-inviter__close,
-  .lcdp-box-workflow-abonnement__content .lcdp-box-calendrier-an__close,
-  .lcdp-box-workflow-abonnement__content .lcdp-box-calendrier-mois__close {
-    top: var(--lcdp-space-3);
-    right: var(--lcdp-space-2);
-    width: 32px;
-    height: 32px;
-    min-width: 32px;
-    min-height: 32px;
-    font-size: 1.45rem;
-  }
+  
 
-  .lcdp-workflow-abonnement-box .lcdp-box-dialogue-bouton__title,
-  .lcdp-workflow-abonnement-box .lcdp-box-dialogue-bouton__text,
-  .lcdp-workflow-abonnement-box .lcdp-box-dialogue-champ-inviter__title,
-  .lcdp-workflow-abonnement-box .lcdp-box-calendrier-an__title,
-  .lcdp-workflow-abonnement-box .lcdp-box-calendrier-an__meta,
-  .lcdp-workflow-abonnement-box .lcdp-box-calendrier-mois__title,
-  .lcdp-workflow-abonnement-box .lcdp-box-calendrier-mois__meta {
-    padding-inline: 36px;
-  }
+  
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3454,68 +3363,13 @@ body.lcdp-page-reserver .lcdp-box-wraper-footer__actions > * {
   opacity: 0;
 }
 
-.lcdp-box-workflow-reservation__content > .lcdp-box-calendrier-mois,
-.lcdp-box-workflow-reservation__content > .lcdp-box-calendrier-jour,
-.lcdp-box-workflow-reservation__content > .lcdp-box-dialogue-bouton,
-.lcdp-box-workflow-reservation__content > .lcdp-box-alerte {
-  position: static;
-  inset: auto;
-  z-index: auto;
-  width: 100%;
-  padding: 0;
-  background: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  display: block;
-}
 
-.lcdp-box-workflow-reservation__content .lcdp-box-calendrier-mois__card,
-.lcdp-box-workflow-reservation__content .lcdp-box-calendrier-jour__card,
-.lcdp-box-workflow-reservation__content .lcdp-box-dialogue-bouton__card,
-.lcdp-box-workflow-reservation__content .lcdp-box-alerte__card {
-  width: 100%;
-  max-width: none;
-  max-height: none;
-  overflow: visible;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  position: static;
-}
 
-.lcdp-box-workflow-reservation__content .lcdp-box-calendrier-mois__close,
-.lcdp-box-workflow-reservation__content .lcdp-box-calendrier-jour__close,
-.lcdp-box-workflow-reservation__content .lcdp-box-dialogue-bouton__close,
-.lcdp-box-workflow-reservation__content .lcdp-box-alerte__close {
-  position: absolute;
-  inset: auto var(--lcdp-space-2) auto auto;
-  top: var(--lcdp-space-4);
-  z-index: 6;
-  float: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  min-width: 34px;
-  min-height: 34px;
-  margin: 0;
-  padding: 0;
-  border-radius: 999px;
-  line-height: 1;
-}
 
-.lcdp-workflow-reservation-box .lcdp-box-calendrier-mois__title,
-.lcdp-workflow-reservation-box .lcdp-box-calendrier-mois__meta,
-.lcdp-workflow-reservation-box .lcdp-box-calendrier-jour__title,
-.lcdp-workflow-reservation-box .lcdp-box-calendrier-jour__meta,
-.lcdp-workflow-reservation-box .lcdp-box-dialogue-bouton__title,
-.lcdp-workflow-reservation-box .lcdp-box-dialogue-bouton__text {
-  padding-inline: 42px;
-  box-sizing: border-box;
-}
+
+
+
+
 
 .lcdp-workflow-reservation-box {
   animation: lcdp-workflow-reservation-enter 90ms ease-out both;
@@ -3559,14 +3413,7 @@ body.lcdp-page-reserver .lcdp-box-wraper-footer__actions > * {
   cursor: progress;
 }
 
-.lcdp-workflow-reservation-box .lcdp-button:disabled,
-.lcdp-workflow-reservation-box .lcdp-button[aria-disabled="true"],
-.lcdp-workflow-reservation-box .lcdp-box-calendrier-mois__nav-button:disabled,
-.lcdp-workflow-reservation-box .lcdp-box-calendrier-mois__nav-button[aria-disabled="true"] {
-  
-  cursor: not-allowed;
-  pointer-events: none;
-}
+
 
 @keyframes lcdp-workflow-reservation-enter {
   from {
@@ -3588,37 +3435,13 @@ body.lcdp-page-reserver .lcdp-box-wraper-footer__actions > * {
     padding: var(--lcdp-space-5);
   }
 
-  .lcdp-box-workflow-reservation__content .lcdp-box-calendrier-mois__close,
-  .lcdp-box-workflow-reservation__content .lcdp-box-calendrier-jour__close,
-  .lcdp-box-workflow-reservation__content .lcdp-box-dialogue-bouton__close,
-  .lcdp-box-workflow-reservation__content .lcdp-box-alerte__close {
-    top: var(--lcdp-space-5);
-    right: var(--lcdp-space-3);
-  }
+  
 }
 
 @media (max-width: 420px) {
-  .lcdp-box-workflow-reservation__content .lcdp-box-calendrier-mois__close,
-  .lcdp-box-workflow-reservation__content .lcdp-box-calendrier-jour__close,
-  .lcdp-box-workflow-reservation__content .lcdp-box-dialogue-bouton__close,
-  .lcdp-box-workflow-reservation__content .lcdp-box-alerte__close {
-    top: var(--lcdp-space-3);
-    right: var(--lcdp-space-2);
-    width: 32px;
-    height: 32px;
-    min-width: 32px;
-    min-height: 32px;
-    font-size: 1.45rem;
-  }
+  
 
-  .lcdp-workflow-reservation-box .lcdp-box-calendrier-mois__title,
-  .lcdp-workflow-reservation-box .lcdp-box-calendrier-mois__meta,
-  .lcdp-workflow-reservation-box .lcdp-box-calendrier-jour__title,
-  .lcdp-workflow-reservation-box .lcdp-box-calendrier-jour__meta,
-  .lcdp-workflow-reservation-box .lcdp-box-dialogue-bouton__title,
-  .lcdp-workflow-reservation-box .lcdp-box-dialogue-bouton__text {
-    padding-inline: 36px;
-  }
+  
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -8354,51 +8177,10 @@ body.lcdp-page-reserver .lcdp-box-wraper-footer__actions > * {
 :where(html[data-lcdp-css~="c077"]) .lcdp-box-workflow-reservation__content--transition {
   opacity: 0;
 }
-:where(html[data-lcdp-css~="c077"]) .lcdp-box-workflow-reservation__content > .lcdp-box-calendrier-mois,:where(html[data-lcdp-css~="c077"]) .lcdp-box-workflow-reservation__content > .lcdp-box-calendrier-jour,:where(html[data-lcdp-css~="c077"]) .lcdp-box-workflow-reservation__content > .lcdp-box-dialogue-bouton,:where(html[data-lcdp-css~="c077"]) .lcdp-box-workflow-reservation__content > .lcdp-box-alerte {
-  position: static;
-  inset: auto;
-  z-index: auto;
-  width: 100%;
-  padding: 0;
-  background: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  display: block;
-}
-:where(html[data-lcdp-css~="c077"]) .lcdp-box-workflow-reservation__content .lcdp-box-calendrier-mois__card,:where(html[data-lcdp-css~="c077"]) .lcdp-box-workflow-reservation__content .lcdp-box-calendrier-jour__card,:where(html[data-lcdp-css~="c077"]) .lcdp-box-workflow-reservation__content .lcdp-box-dialogue-bouton__card,:where(html[data-lcdp-css~="c077"]) .lcdp-box-workflow-reservation__content .lcdp-box-alerte__card {
-  width: 100%;
-  max-width: none;
-  max-height: none;
-  overflow: visible;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  position: static;
-}
-:where(html[data-lcdp-css~="c077"]) .lcdp-box-workflow-reservation__content .lcdp-box-calendrier-mois__close,:where(html[data-lcdp-css~="c077"]) .lcdp-box-workflow-reservation__content .lcdp-box-calendrier-jour__close,:where(html[data-lcdp-css~="c077"]) .lcdp-box-workflow-reservation__content .lcdp-box-dialogue-bouton__close,:where(html[data-lcdp-css~="c077"]) .lcdp-box-workflow-reservation__content .lcdp-box-alerte__close {
-  position: absolute;
-  inset: auto var(--lcdp-space-2) auto auto;
-  top: var(--lcdp-space-4);
-  z-index: 6;
-  float: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  min-width: 34px;
-  min-height: 34px;
-  margin: 0;
-  padding: 0;
-  border-radius: 999px;
-  line-height: 1;
-}
-:where(html[data-lcdp-css~="c077"]) .lcdp-workflow-reservation-box .lcdp-box-calendrier-mois__title,:where(html[data-lcdp-css~="c077"]) .lcdp-workflow-reservation-box .lcdp-box-calendrier-mois__meta,:where(html[data-lcdp-css~="c077"]) .lcdp-workflow-reservation-box .lcdp-box-calendrier-jour__title,:where(html[data-lcdp-css~="c077"]) .lcdp-workflow-reservation-box .lcdp-box-calendrier-jour__meta,:where(html[data-lcdp-css~="c077"]) .lcdp-workflow-reservation-box .lcdp-box-dialogue-bouton__title,:where(html[data-lcdp-css~="c077"]) .lcdp-workflow-reservation-box .lcdp-box-dialogue-bouton__text {
-  padding-inline: 42px;
-  box-sizing: border-box;
-}
+
+
+
+
 :where(html[data-lcdp-css~="c077"]) .lcdp-workflow-reservation-box {
   animation: lcdp-workflow-reservation-enter 90ms ease-out both;
   will-change: opacity;
@@ -8434,11 +8216,7 @@ body.lcdp-page-reserver .lcdp-box-wraper-footer__actions > * {
 :where(html[data-lcdp-css~="c077"]) .lcdp-box-workflow-reservation--loading .lcdp-box-calendrier-mois__nav-button {
   cursor: progress;
 }
-:where(html[data-lcdp-css~="c077"]) .lcdp-workflow-reservation-box .lcdp-button:disabled,:where(html[data-lcdp-css~="c077"]) .lcdp-workflow-reservation-box .lcdp-button[aria-disabled="true"],:where(html[data-lcdp-css~="c077"]) .lcdp-workflow-reservation-box .lcdp-box-calendrier-mois__nav-button:disabled,:where(html[data-lcdp-css~="c077"]) .lcdp-workflow-reservation-box .lcdp-box-calendrier-mois__nav-button[aria-disabled="true"] {
-  
-  cursor: not-allowed;
-  pointer-events: none;
-}
+
 @media (min-width: 768px) {
   :where(html[data-lcdp-css~="c077"]) .lcdp-box-workflow-reservation {
     padding: var(--lcdp-space-4);
@@ -8447,24 +8225,11 @@ body.lcdp-page-reserver .lcdp-box-wraper-footer__actions > * {
     max-height: calc(100vh - (var(--lcdp-space-4) * 2));
     padding: var(--lcdp-space-5);
   }
-  :where(html[data-lcdp-css~="c077"]) .lcdp-box-workflow-reservation__content .lcdp-box-calendrier-mois__close,:where(html[data-lcdp-css~="c077"]) .lcdp-box-workflow-reservation__content .lcdp-box-calendrier-jour__close,:where(html[data-lcdp-css~="c077"]) .lcdp-box-workflow-reservation__content .lcdp-box-dialogue-bouton__close,:where(html[data-lcdp-css~="c077"]) .lcdp-box-workflow-reservation__content .lcdp-box-alerte__close {
-    top: var(--lcdp-space-5);
-    right: var(--lcdp-space-3);
-  }
+  
 }
 @media (max-width: 420px) {
-  :where(html[data-lcdp-css~="c077"]) .lcdp-box-workflow-reservation__content .lcdp-box-calendrier-mois__close,:where(html[data-lcdp-css~="c077"]) .lcdp-box-workflow-reservation__content .lcdp-box-calendrier-jour__close,:where(html[data-lcdp-css~="c077"]) .lcdp-box-workflow-reservation__content .lcdp-box-dialogue-bouton__close,:where(html[data-lcdp-css~="c077"]) .lcdp-box-workflow-reservation__content .lcdp-box-alerte__close {
-    top: var(--lcdp-space-3);
-    right: var(--lcdp-space-2);
-    width: 32px;
-    height: 32px;
-    min-width: 32px;
-    min-height: 32px;
-    font-size: 1.45rem;
-  }
-  :where(html[data-lcdp-css~="c077"]) .lcdp-workflow-reservation-box .lcdp-box-calendrier-mois__title,:where(html[data-lcdp-css~="c077"]) .lcdp-workflow-reservation-box .lcdp-box-calendrier-mois__meta,:where(html[data-lcdp-css~="c077"]) .lcdp-workflow-reservation-box .lcdp-box-calendrier-jour__title,:where(html[data-lcdp-css~="c077"]) .lcdp-workflow-reservation-box .lcdp-box-calendrier-jour__meta,:where(html[data-lcdp-css~="c077"]) .lcdp-workflow-reservation-box .lcdp-box-dialogue-bouton__title,:where(html[data-lcdp-css~="c077"]) .lcdp-workflow-reservation-box .lcdp-box-dialogue-bouton__text {
-    padding-inline: 36px;
-  }
+  
+  
 }
 @media (prefers-reduced-motion: reduce) {
   :where(html[data-lcdp-css~="c077"]) .lcdp-box-workflow-reservation__content,:where(html[data-lcdp-css~="c077"]) .lcdp-workflow-reservation-box {
@@ -11991,47 +11756,9 @@ html[data-lcdp-css~="c077"]:not(.lcdp-planifier-pret) #lcdp-planifier-attente-in
 :where(html[data-lcdp-css~="c076"]) .lcdp-box-workflow-abonnement__content--transition {
   opacity: 0;
 }
-:where(html[data-lcdp-css~="c076"]) .lcdp-box-workflow-abonnement__content > .lcdp-box-dialogue-bouton,:where(html[data-lcdp-css~="c076"]) .lcdp-box-workflow-abonnement__content > .lcdp-box-dialogue-champ-inviter,:where(html[data-lcdp-css~="c076"]) .lcdp-box-workflow-abonnement__content > .lcdp-box-card-listemails,:where(html[data-lcdp-css~="c076"]) .lcdp-box-workflow-abonnement__content > .lcdp-box-calendrier-an,:where(html[data-lcdp-css~="c076"]) .lcdp-box-workflow-abonnement__content > .lcdp-box-calendrier-mois,:where(html[data-lcdp-css~="c076"]) .lcdp-box-workflow-abonnement__content > .lcdp-box-card-recaporder {
-  position: static;
-  inset: auto;
-  z-index: auto;
-  width: 100%;
-  padding: 0;
-  background: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  display: block;
-}
-:where(html[data-lcdp-css~="c076"]) .lcdp-box-workflow-abonnement__content .lcdp-box-dialogue-bouton__card,:where(html[data-lcdp-css~="c076"]) .lcdp-box-workflow-abonnement__content .lcdp-box-dialogue-champ-inviter__card,:where(html[data-lcdp-css~="c076"]) .lcdp-box-workflow-abonnement__content .lcdp-box-card-listemails__card,:where(html[data-lcdp-css~="c076"]) .lcdp-box-workflow-abonnement__content .lcdp-box-calendrier-an__card,:where(html[data-lcdp-css~="c076"]) .lcdp-box-workflow-abonnement__content .lcdp-box-calendrier-mois__card,:where(html[data-lcdp-css~="c076"]) .lcdp-box-workflow-abonnement__content .lcdp-box-card-recaporder__card {
-  width: 100%;
-  max-width: none;
-  max-height: none;
-  overflow: visible;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  position: static;
-}
-:where(html[data-lcdp-css~="c076"]) .lcdp-box-workflow-abonnement__content .lcdp-box-dialogue-bouton__close,:where(html[data-lcdp-css~="c076"]) .lcdp-box-workflow-abonnement__content .lcdp-box-dialogue-champ-inviter__close,:where(html[data-lcdp-css~="c076"]) .lcdp-box-workflow-abonnement__content .lcdp-box-calendrier-an__close,:where(html[data-lcdp-css~="c076"]) .lcdp-box-workflow-abonnement__content .lcdp-box-calendrier-mois__close {
-  position: absolute;
-  inset: auto var(--lcdp-space-2) auto auto;
-  top: var(--lcdp-space-4);
-  z-index: 6;
-  float: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  min-width: 34px;
-  min-height: 34px;
-  margin: 0;
-  padding: 0;
-  border-radius: 999px;
-  line-height: 1;
-}
+
+
+
 :where(html[data-lcdp-css~="c076"]) .lcdp-box-workflow-abonnement--paiement .lcdp-box-dialogue-bouton__close {
   position: absolute;
   top: var(--lcdp-space-4);
@@ -12059,11 +11786,7 @@ html[data-lcdp-css~="c077"]:not(.lcdp-planifier-pret) #lcdp-planifier-attente-in
   font-weight: 700;
   line-height: 1.3;
 }
-:where(html[data-lcdp-css~="c076"]) .lcdp-workflow-abonnement-box .lcdp-box-dialogue-champ-inviter__title,:where(html[data-lcdp-css~="c076"]) .lcdp-workflow-abonnement-box .lcdp-box-card-listemails__title,:where(html[data-lcdp-css~="c076"]) .lcdp-workflow-abonnement-box .lcdp-box-calendrier-an__title,:where(html[data-lcdp-css~="c076"]) .lcdp-workflow-abonnement-box .lcdp-box-calendrier-mois__title,:where(html[data-lcdp-css~="c076"]) .lcdp-workflow-abonnement-box .lcdp-box-card-recaporder__title {
-  font-size: clamp(1.28rem, 4vw, 1.68rem);
-  line-height: 1.14;
-  font-weight: 700;
-}
+
 :where(html[data-lcdp-css~="c076"]) .lcdp-workflow-abonnement-box--recapitulatif .lcdp-box-card-recaporder__title {
   text-transform: uppercase;
 }
@@ -12082,12 +11805,7 @@ html[data-lcdp-css~="c077"]:not(.lcdp-planifier-pret) #lcdp-planifier-attente-in
   max-width: 320px;
   margin-top: 0;
 }
-:where(html[data-lcdp-css~="c076"]) .lcdp-workflow-abonnement__choice-zone .lcdp-button[aria-pressed="true"],:where(html[data-lcdp-css~="c076"]) .lcdp-workflow-abonnement-box .lcdp-box-calendrier-an__month[aria-pressed="true"],:where(html[data-lcdp-css~="c076"]) .lcdp-workflow-abonnement-box .lcdp-box-calendrier-mois-abonnement__day[aria-pressed="true"] {
-  border-color: var(--lcdp-color-orange);
-  background: var(--lcdp-color-orange);
-  color: var(--lcdp-color-text);
-  box-shadow: inset 0 0 0 2px var(--lcdp-color-orange-hover);
-}
+
 :where(html[data-lcdp-css~="c076"]) .lcdp-workflow-abonnement__actions-row {
   width: 100%;
   display: grid;
@@ -12206,24 +11924,11 @@ html[data-lcdp-css~="c077"]:not(.lcdp-planifier-pret) #lcdp-planifier-attente-in
     max-height: calc(100vh - (var(--lcdp-space-4) * 2));
     padding: var(--lcdp-space-5);
   }
-  :where(html[data-lcdp-css~="c076"]) .lcdp-box-workflow-abonnement__content .lcdp-box-dialogue-bouton__close,:where(html[data-lcdp-css~="c076"]) .lcdp-box-workflow-abonnement__content .lcdp-box-dialogue-champ-inviter__close,:where(html[data-lcdp-css~="c076"]) .lcdp-box-workflow-abonnement__content .lcdp-box-calendrier-an__close,:where(html[data-lcdp-css~="c076"]) .lcdp-box-workflow-abonnement__content .lcdp-box-calendrier-mois__close {
-    top: var(--lcdp-space-5);
-    right: var(--lcdp-space-3);
-  }
+  
 }
 @media (max-width: 420px) {
-  :where(html[data-lcdp-css~="c076"]) .lcdp-box-workflow-abonnement__content .lcdp-box-dialogue-bouton__close,:where(html[data-lcdp-css~="c076"]) .lcdp-box-workflow-abonnement__content .lcdp-box-dialogue-champ-inviter__close,:where(html[data-lcdp-css~="c076"]) .lcdp-box-workflow-abonnement__content .lcdp-box-calendrier-an__close,:where(html[data-lcdp-css~="c076"]) .lcdp-box-workflow-abonnement__content .lcdp-box-calendrier-mois__close {
-    top: var(--lcdp-space-3);
-    right: var(--lcdp-space-2);
-    width: 32px;
-    height: 32px;
-    min-width: 32px;
-    min-height: 32px;
-    font-size: 1.45rem;
-  }
-  :where(html[data-lcdp-css~="c076"]) .lcdp-workflow-abonnement-box .lcdp-box-dialogue-bouton__title,:where(html[data-lcdp-css~="c076"]) .lcdp-workflow-abonnement-box .lcdp-box-dialogue-bouton__text,:where(html[data-lcdp-css~="c076"]) .lcdp-workflow-abonnement-box .lcdp-box-dialogue-champ-inviter__title,:where(html[data-lcdp-css~="c076"]) .lcdp-workflow-abonnement-box .lcdp-box-calendrier-an__title,:where(html[data-lcdp-css~="c076"]) .lcdp-workflow-abonnement-box .lcdp-box-calendrier-an__meta,:where(html[data-lcdp-css~="c076"]) .lcdp-workflow-abonnement-box .lcdp-box-calendrier-mois__title,:where(html[data-lcdp-css~="c076"]) .lcdp-workflow-abonnement-box .lcdp-box-calendrier-mois__meta {
-    padding-inline: 36px;
-  }
+  
+  
 }
 @media (prefers-reduced-motion: reduce) {
   :where(html[data-lcdp-css~="c076"]) .lcdp-box-workflow-abonnement__card,:where(html[data-lcdp-css~="c076"]) .lcdp-workflow-abonnement-box,:where(html[data-lcdp-css~="c076"]) .lcdp-workflow-abonnement-box--sortie {
@@ -14625,9 +14330,7 @@ html[data-lcdp-css~="c077"]:not(.lcdp-planifier-pret) #lcdp-planifier-attente-in
 :where(html[data-lcdp-css~="c021"]) .lcdp-cle-ecran--saisie .lcdp-box-formulaire {
   background: var(--lcdp-color-blue);
 }
-:where(html[data-lcdp-css~="c021"]) .lcdp-cle-ecran--saisie .lcdp-box-formulaire__title,:where(html[data-lcdp-css~="c021"]) .lcdp-cle-ecran--saisie .lcdp-mention-connexion {
-  color: #ffffff;
-}
+
 :where(html[data-lcdp-css~="c021"]) .lcdp-page-cle-du-parc .lcdp-box-formulaire__title {
   text-transform: uppercase;
 }
@@ -14671,15 +14374,9 @@ html[data-lcdp-css~="c077"]:not(.lcdp-planifier-pret) #lcdp-planifier-attente-in
 :where(html[data-lcdp-css~="c021"]) .lcdp-page-cle-du-parc.is-cle-active,:where(html[data-lcdp-css~="c021"]) .lcdp-page-cle-du-parc.is-cle-active .lcdp-site-page,:where(html[data-lcdp-css~="c021"]) .lcdp-page-cle-du-parc.is-cle-active .lcdp-site-main {
   background: var(--lcdp-color-logo-green);
 }
-:where(html[data-lcdp-css~="c021"]) .lcdp-page-cle-du-parc.is-cle-active .lcdp-cle-ecran--active .lcdp-box-formulaire__title,:where(html[data-lcdp-css~="c021"]) .lcdp-page-cle-du-parc.is-cle-active .lcdp-cle-ecran--active .lcdp-mention-connexion {
-  color: #ffffff;
-}
-:where(html[data-lcdp-css~="c021"]) .lcdp-page-cle-du-parc.is-cle-active.is-cle-overstay,:where(html[data-lcdp-css~="c021"]) .lcdp-page-cle-du-parc.is-cle-active.is-cle-overstay .lcdp-site-page,:where(html[data-lcdp-css~="c021"]) .lcdp-page-cle-du-parc.is-cle-active.is-cle-overstay .lcdp-site-main,:where(html[data-lcdp-css~="c021"]) .lcdp-page-cle-du-parc.is-cle-active.is-cle-overstay .lcdp-cle-ecran--active .lcdp-box-formulaire-page__inner {
-  background: var(--lcdp-color-orange);
-}
-:where(html[data-lcdp-css~="c021"]) .lcdp-page-cle-du-parc.is-cle-active #lcdp-bandeau-slot,:where(html[data-lcdp-css~="c021"]) .lcdp-page-cle-du-parc.is-cle-active #lcdp-footer-slot,:where(html[data-lcdp-css~="c021"]) .lcdp-page-cle-du-parc.is-cle-checkout #lcdp-bandeau-slot,:where(html[data-lcdp-css~="c021"]) .lcdp-page-cle-du-parc.is-cle-checkout #lcdp-footer-slot {
-  display: none;
-}
+
+
+
 :where(html[data-lcdp-css~="c021"]) .lcdp-cle-ecran--active .lcdp-box-formulaire {
   background: transparent;
   border-color: #ffffff;
@@ -17279,9 +16976,7 @@ html.lcdp-compte-bloque body>*:not(#lcdp-compte-bloque) {
   padding-top: 24px;
   padding-bottom: env(safe-area-inset-bottom);
 }
-.lcdp-box-workflow-reservation--planning-reservation .lcdp-box-calendrier-mois__close, .lcdp-box-workflow-reservation--planning-reservation [data-lcdp-calendrier-mois-close], .lcdp-box-workflow-reservation--planning-reservation > .lcdp-box-workflow-reservation__card > button[aria-label="Fermer"], .lcdp-box-workflow-reservation--planning-reservation .lcdp-box-card-reservation-membre [data-lcdp-card-reservation-close] {
-  display: none !important;
-}
+
 .lcdp-box-card-reservation-membre__place {
   display: flex !important;
   flex-direction: column !important;

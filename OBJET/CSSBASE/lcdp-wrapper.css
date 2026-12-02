@@ -510,10 +510,7 @@ html:where([data-lcdp-css~="c085"] ),:where(html[data-lcdp-css~="c085"]) body {
   display: block;
 }
 
-:where(html[data-lcdp-css~="c085"]) a:focus-visible,:where(html[data-lcdp-css~="c085"]) button:focus-visible,:where(html[data-lcdp-css~="c085"]) input:focus-visible,:where(html[data-lcdp-css~="c085"]) textarea:focus-visible,:where(html[data-lcdp-css~="c085"]) select:focus-visible {
-  outline: 3px solid var(--lcdp-color-focus);
-  outline-offset: 3px;
-}
+
 
 :where(html[data-lcdp-css~="c085"]) .lcdp-site-page:where(:not(.lcdp-app-wrapper)) {
   width: 100%;
@@ -1308,5 +1305,14 @@ body.lcdp-page-reserver.lcdp-reserver-actions-footer-active .lcdp-site-main {
 
 :where(html[data-lcdp-css~="padbc791a1579"]) .lcdp-page-accueil-public .lcdp-accueil-main {
   flex-direction: column;
+}
+
+
+/* Audit transversal — lot 6 bis : règles par objet cible. */
+/* Origine : lcdp-central-mobile-first.css, ligne 14677 */
+:where(html[data-lcdp-css~="c021"]) .lcdp-page-cle-du-parc.is-cle-active.is-cle-overstay,
+:where(html[data-lcdp-css~="c021"]) .lcdp-page-cle-du-parc.is-cle-active.is-cle-overstay .lcdp-site-page,
+:where(html[data-lcdp-css~="c021"]) .lcdp-page-cle-du-parc.is-cle-active.is-cle-overstay .lcdp-site-main {
+  background: var(--lcdp-color-orange);
 }
 

@@ -861,3 +861,15 @@ html:where(html:not([data-lcdp-css~="c085"])).lcdp-compte-bloque body > *:not(#l
 .lcdp-app-page--role-coach {
   --lcdp-role-accent: var(--lcdp-color-coach, #8660c8);
 }
+
+/* Audit transversal — lot 6 bis : règles par objet cible. */
+/* Origine : lcdp-wrapper.css, ligne 513 */
+:where(html[data-lcdp-css~="c085"]) a:focus-visible,
+:where(html[data-lcdp-css~="c085"]) button:focus-visible,
+:where(html[data-lcdp-css~="c085"]) input:focus-visible,
+:where(html[data-lcdp-css~="c085"]) textarea:focus-visible,
+:where(html[data-lcdp-css~="c085"]) select:focus-visible {
+  outline: 3px solid var(--lcdp-color-focus);
+  outline-offset: 3px;
+}
+

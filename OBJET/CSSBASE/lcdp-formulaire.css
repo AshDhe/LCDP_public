@@ -1,3 +1,15 @@
+
+/* Audit transversal — lot 6 bis : règles par objet cible. */
+/* Origine : lcdp-boite-dialogue.css, ligne 1867 */
+.lcdp-box-formulaire:has(> .lcdp-box-dialogue-bouton__close) {
+  position: relative;
+}
+
+/* Origine : lcdp-boite-dialogue.css, ligne 1871 */
+.lcdp-box-formulaire:has(> .lcdp-box-dialogue-bouton__close) > .lcdp-box-formulaire__header {
+  padding-inline: 26px;
+}
+
 /* Champs et dispositions historiques, réattribués au propriétaire Formulaire. */
 :where(html:not([data-lcdp-css~="c085"])) .lcdp-page-content--avec-entete > .lcdp-page-header + * .lcdp-box-formulaire-page,
 :where(html:not([data-lcdp-css~="c085"])) .lcdp-page-content--avec-entete > .lcdp-page-header + .lcdp-box-formulaire-page {
@@ -1992,3 +2004,20 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   border-color: transparent;
   font-weight: 700;
 }
+
+/* Audit transversal — lot 6 bis : règles par objet cible. */
+/* Origine : lcdp-central-mobile-first.css, ligne 14628 */
+:where(html[data-lcdp-css~="c021"]) .lcdp-cle-ecran--saisie .lcdp-box-formulaire__title {
+  color: #ffffff;
+}
+
+/* Origine : lcdp-central-mobile-first.css, ligne 14674 */
+:where(html[data-lcdp-css~="c021"]) .lcdp-page-cle-du-parc.is-cle-active .lcdp-cle-ecran--active .lcdp-box-formulaire__title {
+  color: #ffffff;
+}
+
+/* Origine : lcdp-central-mobile-first.css, ligne 14677 */
+:where(html[data-lcdp-css~="c021"]) .lcdp-page-cle-du-parc.is-cle-active.is-cle-overstay .lcdp-cle-ecran--active .lcdp-box-formulaire-page__inner {
+  background: var(--lcdp-color-orange);
+}
+
