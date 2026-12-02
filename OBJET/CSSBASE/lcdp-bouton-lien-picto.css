@@ -6748,3 +6748,142 @@ html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-hom
 html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-home__phrase {
   border-radius: 0;
 }
+
+/* Variantes des objets ALERTE PLANIFIER et DA intégrées au socle propriétaire de MON COMPTE.
+   Activation limitée à la page migrée ; feuilles historiques conservées pour les autres consommateurs. */
+:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-critere__retirer {
+  flex:0 0 auto;
+  border:0;
+  padding:0 2px;
+  color:var(--lcdp-color-text-muted);
+  background:transparent;
+  font-size:17px;
+  line-height:1;
+  cursor:pointer;
+}
+
+:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-critere__saisie button {
+  flex:0 0 auto;
+}
+
+:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-critere > .lcdp-button {
+  align-self:stretch;
+}
+
+:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-formulaire__actions .lcdp-button {
+  box-sizing:border-box;
+  width:auto;
+  max-width:100%;
+  min-width:0;
+  min-height:36px;
+  margin:0;
+  padding:7px 10px;
+  font-size:12px;
+}
+
+:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-critere > .lcdp-button {
+  width:100%;
+}
+
+:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-invites .lcdp-planifier-filtre-categorie__picto {
+  display:block;
+  font-size:18px;
+  line-height:1.1;
+}
+
+:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-invites .lcdp-box-legende__carre {
+  box-sizing:border-box;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  width:16px;
+  height:16px;
+  border:2px solid #a8a29e;
+  border-radius:4px;
+  background:transparent;
+  color:#fff;
+  font-size:12px;
+}
+
+:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-invites .lcdp-box-legende__carre--duo {
+  border-color:var(--lcdp-color-planifier-selection);
+}
+
+:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-invites .lcdp-box-legende__carre--famille {
+  border-color:#d97706;
+}
+
+:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-invites .lcdp-box-legende__carre--coach {
+  border-color:#346cb2;
+}
+
+:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-invites .lcdp-planifier-filtre-categorie__input:checked + .lcdp-box-legende__carre {
+  background:var(--lcdp-color-planifier-selection);
+  border-color:var(--lcdp-color-planifier-selection);
+}
+
+:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-invites .lcdp-planifier-filtre-categorie__input:focus-visible ~ .lcdp-box-legende__carre {
+  outline:2px solid var(--lcdp-color-focus,var(--lcdp-color-planifier-selection));
+  outline-offset:2px;
+}
+
+:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-invites .lcdp-planifier-filtre-categorie__coche {
+  opacity:0;
+}
+
+:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-invites .lcdp-planifier-filtre-categorie__input:checked + .lcdp-box-legende__carre .lcdp-planifier-filtre-categorie__coche {
+  opacity:1;
+}
+
+:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-alerte-calendrier-hote [data-lcdp-card-jour-mois] {
+  width:100%;min-width:0;min-height:42px;display:flex;align-items:center;justify-content:center;
+  padding:6px 2px;border:1px solid #d6d3d1;border-radius:8px;background:#fff;
+  color:var(--lcdp-color-text);font-size:13px;cursor:pointer;
+}
+
+:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-alerte-calendrier-hote [data-lcdp-card-jour-mois]:disabled {
+  opacity:.35;cursor:not-allowed;
+}
+
+:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-alerte-calendrier-hote [data-lcdp-card-jour-mois]:not(:disabled):hover {
+  border-color:var(--lcdp-color-logo-green);background:var(--lcdp-color-planifier-selection-surface);
+}
+
+:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-alerte-calendrier-hote .lcdp-box-calendrier-mois__nav-button {
+  border:1px solid #e7e5e4;border-radius:8px;background:#fff;
+  padding:7px 12px;cursor:pointer;
+}
+
+:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-alerte-calendrier-hote .lcdp-box-calendrier-mois__nav-button:disabled {
+  opacity:.35;cursor:not-allowed;
+}
+
+:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-alerte-calendrier-hote .lcdp-box-calendrier-mois__close {
+  float:right;border:0;background:#f5f5f4;border-radius:50%;
+  width:32px;height:32px;cursor:pointer;
+}
+
+:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-recherche-express-dialogue .lcdp-express-dates button[aria-pressed="true"] {
+  background:var(--lcdp-color-planifier-date-active);color:#fff;border-color:var(--lcdp-color-planifier-date-active)
+}
+
+:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) .lcdp-da-membre-alerte [data-lcdp-alerte-ok].lcdp-confirmation-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: min(100%, 216px);
+  max-width: 216px;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 15px;
+  margin: 0 auto;
+  font-size: 1rem;
+  line-height: 1.25;
+  text-align: center;
+}
+
+:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) .lcdp-da-membre-alerte--confirmation [data-lcdp-alerte-close],
+:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) .lcdp-da-membre-alerte [data-lcdp-alerte-close][hidden] {
+  display: none !important;
+}
