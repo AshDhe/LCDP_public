@@ -1,0 +1,30 @@
+<!-- BANDEAU IMAGE : gabarits communs du défilement et de la galerie.
+     Le contrôleur injecte uniquement les images, les états et les commandes actives. -->
+<template data-lcdp-bandeau-gabarit="piste">
+  <div class="lcdp-bandeau-image__fenetre">
+    <div class="lcdp-bandeau-image__piste">
+      <div class="lcdp-bandeau-image__groupe"></div>
+      <div class="lcdp-bandeau-image__groupe" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="lcdp-bandeau-image__commandes">
+    <button class="lcdp-bandeau-image__galerie-bouton public-home__more" type="button" aria-haspopup="dialog">Galerie <span aria-hidden="true">›</span></button>
+    <button class="lcdp-bandeau-image__pause" type="button">Mettre le défilement en pause</button>
+  </div>
+</template>
+
+<template data-lcdp-bandeau-gabarit="galerie">
+  <dialog class="lcdp-bandeau-image__galerie" aria-label="Galerie">
+    <div class="lcdp-bandeau-image__galerie-entete">
+      <div class="lcdp-bandeau-image__galerie-titres">
+        <img class="lcdp-bandeau-image__galerie-logo" alt="" width="32" height="32">
+        <span class="lcdp-bandeau-image__galerie-marque">La Clé du Parc</span>
+        <span class="lcdp-bandeau-image__galerie-separateur" aria-hidden="true"></span>
+        <h2 class="lcdp-bandeau-image__galerie-titre">Galerie</h2>
+        <p class="lcdp-bandeau-image__galerie-legende lcdp-text-muted">Illustration IA</p>
+      </div>
+      <button class="lcdp-bandeau-image__galerie-fermer" type="button" aria-label="Fermer la galerie">×</button>
+    </div>
+    <div class="lcdp-bandeau-image__galerie-liste"></div>
+  </dialog>
+</template>

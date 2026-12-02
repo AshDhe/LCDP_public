@@ -3,22 +3,34 @@
   const BASE='/IMAG/BANDEAU-IMAGE/';
   const MAX_IMAGES_BANDEAU=20;
   const states=new WeakMap();
-  let inventaireEnCours, cssEnCours, ouvertureEnCours, galerieAutonome;
+  let inventaireEnCours, cssEnCours, gabaritsEnCours, ouvertureEnCours, galerieAutonome;
   const el=(tag,cls)=>{const e=document.createElement(tag);if(cls)e.className=cls;return e;};
   const objet=path=>{const cfg=window.SITE_CONFIG||{};return typeof cfg.objetUrl==='function'?cfg.objetUrl(path):'/OBJET'+path;};
+  // Le balisage de référence est chargé une fois ; aucune copie HTML dans le JS.
+  function chargerGabarits(){
+    if(!gabaritsEnCours)gabaritsEnCours=(async()=>{
+      const r=await fetch(objet('/HTMLBASE/01-box-bandeau-image.html?v=20261202-bandeau-objet-v1'),{cache:'no-cache'});
+      if(!r.ok)throw Error('Gabarit du bandeau indisponible');
+      const fragment=document.createElement('template');fragment.innerHTML=await r.text();
+      const piste=fragment.content.querySelector('template[data-lcdp-bandeau-gabarit="piste"]');
+      const galerie=fragment.content.querySelector('template[data-lcdp-bandeau-gabarit="galerie"]');
+      if(!piste||!galerie)throw Error('Gabarit du bandeau incomplet');
+      return {piste,galerie};
+    })().catch(e=>{gabaritsEnCours=null;throw e;});
+    return gabaritsEnCours;
+  }
   function nettoyer(zone){const state=states.get(zone);if(state){state.observer?.disconnect();state.arreterChargement?.();states.delete(zone);}if(state?.dialogue?.open){state.dialogue.close();document.documentElement.classList.remove('lcdp-bandeau-galerie-ouverte');}zone.replaceChildren();delete zone.dataset.chargement;}
   // Les emplacements sont réservés sans URL ; trois créneaux au maximum.
-  function creerGalerie(images,zone=null,bouton=null){
+  function creerGalerie(gabarit,images,zone=null,bouton=null){
     const MAX_SIMULTANES=3, AVANCE=.65;
-    const dialogue=el('dialog','lcdp-bandeau-image__galerie');dialogue.setAttribute('aria-label','Galerie');
-    const entete=el('div','lcdp-bandeau-image__galerie-entete'),titre=el('h2','lcdp-bandeau-image__galerie-titre'),fermer=el('button','lcdp-bandeau-image__galerie-fermer');
-    const titres=el('div','lcdp-bandeau-image__galerie-titres'),legende=el('p','lcdp-bandeau-image__galerie-legende lcdp-text-muted');
-    const logo=el('img','lcdp-bandeau-image__galerie-logo'),marque=el('span','lcdp-bandeau-image__galerie-marque'),separateur=el('span','lcdp-bandeau-image__galerie-separateur');
-    logo.src=objet('/IMAG/LOGO/logo-bandeau-96.webp');logo.alt='';logo.width=32;logo.height=32;
-    marque.textContent='La Clé du Parc';separateur.setAttribute('aria-hidden','true');
-    titre.textContent='Galerie';legende.textContent='Illustration IA';titres.append(logo,marque,separateur,titre,legende);
-    fermer.type='button';fermer.textContent='×';fermer.setAttribute('aria-label','Fermer la galerie');entete.append(titres,fermer);
-    const liste=el('div','lcdp-bandeau-image__galerie-liste');dialogue.append(entete,liste);(zone||document.body).append(dialogue);
+    const fragment=gabarit.content.cloneNode(true);
+    const dialogue=fragment.querySelector('dialog.lcdp-bandeau-image__galerie');
+    const fermer=dialogue?.querySelector('.lcdp-bandeau-image__galerie-fermer');
+    const logo=dialogue?.querySelector('.lcdp-bandeau-image__galerie-logo');
+    const liste=dialogue?.querySelector('.lcdp-bandeau-image__galerie-liste');
+    if(!dialogue||!fermer||!logo||!liste)throw Error('Gabarit de galerie incomplet');
+    logo.src=objet('/IMAG/LOGO/logo-bandeau-96.webp');
+    (zone||document.body).append(fragment);
     let pauseAvant,focusAvant,emplacements=null,enCours=0,initial=false,quota=3,raf=null;
     function statut(message){
       const p=el('p','lcdp-bandeau-image__galerie-etat');p.setAttribute('role','status');p.textContent=message;liste.replaceChildren(p);
@@ -109,35 +121,37 @@
     if(images)definirImages(images);
     return {dialogue,ouvrir,definirImages,erreurInventaire};
   }
-  function ajouterGalerie(zone,images,commandes){
-    if(!zone.hasAttribute('data-lcdp-bandeau-galerie'))return null;
-    const bouton=el('button','lcdp-bandeau-image__galerie-bouton public-home__more');bouton.type='button';bouton.textContent='Galerie ';bouton.setAttribute('aria-haspopup','dialog');
-    const fleche=el('span');fleche.textContent='›';fleche.setAttribute('aria-hidden','true');bouton.append(fleche);
-    const galerie=creerGalerie(images,zone,bouton);
-    commandes.prepend(bouton);bouton.addEventListener('click',()=>galerie.ouvrir(bouton));
+  function ajouterGalerie(zone,images,bouton,gabarit){
+    if(!zone.hasAttribute('data-lcdp-bandeau-galerie')){bouton.remove();return null;}
+    const galerie=creerGalerie(gabarit,images,zone,bouton);
+    bouton.addEventListener('click',()=>galerie.ouvrir(bouton));
     return galerie;
   }
-  function rendre(zone,images){
-    nettoyer(zone);zone.classList.add('lcdp-bandeau-image');
-    zone.hidden=!images.length;if(!images.length)return;
-    // Seul le défilement est limité ; la galerie conserve l’inventaire complet.
+  async function rendre(zone,images){
+    if(!zone||!Array.isArray(images))throw new TypeError('Bandeau image : données invalides');
+    if(!images.length){nettoyer(zone);zone.hidden=true;return;}
+    const gabarits=await chargerGabarits();
+    const fragment=gabarits.piste.content.cloneNode(true);
+    const fenetre=fragment.querySelector('.lcdp-bandeau-image__fenetre');
+    const piste=fragment.querySelector('.lcdp-bandeau-image__piste');
+    const [groupe,copie]=fragment.querySelectorAll('.lcdp-bandeau-image__groupe');
+    const bouton=fragment.querySelector('.lcdp-bandeau-image__galerie-bouton');
+    const pause=fragment.querySelector('.lcdp-bandeau-image__pause');
+    if(!fenetre||!piste||!groupe||!copie||!bouton||!pause)throw Error('Gabarit de défilement incomplet');
+    nettoyer(zone);zone.classList.add('lcdp-bandeau-image');zone.hidden=false;
     const imagesBandeau=images.slice(0,MAX_IMAGES_BANDEAU);
     const progressif=zone.hasAttribute('data-lcdp-bandeau-image-public');
     const charges=new Map();
     if(progressif)zone.dataset.chargement='true';
     const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     zone.dataset.pause=reduced?'true':'false';zone.dataset.mouvement='false';
-    const fenetre=el('div','lcdp-bandeau-image__fenetre'),piste=el('div','lcdp-bandeau-image__piste');
-    const groupe=el('div','lcdp-bandeau-image__groupe'),copie=el('div','lcdp-bandeau-image__groupe');
-    copie.setAttribute('aria-hidden','true');
-    const commandes=el('div','lcdp-bandeau-image__commandes');
-    if(!zone.hasAttribute('data-lcdp-bandeau-galerie')){
-      const pause=el('button','lcdp-bandeau-image__pause');pause.type='button';
+    if(zone.hasAttribute('data-lcdp-bandeau-galerie'))pause.remove();
+    else{
       function label(){pause.textContent=zone.dataset.pause==='true'?'Reprendre le défilement':'Mettre le défilement en pause';}
       pause.onclick=()=>{const stop=zone.dataset.pause!=='true';zone.dataset.pause=String(stop);zone.dataset.mouvement='true';label();};
-      label();commandes.append(pause);
+      label();
     }
-    piste.append(groupe,copie);fenetre.append(piste);zone.append(fenetre,commandes);
+    zone.append(fragment);
     const faireImage=(im,decorative)=>{
       const img=el('img','lcdp-bandeau-image__image');
       img.alt=decorative?'':String(im.alt||'');img.decoding='async';img.draggable=false;
@@ -166,7 +180,7 @@
       piste.style.setProperty('--lcdp-bandeau-duree',Math.max(8,distance/30)+'s');
     }
     remplir();
-    const galerie=ajouterGalerie(zone,images,commandes);
+    const galerie=ajouterGalerie(zone,images,bouton,gabarits.galerie);
     const arreterChargement=progressif
       ? chargerBandeauProgressif(zone,fenetre,groupe,piste,imagesBandeau,charges)
       : null;
@@ -264,7 +278,7 @@
   }
   function chargerCssGalerie(){
     // Les feuilles propriétaires sont déjà chargées sur les pages autonomes ou via leurs imports.
-    const feuilles=['lcdp-objets-specifiques.css','lcdp-image.css','lcdp-bouton-lien-picto.css'];
+    const feuilles=['lcdp-objets-specifiques.css','lcdp-image.css','lcdp-bouton-lien-picto.css','lcdp-box-texte.css','lcdp-boite-dialogue.css'];
     const contient=(sheet,nom,visites=new Set())=>{
       if(!sheet||visites.has(sheet))return false;
       visites.add(sheet);
@@ -279,7 +293,7 @@
         const actuel = new URL(lien.href,document.baseURI);
         return actuel.origin === cible.origin && (actuel.pathname === cible.pathname || actuel.pathname.endsWith('/lcdp-central-mobile-first.css'));
       })) return Promise.resolve();
-      const href=new URL(objet('/CSSBASE/'+nom+'?v=20261201-galerie-proprietaire'),document.baseURI);
+      const href=new URL(objet('/CSSBASE/'+nom+'?v=20261202-bandeau-objet-v1'),document.baseURI);
       return new Promise((resolve,reject)=>{
         const lien=el('link');lien.rel='stylesheet';lien.href=href.href;
         lien.onload=resolve;lien.onerror=()=>{lien.remove();reject(Error('Style de la galerie indisponible : '+nom));};
@@ -298,10 +312,10 @@
         // CSS et inventaire en parallèle, sans attendre les images ni l'inventaire pour ouvrir.
         const inventaire=chargerInventaire();
         inventaire.catch(()=>{});
-        await chargerCssGalerie();
+        const [gabarits]=await Promise.all([chargerGabarits(),chargerCssGalerie()]);
         galerie=zone&&states.get(zone)?.galerie;
         if(!galerie){
-          if(!galerieAutonome||!galerieAutonome.dialogue.isConnected)galerieAutonome=creerGalerie(null);
+          if(!galerieAutonome||!galerieAutonome.dialogue.isConnected)galerieAutonome=creerGalerie(gabarits.galerie,null);
           galerie=galerieAutonome;
           galerie.ouvrir(focus);
           inventaire.then(galerie.definirImages,galerie.erreurInventaire);
@@ -317,7 +331,7 @@
     try{
       const images=await chargerInventaire();
       if(images.length<8)return;
-      rendre(zone,images);
+      await rendre(zone,images);
     }catch(e){zone.hidden=true;console.warn('Bandeau image LCDP :',e);}
   }
   window.LCDP_BANDEAU_IMAGE=Object.freeze({rendre,nettoyer,ouvrirGalerie});

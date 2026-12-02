@@ -518,7 +518,18 @@
     },
     "bandeau-image": {
       "css": "lcdp-objets-specifiques.css",
-      "statut": "Objet spécifique : structure, défilement, galerie et conteneur natif dans objets-specifiques ; traitement des images et commandes génériques dans leurs propriétaires."
+      "html": "OBJET/HTMLBASE/01-box-bandeau-image.html",
+      "js": "OBJET/JSBASE/bandeau-image.js",
+      "donnees": "OBJET/IMAG/BANDEAU-IMAGE/bandeau-image.json",
+      "images": "OBJET/IMAG/BANDEAU-IMAGE/IMAG_*.webp",
+      "dependances": {
+        "lcdp-image.css": "dimensions et cadrage des photos, zoom et logo",
+        "lcdp-box-texte.css": "titres, légende et états textuels",
+        "lcdp-bouton-lien-picto.css": "commandes et focus",
+        "lcdp-boite-dialogue.css": "enveloppe du dialogue natif plein écran",
+        "lcdp-wrapper.css": "réservation de l'espace dans l'accueil public"
+      },
+      "statut": "Objet spécifique autonome et réutilisable ; deux gabarits HTML, défilement et galerie plein écran. Chargement progressif conservé ; galerie également accessible sans bandeau."
     },
     "connexions-publiques": {
       "html": [
