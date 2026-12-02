@@ -1485,4 +1485,110 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__acce
 
 /* Récapitulatif : information sans case ni choix supplémentaire. */
 
+/* Mise en page des actions du tunnel abonnement et transitions. */
+.lcdp-workflow-abonnement__dialogue-actions {
+  width: 100%;
+}
 
+.lcdp-workflow-abonnement__choice-zone {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--lcdp-space-2);
+  justify-items: center;
+}
+
+.lcdp-workflow-abonnement__choice-zone .lcdp-button {
+  width: 100%;
+  max-width: 320px;
+  margin-top: 0;
+}
+
+.lcdp-workflow-abonnement__actions-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--lcdp-space-2);
+  align-items: stretch;
+  justify-items: stretch;
+}
+
+.lcdp-workflow-abonnement__actions-row .lcdp-button {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin-top: 0;
+}
+
+.lcdp-workflow-abonnement__actions-full {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.lcdp-workflow-abonnement__actions-full .lcdp-button {
+  width: 100%;
+  max-width: 320px;
+  margin-top: 0;
+}
+
+.lcdp-workflow-abonnement__emails-actions {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--lcdp-space-2);
+  justify-items: center;
+  margin-top: var(--lcdp-space-3);
+}
+
+.lcdp-workflow-abonnement__emails-actions .lcdp-workflow-abonnement__actions-full {
+  width: min(100%, 320px);
+}
+
+.lcdp-workflow-abonnement__emails-actions .lcdp-workflow-abonnement__actions-row {
+  width: min(100%, 520px);
+}
+
+.lcdp-workflow-abonnement__emails-actions .lcdp-button {
+  margin-top: 0;
+}
+
+.lcdp-workflow-abonnement-alerte [data-lcdp-box-alerte] {
+  align-items: center;
+  justify-content: center;
+}
+
+.lcdp-workflow-abonnement-alerte [data-lcdp-alerte-actions],
+.lcdp-workflow-abonnement-alerte .lcdp-box-alerte__actions {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.lcdp-workflow-abonnement-alerte [data-lcdp-alerte-ok] {
+  width: min(100%, 220px);
+  min-width: 0;
+  max-width: 220px;
+  min-height: 46px;
+  margin-inline: auto;
+}
+
+@keyframes lcdp-workflow-abonnement-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lcdp-workflow-abonnement-exit {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
