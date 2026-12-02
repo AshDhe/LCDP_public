@@ -1,6 +1,6 @@
 /* Initialisation des pages éditoriales publiques.
    Hello et Inscription conservent leur script métier.
-   Association et Le Club utilisent le même script d'initialisation. */
+   Association et Le club utilisent le même script d'initialisation. */
 window.SITE_BASE = window.SITE_CONFIG?.publicBaseUrl || window.SITE_CONFIG?.siteBase || "";
 
 (() => {
