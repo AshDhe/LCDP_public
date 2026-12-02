@@ -14,11 +14,12 @@
   <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-boite-dialogue.css?v=20261201-autonomie-public-v5" data-site-href="/OBJET/CSSBASE/lcdp-boite-dialogue.css?v=20261201-autonomie-public-v5">
   <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-formulaire.css?v=20261201-autonomie-public-v5" data-site-href="/OBJET/CSSBASE/lcdp-formulaire.css?v=20261201-autonomie-public-v5">
   <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-box-texte.css?v=20261201-autonomie-public-v5" data-site-href="/OBJET/CSSBASE/lcdp-box-texte.css?v=20261201-autonomie-public-v5">
-  <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-objets-specifiques.css?v=20261201-autonomie-public-v5" data-site-href="/OBJET/CSSBASE/lcdp-objets-specifiques.css?v=20261201-autonomie-public-v5">
+  <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-objets-specifiques.css?v=20261202-citation-v1" data-site-href="/OBJET/CSSBASE/lcdp-objets-specifiques.css?v=20261202-citation-v1">
   <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-image.css?v=20261201-autonomie-public-v5" data-site-href="/OBJET/CSSBASE/lcdp-image.css?v=20261201-autonomie-public-v5">
   <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-attente.css?v=20261201-autonomie-public-v5" data-site-href="/OBJET/CSSBASE/lcdp-attente.css?v=20261201-autonomie-public-v5">
   <script src="../config.js"></script>
   <script src="../OBJET/JSBASE/02-footer.js" data-lcdp-footer-autonome defer></script>
+  <script src="../OBJET/JSBASE/01-citation.js?v=20261202-citation-v1"></script>
   <script src="./pages-listes-public.js" defer></script>
 </head>
 <body class="lcdp-app-page lcdp-typographie-editoriale-commune">
@@ -53,7 +54,6 @@
       "use strict";
       const liste = document.getElementById("lcdp-liste-publique");
       const etat = document.getElementById("lcdp-liste-etat");
-      const roles = new Map([["membre", "Membre"], ["coach", "Coach"], ["parc", "Parc"]]);
       try {
         const endpoint = String(window.SITE_CONFIG?.workerEditingAdminUrl || "").replace(/\/+$/, "");
         if (!endpoint) throw new Error("API témoignages non configurée.");
@@ -66,21 +66,7 @@
         if (data?.success !== true || !Array.isArray(data.temoignages)) {
           throw new Error("Liste des témoignages invalide.");
         }
-        const fragment = document.createDocumentFragment();
-        for (const item of data.temoignages) {
-          if (!item || !roles.has(item.auteur) ||
-              typeof item.texte !== "string" || !item.texte.trim()) continue;
-          const carte = document.createElement("blockquote");
-          carte.className = "lcdp-cartouche-citation lcdp-cartouche-citation--" + item.auteur;
-          const citation = document.createElement("p");
-          citation.textContent = "« " + item.texte + " »";
-          const signature = document.createElement("footer");
-          signature.textContent = "— " + roles.get(item.auteur);
-          carte.append(citation, signature);
-          fragment.append(carte);
-        }
-        const contientTemoignages = fragment.childElementCount > 0;
-        liste.replaceChildren(fragment);
+        const contientTemoignages = (await window.LCDP_monterCitations(liste, data.temoignages)) > 0;
         etat.textContent = contientTemoignages ? "" : "Aucun témoignage publié pour le moment.";
         etat.hidden = contientTemoignages;
       } catch (erreur) {
