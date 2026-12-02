@@ -59,77 +59,15 @@ body.lcdp-planifier-origine-alerte #lcdp-commande-bar-reserver-slot .lcdp-box-co
 
 
 /* Cadre du calendrier et véritable en-tête, compact par défaut. */
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__card {
-  position: relative;
-  width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
-}
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__header {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  height: auto;
-  max-height: none;
-  overflow: visible;
-  padding: 12px 44px 14px 12px;
-  border-bottom: 1px solid #e7eae4 !important;
-  background: #fff;
-  border-radius: 18px 18px 0 0;
-  box-sizing: border-box;
-}
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__close {
-  position: absolute;
-  top: 0;
-  right: 0;
-  float: none;
-  margin: 0;
-  z-index: 3;
-}
+
+
+
 /* Croix PLANIFIER : pictogramme géométrique net et centré, pas un caractère de police. */
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__close {
-  box-sizing: border-box;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  position: absolute;
-  top: 11px;
-  right: 11px;
-  width: 34px;
-  height: 34px;
-  min-width: 34px;
-  min-height: 34px;
-  padding: 0;
-  border: 1px solid #e5e9e3;
-  border-radius: 50%;
-  background: #f6f7f5;
-  color: transparent;
-  font-size: 0;
-  line-height: 0;
-  cursor: pointer;
-  z-index: 5;
-}
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__close::before,
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__close::after {
-  content: "";
-  display: block;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 14px;
-  height: 2px;
-  margin-left: -7px;
-  margin-top: -1px;
-  border-radius: 2px;
-  background: #455244;
-  pointer-events: none;
-}
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__close::before { transform: rotate(45deg); }
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__close::after { transform: rotate(-45deg); }
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__close:focus-visible {
-  outline: 2px solid var(--lcdp-color-espace-accent, #4e6838);
-  outline-offset: 2px;
-}
+
+
+
+
+
 :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-planifier-entete-filtres {
   display: flex;
   flex-direction: column;
@@ -153,25 +91,9 @@ body.lcdp-planifier-origine-alerte #lcdp-commande-bar-reserver-slot .lcdp-box-co
   min-width: 0;
   width: 100%;
 }
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-planifier-entete-parc [data-lcdp-calendrier-mois-title] {
-  display: block;
-  margin: 0 0 3px;
-  padding: 0;
-  font-size: 0.7rem !important;
-  line-height: 1.35;
-  font-weight: 750;
-  letter-spacing: .075em;
-  text-align: left;
-  text-transform: uppercase;
-  color: #ba7424 !important;
-}
+
 /* À la première ouverture, aucun parc : PLANIFIER reste un titre complet. */
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois]
-.lcdp-planifier-entete-filtres:not(.lcdp-planifier-entete-avec-parc) [data-lcdp-calendrier-mois-title] {
-  font-size: 1.5rem !important;
-  letter-spacing: normal;
-  color: #1f2a24 !important;
-}
+
 :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-planifier-nom-parc:not([hidden]) {
   display: block !important;
   visibility: visible !important;
@@ -345,7 +267,7 @@ body.lcdp-planifier-origine-alerte #lcdp-commande-bar-reserver-slot .lcdp-box-co
 }
 
 /* Navigation du mois plus discrète sur téléphone. */
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__body { padding-top: 10px; }
+
 :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois]
 .lcdp-box-calendrier-mois__body > .lcdp-planifier-actions-filtres {
   display: flex;
@@ -354,59 +276,17 @@ body.lcdp-planifier-origine-alerte #lcdp-commande-bar-reserver-slot .lcdp-box-co
   width: 100%;
   margin: 0 auto 7px;
 }
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__navigation {
-  gap: 7px;
-  margin-bottom: 11px;
-}
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__month {
-  min-width: 0;
-  font-size: clamp(1.1rem, 4.6vw, 1.35rem);
-  line-height: 1.2;
-}
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__nav-button {
-  width: 34px;
-  height: 34px;
-  min-height: 34px;
-  flex: 0 0 34px;
-}
+
+
+
 
 /* Grille mobile : conserver sept colonnes sans rétrécir les plages à l'excès. */
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__grid,
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__weekdays {
-  gap: 5px;
-  min-width: 0;
-}
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__grid {
-  min-height: 0;
-  grid-auto-rows: 64px;
-  align-content: start;
-}
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois {
-  width: 100%;
-  min-width: 0;
-  min-height: 0;
-  height: 100%;
-  box-sizing: border-box;
-  padding: 4px 3px;
-  gap: 3px;
-  border-radius: 8px;
-  justify-content: flex-start;
-}
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois__number {
-  font-size: 0.72rem;
-  margin-bottom: 2px;
-}
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois__slots {
-  width: 100%;
-  min-height: 0;
-  flex: 1 1 auto;
-  gap: 2px;
-}
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois__slot {
-  min-height: 5px;
-  padding: 0 1px;
-  border-radius: 3px;
-}
+
+
+
+
+
+
 
 /* Spinner pendant les appels asynchrones, entièrement dans la card mensuelle. */
 
@@ -414,9 +294,7 @@ body.lcdp-planifier-origine-alerte #lcdp-commande-bar-reserver-slot .lcdp-box-co
 
 /* Améliorations progressives sur tablette (et non l'inverse). */
 @media (min-width: 600px) {
-  :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__header {
-    padding: 16px 54px 16px 18px;
-  }
+  
   :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-planifier-entete-identite {
     flex-direction: row;
     justify-content: space-between;
@@ -441,37 +319,16 @@ body.lcdp-planifier-origine-alerte #lcdp-commande-bar-reserver-slot .lcdp-box-co
   :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-planifier-filtre-categorie {
     font-size: 0.73rem;
   }
-  :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__grid,
-  :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__weekdays {
-    width: 100%;
-    max-width: 680px;
-    margin-inline: auto;
-    gap: 9px;
-  }
-  :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__grid {
-    grid-auto-rows: 72px;
-  }
-  :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois {
-    padding: 7px 5px;
-    gap: 4px;
-    aspect-ratio: auto;
-  }
-  :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois__slots {
-    width: calc(100% - 8px);
-    margin-inline: auto;
-    gap: 3px;
-  }
+  
+  
+  
+  
 }
 
 /* Ordinateur : jours volontairement plus étroits, moins denses et espacés. */
 @media (min-width: 900px) {
-  :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__card {
-    max-width: 760px;
-    padding: 17px 20px 22px;
-  }
-  :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__header {
-    padding: 20px 55px 18px 20px;
-  }
+  
+  
   :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-planifier-entete-filtres {
     gap: 14px;
   }
@@ -484,58 +341,16 @@ body.lcdp-planifier-origine-alerte #lcdp-commande-bar-reserver-slot .lcdp-box-co
   :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-planifier-legende-autorisations {
     padding: 12px 14px;
   }
-  :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__body {
-    padding-top: 13px;
-  }
-  :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__month {
-    min-width: 185px;
-    font-size: 1.72rem;
-  }
-  :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__nav-button {
-    width: 40px;
-    height: 40px;
-    min-height: 40px;
-    flex-basis: 40px;
-  }
-  :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__grid,
-  :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__weekdays {
-    width: 100%;
-    max-width: 660px;
-    margin-inline: auto;
-    gap: 12px;
-  }
-  :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__grid {
-    grid-auto-rows: 80px;
-  }
-  :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois {
-    padding: 6px 5px;
-    gap: 4px;
-    border-radius: 10px;
-    aspect-ratio: auto;
-  }
-  :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois__number {
-    margin-bottom: 4px;
-    font-size: .9rem;
-  }
-  :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois__slots {
-    flex: 0 0 auto;
-    width: calc(100% - 16px);
-    min-height: 0;
-    margin-inline: auto;
-    grid-template-rows: repeat(5, 6px);
-    gap: 2px;
-  }
-  :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois__slot {
-    height: 6px;
-    min-height: 6px;
-    max-height: 6px;
-    flex: 0 0 6px;
-    border-radius: 3px;
-  }
-  :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__weekdays {
-    margin-bottom: 12px;
-    font-size: .88rem;
-  }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 }
 
 
@@ -764,49 +579,21 @@ body.lcdp-planifier-origine-alerte #lcdp-commande-bar-reserver-slot .lcdp-box-co
 
 /* PC uniquement : le calendrier mensuel rétrécit sans modifier la version mobile. */
 @media (min-width: 900px) {
-  :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__card {
-    max-width: 650px;
-    padding: 12px 15px 16px;
-  }
-  :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__header {
-    padding: 12px 46px 12px 14px;
-  }
+  
+  
   :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-planifier-entete-filtres {
     gap: 9px;
   }
   :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-planifier-legende-autorisations {
     padding: 8px 11px;
   }
-  :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__month {
-    font-size: 1.4rem;
-  }
-  :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__navigation {
-    margin-bottom: 9px;
-  }
-  :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__grid,
-  :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__weekdays {
-    max-width: 560px;
-    gap: 9px;
-  }
-  :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__grid {
-    min-height: 0;
-    grid-auto-rows: 66px;
-  }
-  :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois__number {
-    font-size: .76rem;
-    margin-bottom: 2px;
-  }
-  :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois__slots {
-    width: calc(100% - 12px);
-    grid-template-rows: repeat(5, 5px);
-    gap: 2px;
-  }
-  :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois__slot {
-    height: 5px;
-    min-height: 5px;
-    max-height: 5px;
-    flex: 0 0 5px;
-  }
+  
+  
+  
+  
+  
+  
+  
 }
 
 /* Tablette et PC : boutons de sélection des vues en ligne, mais galerie en une colonne. */
@@ -1000,45 +787,17 @@ body.lcdp-page-reserver [data-lcdp-box-dialogue-bouton] .lcdp-box-dialogue-bouto
 
 /* Planning mensuel : barres 30 % moins longues, 40 % moins épaisses.
    Les cinq plages, leurs couleurs et leurs jauges d'occupation sont conservées. */
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois {
-  border-color: rgba(61, 82, 68, .19) !important;
-  border-radius: 8px;
-  box-shadow: none !important;
-}
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois__slots {
-  box-sizing: border-box;
-  width: 70% !important;
-  max-width: 42px !important;
-  margin-inline: auto !important;
-  flex: 0 0 auto !important;
-  grid-template-rows: repeat(5, 3px) !important;
-  gap: 2px !important;
-  min-height: 0 !important;
-  align-content: center;
-}
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois__slot {
-  box-sizing: border-box;
-  width: 100%;
-  height: 3px !important;
-  min-height: 3px !important;
-  max-height: 3px !important;
-  flex: 0 0 3px !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 2px !important;
-}
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois__slot--gris-clair {
-  background: #eef0ed;
-}
+
+
+
+
 /* Conserver le signal rouge d'un accès personnel, à l'échelle des nouvelles barres. */
 :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-planifier-plage--acces-personnel {
   box-shadow: inset 3px 0 0 #c74c45 !important;
 }
-@media (min-width: 900px) {
-  :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__grid {
-    grid-auto-rows: 63px;
-  }
-}
+
+  
+
 
 
 /* ======================================================================
@@ -1079,51 +838,13 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-sl
   padding: 0;
 }
 /* Remplacer uniquement le comportement plein écran du calendrier principal. */
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot > [data-lcdp-box-calendrier-mois] {
-  position: static !important;
-  inset: auto !important;
-  z-index: auto !important;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  height: auto;
-  min-height: 0;
-  margin: 0;
-  padding: 0 !important;
-  border: 0;
-  background: transparent !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot > [data-lcdp-box-calendrier-mois] > .lcdp-box-calendrier-mois__card {
-  position: relative;
-  box-sizing: border-box;
-  display: block;
-  width: 100% !important;
-  max-width: 100% !important;
-  min-width: 0;
-  height: auto;
-  max-height: none !important;
-  min-height: 0;
-  margin: 0;
-  padding: 9px 8px 13px !important;
-  overflow: visible;
-  border: 1px solid #e4eae4;
-  border-radius: 16px;
-  background: #fff;
-  box-shadow: 0 1px 4px rgba(31,42,36,.08);
-}
+
+
 /* Le H1 du wrapper suffit jusqu'à la première sélection d'un parc. */
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-.lcdp-planifier-entete-filtres:not(.lcdp-planifier-entete-avec-parc) [data-lcdp-calendrier-mois-title] {
-  display: none;
-}
+
 /* Le contenu conserve sa largeur mobile même quand le viewport dépasse 900 px.
    Cela neutralise les agrandissements de la grille et du bandeau de filtres. */
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-box-calendrier-mois__header {
-  padding: 12px 42px 10px 8px !important;
-}
+
 body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-planifier-entete-filtres {
   gap: 9px;
 }
@@ -1145,53 +866,17 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-sl
   justify-content: stretch;
   gap: 6px 8px;
 }
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-box-calendrier-mois__body {
-  padding-top: 8px;
-}
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-box-calendrier-mois__navigation {
-  gap: 6px;
-  margin-bottom: 10px;
-}
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-box-calendrier-mois__month {
-  min-width: 0;
-  font-size: clamp(1.06rem, 4.3vw, 1.3rem);
-}
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-box-calendrier-mois__nav-button {
-  width: 34px;
-  height: 34px;
-  min-height: 34px;
-  flex-basis: 34px;
-}
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-box-calendrier-mois__grid,
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-box-calendrier-mois__weekdays {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  gap: 5px;
-}
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-box-calendrier-mois__grid {
-  min-height: 0;
-  grid-auto-rows: 60px;
-}
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-box-card-jour-in-calendrier-mois__number {
-  font-size: .612rem;
-}
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-box-card-jour-in-calendrier-mois__slots {
-  width: 70% !important;
-  max-width: 42px !important;
-  grid-template-rows: repeat(5, 3px) !important;
-  gap: 2px !important;
-}
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-box-card-jour-in-calendrier-mois__slot {
-  height: 3px !important;
-  min-height: 3px !important;
-  max-height: 3px !important;
-}
+
+
+
+
+
+
+
+
+
 /* Un ancien composant ne doit pas ouvrir une nappe grise sur la page wrapper. */
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot [data-lcdp-box-calendrier-mois]::backdrop {
-  background: transparent;
-}
+
 
 
 /* ======================================================================
@@ -1325,74 +1010,13 @@ body.lcdp-page-reserver .lcdp-planifier-wrapper #lcdp-planifier-jour-overlay-slo
   margin: 0;
   padding: 0;
 }
-body.lcdp-page-reserver .lcdp-planifier-wrapper #lcdp-planifier-jour-overlay-slot > .lcdp-box-calendrier-jour {
-  position: static !important;
-  inset: auto !important;
-  z-index: auto !important;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  margin: 0;
-  padding: 0 !important;
-  border: 0;
-  background: transparent !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-body.lcdp-page-reserver .lcdp-planifier-wrapper #lcdp-planifier-jour-overlay-slot .lcdp-box-calendrier-jour__card {
-  position: relative;
-  box-sizing: border-box;
-  width: 100% !important;
-  min-width: 0;
-  max-width: 100% !important;
-  min-height: 0;
-  max-height: none !important;
-  height: auto;
-  margin: 0;
-  padding: 14px 12px 16px !important;
-  overflow: visible;
-  border: 1px solid #e4eae4;
-  border-radius: 16px;
-  background: #fff;
-  box-shadow: 0 1px 4px rgba(31,42,36,.08);
-}
-body.lcdp-page-reserver .lcdp-planifier-wrapper #lcdp-planifier-jour-overlay-slot .lcdp-box-calendrier-jour__close {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  float: none;
-  z-index: 4;
-  width: 34px;
-  min-width: 34px;
-  height: 34px;
-  margin: 0;
-  font-size: 1.5rem;
-}
-body.lcdp-page-reserver .lcdp-planifier-wrapper #lcdp-planifier-jour-overlay-slot .lcdp-box-calendrier-jour__header {
-  padding: 6px 38px 12px 0;
-  border-bottom: 1px solid #e5eae3;
-}
-body.lcdp-page-reserver .lcdp-planifier-wrapper #lcdp-planifier-jour-overlay-slot .lcdp-box-calendrier-jour__title {
-  margin: 0 0 5px;
-  color: #1f2a24;
-  font-size: clamp(1.16rem, 5vw, 1.35rem);
-  line-height: 1.2;
-  font-weight: 750;
-  text-align: left;
-}
-body.lcdp-page-reserver .lcdp-planifier-wrapper #lcdp-planifier-jour-overlay-slot .lcdp-box-calendrier-jour__meta {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 3px;
-  margin: 0;
-  font-size: .76rem;
-  line-height: 1.4;
-}
-body.lcdp-page-reserver .lcdp-planifier-wrapper #lcdp-planifier-jour-overlay-slot .lcdp-box-calendrier-jour__body {
-  padding-top: 12px;
-}
+
+
+
+
+
+
+
 body.lcdp-page-reserver .lcdp-planifier-wrapper #lcdp-planifier-jour-overlay-slot .lcdp-planifier-jour-legende {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1430,16 +1054,7 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-aboreza-choix-ho
 body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-aboreza-choix-horaire__pastille--coach { background: #8660c8; }
 body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-aboreza-choix-horaire__pastille--famille-coach { background: #287a53; }
 /* Mobile-first, y compris sur ordinateur : une plage par ligne dans le wrapper. */
-body.lcdp-page-reserver .lcdp-planifier-wrapper #lcdp-planifier-jour-overlay-slot .lcdp-box-calendrier-jour__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 10px;
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  max-width: none;
-  margin: 0;
-}
+
 body.lcdp-page-reserver .lcdp-planifier-wrapper #lcdp-planifier-jour-overlay-slot .lcdp-planifier-choix-plage {
   box-sizing: border-box;
   width: 100%;
@@ -1458,9 +1073,7 @@ body.lcdp-page-reserver .lcdp-planifier-wrapper #lcdp-planifier-jour-overlay-slo
   text-align: center;
 }
 @media (max-width: 359px) {
-  body.lcdp-page-reserver .lcdp-planifier-wrapper #lcdp-planifier-jour-overlay-slot .lcdp-box-calendrier-jour__card {
-    padding: 12px 9px 14px !important;
-  }
+  
   body.lcdp-page-reserver .lcdp-planifier-wrapper #lcdp-planifier-jour-overlay-slot .lcdp-planifier-choix-plage {
     font-size: .86rem;
   }
@@ -1473,90 +1086,34 @@ body.lcdp-page-reserver .lcdp-planifier-wrapper #lcdp-planifier-jour-overlay-slo
 body.lcdp-page-reserver .lcdp-planifier-wrapper .lcdp-page-header {
   gap: 0;
 }
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-.lcdp-planifier-entete-parc [data-lcdp-calendrier-mois-title] {
-  order: 1;
-}
+
 body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
 .lcdp-planifier-entete-parc .lcdp-planifier-nom-parc:not([hidden]) {
   order: 0;
 }
 /* Planning général : PLANIFIER occupe la première ligne à gauche de la croix. */
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-.lcdp-planifier-entete-filtres:not(.lcdp-planifier-entete-avec-parc)
-[data-lcdp-calendrier-mois-title] {
-  display: block !important;
-  margin: 0 !important;
-  padding: 0;
-  font-size: 1.15rem !important;
-  line-height: 1.2;
-  font-weight: 800;
-  letter-spacing: normal;
-  color: #1f2a24 !important;
-}
+
 /* Planning d'un parc : son nom sur la ligne de la croix,
    PLANIFIER, petit et ambre, sur la ligne immédiatement suivante. */
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-.lcdp-planifier-entete-filtres.lcdp-planifier-entete-avec-parc
-[data-lcdp-calendrier-mois-title] {
-  display: block;
-  margin: 3px 0 0;
-  font-size: .7rem !important;
-  line-height: 1.35;
-  font-weight: 750;
-  letter-spacing: .075em;
-  color: #ba7424 !important;
-}
-@media (min-width: 600px) {
-  body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-  .lcdp-planifier-entete-filtres:not(.lcdp-planifier-entete-avec-parc)
-  [data-lcdp-calendrier-mois-title] {
-    font-size: 1.32rem !important;
-  }
-}
+
+
+  
+
 
 /* Consolidation de lcdp-planifier-compact.css : réglages spécifiques non encore présents. */
 /* Planning mensuel : barres 30 % moins longues, 40 % moins épaisses.
    Les cinq plages, leurs couleurs et leurs jauges d'occupation sont conservées. */
-#lcdp-lightbox-slot [data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois {
-  border-color: rgba(61, 82, 68, .19) !important;
-  border-radius: 8px;
-  box-shadow: none !important;
-}
-#lcdp-lightbox-slot [data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois__slots {
-  box-sizing: border-box;
-  width: 70% !important;
-  max-width: 42px !important;
-  margin-inline: auto !important;
-  flex: 0 0 auto !important;
-  grid-template-rows: repeat(5, 3px) !important;
-  gap: 2px !important;
-  min-height: 0 !important;
-  align-content: center;
-}
-#lcdp-lightbox-slot [data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois__slot {
-  box-sizing: border-box;
-  width: 100%;
-  height: 3px !important;
-  min-height: 3px !important;
-  max-height: 3px !important;
-  flex: 0 0 3px !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 2px !important;
-}
-#lcdp-lightbox-slot [data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois__slot--gris-clair {
-  background: #eef0ed;
-}
+
+
+
+
 /* Conserver le signal rouge d'un accès personnel, à l'échelle des nouvelles barres. */
 #lcdp-lightbox-slot [data-lcdp-box-calendrier-mois] .lcdp-planifier-plage--acces-personnel {
   box-shadow: inset 3px 0 0 #c74c45 !important;
 }
-@media (min-width: 900px) {
-  #lcdp-lightbox-slot [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__grid {
-    grid-auto-rows: 63px;
-  }
-}
+
+  
+
 
 
 /* Première ouverture : PLANIFIER centré sur la ligne du bouton de fermeture. */
@@ -1564,13 +1121,7 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-sl
   min-height: 34px;
   justify-content: center;
 }
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-planifier-entete-filtres:not(.lcdp-planifier-entete-avec-parc) [data-lcdp-calendrier-mois-title] {
-  display: flex !important;
-  align-items: center;
-  min-height: 34px;
-  margin: 0 !important;
-  line-height: 1.2 !important;
-}
+
 
 
 /* 2026-11-10 — PLANIFIER : dernières harmonisations fiche, cartes et créneaux.
@@ -1626,9 +1177,7 @@ body.lcdp-page-reserver .lcdp-planifier-parcs-diaporama
 
 /* Accès personnel planifié : rouge sur toute la plage, quel que soit le parc consulté. */
 body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot
-.lcdp-planifier-choix-plage.lcdp-planifier-heure--reservation,
-body.lcdp-page-reserver #lcdp-planifier-fiche-overlay-slot
-.lcdp-box-card-heure-in-calendrier-jour--planning-action.lcdp-planifier-heure--reservation {
+.lcdp-planifier-choix-plage.lcdp-planifier-heure--reservation {
   --lcdp-heure-fond: #b93737 !important;
   background: #b93737 !important;
   background-image: none !important;
@@ -1636,14 +1185,7 @@ body.lcdp-page-reserver #lcdp-planifier-fiche-overlay-slot
   box-shadow: none !important;
   color: #fff !important;
 }
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot
-.lcdp-planifier-choix-plage.lcdp-planifier-heure--reservation
-[data-lcdp-card-heure-jour-label],
-body.lcdp-page-reserver #lcdp-planifier-fiche-overlay-slot
-.lcdp-box-card-heure-in-calendrier-jour--planning-action.lcdp-planifier-heure--reservation
-[data-lcdp-card-heure-jour-label] {
-  color: #fff !important;
-}
+
 /* Invitation reçue : corail existant sur toute la plage. */
 body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot
 .lcdp-planifier-choix-plage.lcdp-planifier-heure--invitation {
@@ -1654,11 +1196,7 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot
   box-shadow: none !important;
   color: #343836 !important;
 }
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot
-.lcdp-planifier-choix-plage.lcdp-planifier-heure--invitation
-[data-lcdp-card-heure-jour-label] {
-  color: #343836 !important;
-}
+
 
 
 /* LCDP 2026-11-10 : PLANIFIER — format photo Parc unique 16:9.
@@ -1736,8 +1274,7 @@ body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-legende-
 body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-legende-autorisations .lcdp-box-legende__ligne[hidden],
 body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-jour .lcdp-planifier-legende-autorisations .lcdp-box-legende__ligne[hidden],
 body.lcdp-page-reserver #lcdp-planifier-calendrier-slot [data-lcdp-information-coach][hidden],
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot [data-lcdp-information-coach][hidden],
-body.lcdp-page-reserver #lcdp-planifier-calendrier-slot [data-lcdp-calendrier-mois-grid][hidden] {
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot [data-lcdp-information-coach][hidden] {
   display: none !important;
 }
 
@@ -1806,45 +1343,10 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-sl
   outline: 2px solid var(--lcdp-color-espace-accent, #4e6838);
   outline-offset: 3px;
 }
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-box-calendrier-mois__navigation {
-  display: flex;
-  justify-content: space-between !important;
-  align-items: center;
-  width: 100%;
-  gap: 8px;
-  padding: 7px 2px 13px;
-  border-bottom: 1px solid #f1f5f9;
-  margin-bottom: 13px;
-}
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-box-calendrier-mois__month {
-  flex: 1 1 auto;
-  min-width: 0 !important;
-  text-align: center;
-  font-size: clamp(.96rem, 3.9vw, 1.1rem) !important;
-  font-weight: 850;
-  line-height: 1.3;
-  letter-spacing: -.025em;
-  color: #1e293b;
-}
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-box-calendrier-mois__nav-button {
-  flex: 0 0 35px;
-  width: 35px !important;
-  height: 35px !important;
-  min-height: 35px !important;
-  padding: 0;
-  border: 0 !important;
-  border-radius: 9px;
-  background: #f1f3f5 !important;
-  color: #94a3b8 !important;
-  box-shadow: none !important;
-  font-size: 1.25rem;
-  font-weight: 600;
-  line-height: 1;
-}
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-box-calendrier-mois__nav-button:hover:not(:disabled) {
-  background: #f8fafc !important;
-  color: #475569 !important;
-}
+
+
+
+
 @media (max-width: 380px) {
   body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-planifier-legende-autorisations { padding: 6px 8px 7px !important; width: calc(100% + 27px); margin-right: -27px; }
   body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-planifier-legende-autorisations .lcdp-planifier-filtre-categorie { padding: 8px !important; }
@@ -1852,11 +1354,7 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-sl
 }
 /* Sur la première vue, aligner optiquement PLANIFIER sur le centre
    de la croix absolue sans déplacer le contrôle de fermeture. */
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-.lcdp-planifier-entete-filtres:not(.lcdp-planifier-entete-avec-parc)
-[data-lcdp-calendrier-mois-title] {
-  transform: translateY(-9px);
-}
+
 
 
 /* PLANIFIER : identité et bouton CHANGER sur une seule ligne.
@@ -1893,13 +1391,7 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-sl
   line-height: 1.25;
   letter-spacing: 0;
 }
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-.lcdp-planifier-entete-filtres:not(.lcdp-planifier-entete-avec-parc)
-[data-lcdp-calendrier-mois-title] {
-  min-height: 0;
-  transform: none;
-  line-height: 1.2 !important;
-}
+
 body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
 .lcdp-planifier-entete-filtres:not(.lcdp-planifier-entete-avec-parc)
 .lcdp-planifier-entete-parc {
@@ -1910,10 +1402,7 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-sl
 
 /* PLANIFIER : même hiérarchie avec et sans parc sélectionné.
    Titre d'abord, identification du parc en dessous, CHANGER à droite. */
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-.lcdp-planifier-entete-parc [data-lcdp-calendrier-mois-title] {
-  order: 0;
-}
+
 body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
 .lcdp-planifier-entete-parc .lcdp-planifier-nom-parc:not([hidden]) {
   order: 1;
@@ -1924,28 +1413,10 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-sl
   font-weight: 650 !important;
   color: #637063 !important;
 }
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-.lcdp-planifier-entete-filtres.lcdp-planifier-entete-avec-parc
-[data-lcdp-calendrier-mois-title] {
-  display: flex !important;
-  align-items: center;
-  min-height: 34px;
-  margin: 0 !important;
-  padding: 0;
-  font-size: 1.15rem !important;
-  line-height: 1.2 !important;
-  font-weight: 800 !important;
-  letter-spacing: normal !important;
-  color: #1f2a24 !important;
-  text-transform: uppercase;
-}
-@media (min-width: 600px) {
-  body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-  .lcdp-planifier-entete-filtres.lcdp-planifier-entete-avec-parc
-  [data-lcdp-calendrier-mois-title] {
-    font-size: 1.32rem !important;
-  }
-}
+
+
+  
+
 
 
 /* PLANIFIER — en-tête de page : parc sous l'étiquette de membre.
@@ -1987,22 +1458,7 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-sl
   min-height: 34px;
   width: auto;
 }
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-.lcdp-planifier-entete-filtres
-[data-lcdp-calendrier-mois-title] {
-  display: flex !important;
-  align-items: center;
-  flex: 1 1 auto;
-  min-height: 34px;
-  margin: 0 !important;
-  padding: 0 !important;
-  transform: none !important;
-  font-size: clamp(1.15rem, 4vw, 1.32rem) !important;
-  line-height: 1.2 !important;
-  font-weight: 800 !important;
-  letter-spacing: normal !important;
-  color: #1f2a24 !important;
-}
+
 body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
 .lcdp-planifier-entete-identite .lcdp-planifier-actions-filtres {
   display: flex;
@@ -2017,10 +1473,7 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-sl
 /* PLANIFIER : alignement géométrique de l'en-tête du calendrier.
    Croix : top 11px, diamètre 34px ; contenu : top 11px, hauteur 34px.
    La carte conserve son padding supérieur de 9px. */
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__header {
-  padding-top: 2px !important;
-}
+
 body.lcdp-page-reserver .lcdp-planifier-wrapper .lcdp-page-header
 .lcdp-planifier-parc-en-tete {
   text-align: center;
@@ -2042,12 +1495,7 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-sl
   min-height: 34px;
   width: auto !important;
 }
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-.lcdp-planifier-entete-filtres [data-lcdp-calendrier-mois-title] {
-  flex: 0 1 auto !important;
-  min-height: 34px;
-  white-space: nowrap;
-}
+
 body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
 .lcdp-planifier-entete-identite .lcdp-planifier-actions-filtres {
   align-self: center;
@@ -2057,137 +1505,50 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-sl
 @media (max-width: 360px) {
   body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
   .lcdp-planifier-entete-identite { gap: 7px !important; }
-  body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-  .lcdp-planifier-entete-filtres [data-lcdp-calendrier-mois-title] {
-    font-size: 1.04rem !important;
-  }
+  
 }
 
 
 /* PLANIFIER : priorité des états calendaires sur la couverture d'abonnement.
    L'abonnement payé reste vert sur les journées futures ouvertes seulement.
    Reprendre les couleurs historiques de la vue Planning Parc (c052). */
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois]
-.lcdp-box-card-jour-in-calendrier-mois--planning-lecture.lcdp-box-card-jour-in-calendrier-mois--past {
-  background: #f4f2ec !important;
-  color: var(--lcdp-color-text-muted) !important;
-  opacity: 1 !important;
-}
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois]
-.lcdp-box-card-jour-in-calendrier-mois--planning-lecture.lcdp-box-card-jour-in-calendrier-mois--closed:not(.lcdp-box-card-jour-in-calendrier-mois--past) {
-  background: #ffffff !important;
-  color: var(--lcdp-color-text) !important;
-  opacity: 1 !important;
-}
+
+
 
 
 /* PLANIFIER : trois états visuels pour le même calendrier, avec ou sans parc.
    Les barres horaires et les droits de réservation restent inchangés. */
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois]
-.lcdp-box-card-jour-in-calendrier-mois:not(.lcdp-box-card-jour-in-calendrier-mois--empty) {
-  background: #ffffff !important;
-}
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois]
-.lcdp-box-card-jour-in-calendrier-mois--past {
-  background: #f4f2ec !important;
-  color: var(--lcdp-color-text-muted) !important;
-  opacity: 1 !important;
-}
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois]
-.lcdp-box-card-jour-in-calendrier-mois--closed:not(.lcdp-box-card-jour-in-calendrier-mois--past) {
-  background: #ffffff !important;
-  opacity: 1 !important;
-}
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois]
-.lcdp-planifier-jour--abonnement-couvert:not(.lcdp-box-card-jour-in-calendrier-mois--past):not(.lcdp-box-card-jour-in-calendrier-mois--closed) {
-  background: #e5f4e9 !important;
-  border-color: #b7dac1 !important;
-}
+
+
+
+
 
 
 /* Calendrier général : jour passé explicitement désactivé.
    Spécificité supérieure au fond blanc générique avec :not(.empty). */
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois]
-.lcdp-box-card-jour-in-calendrier-mois.lcdp-box-card-jour-in-calendrier-mois--past:not(.lcdp-box-card-jour-in-calendrier-mois--empty) {
-  background: #f0f1f1 !important;
-  border-color: #d6dad9 !important;
-  color: #7b8380 !important;
-  opacity: 1 !important;
-  cursor: default;
-}
+
 
 
 /* PLANIFIER : cases mensuelles 30 % moins hautes (60px -> 42px).
    Règle locale identique sur mobile et desktop, avec ou sans parc sélectionné. */
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__grid {
-  grid-auto-rows: 42px !important;
-}
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois {
-  min-height: 0 !important;
-  height: 100% !important;
-  padding: 2px 3px !important;
-  gap: 1px !important;
-}
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois__number {
-  margin-bottom: 0 !important;
-  line-height: 1 !important;
-}
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois__slots {
-  flex: 0 0 auto !important;
-  align-content: center;
-}
+
+
+
+
 
 
 /* PLANIFIER : chaque case est réduite de 15 % sur les côtés, sans
    toucher aux sept colonnes ni à la hauteur de 42 px. */
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois {
-  box-sizing: border-box;
-  width: 70% !important;
-  max-width: 70% !important;
-  margin-inline: auto !important;
-  justify-self: center;
-}
+
 
 
 /* PLANIFIER : rapprocher immédiatement les plages du numéro de jour,
    et réduire encore la hauteur de 15 % (42 px -> 36 px).
    S'applique aux deux états du calendrier, mobile et desktop. */
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__grid {
-  grid-auto-rows: 36px !important;
-}
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois {
-  padding: 1px 2px !important;
-  gap: 0 !important;
-  justify-content: flex-start !important;
-}
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois__number {
-  margin: 0 !important;
-  padding: 0 !important;
-  flex: 0 0 auto !important;
-}
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois__slots {
-  margin-top: 2px !important;
-  margin-bottom: 0 !important;
-  gap: 1px !important;
-  grid-template-rows: repeat(5, 3px) !important;
-  align-content: start !important;
-}
+
+
+
+
 
 
 /* PLANIFIER : lecture d'un parc sélectionné uniquement.
@@ -2195,191 +1556,51 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-sl
    Une plage fermée dans une journée ouverte = barre blanche bordée.
    Les jours entièrement fermés ne présentent aucune plage (gestion JS existante).
    La jauge d'occupation ne doit plus assombrir ces barres de synthèse. */
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois]
-.lcdp-box-card-jour-in-calendrier-mois--planning-lecture:not(.lcdp-box-card-jour-in-calendrier-mois--closed)
-[data-lcdp-card-jour-mois-slot]:not([hidden]):not(.lcdp-planifier-plage--non-ouverte):not(.lcdp-planifier-plage--acces-personnel):not(.lcdp-planifier-plage--invitation-recue):not(.lcdp-planifier-plage--acces-et-invitation) {
-  background: #e59834 !important;
-  background-image: none !important;
-  border-color: #e59834 !important;
-  box-shadow: none !important;
-}
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois]
-.lcdp-box-card-jour-in-calendrier-mois--planning-lecture:not(.lcdp-box-card-jour-in-calendrier-mois--closed)
-[data-lcdp-card-jour-mois-slot].lcdp-planifier-plage--non-ouverte:not([hidden]):not(.lcdp-planifier-plage--acces-personnel):not(.lcdp-planifier-plage--invitation-recue):not(.lcdp-planifier-plage--acces-et-invitation) {
-  background: #ffffff !important;
-  background-image: none !important;
-  border: 1px solid #dce2e5 !important;
-  visibility: visible !important;
-}
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois]
-.lcdp-box-card-jour-in-calendrier-mois--planning-lecture
-[data-lcdp-card-jour-mois-slot]::before,
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois]
-.lcdp-box-card-jour-in-calendrier-mois--planning-lecture
-[data-lcdp-card-jour-mois-slot]::after {
-  content: none !important;
-  display: none !important;
-}
+
+
+
 
 
 /* PLANIFIER : navigation mensuelle compacte et jours de semaine plus discrets.
    Identique sans parc et avec parc, sur mobile et desktop. */
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__navigation {
-  min-height: 0 !important;
-  gap: 6px !important;
-  padding: 2px 2px 5px !important;
-  margin: 0 0 5px !important;
-}
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__nav-button {
-  flex: 0 0 28px !important;
-  width: 28px !important;
-  height: 28px !important;
-  min-width: 28px !important;
-  min-height: 28px !important;
-  font-size: 1.05rem !important;
-}
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__weekdays {
-  min-height: 0 !important;
-  margin: 0 0 4px !important;
-  padding: 0 !important;
-  font-size: .62rem !important;
-  line-height: 1.15 !important;
-}
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__weekdays > span {
-  line-height: 1.15 !important;
-  padding: 0 !important;
-}
+
+
+
+
 
 
 /* PLANIFIER — synthèse mensuelle : traits fins et distinction nette des plages.
    Un jour passé ou fermé n'affiche aucun trait, y compris face aux anciennes
    règles qui imposaient visibility:visible sur les plages non ouvertes. */
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois]
-[data-lcdp-card-jour-mois-slot][hidden],
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois]
-.lcdp-box-card-jour-in-calendrier-mois--past [data-lcdp-card-jour-mois-slot],
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois]
-.lcdp-box-card-jour-in-calendrier-mois--closed [data-lcdp-card-jour-mois-slot] {
-  display: none !important;
-  visibility: hidden !important;
-}
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois]
-.lcdp-box-card-jour-in-calendrier-mois--planning-lecture
-.lcdp-box-card-jour-in-calendrier-mois__slots {
-  grid-template-rows: repeat(5, 2px) !important;
-  gap: 2px !important;
-  align-content: start !important;
-}
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois]
-.lcdp-box-card-jour-in-calendrier-mois--planning-lecture
-[data-lcdp-card-jour-mois-slot]:not([hidden]) {
-  box-sizing: border-box !important;
-  height: 2px !important;
-  min-height: 2px !important;
-  max-height: 2px !important;
-  flex: 0 0 2px !important;
-  padding: 0 !important;
-  border-radius: 1px !important;
-}
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois]
-.lcdp-box-card-jour-in-calendrier-mois--planning-lecture:not(.lcdp-box-card-jour-in-calendrier-mois--closed):not(.lcdp-box-card-jour-in-calendrier-mois--past)
-[data-lcdp-card-jour-mois-slot].lcdp-planifier-plage--non-ouverte:not([hidden]):not(.lcdp-planifier-plage--acces-personnel):not(.lcdp-planifier-plage--invitation-recue):not(.lcdp-planifier-plage--acces-et-invitation) {
-  background: #ffffff !important;
-  border: 1px solid #a3adb0 !important;
-  box-shadow: 0 0 0 0.3px #a3adb0 !important;
-  visibility: visible !important;
-}
+
+
+
+
 
 
 /* PLANIFIER : aucune mise en évidence visuelle du jour courant.
    Conserver la classe métier --today, mais retirer uniquement son contour.
    Les styles de focus clavier (:focus-visible) restent indépendants. */
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois]
-.lcdp-box-card-jour-in-calendrier-mois--today:not(:focus-visible) {
-  outline: none !important;
-  outline-offset: 0 !important;
-  box-shadow: none !important;
-}
+
 
 
 /* PLANIFIER : rapprocher mois et jours de semaine du bloc des filtres.
    Supprimer le séparateur au-dessus de la navigation, sans modifier
    l'alignement des commandes de l'en-tête. Identique mobile / desktop. */
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__header {
-  border-bottom: 0 !important;
-  padding-bottom: 2px !important;
-}
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__body {
-  padding-top: 0 !important;
-}
+
+
 
 /* PLANIFIER — couleurs communes desktop/mobile.
    Jaune pour une plage ouverte ; gris anthracite (#707780) pour une plage
    fermée et pour la jauge d'occupation d'une plage ouverte. */
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois]
-.lcdp-box-card-jour-in-calendrier-mois--planning-lecture:not(.lcdp-box-card-jour-in-calendrier-mois--closed):not(.lcdp-box-card-jour-in-calendrier-mois--past)
-[data-lcdp-card-jour-mois-slot]:not([hidden]):not(.lcdp-planifier-plage--acces-personnel):not(.lcdp-planifier-plage--invitation-recue):not(.lcdp-planifier-plage--acces-et-invitation) {
-  --lcdp-slot-remplissage: 100%;
-  --lcdp-slot-couleur: #e59834;
-  background: #e59834 !important;
-  border: 0 !important;
-  box-shadow: none !important;
-}
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois]
-.lcdp-box-card-jour-in-calendrier-mois--planning-lecture:not(.lcdp-box-card-jour-in-calendrier-mois--closed):not(.lcdp-box-card-jour-in-calendrier-mois--past)
-[data-lcdp-card-jour-mois-slot].lcdp-planifier-plage--non-ouverte:not([hidden]):not(.lcdp-planifier-plage--acces-personnel):not(.lcdp-planifier-plage--invitation-recue):not(.lcdp-planifier-plage--acces-et-invitation) {
-  --lcdp-slot-couleur: #707780;
-  /* La règle historique spécifique imposait background: #fff !important.
-     Définir aussi background ici pour la supplanter sur tous les écrans. */
-  background: linear-gradient(to right, #707780 var(--lcdp-slot-remplissage), transparent var(--lcdp-slot-remplissage)) !important;
-  border: 0 !important;
-  box-shadow: none !important;
-}
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois]
-.lcdp-box-card-jour-in-calendrier-mois--planning-lecture:not(.lcdp-box-card-jour-in-calendrier-mois--closed):not(.lcdp-box-card-jour-in-calendrier-mois--past)
-[data-lcdp-card-jour-mois-slot].lcdp-planifier-jauge--60 {
-  --lcdp-slot-remplissage: 60%;
-}
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois]
-.lcdp-box-card-jour-in-calendrier-mois--planning-lecture:not(.lcdp-box-card-jour-in-calendrier-mois--closed):not(.lcdp-box-card-jour-in-calendrier-mois--past)
-[data-lcdp-card-jour-mois-slot].lcdp-planifier-jauge--80 {
-  --lcdp-slot-remplissage: 80%;
-}
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois]
-.lcdp-box-card-jour-in-calendrier-mois--planning-lecture:not(.lcdp-box-card-jour-in-calendrier-mois--closed):not(.lcdp-box-card-jour-in-calendrier-mois--past)
-[data-lcdp-card-jour-mois-slot].lcdp-planifier-jauge--100 {
-  --lcdp-slot-remplissage: 100%;
-}
+
+
+
+
+
 /* La jauge anthracite occupe la fraction indiquée, sur la plage jaune ouverte.
    Les plages fermées restent intégralement anthracite. */
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois]
-.lcdp-box-card-jour-in-calendrier-mois--planning-lecture:not(.lcdp-box-card-jour-in-calendrier-mois--closed):not(.lcdp-box-card-jour-in-calendrier-mois--past)
-[data-lcdp-card-jour-mois-slot].lcdp-box-card-jour-in-calendrier-mois__slot--avec-jauge:not(.lcdp-planifier-plage--non-ouverte):not(.lcdp-planifier-plage--acces-personnel):not(.lcdp-planifier-plage--invitation-recue):not(.lcdp-planifier-plage--acces-et-invitation) {
-  background: linear-gradient(to right, #707780 var(--lcdp-slot-remplissage), #e59834 var(--lcdp-slot-remplissage)) !important;
-}
+
 
 /* PLANIFIER — légende compacte sous la grille (styles et couleurs du thème existants). */
 body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-planifier-legende-planning {
@@ -2439,86 +1660,29 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-sl
   background: #f6b7c5;
   border-color: #eaa0b2;
 }
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot [data-lcdp-card-jour-mois] {
-  position: relative;
-}
+
 /* PLANIFIER : les réservations du membre occupent les VRAIS traits plage1..5,
    dans les deux vues, tous parcs confondus. Priorité sur états de parc,
    sur les jauges et sur les règles masquant les jours fermés. */
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois--planning-lecture
-[data-lcdp-card-jour-mois-slot].lcdp-planifier-plage--acces-personnel,
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois--planning-lecture
-[data-lcdp-card-jour-mois-slot].lcdp-planifier-plage--invitation-recue,
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois--planning-lecture
-[data-lcdp-card-jour-mois-slot].lcdp-planifier-plage--acces-et-invitation {
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  box-sizing: border-box !important;
-  width: 100% !important;
-  height: 2px !important;
-  min-height: 2px !important;
-  max-height: 2px !important;
-  flex: 0 0 2px !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 1px !important;
-  box-shadow: none !important;
-  background-image: none !important;
-}
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois--planning-lecture
-[data-lcdp-card-jour-mois-slot].lcdp-planifier-plage--acces-personnel {
-  background: var(--lcdp-color-parc, #d64b68) !important;
-}
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois--planning-lecture
-[data-lcdp-card-jour-mois-slot].lcdp-planifier-plage--invitation-recue {
-  background: #f6b7c5 !important;
-}
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois--planning-lecture
-[data-lcdp-card-jour-mois-slot].lcdp-planifier-plage--acces-et-invitation {
-  background: linear-gradient(to right, var(--lcdp-color-parc, #d64b68) 50%, #f6b7c5 50%) !important;
-}
+
+
+
+
 /* Les plages invisibles du calendrier sans parc ne décalent pas les plages réservées. */
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot [data-lcdp-card-jour-mois-slot="plage1"] { grid-row: 1; }
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot [data-lcdp-card-jour-mois-slot="plage2"] { grid-row: 2; }
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot [data-lcdp-card-jour-mois-slot="plage3"] { grid-row: 3; }
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot [data-lcdp-card-jour-mois-slot="plage4"] { grid-row: 4; }
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot [data-lcdp-card-jour-mois-slot="plage5"] { grid-row: 5; }
+
+
+
+
+
 
 /* Calendrier sans parc : aucun état de disponibilité (jaune ou gris).
    Seules les plages avec une réservation/invitation du membre s'affichent. */
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois] .lcdp-planifier-jour--sans-parc
-[data-lcdp-card-jour-mois-slot]:not(.lcdp-planifier-plage--acces-personnel):not(.lcdp-planifier-plage--invitation-recue):not(.lcdp-planifier-plage--acces-et-invitation) {
-  display: none !important;
-  visibility: hidden !important;
-}
+
 
 /* Aucun trait d'accès historique, même si une règle antérieure impose display:block.
    Épaisseur de 2 px commune aux plages colorées (desktop et mobile). */
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois]
-.lcdp-box-card-jour-in-calendrier-mois--past
-[data-lcdp-card-jour-mois-slot] {
-  display: none !important;
-  visibility: hidden !important;
-}
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois]
-.lcdp-box-card-jour-in-calendrier-mois--planning-lecture
-[data-lcdp-card-jour-mois-slot]:not([hidden]) {
-  height: 2px !important;
-  min-height: 2px !important;
-  max-height: 2px !important;
-  flex: 0 0 2px !important;
-  border-width: 0 !important;
-}
+
+
 
 /* PLANIFIER — troisième vue : reprendre le bloc de filtres mensuel sans
    modifier le calendrier conservé ni les données du parc. */
@@ -2548,12 +1712,7 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete
   font-size: .78rem;
   font-weight: 650;
 }
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-parc [data-lcdp-calendrier-mois-title] {
-  margin: 0;
-  font-size: 1.15rem;
-  font-weight: 800;
-  line-height: 1.2;
-}
+
 body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-actions-filtres {
   display: flex;
   flex: 0 0 auto;
@@ -2652,27 +1811,16 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-filtre
 body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-filtre-categorie .lcdp-box-legende__carre {
   display: none;
 }
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-box-calendrier-jour__header {
-  padding-right: 38px;
-}
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-box-calendrier-jour__meta {
-  margin: 10px 0 4px;
-  color: #637063;
-  font-size: .79rem;
-}
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-box-calendrier-jour__title {
-  font-size: clamp(1.08rem, 4.4vw, 1.24rem);
-}
+
+
+
 body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot [data-lcdp-planifier-autorisation-jour][hidden] {
   display: none !important;
 }
 
 /* PLANIFIER — troisième vue : mise en page stable de l'en-tête et filtres.
    Le titre de section est au-dessus des quatre options, jamais dans leur grille. */
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-box-calendrier-jour__header {
-  box-sizing: border-box;
-  padding: 2px 0 12px !important;
-}
+
 body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-jour {
   box-sizing: border-box;
   width: 100%;
@@ -2705,19 +1853,7 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete
   font-weight: 750 !important;
   line-height: 1.25;
 }
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-jour [data-lcdp-calendrier-mois-title] {
-  order: 1 !important;
-  transform: none !important;
-  display: block !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  color: #1f2a24 !important;
-  font-size: 1.17rem !important;
-  font-weight: 800 !important;
-  letter-spacing: 0 !important;
-  text-transform: uppercase;
-  line-height: 1.2 !important;
-}
+
 body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-jour .lcdp-planifier-actions-filtres {
   flex: 0 0 auto;
   align-self: flex-end;
@@ -2797,20 +1933,8 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete
   margin-left: auto !important;
   pointer-events: auto !important;
 }
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-box-calendrier-jour__meta {
-  margin: 9px 0 2px !important;
-  color: #637063 !important;
-  font-family: var(--lcdp-font-main);
-  font-size: .75rem !important;
-}
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-box-calendrier-jour__title {
-  margin: 0 0 4px !important;
-  color: #1f2a24 !important;
-  font-family: var(--lcdp-font-main);
-  font-size: clamp(1.06rem, 4vw, 1.22rem) !important;
-  font-weight: 750 !important;
-  line-height: 1.3;
-}
+
+
 
 /* Les cinq horaires utilisent exclusivement les couleurs des états du
    calendrier mensuel : jaune, rose Parc, rose invitation, gris anthracite.
@@ -2843,9 +1967,7 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-choix-
   color: #1f2a24 !important;
   box-shadow: none !important;
 }
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-choix-plage [data-lcdp-card-heure-jour-label] {
-  color: inherit !important;
-}
+
 body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-legende-horaires {
   box-sizing: border-box;
   width: 100%;
@@ -2886,10 +2008,7 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-legend
   margin: 0;
   border-radius: 2px;
 }
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-legende-horaires .lcdp-planifier-jour--abonnement-couvert {
-  background: #e5f4e9;
-  border: 1px solid #b7dac1;
-}
+
 body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-legende-horaires .lcdp-box-legende__carre--bleu-fonce {
   background: #d64b68;
   border-color: #d64b68;
@@ -2937,16 +2056,8 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete
   color: #1f2a24 !important;
   overflow-wrap: break-word;
 }
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-box-calendrier-jour__title {
-  margin: 10px 0 3px !important;
-  font-size: clamp(.94rem, 3.5vw, 1.05rem) !important;
-  font-weight: 600 !important;
-  line-height: 1.35;
-}
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-box-calendrier-jour__meta {
-  margin: 2px 0 4px !important;
-  line-height: 1.35;
-}
+
+
 body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-heure-entete-date {
   display: block;
   font-family: var(--lcdp-font-main);
@@ -2969,20 +2080,7 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot
   padding-right: 36px;
   box-sizing: border-box;
 }
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot
-.lcdp-planifier-entete-jour .lcdp-planifier-jour-ligne-titre [data-lcdp-calendrier-mois-title] {
-  order: 0 !important;
-  flex: 0 1 auto !important;
-  min-height: 34px !important;
-  margin: 0 !important;
-  display: flex !important;
-  align-items: center !important;
-  color: #1f2a24 !important;
-  font-size: clamp(1.04rem, 4vw, 1.32rem) !important;
-  font-weight: 800 !important;
-  line-height: 1.2 !important;
-  white-space: nowrap;
-}
+
 body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot
 .lcdp-planifier-entete-jour .lcdp-planifier-jour-ligne-titre .lcdp-planifier-actions-filtres {
   order: 1 !important;
@@ -3009,22 +2107,8 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot
   font-weight: 750 !important;
   letter-spacing: 0 !important;
 }
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot
-.lcdp-box-calendrier-jour__title {
-  text-align: center !important;
-  margin: 8px 0 8px !important;
-  color: #68756a !important;
-  font-size: .73rem !important;
-  line-height: 1.3 !important;
-  font-weight: 450 !important;
-}
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot
-.lcdp-box-calendrier-jour__meta {
-  display: flex !important;
-  justify-content: center !important;
-  text-align: center !important;
-  margin: 0 0 14px !important;
-}
+
+
 body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot
 .lcdp-planifier-heure-entete-date {
   display: inline-block !important;
@@ -3112,21 +2196,7 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete
   align-items: center !important;
   justify-content: flex-start !important;
 }
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-jour .lcdp-planifier-entete-identite [data-lcdp-calendrier-mois-title] {
-  display: flex !important;
-  order: 0 !important;
-  flex: 0 1 auto !important;
-  min-height: 34px !important;
-  align-items: center !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  transform: none !important;
-  font-size: clamp(1.15rem, 4vw, 1.32rem) !important;
-  font-weight: 800 !important;
-  line-height: 1.2 !important;
-  color: #1f2a24 !important;
-  white-space: nowrap;
-}
+
 body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-jour .lcdp-planifier-entete-identite .lcdp-planifier-actions-filtres {
   display: flex !important;
   order: 1 !important;
@@ -3198,16 +2268,7 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete
   align-items: center !important;
   gap: 9px !important;
 }
-body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-entete-filtres [data-lcdp-calendrier-mois-title],
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-jour [data-lcdp-calendrier-mois-title] {
-  font-family: var(--lcdp-font-main);
-  font-size: clamp(1.1rem, 3.7vw, 1.32rem) !important;
-  font-weight: 850 !important;
-  line-height: 1.15 !important;
-  letter-spacing: -.025em !important;
-  color: #37443b !important;
-  white-space: nowrap;
-}
+
 body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-entete-identite .lcdp-planifier-actions-filtres,
 body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-jour .lcdp-planifier-entete-identite .lcdp-planifier-actions-filtres {
   display: inline-flex !important;
@@ -3331,10 +2392,7 @@ body.lcdp-page-reserver .lcdp-planifier-actions-filtres .lcdp-planifier-filtre-c
   body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-jour .lcdp-planifier-entete-identite {
     gap: 6px !important;
   }
-  body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-entete-filtres [data-lcdp-calendrier-mois-title],
-  body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-jour .lcdp-planifier-entete-identite [data-lcdp-calendrier-mois-title] {
-    font-size: 1.08rem !important;
-  }
+  
 }
 
 /* PLANIFIER — densité des commandes uniquement sur mobile.

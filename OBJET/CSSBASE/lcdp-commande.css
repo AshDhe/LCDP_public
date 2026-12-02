@@ -406,12 +406,7 @@ body.lcdp-page-reserver .lcdp-aboreza-suivi__champ .lcdp-aboreza-suivi__valeur {
   grid-column: 1 / -1;
 }
 
-.lcdp-workflow-abonnement-box .lcdp-box-calendrier-an__actions,
-.lcdp-workflow-abonnement-box .lcdp-box-calendrier-mois-abonnement__actions {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  max-width: 520px;
-  margin-inline: auto;
-}
+
 
 
 
@@ -872,11 +867,7 @@ body.lcdp-page-reserver .lcdp-aboreza-suivi__champ .lcdp-aboreza-suivi__valeur {
   grid-column: 1 / -1;
 }
 
-:where(html[data-lcdp-css~="c076"]) .lcdp-workflow-abonnement-box .lcdp-box-calendrier-an__actions,:where(html[data-lcdp-css~="c076"]) .lcdp-workflow-abonnement-box .lcdp-box-calendrier-mois-abonnement__actions {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  max-width: 520px;
-  margin-inline: auto;
-}
+
 
 
 
@@ -997,24 +988,7 @@ body.lcdp-page-reserver .lcdp-aboreza-suivi__champ .lcdp-aboreza-suivi__valeur {
 
 
 /* LOT 2 — transfert depuis lcdp-planifier.css ; règles à reventiler. */
-body.lcdp-planifier-commande-active
-    #lcdp-planifier-calendrier-slot [data-lcdp-calendrier-mois-current] {
-      box-sizing: border-box;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      justify-self: center;
-      width: fit-content;
-      max-width: 100%;
-      margin-inline: auto;
-      padding: 6px 14px;
-      border: 1px solid #bfd8bd;
-      border-radius: 14px;
-      background: #e3f1e2;
-      color: #4e6838;
-      font-weight: 800;
-      line-height: 1.25;
-    }
+
 /* ABO-RÉZA — 05-11-2026 : étapes 1/2 compactes et bouton Planifier permanent.
    Réservé au workflow d'abonnement ; ne modifie aucun autre dialogue. */
 .lcdp-box-workflow-abonnement:has(select):not(.lcdp-aboreza-etape2) > .lcdp-box-workflow-abonnement__card {
@@ -1335,8 +1309,7 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-workflow-inter
 
 /* Étapes ABO-RÉZA non catalogue : les anciens dialogues et calendriers
    restent des sections ordinaires à l'intérieur du wrapper PLANIFIER. */
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-workflow-interne .lcdp-box-dialogue-bouton,
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-workflow-interne .lcdp-box-calendrier-an {
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-workflow-interne .lcdp-box-dialogue-bouton {
   position: static !important;
   inset: auto !important;
   z-index: auto !important;
@@ -1355,8 +1328,7 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-workflow-inter
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-workflow-interne .lcdp-box-dialogue-bouton__card,
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-workflow-interne .lcdp-box-calendrier-an__card {
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-workflow-interne .lcdp-box-dialogue-bouton__card {
   position: relative !important;
   box-sizing: border-box;
   width: 100% !important;
@@ -1424,14 +1396,7 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage__rec
   font-size: .78rem;
   line-height: 1.45;
 }
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage .lcdp-box-calendrier-an__actions {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) !important;
-  gap: 12px !important;
-  width: auto !important;
-  margin: 20px 17px 0 !important;
-  padding: 0 !important;
-}
+
 
 
 
