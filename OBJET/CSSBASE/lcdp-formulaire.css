@@ -2964,6 +2964,49 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete
   align-items: stretch;
 }
 
+/* TABLEAU-FORMULAIRE — saisie tabulaire, colonnes et contrôles réutilisables. */
+.lcdp-table-formulaire,
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-acces-appel-tableau {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: left;
+}
+
+.lcdp-table-formulaire th,
+.lcdp-table-formulaire td,
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-acces-appel-tableau th,
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-acces-appel-tableau td {
+  padding: .5rem .25rem;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--lcdp-color-border, rgba(31,42,36,.16));
+}
+
+.lcdp-table-formulaire thead th,
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-acces-appel-tableau thead th {
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.lcdp-table-formulaire tbody th,
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-acces-appel-tableau tbody th {
+  font-weight: 400;
+}
+
+.lcdp-table-formulaire .lcdp-table-formulaire__controle,
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-acces-appel-tableau th:nth-child(2),
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-acces-appel-tableau td:nth-child(2) {
+  width: 4.5rem; text-align:center;
+}
+
+.lcdp-table-formulaire .lcdp-table-formulaire__controle--compact,
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-acces-appel-tableau th:nth-child(3),
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-acces-appel-tableau td:nth-child(3) {
+  width: 3.75rem; text-align:center;
+}
+
+.lcdp-table-formulaire td label,
 :where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-acces-appel-tableau td label {
   display: inline-flex;
   justify-content: center;
@@ -2971,18 +3014,28 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete
   padding: 0;
 }
 
+.lcdp-table-formulaire td label:has(input:disabled),
 :where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-acces-appel-tableau td label:has(input:disabled) {
   cursor: default;
 }
 
-:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-acces-appel-tableau td input[name="minorite"] {
-  vertical-align: middle; margin: 0;
-}
-
+.lcdp-table-formulaire td input.lcdp-table-formulaire__case,
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-acces-appel-tableau td input[name="minorite"],
 :where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-acces-appel-tableau td input[name="majorite"] {
   vertical-align: middle; margin: 0;
 }
 
+.lcdp-table-formulaire td input.lcdp-table-formulaire__case:checked:disabled,
 :where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-acces-appel-tableau td input[name="majorite"]:checked:disabled {
   opacity: 1; cursor: default;
+}
+
+.lcdp-table-formulaire-groupes,
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-acces-appel-groupes {
+  display: flex; flex-direction: column; gap: var(--lcdp-space-4, 16px); min-width: 0;
+}
+
+.lcdp-table-formulaire-groupe,
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-acces-appel-groupe {
+  min-width: 0;
 }

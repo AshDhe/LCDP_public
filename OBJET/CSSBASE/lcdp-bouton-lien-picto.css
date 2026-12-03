@@ -7733,6 +7733,119 @@ body.lcdp-page-reserver .lcdp-paiement-refonte .lcdp-box-card-recaporder__action
   .lcdp-step-progress__fill { transition: none; }
 }
 
+/* PROGRESSION — variante à jalons numérotés et libellés, nombre paramétrable. */
+.lcdp-step-progress--jalons,
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-page-cle-du-parc .lcdp-ma-cle-timeline {
+  box-sizing: border-box;
+  display: block;
+  position: static;
+  top: auto;
+  z-index: auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 8px 7px;
+  border: 0;
+  background: #fff;
+}
+
+.lcdp-step-progress__liste,
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-page-cle-du-parc .lcdp-ma-cle-timeline__liste {
+  display: grid;
+  grid-template-columns: repeat(var(--lcdp-step-progress-count, 6), minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 2px;
+}
+
+.lcdp-step-progress__etape,
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-page-cle-du-parc .lcdp-ma-cle-timeline__etape {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.lcdp-step-progress__etape:not(:last-child)::after,
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-page-cle-du-parc .lcdp-ma-cle-timeline__etape:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 13px;
+  left: calc(50% + 16px);
+  width: calc(100% - 32px);
+  border-top: 2px solid var(--lcdp-color-border);
+}
+
+.lcdp-step-progress__etape[data-etat="termine"]::after,
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-page-cle-du-parc .lcdp-ma-cle-timeline__etape[data-etat="termine"]::after {
+  border-color: var(--lcdp-color-logo-green);
+}
+
+.lcdp-step-progress__numero,
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-page-cle-du-parc .lcdp-ma-cle-timeline__numero {
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--lcdp-color-border);
+  border-radius: 50%;
+  background: var(--lcdp-color-surface);
+  color: var(--lcdp-color-text-muted);
+  font-size: 13px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.lcdp-step-progress__etape[data-etat="termine"] .lcdp-step-progress__numero,
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-page-cle-du-parc .lcdp-ma-cle-timeline__etape[data-etat="termine"] .lcdp-ma-cle-timeline__numero {
+  color: #fff;
+  background: var(--lcdp-color-logo-green);
+  border-color: var(--lcdp-color-logo-green);
+}
+
+.lcdp-step-progress__etape[data-etat="actif"] .lcdp-step-progress__numero,
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-page-cle-du-parc .lcdp-ma-cle-timeline__etape[data-etat="actif"] .lcdp-ma-cle-timeline__numero {
+  color: #fff;
+  background: var(--lcdp-color-primary);
+  border-color: var(--lcdp-color-primary);
+}
+
+.lcdp-step-progress__libelle,
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-page-cle-du-parc .lcdp-ma-cle-timeline__libelle {
+  font-size: 9px;
+  line-height: 1.2;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.lcdp-step-progress__etape[data-etat="actif"] .lcdp-step-progress__libelle,
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-page-cle-du-parc .lcdp-ma-cle-timeline__etape[data-etat="actif"] .lcdp-ma-cle-timeline__libelle {
+  color: var(--lcdp-color-primary);
+  font-weight: 700;
+}
+
+@media(max-width: 375px) {
+  .lcdp-step-progress__numero,
+  :where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-page-cle-du-parc .lcdp-ma-cle-timeline__numero {
+    width: 29px; height: 29px; font-size: 13px;
+  }
+
+  .lcdp-step-progress__libelle,
+  :where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-page-cle-du-parc .lcdp-ma-cle-timeline__libelle {
+    font-size: 9px;
+  }
+
+  .lcdp-step-progress__etape:not(:last-child)::after,
+  :where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-page-cle-du-parc .lcdp-ma-cle-timeline__etape:not(:last-child)::after {
+    top: 14px; left: calc(50% + 17px); width: calc(100% - 34px);
+  }
+
+}
+.lcdp-step-progress--jalons[hidden] { display: none !important; }
+
 /* Progression par étapes — valeurs du tunnel de sécurité. */
 body.lcdp-security-tunnel .lcdp-step-progress[aria-valuenow="1"] {--lcdp-step-progress-value:33.3333%;}
 

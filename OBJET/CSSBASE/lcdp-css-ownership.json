@@ -700,7 +700,12 @@
     "progression": {
       "css": "lcdp-bouton-lien-picto.css",
       "charge_par": "lcdp-central-mobile-first.css ou import direct",
-      "statut": "Indicateurs graphiques communs : barre, pastille d’étape et progression segmentée des accès ; variantes visuelles et états conservés."
+      "statut": "Indicateur graphique commun : barre continue, badge, segments des accès et jalons numérotés avec états et nombre d'étapes paramétrable. Variantes existantes conservées.",
+      "selecteurs": [
+        ".lcdp-step-progress",
+        ".lcdp-step-progress__badge",
+        ".lcdp-step-progress--jalons"
+      ]
     },
     "carte-suivi": {
       "css": "lcdp-objets-specifiques.css",
@@ -895,7 +900,7 @@
       "html": "LCDP_membre/ESPACE-MEMBRE/lacleduparc.html",
       "charge_par": "Import de compatibilité CENTRAL MOBILE FIRST et chargement direct de la page membre (ordre historique conservé).",
       "activation": "macle (parcours actuel), c021 et c007 (compatibilité historique), états de présence partagés.",
-      "statut": "Ventilation des composants génériques et mutualisation des variantes historiques. Le CSS spécifique conserve la composition du parcours, ses états métier, la progression et l'appel des invités. Contrôle statique ; validation navigateur à effectuer.",
+      "statut": "Les composants génériques, la progression et le tableau d'appel sont mutualisés dans les propriétaires. La feuille spécifique conserve la composition des écrans et les états métier ; validation navigateur à effectuer.",
       "css_proprietaires": [
         "lcdp-wrapper.css",
         "lcdp-attente.css",
@@ -906,6 +911,11 @@
         "lcdp-image.css",
         "lcdp-objets-specifiques.css"
       ]
+    },
+    "tableau-formulaire": {
+      "css": "lcdp-formulaire.css",
+      "selecteur": ".lcdp-table-formulaire",
+      "statut": "Tableau interactif de saisie avec colonnes de contrôle, en-têtes et cases alignés. Premier usage : appel des invités MA CLÉ. Ne pas assimiler aux listes de cartes ; aucun CSS dédié."
     }
   }
 }
