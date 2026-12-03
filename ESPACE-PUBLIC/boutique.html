@@ -24,7 +24,7 @@
   <script src="./boutique.js?v=20261203-origine-commande-v2" defer></script>
 </head>
 <body class="lcdp-app-page lcdp-typographie-editoriale-commune">
-  <div id="lcdp-attente-arrivee" class="lcdp-attente-plein-ecran lcdp-attente-arrivee--masque-page" hidden role="status" aria-label="Chargement de la page" data-lcdp-attente-rendu>
+  <div id="lcdp-attente-arrivee" class="lcdp-attente-plein-ecran lcdp-attente-arrivee--masque-page" role="status" aria-label="Chargement de la page" data-lcdp-attente-rendu>
     <div class="lcdp-loading-spinner" aria-hidden="true">
       <svg class="lcdp-loading-spinner__track" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"></circle></svg>
       <svg class="lcdp-loading-spinner__arc" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="75"></circle></svg>
@@ -35,7 +35,6 @@
     // Secours même si un script externe ne se charge pas.
     (() => {
       const attente = document.getElementById("lcdp-attente-arrivee");
-      attente.hidden = false;
       window.LCDP_delaiAttenteBenevolat = setTimeout(() => {
         if (attente.hidden) return;
         const message = document.createElement("p");
