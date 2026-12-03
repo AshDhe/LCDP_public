@@ -255,10 +255,10 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__prix
 }
 
 /* Densité de consultation : même champ propriétaire, sans surépaisseur. */
-:where(body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur) .lcdp-box-formulaire--lecture-dense .lcdp-box-formulaire__fields {
+:where(body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur) .lcdp-box-formulaire--lecture-dense .lcdp-box-formulaire__fields:not(.lcdp-commande-adresse *) {
   --lcdp-form-gap: 4px;
 }
-:where(body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur) .lcdp-box-formulaire--lecture-dense .lcdp-box-champ-formulaire[data-lcdp-box-champ-formulaire] {
+:where(body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur) .lcdp-box-formulaire--lecture-dense .lcdp-box-champ-formulaire[data-lcdp-box-champ-formulaire]:not(.lcdp-commande-adresse *) {
   min-height: 0;
   padding: 4px 10px;
 }
@@ -344,7 +344,7 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte--bien
   padding-block: 0;
   justify-content: center;
 }
-/* Étapes 1 à 3 bienfaiteur : même respiration et même hauteur de progression. */
+/* Étapes 1 à 4 bienfaiteur : même respiration et même hauteur de progression. */
 body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte--bienfaiteur header.lcdp-paiement-refonte__contenu:has(> .lcdp-paiement-refonte__identification > .lcdp-boxtext__title) {
   padding-top: 12px !important;
 }
@@ -358,11 +358,6 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-box-carousel--progress
 }
 body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-box-carousel--progression .lcdp-box-carousel__navigation > :last-child {
   justify-self: end;
-}
-/* Le titre récapitulatif sur deux lignes conserve la même réserve verticale. */
-body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte--bienfaiteur header.lcdp-paiement-refonte__contenu > .lcdp-paiement-refonte__identification > .lcdp-text-strong-lead {
-  font-size: clamp(.875rem, 3.2vw, 1rem);
-  line-height: 1.18;
 }
 body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte--bienfaiteur .lcdp-paiement-refonte__section {
   gap: 4px !important;
@@ -393,7 +388,7 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-paiement-refonte--bien
 }
 
 /* COMMANDE — intégration des cartes de consultation et de ventilation. */
-body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur :is(.lcdp-box-card-dfa--produit, .lcdp-box-card-paiement) {
+body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur .lcdp-box-card-dfa--produit {
   padding: 7px 10px;
   gap: 4px;
   font-size: 13px;
@@ -401,11 +396,6 @@ body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur :is(.lcdp-box-card-d
 }
 body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur .lcdp-box-card-dfa--mise-en-avant {
   padding: 14px;
-}
-body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur .lcdp-box-card-paiement__echeances {
-  gap: 3px;
-  font-size: .76rem;
-  line-height: 1.35;
 }
 
 /* COMMANDE — respiration des étapes de confirmation 1 à 3.
@@ -424,4 +414,14 @@ body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur div.lcdp-paiement-re
 }
 body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur div.lcdp-paiement-refonte__contenu:has(> h3.lcdp-text-strong-left) > .lcdp-box-card-dfa--produit {
   gap: 8px;
+}
+
+/* Récapitulatif bienfaiteur : espaces entre rubriques, sans écarter les cards d'une rubrique. */
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-commande-recap-final > .lcdp-paiement-refonte__section + .lcdp-paiement-refonte__section,
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-commande-recap-final > .lcdp-box-card-paiement {
+  margin-top: 8px;
+}
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-paiement-refonte__pied > .lcdp-commande-indication {
+  margin: 8px 0 0;
+  text-align: center;
 }
