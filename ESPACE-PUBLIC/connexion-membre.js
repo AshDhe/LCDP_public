@@ -151,12 +151,6 @@
           window.location.assign(d.nextUrl);
           return;
         }
-        if (data?.reason === "key_in_use" && data.recoveryReady === true) {
-          champMdp.value = "";
-          effacerRetourMembreApresConnexion();
-          window.location.replace(construireUrlMembre("/ESPACE-MEMBRE/recuperation.html"));
-          return;
-        }
         if (data?.reason === "security_setup_required") {
           await finaliserSecuriteAvantConnexion(data);
           return;
