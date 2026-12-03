@@ -183,7 +183,7 @@
       case "bienfaiteur-suspendu":
         return { titre: "Compte suspendu", message: "Votre compte est actuellement suspendu. Vous ne pouvez pas devenir membre bienfaiteur." };
       case "compte-suspendu":
-        return { titre: "Souscription indisponible", message: "Votre compte ne permet pas actuellement de souscrire un abonnement." };
+        return { titre: "Compte suspendu", message: "Votre compte est actuellement suspendu. Cette fonctionnalité de commande n’est pas disponible." };
       case "absente":
         return { titre: "Droit d’abonnement (DA) nécessaire", message: "Vous ne disposez pas encore d’un droit d’abonnement. Vous pouvez faire votre demande de DA.", action: "Faire ma demande", destination: "da" };
       case "renouvelable":
@@ -316,11 +316,8 @@
   }
 
   function situationSouscriptionDepuisIndex(session) {
-    // Le statut global du compte prévaut sur le statut de l'abonnement du jour.
-    if (!Array.isArray(session?.causesSuspension) || typeof session.ecritureAutorisee !== "boolean") return { type: "inconnu" };
-    if (session.causesSuspension.includes("impaye")) return { type: "impaye" };
-    if (session.causesSuspension.includes("fermeture_volontaire")) return { type: "compte-ferme" };
-    if (!session.ecritureAutorisee) return { type: "compte-suspendu" };
+    const compte = window.LCDP_controleCommande?.situation(session) || "inconnu";
+    if (compte !== "actif") return {type:compte};
     if (!Object.hasOwn(session, "statuda")) return { type: "inconnu" };
     const statut = String(session.statuda ?? "").trim().toLowerCase();
     if (statut === "oui") return { type: "validee" };
@@ -348,16 +345,20 @@
     }
   }
 
+  async function autoriserCommandeBoutique(session) {
+    const type = window.LCDP_controleCommande?.situation(session) || "inconnu";
+    if (type === "actif") return true;
+    const situation = {type:type === "inconnu" ? "session-inconnue" : type};
+    if (type === "compte-ferme") situation.dateLimite = await lireDateLimiteFermetureBoutique();
+    await ouvrirDialogueBoutique(situation);
+    return false;
+  }
+
   for (const bouton of boutonsSouscription) protegerActionBoutique(bouton, async session => {
+    if (!await autoriserCommandeBoutique(session)) return false;
     if (bouton === bienfaiteur) {
-      // Session confirmée par /index ; aucun contrôle de DA pour ce parcours.
-      if (session.statutCompte === "suspendu" || session.compteSuspendu === true) {
-        await ouvrirDialogueBoutique({type:"bienfaiteur-suspendu"});
-        return false;
-      }
-      if (session.statutCompte !== "actif" || session.ecritureAutorisee !== true ||
-          !Array.isArray(session.causesSuspension) || session.causesSuspension.length !== 0 ||
-          !bouton.hasAttribute("href")) {
+      // Aucun contrôle de DA pour ce parcours.
+      if (!bouton.hasAttribute("href")) {
         await ouvrirDialogueBoutique({type:"session-inconnue"});
         return false;
       }
@@ -390,6 +391,13 @@
       if (controleBoutiqueEnCours || document.getElementById("lcdp-lightbox-slot")?.children.length) return;
       controleBoutiqueEnCours = true;
       try {
+        const session = await lireSessionBoutique();
+        if (session?.connected === true && !await autoriserCommandeBoutique(session)) return;
+        if (session === "inconnu") {
+          await ouvrirDialogueBoutique({type:"session-inconnue"});
+          return;
+        }
+        // Pas de vente active : la consultation et l'information restent possibles.
         await ouvrirDialogueBoutique({type: "accessoires-indisponibles"});
       } catch (error) {
         console.error("Information accessoires :", error);
@@ -481,7 +489,8 @@
 
   // La DFA individuelle conserve son propre tunnel ; les deux boutons
   // de souscription utilisent le même contrôle et la même entrée ABO-RÉZA.
-  if (don && etatDon) protegerActionBoutique(don, async () => {
+  if (don && etatDon) protegerActionBoutique(don, async session => {
+    if (!await autoriserCommandeBoutique(session)) return false;
     const situation = await lireSituationDaSouscription();
     if (situation.type !== "validee") {
       await ouvrirDialogueBoutique(situation);
