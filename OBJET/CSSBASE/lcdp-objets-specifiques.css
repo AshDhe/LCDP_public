@@ -7070,12 +7070,18 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
 .lcdp-box-card-abo-souscrit,
 .lcdp-box-card-dfa--produit {
   display: grid;
-  grid-template-rows: minmax(20px, auto) minmax(20px, auto);
+  grid-template-rows: minmax(19.5px, auto) minmax(19.5px, auto);
   align-content: center;
-  padding: 6px 10px !important;
-  gap: 3px !important;
+  padding: 4px 10px !important;
+  gap: 2px !important;
   font-size: 13px;
   line-height: 1.5;
+}
+.lcdp-box-card-abo-souscrit:not(.lcdp-box-card-abo-souscrit--mise-en-avant),
+.lcdp-box-card-dfa--produit:not(.lcdp-box-card-dfa--mise-en-avant) {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
 }
 .lcdp-box-card-abo-souscrit__entete,
 .lcdp-box-card-dfa--produit > .lcdp-box-card-produit__ligne:first-child {
@@ -7118,9 +7124,9 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   width: 100%;
   min-width: 0;
   padding: 7px 10px;
-  border: 1px solid #e7e5e4;
+  border: 1px solid #e5e7eb;
   border-radius: 12px;
-  background: #fafaf9;
+  background: #fff;
   color: #57534e;
 }
 .lcdp-box-card-prix__list {
@@ -7150,7 +7156,7 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
-.lcdp-box-card-prix__row:first-child dd {
+.lcdp-box-card-prix__row:first-child :is(dt,dd) {
   color: #292524;
-  font-weight: 600;
+  font-weight: 700;
 }
