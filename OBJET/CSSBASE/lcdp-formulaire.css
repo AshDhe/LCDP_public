@@ -293,150 +293,30 @@ body:not(.lcdp-security-tunnel) #coda-actualisation.lcdp-setup-flow__fieldset {m
 /* OBJET : FORMULAIRE DE FILTRAGE DES ACCÈS */
 /* Grille de filtrage accès — composant CSS commun. */
       /* MES ACCÈS : présentation unifiée avec les variables CSS communes. */
-      :is(#lcdp-planning-calendrier-slot,#lcdp-alerte-planifier-slot,#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue) .lcdp-planning-filtres {
-        display:flex;
-        flex-direction:column;
-        width:100%;
-        min-width:0;
-        gap:14px;
-        margin:0;
-        padding:9.6px 16px;
-        border:1px solid #e7e5e4;
-        border-radius:var(--lcdp-radius-medium,16px);
-        background:#fafaf9;
-        color:var(--lcdp-color-text);
-        font-family:var(--lcdp-font-main);
-      }
-      :is(#lcdp-planning-calendrier-slot,#lcdp-alerte-planifier-slot,#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue) .lcdp-planning-filtres__champs {
-        display:grid;
-        grid-template-columns:repeat(2,minmax(0,1fr));
-        gap:12px 10px;
-        width:100%;
-        min-width:0;
-      }
-      :is(#lcdp-planning-calendrier-slot,#lcdp-alerte-planifier-slot,#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue) .lcdp-planning-filtres__champ {
-        display:flex;
-        flex-direction:column;
-        gap:5px;
-        min-width:0;
-      }
-      :is(#lcdp-planning-calendrier-slot,#lcdp-alerte-planifier-slot,#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue) .lcdp-planning-filtres__champ[data-lcdp-filtre-champ="mois"] {
-        grid-column:1;
-        grid-row:1;
-      }
-      :is(#lcdp-planning-calendrier-slot,#lcdp-alerte-planifier-slot,#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue) .lcdp-planning-filtres__champ[data-lcdp-filtre-champ="parc"] {
-        grid-column:2;
-        grid-row:1;
-      }
-      :is(#lcdp-planning-calendrier-slot,#lcdp-alerte-planifier-slot,#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue) .lcdp-planning-filtres__champ[data-lcdp-filtre-champ="departement"] {
-        grid-column:1 / -1;
-        grid-row:2;
-      }
-      :is(#lcdp-planning-calendrier-slot,#lcdp-alerte-planifier-slot,#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue) .lcdp-planning-filtres__label {
-        color:#a8a29e;
-        font-size:10px;
-        font-weight:700;
-        line-height:1.4;
-        letter-spacing:.06em;
-        text-transform:uppercase;
-      }
-      :is(#lcdp-planning-calendrier-slot,#lcdp-alerte-planifier-slot,#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue) .lcdp-planning-filtres__select {
-        display:block;
-        appearance:none;
-        width:100%;
-        min-width:0;
-        height:37px;
-        margin:0;
-        padding:6px 32px 6px 13px;
-        border:1px solid #e7e5e4;
-        border-radius:12px;
-        background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a8a29e' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m19 9-7 7-7-7'/%3E%3C/svg%3E") no-repeat right 10px center;
-        color:#292524;
-        font-size:12px;
-        font-weight:700;
-        line-height:1.4;
-        cursor:pointer;
-      }
-      :is(#lcdp-planning-calendrier-slot,#lcdp-alerte-planifier-slot,#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue) .lcdp-planning-filtres__select:focus-visible {
-        outline:2px solid var(--lcdp-color-focus);
-        outline-offset:2px;
-        border-color:var(--lcdp-color-logo-green);
-      }
-      :is(#lcdp-planning-calendrier-slot,#lcdp-alerte-planifier-slot,#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue) .lcdp-planning-filtres__invitations {
-        display:grid;
-        grid-template-columns:repeat(2,minmax(0,1fr));
-        gap:10px;
-        min-width:0;
-        margin-top:4px;
-      }
-      :is(#lcdp-planning-calendrier-slot,#lcdp-alerte-planifier-slot,#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue) .lcdp-planning-filtres__option {
-        display:flex;
-        justify-content:center;
-        align-items:center;
-        gap:8px;
-        min-width:0;
-        min-height:37px;
-        padding:6px 9px;
-        border:1px solid rgba(var(--lcdp-rgb-planifier-accent),.3);
-        border-radius:12px;
-        background:rgba(var(--lcdp-rgb-planifier-selection-surface),.5);
-        color:#292524;
-        font-size:12px;
-        font-weight:700;
-        line-height:1.3;
-        cursor:pointer;
-      }
-      :is(#lcdp-planning-calendrier-slot,#lcdp-alerte-planifier-slot,#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue) .lcdp-planning-filtres__option:hover {
-        background:var(--lcdp-color-planifier-selection-surface);
-      }
-      :is(#lcdp-planning-calendrier-slot,#lcdp-alerte-planifier-slot,#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue) .lcdp-planning-filtres__option input[type="checkbox"] {
-        flex:0 0 16px;
-        width:16px;
-        height:16px;
-        min-height:16px;
-        margin:0;
-        accent-color:var(--lcdp-color-logo-green);
-        cursor:pointer;
-      }
-      :is(#lcdp-planning-calendrier-slot,#lcdp-alerte-planifier-slot,#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue) .lcdp-planning-filtres__actions {
-        display:flex;
-        align-items:center;
-        justify-content:space-between;
-        gap:10px;
-        margin:0;
-        padding-top:12px;
-        border-top:1px solid #e7e5e4;
-      }
-      :is(#lcdp-planning-calendrier-slot,#lcdp-alerte-planifier-slot,#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue) .lcdp-planning-filtres__resultat {
-        min-width:0;
-        color:#78716c;
-        font-size:12px;
-        font-weight:600;
-      }
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
 
 
 /* Taille des contrôles : -20 % mobile, -10 % desktop, sur une base de 46 px. */
-@media (min-width:768px) {
-  :is(#lcdp-planning-calendrier-slot,#lcdp-alerte-planifier-slot,#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue) .lcdp-planning-filtres__select {
-    height:41px;
-    padding-top:8px;
-    padding-bottom:8px;
-  }
-  :is(#lcdp-planning-calendrier-slot,#lcdp-alerte-planifier-slot,#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue) .lcdp-planning-filtres__option {
-    min-height:41px;
-    padding-top:8px;
-    padding-bottom:8px;
-  }
-}
 
-
-#lcdp-planning-filtres-contenu[hidden] {display:none!important;}
 
 /* OBJET : FORMULAIRE D-ACTIF */
 .lcdp-dactif-ligne input {width:21px;height:21px;accent-color:#4b6333;}
 
 /* Variante pleine largeur des champs de filtrage. */
-.lcdp-alerte-filtres .lcdp-planning-filtres__champ--pleine-largeur {grid-column:1 / -1;}
 
 
 /* FORMULAIRES D’INVITATION ET FILTRAGE COACH */
@@ -462,148 +342,6 @@ body:not(.lcdp-security-tunnel) #coda-actualisation.lcdp-setup-flow__fieldset {m
   min-width: 0;
   min-height: 44px;
   margin: 0;
-}
-
-body.lcdp-mes-acces-page .lcdp-box-liste-card--planning-membre .lcdp-mes-acces-filtres-coach {
-  box-sizing:border-box;
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:stretch!important;
-  gap:3px!important;
-  width:100%;
-  max-width:390px;
-  min-width:0;
-  margin:0!important;
-  padding:0!important;
-  border:0!important;
-  background:transparent!important;
-}
-
-body.lcdp-mes-acces-page .lcdp-box-liste-card--planning-membre .lcdp-mes-acces-filtres-coach__titre {
-  display:block!important;
-  margin:0 0 2px!important;
-  padding:0!important;
-  text-transform:none!important;
-  letter-spacing:normal!important;
-}
-
-body.lcdp-mes-acces-page .lcdp-box-liste-card--planning-membre .lcdp-mes-acces-filtres-coach .lcdp-box-legende__ligne {
-  box-sizing:border-box;
-  display:grid!important;
-  grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  gap:5px 6px!important;
-  width:100%;
-  min-width:0;
-  margin:0!important;
-  padding:0!important;
-}
-
-body.lcdp-mes-acces-page .lcdp-box-liste-card--planning-membre .lcdp-mes-acces-filtres-coach .lcdp-planifier-filtre-categorie {
-  box-sizing:border-box!important;
-  display:grid!important;
-  grid-template-columns:16px minmax(0,1fr) 15px!important;
-  align-items:center!important;
-  gap:4px!important;
-  min-width:0!important;
-  width:100%!important;
-  min-height:30px!important;
-  margin:0!important;
-  padding:5px 7px!important;
-  border:1px solid #e8d3a6!important;
-  border-radius:10px!important;
-  background:#fff9ec!important;
-  color:#75440e!important;
-  cursor:default!important;
-  overflow:hidden;
-}
-
-body.lcdp-mes-acces-page .lcdp-box-liste-card--planning-membre .lcdp-mes-acces-filtres-coach .lcdp-planifier-filtre-categorie__picto {
-  display:inline-flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  width:16px!important;
-  min-width:16px!important;
-  height:18px;
-  font-size:.84rem!important;
-  line-height:1!important;
-}
-
-body.lcdp-mes-acces-page .lcdp-box-liste-card--planning-membre .lcdp-mes-acces-filtres-coach .lcdp-box-legende__libelle {
-  display:block!important;
-  flex:none!important;
-  min-width:0!important;
-  margin:0!important;
-  font-size:.67rem!important;
-  font-weight:650!important;
-  line-height:1.2!important;
-  white-space:nowrap!important;
-  color:#75440e!important;
-  letter-spacing:0!important;
-}
-
-body.lcdp-mes-acces-page .lcdp-box-liste-card--planning-membre .lcdp-mes-acces-filtres-coach .lcdp-planifier-filtre-categorie__input {
-  display:inline-grid!important;
-  appearance:none!important;
-  -webkit-appearance:none!important;
-  position:relative!important;
-  inset:auto!important;
-  place-items:center!important;
-  flex:none!important;
-  order:initial!important;
-  width:15px!important;
-  min-width:15px!important;
-  max-width:15px!important;
-  height:15px!important;
-  min-height:15px!important;
-  margin:0!important;
-  padding:0!important;
-  border:1px solid #e59834!important;
-  border-radius:50%!important;
-  background:#e59834!important;
-  opacity:1!important;
-  visibility:visible!important;
-  pointer-events:none!important;
-}
-
-body.lcdp-mes-acces-page .lcdp-box-liste-card--planning-membre .lcdp-mes-acces-filtres-coach .lcdp-planifier-filtre-categorie__input:checked::after {
-  content:"";
-  width:4px;
-  height:7px;
-  border:solid #fff;
-  border-width:0 2px 2px 0;
-  transform:translateY(-1px) rotate(45deg);
-}
-
-body.lcdp-mes-acces-page .lcdp-box-liste-card--planning-membre .lcdp-mes-acces-filtres-coach
-  :is(.lcdp-box-legende__carre,.lcdp-planifier-filtre-categorie__coche) {
-  display:none!important;
-}
-
-@media(max-width:360px) {
-body.lcdp-mes-acces-page .lcdp-box-liste-card--planning-membre .lcdp-mes-acces-filtres-coach .lcdp-box-legende__ligne {
-    gap:4px 5px!important;
-  }
-}
-
-@media(max-width:360px) {
-body.lcdp-mes-acces-page .lcdp-box-liste-card--planning-membre .lcdp-mes-acces-filtres-coach .lcdp-planifier-filtre-categorie {
-    grid-template-columns:15px minmax(0,1fr) 14px!important;
-    gap:3px!important;
-    min-height:28px!important;
-    padding:4px 5px!important;
-  }
-}
-
-@media(max-width:360px) {
-body.lcdp-mes-acces-page .lcdp-box-liste-card--planning-membre .lcdp-mes-acces-filtres-coach .lcdp-box-legende__libelle {
-    font-size:.60rem!important;
-  }
-}
-
-@media(max-width:360px) {
-body.lcdp-mes-acces-page .lcdp-box-liste-card--planning-membre .lcdp-mes-acces-filtres-coach .lcdp-planifier-filtre-categorie__input {
-    width:14px!important;min-width:14px!important;max-width:14px!important;height:14px!important;min-height:14px!important;
-  }
 }
 
 
@@ -2187,37 +1925,7 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
 
 /* Variantes des objets ALERTE PLANIFIER et DA intégrées au socle propriétaire de MON COMPTE.
    Activation limitée à la page migrée ; feuilles historiques conservées pour les autres consommateurs. */
-:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-alerte-planifier-slot .lcdp-alerte-groupe {
-  grid-column:1/-1;min-width:0;display:grid;gap:8px;
-}
 
-:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-alerte-planifier-slot .lcdp-alerte-groupe__ligne {
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-width:0;
-}
-
-:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-alerte-planifier-slot .lcdp-alerte-groupe__ligne--six {
-  grid-template-columns:repeat(2,minmax(0,1fr));
-}
-
-:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-alerte-planifier-slot .lcdp-alerte-filtres__boutons {
-  display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;
-}
-
-@media(max-width:370px) {
-:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-alerte-planifier-slot .lcdp-alerte-groupe__ligne {
-  grid-template-columns:repeat(2,minmax(0,1fr));
-}
-}
-
-:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-alerte-planifier-slot input.lcdp-planning-filtres__select {
-  appearance:auto;
-  background-image:none;
-  padding-right:12px;
-}
-
-:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-alerte-planifier-slot input.lcdp-planning-filtres__select:focus-visible {
-  border-color:var(--lcdp-color-logo-green);
-}
 
 :where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-formulaire {
   box-sizing:border-box;
@@ -2229,12 +1937,6 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   text-align:left;
 }
 
-:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-planning-filtres__champs {
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px 10px;
-  width:100%;
-  min-width:0;
-}
 
 :where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-champ-complet,
 :where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-critere--invites {
@@ -2317,40 +2019,6 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   font-size:12px;
 }
 
-:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-invites {
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:6px;
-  width:100%;
-  min-width:0;
-}
-
-:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-invites .lcdp-box-legende__item {
-  box-sizing:border-box;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:4px;
-  width:100%;
-  min-width:0;
-  margin:0;
-  padding:7px 3px;
-  border:1px solid #e7e5e4;
-  border-radius:10px;
-  background:#fff;
-  text-align:center;
-  font-size:10px;
-  font-weight:700;
-  cursor:pointer;
-}
-
-:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-invites .lcdp-planifier-filtre-categorie__input {
-  position:absolute;
-  opacity:0;
-  width:1px;
-  height:1px;
-}
 
 :where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-formulaire__actions {
   box-sizing:border-box;
@@ -2369,36 +2037,10 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
 }
 }
 
-@media(max-width:480px) {
-:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-invites {
-  grid-template-columns:repeat(2,minmax(0,1fr));
-}
-}
 
 :where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-recherche-express-dialogue .lcdp-express-dates {
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 .lcdp-box-champ-formulaire__label-zone.lcdp-box-champ-formulaire__label-zone--sans-retour,
@@ -2731,18 +2373,7 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__option-prix--echeances {
 
 
 /* Groupe de filtres dans un calendrier : propriétaire formulaire. */
-#lcdp-lightbox-slot .lcdp-box-calendrier-mois__body > .lcdp-planifier-actions-filtres {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  margin: 0 0 var(--lcdp-space-2);
-}
 
-#lcdp-lightbox-slot .lcdp-box-calendrier-mois__body > .lcdp-planifier-actions-filtres {
-  margin-top: 0;
-  margin-bottom: 4px;
-}
 
 /* PAIEMENT — règles transférées du tunnel, sélecteurs et valeurs conservés. */
 .lcdp-stripe-page .lcdp-stripe__label {display:block;margin:0 0 8px;color:#57534e;font-size:15px;font-weight:700}

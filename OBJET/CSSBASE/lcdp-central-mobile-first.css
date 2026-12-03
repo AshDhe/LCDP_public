@@ -3,9 +3,9 @@
 @import url("./lcdp-menu-burger.css?v=20261201-tunnel-autonome-v2");
 @import url("./lcdp-footer.css?v=20261203-proprietaires-v1");
 @import url("./lcdp-wrapper.css?v=20261203-paiement-wrapper-v1");
-@import url("./lcdp-bouton-lien-picto.css?v=20261203-cartes-dedoublonnage-v2");
+@import url("./lcdp-bouton-lien-picto.css?v=20261203-filtre-proprietaire-v1");
 @import url("./lcdp-boite-dialogue.css?v=20261203-cartes-dedoublonnage-v2");
-@import url("./lcdp-formulaire.css?v=20261202-bon-commande-v1");
+@import url("./lcdp-formulaire.css?v=20261203-filtre-proprietaire-v1");
 @import url("./lcdp-invitation-abonnement.css");
 @import url("./lcdp-liste-commandes.css");
 @import url("./lcdp-box-texte.css?v=20261203-cartes-dedoublonnage-v2");
@@ -13,7 +13,8 @@
 @import url("./lcdp-image.css?v=20261203-cartes-dedoublonnage-v2");
 @import url("./lcdp-attente.css?v=20261202-etat-attente-v2");
 @import url("./lcdp-commande.css?v=20261203-commande-proprietaire-v3");
-@import url("./lcdp-planning.css");
+@import url("./lcdp-planning.css?v=20261203-filtre-proprietaire-v1");
+@import url("./lcdp-filtre.css?v=20261203-filtre-proprietaire-v1");
 /* ======================================================================
    OBJETS GENERIQUES ET COMPOSANTS — PRESENTATION CENTRALISEE
    29 feuilles CSS génériques précédemment séparées, ordre d’origine de PLANIFIER conservé.
@@ -25,10 +26,6 @@
    SOURCE INTÉGRÉE : 02-box-alerte.css
    Présentation intégrée — aucun chargement externe nécessaire.
    =================================================================== */
-
-
-
-
 
 
 /* Variantes génériques des lightbox d'accueil. Tous les styles sont ici. */
@@ -55,86 +52,6 @@
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
   
 
   
@@ -142,20 +59,10 @@
   
 
 
-
-
-
   
-
 
 
 /* Ajustements workflow abonnement — boutons secondaires courts et confirmation commande. */
-
-
-
-
-
-
 
 
 /* Lisibilité des états du calendrier abonnement.
@@ -164,33 +71,9 @@
    Intermédiaire = choix incompatible avec les plages déjà abonnées. */
 
 
-
-
-
-
-
-
-
-
-
-
 /* Variante générique de workflow à étapes continues (ABO-RÉZA / RÉZA-ABO).
    Coque unique : largeur et hauteur stables, seul le contenu change.
    Les contenus restent les objets BOX standards (dialogue, calendrier, récapitulatif). */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
   
@@ -208,25 +91,12 @@
    dialogues restent ceux du composant générique 02-box-dialogue-bouton. */
 
 
-
 /* Choix de formule sans menu natif à surbrillance système.
    La liste est entièrement pilotable au clavier. */
 
 
-
-
-
-
-
-
-
-
-
 /* Confirmation interne : la coque ne disparaît pas et le formulaire initial
    reste présent sous le masque. Clic extérieur inactif. */
-
-
-
 
 
   
@@ -240,48 +110,15 @@
    génériques OBJET/BOX ; les sélecteurs suivants n'affectent pas les autres tunnels. */
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* Progression de l'étape 3 immédiatement après la croix du calendrier mensuel. */
-
-
-
-
-
-
 
 
 /* Le choix de plage devient un écran du même wrapper ; plus de carte flottante
    surdimensionnée ni de changement de fond à chaque étape. */
 
 
-
-
-
-
 .lcdp-planifier-heure-entete-date { font-weight: 700; color: #263a2b; }
 .lcdp-planifier-heure-entete-parc { font-size: .90rem; color: #59675d; }
-
-
-
-
-
-
-
-
 
 
 /* Marqueurs personnels visibles dès le 1er mois et renforcés dans le choix de plage. */
@@ -294,16 +131,7 @@
 /* Confirmation d'un accès : la date est la première information, suivie du parc. */
 
 
-
-
-
-
-
 /* Récapitulatif final inclus dans le parcours, sans ancien bon de commande. */
-
-
-
-
 
 
   
@@ -321,44 +149,6 @@
    SOURCE INTÉGRÉE : 04-box-calendrier-an.css
    Présentation intégrée — aucun chargement externe nécessaire.
    =================================================================== */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 .lcdp-box-calendrier-an__actions .lcdp-button {
@@ -388,17 +178,6 @@ body.lcdp-page-reserver {
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
 @media (max-width: 767px) {
   body.lcdp-page-reserver {
     --lcdp-reserver-actions-footer-height: 70px;
@@ -413,18 +192,6 @@ body.lcdp-page-reserver {
    SOURCE INTÉGRÉE : 04-box-dialogue-champ.css
    Présentation intégrée — aucun chargement externe nécessaire.
    =================================================================== */
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 /* Variante planning membre : navigation agenda / liste. */
@@ -452,10 +219,6 @@ body.lcdp-page-reserver {
   width: 100%;
   max-width: none;
 }
-
-
-
-
 
 
 /* Vue agenda : la card visuelle reste celle de l’objet calendrier. */
@@ -501,8 +264,6 @@ body.lcdp-page-reserver {
 /* Variante générique : List Card avec encadrement visuel. */
 
 
-
-
 /* Mon agenda : onglets À venir / Passés et bascule Liste / Planning. */
 .lcdp-box-liste-card--planning-membre
   [data-lcdp-commande-bar-actions] {
@@ -536,15 +297,6 @@ body.lcdp-page-reserver {
 }
 
 
-
-
-
-
-
-
-
-
-
 /* ===================================================================
    OBJET : COMMANDE BAR
    SOURCE INTÉGRÉE : 04-box-commande-bar.css
@@ -552,24 +304,7 @@ body.lcdp-page-reserver {
    =================================================================== */
 
 
-
-
-
-
-
-
-
 /* Filet de sécurité : conserve les pictos même si le JS n’a pas injecté les <img>. */
-
-
-
-
-
-
-
-
-
-
 
 
 /* Variante générique : Command Bar avec encadrement visuel. */
@@ -586,10 +321,7 @@ body.lcdp-page-reserver {
 }
 
 
-
 /* Correction : le bouton de recherche IA reste lisible sur fond orange. */
-
-
 
 
 /* Planifier : centre chaque ligne de boutons sur mobile,
@@ -604,27 +336,10 @@ body.lcdp-page-reserver {
 /* Card Parc — actions spécifiques à la page Réserver, mobile first. */
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
   
 
 
-
-
-
 /* Nom du parc sur la photographie : même objet pour liste et diaporama. */
-
 
 
 /* Statuts communs aux cartes Parc en liste, sur carte et en diaporama. */
@@ -633,25 +348,11 @@ body.lcdp-page-reserver {
 /* Pictogramme blanc du bouton Présentation, commun aux vues liste et diaporama, sur tous les écrans. */
 
 
-
 /* ===================================================================
    OBJET : CARD MAP PARC
    SOURCE INTÉGRÉE : 04-box-card-map-parc.css
    Présentation intégrée — aucun chargement externe nécessaire.
    =================================================================== */
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
   
@@ -682,44 +383,6 @@ body.lcdp-page-reserver {
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
   
 
   
@@ -727,32 +390,10 @@ body.lcdp-page-reserver {
   
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
   
-
 
 
 /* Variante Fiche Parc : même rendu dans l'espace public et l'espace membre. */
-
-
-
-
-
-
-
 
 
 /* Fiche Parc : les autres parcs du département sont en vert foncé. */
@@ -760,11 +401,6 @@ body.lcdp-page-reserver {
 /* Fiche Parc : le parc actuellement consulté est en orange. */
 
 
-
-
-
-
-
   
 
   
@@ -772,7 +408,6 @@ body.lcdp-page-reserver {
   
 
   
-
 
 
 /* Fiche Parc mobile : couloirs de défilement autour de la carte tactile.
@@ -793,7 +428,6 @@ body.lcdp-page-reserver {
    Les marges externes permettent le défilement tactile de la page sur mobile. */
 
 
-
   /* Deux couloirs internes de 20 px ne capturent pas le geste de la carte.
      Le SVG central conserve les interactions de zoom et de déplacement. */
   
@@ -805,51 +439,6 @@ body.lcdp-page-reserver {
    SOURCE INTÉGRÉE : 04-box-fiche-parc.css
    Présentation intégrée — aucun chargement externe nécessaire.
    =================================================================== */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
   
@@ -866,11 +455,6 @@ body.lcdp-page-reserver {
 /* Fiche parc : actions mobile en colonne, tablette/desktop sur une seule ligne. */
 
 
-
-
-
-
-
   
 
   
@@ -880,27 +464,9 @@ body.lcdp-page-reserver {
   
 
   
-
 
 
 /* Fiche parc : actions dédiées, sans réutiliser la classe partage du calendrier. */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
   
@@ -931,19 +497,10 @@ body.lcdp-page-reserver {
 /* Partager : version allégée, contour et contenu orangés sur fond blanc. */
 
 
-
-
-
-
-
-
-
   
 
 
 /* Vue planning de la fiche parc : titre et commandes harmonisés avec la présentation. */
-
-
 
 
 /* Vue planning : le bouton Partager s'ajuste strictement à son contenu. */
@@ -952,25 +509,16 @@ body.lcdp-page-reserver {
 /* Présentation et planning : dimensions et disposition strictement communes. */
 
 
-
-
-
   
 
 
 /* Présentation et planning : commandes strictement homogènes sur tous les écrans. */
 
 
-
   
 
 
 /* Fiche parc : réutilisation stricte des boutons de la Card Parc. */
-
-
-
-
-
 
 
   
@@ -1002,9 +550,6 @@ body.lcdp-page-reserver {
  */
 
 
-
-
-
   /* Sur PC, les trois boutons s'ajustent à leur contenu. */
   
 
@@ -1023,15 +568,7 @@ body.lcdp-page-reserver {
 /* Fiche parc : barre mobile first des quatre actions de présentation. */
 
 
-
 /* Fenêtre Planning de la fiche parc : même barre que la présentation. */
-
-
-
-
-
-
-
 
 
   
@@ -1041,16 +578,12 @@ body.lcdp-page-reserver {
 /* Fiche parc : intitulé du contact souligné. */
 
 
-
 /* Fiche parc : deux actions par ligne sur mobile, sans modifier les boutons. */
 
   
 
 
-
 /* PLANIFIER : présentation réduite à l'action Partager, 25 % plus compacte. */
-
-
 
 
  
@@ -1065,9 +598,7 @@ body.lcdp-page-reserver {
 /* Boutons fiche publique et tunnel : charte jaune/blanc. */
 
 
-
 /* V17 : le bouton public de planning est jaune et sa police blanche. */
-
 
 
 /* Fiche Parc : galerie unique de quatre photos. Aucune duplication dans le DOM.
@@ -1098,17 +629,14 @@ body.lcdp-page-reserver {
   
 
 
-
 /* Séparation entre les blocs Ouverture et Accès Ma Clé. */
 
 
 /* Texte des champs Supabase : interligne et espace entre chaque ligne/paragraphe. */
 
 
-
 /* Photos supplémentaires après « Espace réservé » sur PC et mobile.
    Les fichiers 04.jpg et 05.jpg suivent card1.webp, 01.jpg, 02.jpg et 03.jpg. */
-
 
 
   
@@ -1127,23 +655,7 @@ body.lcdp-page-reserver {
 /* Shift détail parc : coque commune fiche parc / planning parc / réservation. */
 
 
-
-
-
-
-
-
-
-
-
-
 /* Les objets fiche/calendrier deviennent des vues internes : pas de second overlay. */
-
-
-
-
-
-
 
 
 /* Vue journalière du planning :
@@ -1151,40 +663,7 @@ body.lcdp-page-reserver {
    Seule la superposition compacte du détail est ajoutée. */
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* Alerte interne au wrapper : ne remplace pas la fiche ou le planning. */
-
-
-
-
-
-
-
-
-
 
 
 /*
@@ -1195,23 +674,18 @@ body.lcdp-page-reserver {
  */
 
 
-
 /* Vue Planning commune : espace sous le titre,
    depuis la Fiche Parc publique comme depuis Réserver membre. */
 
 
-
   
 
   
 
 
-
-
   
 
   
-
 
 
   
@@ -1221,8 +695,6 @@ body.lcdp-page-reserver {
    Le masque occupe toute la fenêtre, au-dessus du contenu et des commandes. */
 
 
-
-
 /* ===================================================================
    OBJET : CALENDRIER MOIS
    SOURCE INTÉGRÉE : 04-box-calendrier-mois.css
@@ -1230,35 +702,6 @@ body.lcdp-page-reserver {
    =================================================================== */
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
   
 
   
@@ -1274,74 +717,21 @@ body.lcdp-page-reserver {
   
 
   
-
-
-
-
-
-
-
-
-
-
 
 
 /* Planning parc depuis Réserver : actions hautes Fiche parc / RÉSERVER / Partager. */
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* Variante inline : calendrier du planning membre intégré dans Box Liste Card. */
-
-
-
 
 
 /* Variante générique : calendrier embarqué dans une card parente. */
 
 
-
 /* Command Bar intégrée dans la card du calendrier mensuel. */
 
 
-
-
-
-
 /* Vue Planning Parc : légende des couleurs, mobile first. */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
   
@@ -1355,24 +745,7 @@ body.lcdp-page-reserver {
 /* Vue Planning Parc : ordre éditorial identique sur mobile, tablette et ordinateur. */
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* PLANIFIER uniquement : jours compacts sans étirement vertical des semaines. */
-
-
-
 
 
   
@@ -1381,28 +754,13 @@ body.lcdp-page-reserver {
 /* PLANIFIER uniquement : titre aligné avec la croix, sans ligne flottante réservée. */
 
 
-
-
-
-
 /* PLANIFIER : bouton PARC centré au-dessus de la navigation mensuelle. */
 
 
 /* PLANIFIER uniquement : réduire les espaces au-dessus du calendrier, tous écrans. */
 
 
-
-#lcdp-lightbox-slot .lcdp-planifier-entete-filtres {
-  gap: 4px;
-}
-#lcdp-lightbox-slot .lcdp-planifier-entete-filtres .lcdp-planifier-legende-autorisations {
-  margin-top: 2px;
-  margin-bottom: 3px;
-}
-
-
 /* PLANIFIER uniquement : liserés horaires plus fins, sans toucher aux couleurs ni aux jauges. */
-
 
 
   /* Réduction légère de la hauteur des jours sur mobile (64 -> 60 px). */
@@ -1427,157 +785,26 @@ body.lcdp-page-reserver {
    =================================================================== */
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* Indicateurs personnels et occupation, communs aux deux calendriers. */
 
 
-
-
-
-
-
-
 /* PLANIFIER : autorisations des invités (ne pas modifier les autres légendes). */
-.lcdp-page-reserver .lcdp-planifier-legende-autorisations {
-  margin: 8px 0 10px;
-  font-size: 0.8rem;
-}
-.lcdp-page-reserver .lcdp-planifier-legende-autorisations .lcdp-box-legende__contenu {
-  flex-direction: row;
-}
-.lcdp-page-reserver .lcdp-planifier-legende-autorisations .lcdp-box-legende__ligne {
-  gap: 5px 14px;
-}
-.lcdp-page-reserver .lcdp-planifier-legende-autorisations .lcdp-box-legende__item {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-.lcdp-page-reserver .lcdp-planifier-legende-autorisations .lcdp-box-legende__carre {
-  width: 12px;
-  height: 12px;
-  min-width: 12px;
-  min-height: 12px;
-  margin: 0;
-  border-radius: 2px;
-  flex: none;
-}
-
-
-
 
 
 /* PLANIFIER : légende devenue barre de filtres, quatre cases sur une seule ligne. */
-.lcdp-page-reserver .lcdp-planifier-entete-filtres .lcdp-planifier-legende-autorisations {
-  width: 100%;
-  max-width: 100%;
-  margin: 6px 0 9px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: none; /* Pas de barre grise sous les filtres sur mobile. */
-  -ms-overflow-style: none;
-}
-.lcdp-page-reserver .lcdp-planifier-entete-filtres .lcdp-planifier-legende-autorisations::-webkit-scrollbar {
-  display: none;
-  width: 0;
-  height: 0;
-}
-.lcdp-page-reserver .lcdp-planifier-legende-autorisations .lcdp-box-legende__ligne {
-  display: flex;
-  flex-wrap: nowrap;
-  width: max-content;
-  min-width: 0;
-  gap: 12px;
-  align-items: center;
-}
-.lcdp-page-reserver .lcdp-planifier-filtre-categorie {
-  display: inline-flex;
-  position: relative;
-  gap: 5px;
-  align-items: center;
-  white-space: nowrap;
-  cursor: pointer;
-  user-select: none;
-  font-size: .79rem;
-}
-.lcdp-page-reserver .lcdp-planifier-filtre-categorie__input {
-  position: absolute;
-  opacity: 0;
-  width: 1px;
-  height: 1px;
-  pointer-events: none;
-}
-.lcdp-page-reserver .lcdp-planifier-legende-autorisations .lcdp-box-legende__carre {
-  width: 16px;
-  height: 16px;
-  min-width: 16px;
-  min-height: 16px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-.lcdp-page-reserver .lcdp-planifier-filtre-categorie__coche {
-  display: inline;
-  color: #fff;
-  font-family: var(--lcdp-font-main);
-  font-size: 12px;
-  font-weight: 900;
-  line-height: 1;
-}
+
+
 /* Les quatre coches des filtres sont blanches, y compris DUO. */
-.lcdp-page-reserver .lcdp-box-legende__carre--duo .lcdp-planifier-filtre-categorie__coche {
-  color: #fff;
-}
-.lcdp-page-reserver .lcdp-planifier-filtre-categorie__input:not(:checked) + .lcdp-box-legende__carre {
-  background: transparent !important;
-  border: 2px solid currentColor !important;
-}
-.lcdp-page-reserver .lcdp-planifier-filtre-categorie__input:not(:checked) + .lcdp-box-legende__carre .lcdp-planifier-filtre-categorie__coche {
-  display: none;
-}
-.lcdp-page-reserver .lcdp-planifier-filtre-categorie__input:focus-visible + .lcdp-box-legende__carre {
-  outline: 2px solid #111;
-  outline-offset: 3px;
-}
+
+
 @media (max-width: 767px) {
   /* PLANIFIER : les quatre filtres restent visibles, sur deux lignes si nécessaire. */
-  .lcdp-page-reserver .lcdp-planifier-entete-filtres .lcdp-planifier-legende-autorisations {
-    overflow-x: visible;
-    overflow-y: visible;
-  }
-  .lcdp-page-reserver .lcdp-planifier-legende-autorisations .lcdp-box-legende__ligne {
-    width: 100%;
-    max-width: 100%;
-    flex-wrap: wrap;
-    row-gap: 6px;
-  }
-  .lcdp-page-reserver .lcdp-planifier-legende-autorisations .lcdp-box-legende__ligne { gap: 7px; }
-  .lcdp-page-reserver .lcdp-planifier-filtre-categorie { gap: 3px; font-size: .64rem; }
-  .lcdp-page-reserver .lcdp-planifier-legende-autorisations .lcdp-box-legende__carre {
-    width: 14px; height: 14px; min-width: 14px; min-height: 14px;
-  }
-  .lcdp-page-reserver .lcdp-planifier-filtre-categorie__coche { font-size: 10px; }
+  
+  
+  
+  
+  
+  
 }
 
 /* ===================================================================
@@ -1600,65 +827,13 @@ body.lcdp-page-reserver {
    =================================================================== */
 
 
-
-
-
-
-
-
-
-
-
-
-
-
 /* Jour futur couvert par une période d'abonnement membre.
    Le fond bleu clair signale la période d'abonnement sans modifier les plages. */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 /* Taux d’occupation :
    le gris foncé recouvre toute la hauteur depuis la gauche.
    La largeur restante conserve la couleur métier de la plage. */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 /* Parc fermé : gris volontairement plus clair. */
@@ -1667,13 +842,6 @@ body.lcdp-page-reserver {
 /* Vue Planning Parc :
    - jour passé légèrement teinté, sans détail des plages ;
    - jour futur entièrement fermé blanc, sans détail des plages. */
-
-
-
-
-
-
-
 
 
   
@@ -1690,14 +858,8 @@ body.lcdp-page-reserver {
 /* Variante planning membre : réservation passée visible mais atténuée. */
 
 
-
-
-
-
 /* Réservation invitation / hors période d'abonnement : violet planning membre.
    Le corail reste disponible pour l'espace coach. */
-
-
 
 
 /* Consultation admin : règles reprises de 04-box-workflow-reservation.css. */
@@ -1722,9 +884,6 @@ body.lcdp-page-reserver {
 .lcdp-planifier-admin .lcdp-planifier-heure--fermee { background: transparent !important; border: 1px solid #dce2e5 !important; color: #616b70 !important; }
 
 
-
-
-
 /* ===================================================================
    OBJET : CALENDRIER JOUR
    SOURCE INTÉGRÉE : 04-box-calendrier-jour.css
@@ -1732,44 +891,14 @@ body.lcdp-page-reserver {
    =================================================================== */
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
   
 
   
 
   
-
 
 
 /* Planning parc en lecture : vue journalière simplifiée. */
-
-
-
-
-
-
-
-
-
-
 
 
 /*
@@ -1778,23 +907,7 @@ body.lcdp-page-reserver {
  */
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* Date du détail uniquement : -10 % sur mobile, -20 % sur PC. */
-
 
 
   
@@ -1807,60 +920,10 @@ body.lcdp-page-reserver {
    =================================================================== */
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
   
 
 
-
 /* Planning parc en lecture : couleurs métier et cards non interactives. */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 /* Taux d’occupation du segment journalier :
@@ -1868,12 +931,7 @@ body.lcdp-page-reserver {
    La largeur restante conserve la couleur métier du segment. */
 
 
-
-
-
-
 /* Le libellé reste lisible devant l’occupation ; le marqueur membre occupe les 20 % de gauche. */
-
 
 
 /* ===================================================================
@@ -1934,13 +992,6 @@ body.lcdp-page-reserver {
 }
 
 
-
-
-
-
-
-
-
 .lcdp-workflow-reservation-box {
   animation: lcdp-workflow-reservation-enter 90ms ease-out both;
   will-change: opacity;
@@ -1976,11 +1027,6 @@ body.lcdp-page-reserver {
 }
 
 
-
-
-
-
-
 @keyframes lcdp-workflow-reservation-enter {
   from {
     opacity: 0;
@@ -2003,7 +1049,6 @@ body.lcdp-page-reserver {
 
   
 }
-
 
 
 @media (prefers-reduced-motion: reduce) {
@@ -2058,9 +1103,6 @@ body.lcdp-page-reserver {
 .lcdp-box-workflow-reservation--planning-page .lcdp-box-workflow-reservation__content {
   width: 100%;
 }
-
-
-
 
 
 .lcdp-box-workflow-reservation--planning-reservation .lcdp-box-card-reservation-membre {
@@ -2170,14 +1212,7 @@ body.lcdp-page-reserver {
       opacity: 1 !important;
     }
     /* En-tête PLANIFIER : parc, département, changement de parc, filtres directs. */
-    .lcdp-page-reserver .lcdp-planifier-entete-filtres {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 7px;
-      min-width: 0;
-      width: 100%;
-    }
+    
     
     .lcdp-page-reserver .lcdp-planifier-nom-parc {
       margin: 2px 0 0;
@@ -2195,50 +1230,22 @@ body.lcdp-page-reserver {
       line-height: 1.25;
       font-weight: 500;
     }
-    .lcdp-page-reserver .lcdp-planifier-actions-filtres {
-      display: flex;
-      align-items: center;
-      margin: 5px 0 0;
-    }
-    .lcdp-page-reserver .lcdp-planifier-filtre {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      width: auto;
-      min-width: 86px;
-      min-height: 31px;
-      padding: 5px 11px;
-      border: 0;
-      border-radius: 7px;
-      color: #fff;
-      font: inherit;
-      font-size: 0.73rem;
-      font-weight: 650;
-      line-height: 1.15;
-      cursor: pointer;
-    }
-    .lcdp-page-reserver .lcdp-planifier-filtre--parc { background: var(--lcdp-color-logo-green, #43834a); }
-    .lcdp-page-reserver .lcdp-planifier-filtre--parc img {
-      display: block;
-      width: 17px;
-      height: 17px;
-      flex: 0 0 17px;
-      object-fit: contain;
-      filter: brightness(0) invert(1); /* pictogramme PARC intégralement blanc */
-    }
-    .lcdp-page-reserver .lcdp-planifier-filtre:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    
+    
+    
+    
+    
     
       
     
 
     /* Filtres PLANIFIER : exceptions limitées à ces deux dialogues. */
-    .lcdp-planifier-acces-option { display:inline-flex; align-self:center; align-items:center; gap:9px; width:216px; max-width:100%; min-height:38px; padding:7px 11px; border-radius:var(--lcdp-radius-small); font-size:0.9rem; font-weight:700; color:white; cursor:pointer; }
-    .lcdp-planifier-acces-dialogue .lcdp-box-dialogue-champ__content { align-items:center; }
-    .lcdp-planifier-acces-option input { width:18px; height:18px; margin:0; flex:none; accent-color:var(--lcdp-color-primary); }
-    .lcdp-planifier-acces-option--famille { background:#626262; }
-    .lcdp-planifier-acces-option--coach { background:var(--lcdp-color-coach); }
-    .lcdp-planifier-acces-option--famille-coach { background:#287a53; }
+    
+    
+    
+    
+    
+    
     .lcdp-planifier-parcs-card { width:min(calc(100vw - 36px),720px); max-height:calc(100svh - 36px); overflow-y:auto; }
     .lcdp-planifier-parcs-card .lcdp-box-dialogue-champ__content { max-height:none; }
     .lcdp-planifier-parcs-card .lcdp-box-liste-card { text-align:left; }
@@ -2269,14 +1276,6 @@ body.lcdp-page-reserver {
     
     
     /* Ajustements propres à PLANIFIER : sans changer les styles génériques. */
-    @media (max-width: 767px) {
-      .lcdp-planifier-acces-dialogue .lcdp-box-dialogue-champ__title { font-size: clamp(1.5rem, 6vw, 2.04rem); }
-      
-      
-      
-      
-      
-    }
     
     /* Tablette et ordinateur uniquement : réduire les deux actions des parcs.
        Les dimensions mobiles de la V12 restent inchangées. */
@@ -2319,13 +1318,9 @@ body.lcdp-page-reserver {
 .lcdp-page-reserver .lcdp-box-shift-detail-parc--preparation .lcdp-box-shift-detail-parc__card { min-height:min(76dvh,740px); }
 
 
-
 .lcdp-page-reserver [data-lcdp-box-alerte] [data-lcdp-alerte-message] { font-size:1.3rem; }
 
 /* Rezabo : états transposés sans nouvelle palette ni règle métier. */
-
-
-
 
 
 .lcdp-page-reserver .lcdp-planifier-plage--duo,
@@ -2345,7 +1340,6 @@ body.lcdp-page-reserver {
    Conserver l'indicateur de focus pour une activation au clavier. */
 
 
-
 /* ===================================================================
    OBJET : LISTEMAILS
    SOURCE INTÉGRÉE : 04-box-listemails.css
@@ -2353,27 +1347,9 @@ body.lcdp-page-reserver {
    =================================================================== */
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
   
 
   
-
-
-
-
-
 
 
 /* ========================================================================
@@ -2383,37 +1359,13 @@ body.lcdp-page-reserver {
    ======================================================================== */
 
 
-
 /* OBJET : 01-AFFICHE | CSS source rationalise */
 /* SCENE D'AFFICHAGE DE L'AFFICHE D'ACCUEIL */
-
-
-
-
-
 
 
 /* AFFICHE D'ACCUEIL */
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
   
 
   
@@ -2425,14 +1377,11 @@ body.lcdp-page-reserver {
   
 
 
-
   
 
   
 
   
-
-
 
 
 /* OBJET : 04-CALENDRIER-MOIS-ABONNEMENT | CSS source rationalise */
@@ -2440,53 +1389,10 @@ body.lcdp-page-reserver {
    Le composant générique 04-box-calendrier-mois reste inchangé. */
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
   
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* Galerie entrée : uniquement les photos, sans titre de galerie ni titre au-dessus des images. */
-
-
-
-
-
 
 
 /* Accès parc affiché comme vue interne de la card réservation, sans second overlay. */
@@ -2597,10 +1503,6 @@ body.lcdp-page-reserver {
 /* Accès parc : galerie d'information en une seule colonne, sans modifier le CSS global de galerie. */
 
 
-
-
-
-
 /* Accès parc : confinement strict des photos d'entrée dans la card, mobile/tablette/desktop. */
 .lcdp-box-card-acces-parc,
 .lcdp-box-card-acces-parc *,
@@ -2616,13 +1518,6 @@ body.lcdp-page-reserver {
   min-width: 0 !important;
   overflow-x: hidden !important;
 }
-
-
-
-
-
-
-
 
 
 @media (max-width: 767px) {
@@ -2662,10 +1557,6 @@ body.lcdp-page-reserver {
 /* Accès parc : photos d’entrée directes dans le bloc Entrée du parc. */
 
 
-
-
-
-
  
 
 /* Accès parc : retour aligné à gauche et rapproché du titre. */
@@ -2697,13 +1588,6 @@ body.lcdp-page-reserver {
 }
 
 /* OBJET : 04-CARD-LISTEMAILS | CSS source rationalise */
-
-
-
-
-
-
-
 
 
   
@@ -2877,18 +1761,11 @@ body.lcdp-page-reserver {
    classique est réutilisé directement, sans redéfinir les boutons. */
 
 
-
 /* La rotation porte sur chaque face et non sur leur parent : la face arrière
    conserve son rendu, notamment avec les contenus flex en desktop/tablette. */
 
 
-
-
-
-
 /* La croix reste sur la ligne du titre, sans décaler tout le verso. */
-
-
 
 
   
@@ -2909,7 +1786,6 @@ body.lcdp-page-reserver {
 /* Le titre réserve l’espace de la croix ; pas de bande vide au-dessus. */
 
 
-
 /* Conserver la structure et la typographie du composant Card Parc partagé.
    L’ordre titre / actions / description est déjà construit par le JavaScript.
    Ne jamais rendre visible une description masquée faute de texte administré. */
@@ -2926,99 +1802,23 @@ body.lcdp-page-reserver {
 /* Conserver strictement le format rectangulaire 16:10 du recto et du verso. */
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* Correction planning membre : bouton Accès vert plein. */
 
 
 /* Correction ferme : bouton Accès vert plein. */
 
 
-
-
 /* V3 planning membre : lignes propres pour parc, annulation et actions. */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 /* Mon agenda — Card Réservation inspirée de la Card Parc.
    L'image est bord à bord et le contenu conserve ses actions propres. */
 
 
-
-
-
-
-
-
-
-
-
-
-
-
 /* OBJET : 04-DIALOGUE-CHAMP-INVITER | CSS source rationalise */
 
 
-
-
-
-
-
 /* OBJET : 04-DIALOGUE-UPLOAD-IMG | CSS source rationalise */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 /* Les trois commandes sont disposées verticalement dans la seule box de sélection des parcs. */
@@ -3042,9 +1842,6 @@ body.lcdp-page-reserver {
     max-width: 100% !important;
   }
 }
-
-
-
 
 
 .lcdp-box-questionnaire {
@@ -3210,7 +2007,6 @@ body.lcdp-page-reserver {
 }
 
 
-
 .lcdp-table-lecture__status {
   margin: 0;
   padding: var(--lcdp-space-2);
@@ -3295,32 +2091,8 @@ body.lcdp-page-reserver {
 /* OBJET : 05-WRAPER-ONGLETS | CSS source rationalise */
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* OBJET : DOCUMENTS-LEGAUX | CSS source rationalise */
 /* PAGES PUBLIQUES : DOCUMENTS LÉGAUX */
-
-
-
 
 
 .lcdp-document-legal {
@@ -3330,42 +2102,10 @@ body.lcdp-page-reserver {
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* Sécurise aussi les anciens contenus enregistrés avec des BR ordinaires. */
 
 
-
-
 /* Mentions légales affichées dans la fenêtre du formulaire de liste d’attente. */
-
-
-
-
-
-
-
 
 
   
@@ -3374,46 +2114,10 @@ body.lcdp-page-reserver {
 /* Espacement impératif des paragraphes, y compris après les CSS génériques. */
 
 
-
-
-
-
 /* BOX DES MENTIONS LÉGALES : HELLO ET LISTE D’ATTENTE UNIQUEMENT */
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* En savoir plus de Hello uniquement : ne modifie pas les mentions légales. */
-
-
 
 
 /* Le paragraphe reprend après l'image et sa légende avec un espace visible. */
@@ -3460,7 +2164,6 @@ body.lcdp-page-reserver {
     opacity: 1;
   }
 }
-
 
 
 :where(html[data-lcdp-css~="c009"]) .lcdp-actualite-editeur {
@@ -3824,29 +2527,7 @@ body.lcdp-page-reserver {
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
   
-
-
-
-
-
-
-
 
 
 :where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-page-section {
@@ -4179,13 +2860,6 @@ body.lcdp-page-reserver {
     grid-template-columns: 1fr;
   }
 }
-
-
-
-
-
-
-
 
 
 :where(html[data-lcdp-css~="c000"]) .lcdp-editeur-contenu {
@@ -5129,8 +3803,6 @@ body.lcdp-page-reserver {
 }
 
 
-
-
 :where(html[data-lcdp-css~="c025"]) .lcdp-page-faq-admin .lcdp-admin-page-content {
   display: flex;
   flex-direction: column;
@@ -5229,16 +3901,6 @@ body.lcdp-page-reserver {
 }
 
 
-
-
-
-
-
-
-
-
-
-
 :where(html[data-lcdp-css~="c055"]) .lcdp-box-card-map-parc {
   width: 100%;
 }
@@ -5297,9 +3959,6 @@ body.lcdp-page-reserver {
     padding: var(--lcdp-space-4);
   }
 }
-
-
-
 
 
 :where(html[data-lcdp-css~="c070"]) .lcdp-box-fiche-parc {
@@ -5386,8 +4045,6 @@ body.lcdp-page-reserver {
 :where(html[data-lcdp-css~="c070"]) .lcdp-box-fiche-parc__map {
   width: 100%;
 }
-
-
 
 
 :where(html[data-lcdp-css~="c070"]) .lcdp-box-fiche-parc__actions {
@@ -5885,7 +4542,6 @@ body.lcdp-page-reserver {
 }
 
 
-
 @media (max-width: 767px) {
   :where(html[data-lcdp-css~="c070"]) .lcdp-box-fiche-parc__section--galerie-suite {
     order: 11;
@@ -5936,8 +4592,6 @@ body.lcdp-page-reserver {
 }
 
 
-
-
 :where(html[data-lcdp-css~="c077"]) .lcdp-workflow-reservation-box {
   animation: lcdp-workflow-reservation-enter 90ms ease-out both;
   will-change: opacity;
@@ -5967,7 +4621,6 @@ body.lcdp-page-reserver {
   max-width: none;
   margin-top: 0;
 }
-
 
 
 @media (min-width: 768px) {
@@ -6025,7 +4678,6 @@ body.lcdp-page-reserver {
 :where(html[data-lcdp-css~="c077"]) .lcdp-box-workflow-reservation--planning-page .lcdp-box-workflow-reservation__content {
   width: 100%;
 }
-
 
 
   
@@ -6162,9 +4814,6 @@ body.lcdp-page-reserver {
 }
 
 
-
-
-
 :where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-choix-plage {
   min-height: 68px;
   padding: 12px 8px;
@@ -6202,14 +4851,7 @@ body.lcdp-page-reserver {
   visibility: visible !important;
   opacity: 1 !important;
 }
-:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-planifier-entete-filtres {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 7px;
-  min-width: 0;
-  width: 100%;
-}
+
 
 :where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-planifier-nom-parc {
   margin: 2px 0 0;
@@ -6227,81 +4869,11 @@ body.lcdp-page-reserver {
   line-height: 1.25;
   font-weight: 500;
 }
-:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-planifier-actions-filtres {
-  display: flex;
-  align-items: center;
-  margin: 5px 0 0;
-}
-:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-planifier-filtre {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  width: auto;
-  min-width: 86px;
-  min-height: 31px;
-  padding: 5px 11px;
-  border: 0;
-  border-radius: 7px;
-  color: #fff;
-  font: inherit;
-  font-size: 0.73rem;
-  font-weight: 650;
-  line-height: 1.15;
-  cursor: pointer;
-}
-:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-planifier-filtre--parc {
-  background: var(--lcdp-color-logo-green, #43834a);
-}
-:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-planifier-filtre--parc img {
-  display: block;
-  width: 17px;
-  height: 17px;
-  flex: 0 0 17px;
-  object-fit: contain;
-  filter: brightness(0) invert(1);
-}
-:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-planifier-filtre:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
-}
+
 
   
 
-:where(html[data-lcdp-css~="c077"]) .lcdp-planifier-acces-option {
-  display: inline-flex;
-  align-self: center;
-  align-items: center;
-  gap: 9px;
-  width: 216px;
-  max-width: 100%;
-  min-height: 38px;
-  padding: 7px 11px;
-  border-radius: var(--lcdp-radius-small);
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: white;
-  cursor: pointer;
-}
-:where(html[data-lcdp-css~="c077"]) .lcdp-planifier-acces-dialogue .lcdp-box-dialogue-champ__content {
-  align-items: center;
-}
-:where(html[data-lcdp-css~="c077"]) .lcdp-planifier-acces-option input {
-  width: 18px;
-  height: 18px;
-  margin: 0;
-  flex: none;
-  accent-color: var(--lcdp-color-primary);
-}
-:where(html[data-lcdp-css~="c077"]) .lcdp-planifier-acces-option--famille {
-  background: #626262;
-}
-:where(html[data-lcdp-css~="c077"]) .lcdp-planifier-acces-option--coach {
-  background: var(--lcdp-color-coach);
-}
-:where(html[data-lcdp-css~="c077"]) .lcdp-planifier-acces-option--famille-coach {
-  background: #287a53;
-}
+
 :where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-card {
   width: min(calc(100vw - 36px),720px);
   max-height: calc(100svh - 36px);
@@ -6328,11 +4900,8 @@ body.lcdp-page-reserver {
 }
 
 
-
 @media (max-width: 767px) {
-  :where(html[data-lcdp-css~="c077"]) .lcdp-planifier-acces-dialogue .lcdp-box-dialogue-champ__title {
-    font-size: clamp(1.5rem, 6vw, 2.04rem);
-  }
+  
   :where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-card .lcdp-box-commande-bar__actions {
     flex-direction: column;
     align-items: stretch;
@@ -6373,8 +4942,6 @@ body.lcdp-page-reserver {
 }
 
 
-
-
 :where(html[data-lcdp-css~="c077"]) .lcdp-planifier-partage-confirmation [data-lcdp-alerte-message] {
   font-size: 1.5rem !important;
   line-height: 1.25;
@@ -6392,7 +4959,6 @@ body.lcdp-page-reserver {
 :where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-box-shift-detail-parc--preparation .lcdp-box-shift-detail-parc__card {
   min-height: min(76dvh,740px);
 }
-
 
 
 :where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver [data-lcdp-box-alerte] [data-lcdp-alerte-message] {
@@ -6429,7 +4995,6 @@ body.lcdp-page-reserver {
 :where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-planifier-jauge--100 {
   --lcdp-jauge-largeur: 100%;
 }
-
 
 
 :where(html[data-lcdp-css~="c082"]) .lcdp-box-diginum {
@@ -6550,26 +5115,6 @@ body.lcdp-page-reserver {
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 :where(html[data-lcdp-css~="c045"]) .lcdp-box-calendrier-mois-abonnement__actions .lcdp-button {
   width: 100%;
   max-width: none;
@@ -6656,7 +5201,6 @@ body.lcdp-page-reserver {
 :where(html[data-lcdp-css~="c030"]) .lcdp-box-affiche__slot:empty {
   display: none;
 }
-
 
 
 @media (max-width: 480px) {
@@ -6822,16 +5366,6 @@ body.lcdp-page-reserver {
 :where(html[data-lcdp-css~="c080"]) .lcdp-table-lecture__table[data-lcdp-table-lecture="privileges-abonnements"] :is(th,td):nth-child(3) { width: 36% !important; }
 
 
-
-
-
-
-
-
-
-
-
-
 :where(html[data-lcdp-css~="c073"]) .lcdp-planning-membre-periode-tabs {
   width: 100%;
   display: grid;
@@ -6933,17 +5467,6 @@ body.lcdp-page-reserver {
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
 :where(html[data-lcdp-css~="c053"]) .lcdp-box-card-listemails-item {
   display: grid;
   grid-template-columns: 1fr;
@@ -6980,14 +5503,6 @@ body.lcdp-page-reserver {
     align-items: center;
   }
 }
-
-
-
-
-
-
-
-
 
 
 :where(html:not(:has(> body.lcdp-fiche-parc-publique))):where(html[data-lcdp-css~="c059"]) .lcdp-box-card-parc--reserver .lcdp-box-card-parc__action {
@@ -7081,7 +5596,6 @@ body.lcdp-page-reserver {
 }
 
 
-
 :where(html:not(:has(> body.lcdp-fiche-parc-publique))):where(html[data-lcdp-css~="c059"]) .lcdp-box-card-parc--reserver .lcdp-box-card-parc__action--projet,
 :where(html:not(:has(> body.lcdp-fiche-parc-publique))):where(html[data-lcdp-css~="c059"]) .lcdp-box-card-parc--reserver .lcdp-box-card-parc__action--projet:hover {
   filter: saturate(0.35) brightness(1.18);
@@ -7092,91 +5606,7 @@ body.lcdp-page-reserver {
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
   
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 :where(html[data-lcdp-css~="c048"]) .lcdp-box-workflow-reservation--planning-reservation .lcdp-planning-reservation-vues {
@@ -7196,12 +5626,6 @@ body.lcdp-page-reserver {
     animation: none;
   }
 }
-
-
-
-
-
-
 
 
 @media (max-width: 767px) {
@@ -7226,53 +5650,14 @@ body.lcdp-page-reserver {
  
 
 
-
  
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
   
   
   
   
   
-
-
-
-
 
 
 :where(html[data-lcdp-css~="c052"]) .lcdp-planifier-admin .lcdp-planifier-plage--duo,:where(html[data-lcdp-css~="c052"]) .lcdp-planifier-admin .lcdp-planifier-heure--duo {
@@ -7318,51 +5703,6 @@ body.lcdp-page-reserver {
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
   
   
   
@@ -7371,11 +5711,6 @@ body.lcdp-page-reserver {
   
   
   
-
-
-
-
-
 
 
 :where(html[data-lcdp-css~="c046"]) .lcdp-box-calendrier-mois__actions-parc .lcdp-button {
@@ -7387,67 +5722,11 @@ body.lcdp-page-reserver {
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
   
   
 
 
-
-
-
-
-
-
-
-
-
-
   
-
-
-
-
-:where(html[data-lcdp-css~="c046"]) #lcdp-lightbox-slot .lcdp-box-calendrier-mois__body > .lcdp-planifier-actions-filtres {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  margin: 0 0 var(--lcdp-space-2);
-}
-
-
-
-:where(html[data-lcdp-css~="c046"]) #lcdp-lightbox-slot .lcdp-planifier-entete-filtres {
-  gap: 4px;
-}
-:where(html[data-lcdp-css~="c046"]) #lcdp-lightbox-slot .lcdp-planifier-entete-filtres .lcdp-planifier-legende-autorisations {
-  margin-top: 2px;
-  margin-bottom: 3px;
-}
-:where(html[data-lcdp-css~="c046"]) #lcdp-lightbox-slot .lcdp-box-calendrier-mois__body > .lcdp-planifier-actions-filtres {
-  margin-top: 0;
-  margin-bottom: 4px;
-}
 
 
   
@@ -7459,131 +5738,17 @@ body.lcdp-page-reserver {
   
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
   
   
   
 
 
-
   
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
   
   
   
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
   
@@ -7709,13 +5874,6 @@ body.lcdp-page-reserver {
 }
 
 
-
-
-
-
-
-
-
 :where(html[data-lcdp-css~="c075"]) .lcdp-box-shift-detail-parc__alerte-slot {
   position: absolute;
   inset: 0;
@@ -7812,7 +5970,6 @@ body.lcdp-page-reserver {
     transition: none;
   }
 }
-
 
 
 :where(html[data-lcdp-css~="c054"]) .lcdp-box-card-listinvites-oui-non {
@@ -7961,10 +6118,6 @@ body.lcdp-page-reserver {
 }
 
 
-
-
-
-
 :where(html[data-lcdp-css~="c033"]) .lcdp-alerte-droits--action-jaune [data-lcdp-alerte-ok],:where(html[data-lcdp-css~="c033"]) .lcdp-alerte-accueil-reserver [data-lcdp-alerte-ok] {
   background: var(--lcdp-color-orange);
   border-color: var(--lcdp-color-orange);
@@ -7997,19 +6150,6 @@ body.lcdp-page-reserver {
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
   
   
   
@@ -8018,36 +6158,12 @@ body.lcdp-page-reserver {
   
 
 
-
-
   
   
 
 
-
-
-
-
-
-
-
-
   
   
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 :where(html[data-lcdp-css~="c064"]) .lcdp-box-commande-bar {
@@ -8160,67 +6276,6 @@ body.lcdp-page-reserver {
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 :where(html[data-lcdp-css~="c043"]) .lcdp-box-calendrier-an__actions .lcdp-button {
   width: 100%;
   max-width: none;
@@ -8231,19 +6286,6 @@ body.lcdp-page-reserver {
   
   
   
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 :where(html[data-lcdp-css~="c071"]) .lcdp-box-legende-host {
@@ -8356,23 +6398,8 @@ body.lcdp-page-reserver {
   line-height: 1.1;
   overflow-wrap: normal;
 }
-:where(html[data-lcdp-css~="c071"]) .lcdp-page-reserver .lcdp-planifier-legende-autorisations {
-  margin: 8px 0 10px;
-  font-size: 0.8rem;
-}
-:where(html[data-lcdp-css~="c071"]) .lcdp-page-reserver .lcdp-planifier-legende-autorisations .lcdp-box-legende__contenu {
-  flex-direction: row;
-}
-:where(html[data-lcdp-css~="c071"]) .lcdp-page-reserver .lcdp-planifier-legende-autorisations .lcdp-box-legende__item {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-:where(html[data-lcdp-css~="c071"]) .lcdp-page-reserver .lcdp-planifier-legende-autorisations .lcdp-box-legende__carre {
-  margin: 0;
-  border-radius: 2px;
-  flex: none;
-}
+
+
 :where(html[data-lcdp-css~="c071"]) .lcdp-box-legende__carre--duo {
   background: var(--lcdp-color-orange, #f2a23a);
   border-color: #d98b24;
@@ -8389,122 +6416,6 @@ body.lcdp-page-reserver {
   background: #287a53;
   border-color: #216743;
 }
-:where(html[data-lcdp-css~="c071"]) .lcdp-page-reserver .lcdp-planifier-entete-filtres .lcdp-planifier-legende-autorisations {
-  width: 100%;
-  max-width: 100%;
-  margin: 6px 0 9px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-:where(html[data-lcdp-css~="c071"]) .lcdp-page-reserver .lcdp-planifier-entete-filtres .lcdp-planifier-legende-autorisations::-webkit-scrollbar {
-  display: none;
-  width: 0;
-  height: 0;
-}
-:where(html[data-lcdp-css~="c071"]) .lcdp-page-reserver .lcdp-planifier-legende-autorisations .lcdp-box-legende__ligne {
-  display: flex;
-  flex-wrap: nowrap;
-  width: max-content;
-  min-width: 0;
-  gap: 12px;
-  align-items: center;
-}
-:where(html[data-lcdp-css~="c071"]) .lcdp-page-reserver .lcdp-planifier-filtre-categorie {
-  display: inline-flex;
-  position: relative;
-  gap: 5px;
-  align-items: center;
-  white-space: nowrap;
-  cursor: pointer;
-  user-select: none;
-  font-size: .79rem;
-}
-:where(html[data-lcdp-css~="c071"]) .lcdp-page-reserver .lcdp-planifier-filtre-categorie__input {
-  position: absolute;
-  opacity: 0;
-  width: 1px;
-  height: 1px;
-  pointer-events: none;
-}
-:where(html[data-lcdp-css~="c071"]) .lcdp-page-reserver .lcdp-planifier-legende-autorisations .lcdp-box-legende__carre {
-  width: 16px;
-  height: 16px;
-  min-width: 16px;
-  min-height: 16px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-:where(html[data-lcdp-css~="c071"]) .lcdp-page-reserver .lcdp-planifier-filtre-categorie__coche {
-  display: inline;
-  color: #fff;
-  font-family: var(--lcdp-font-main);
-  font-size: 12px;
-  font-weight: 900;
-  line-height: 1;
-}
-:where(html[data-lcdp-css~="c071"]) .lcdp-page-reserver .lcdp-box-legende__carre--duo .lcdp-planifier-filtre-categorie__coche {
-  color: #fff;
-}
-:where(html[data-lcdp-css~="c071"]) .lcdp-page-reserver .lcdp-planifier-filtre-categorie__input:not(:checked) + .lcdp-box-legende__carre {
-  background: transparent !important;
-  border: 2px solid currentColor !important;
-}
-:where(html[data-lcdp-css~="c071"]) .lcdp-page-reserver .lcdp-planifier-filtre-categorie__input:not(:checked) + .lcdp-box-legende__carre .lcdp-planifier-filtre-categorie__coche {
-  display: none;
-}
-:where(html[data-lcdp-css~="c071"]) .lcdp-page-reserver .lcdp-planifier-filtre-categorie__input:focus-visible + .lcdp-box-legende__carre {
-  outline: 2px solid #111;
-  outline-offset: 3px;
-}
-@media (max-width: 767px) {
-  :where(html[data-lcdp-css~="c071"]) .lcdp-page-reserver .lcdp-planifier-entete-filtres .lcdp-planifier-legende-autorisations {
-    overflow-x: visible;
-    overflow-y: visible;
-  }
-  :where(html[data-lcdp-css~="c071"]) .lcdp-page-reserver .lcdp-planifier-legende-autorisations .lcdp-box-legende__ligne {
-    width: 100%;
-    max-width: 100%;
-    flex-wrap: wrap;
-    row-gap: 6px;
-  }
-  :where(html[data-lcdp-css~="c071"]) .lcdp-page-reserver .lcdp-planifier-legende-autorisations .lcdp-box-legende__ligne {
-    gap: 7px;
-  }
-  :where(html[data-lcdp-css~="c071"]) .lcdp-page-reserver .lcdp-planifier-filtre-categorie {
-    gap: 3px;
-    font-size: .64rem;
-  }
-  :where(html[data-lcdp-css~="c071"]) .lcdp-page-reserver .lcdp-planifier-legende-autorisations .lcdp-box-legende__carre {
-    width: 14px;
-    height: 14px;
-    min-width: 14px;
-    min-height: 14px;
-  }
-  :where(html[data-lcdp-css~="c071"]) .lcdp-page-reserver .lcdp-planifier-filtre-categorie__coche {
-    font-size: 10px;
-  }
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 :where(html[data-lcdp-css~="c058"]) .lcdp-box-card-parc-diaporama__face--verso .lcdp-box-card-parc__action-icone, :where(html[data-lcdp-css~="c058"]) .lcdp-box-card-parc-diaporama__face--verso .lcdp-planifier-picto-planning {
@@ -8516,12 +6427,6 @@ body.lcdp-page-reserver {
   width: 15px;
   height: 15px;
 }
-
-
-
-
-
-
 
 
 :where(html[data-lcdp-css~="c072"]) .lcdp-planifier-parcs-diaporama[hidden] {
@@ -8605,52 +6510,12 @@ body.lcdp-page-reserver {
 }
 
 
-
-
-
-
 @media (max-width: 767px) {
   :where(html[data-lcdp-css~="c039"]) body.lcdp-page-reserver {
     --lcdp-reserver-actions-footer-height: 70px;
   }
   
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 :where(html[data-lcdp-css~="c021"]) .lcdp-page-cle-du-parc {
@@ -8743,7 +6608,6 @@ body.lcdp-page-reserver {
 }
 
 
-
 :where(html[data-lcdp-css~="c021"]) .lcdp-cle-ecran--active .lcdp-box-formulaire {
   background: transparent;
   border-color: #ffffff;
@@ -8814,7 +6678,6 @@ body.lcdp-page-reserver {
   margin: 0 0 16px;
   text-align: center;
 }
-
 
 
 :where(html[data-lcdp-css~="c021"]) .lcdp-acces {
@@ -9030,34 +6893,6 @@ body.lcdp-page-reserver {
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 :where(html[data-lcdp-css~="c001"]) .lcdp-page-accueil-admin .lcdp-page-section,:where(html[data-lcdp-css~="c001"]) .lcdp-page-admin-interieure .lcdp-page-section {
   padding-top: var(--lcdp-space-3);
   padding-bottom: var(--lcdp-space-4);
@@ -9079,9 +6914,6 @@ body.lcdp-page-reserver {
     grid-template-columns: 1fr;
   }
 }
-
-
-
 
 
 :where(html[data-lcdp-css~="c001"]) .lcdp-table-lecture-admin {
@@ -9214,135 +7046,9 @@ body.lcdp-page-reserver {
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 :where(html[data-lcdp-css~="c085"]) .lcdp-page-content--avec-entete > .lcdp-page-header + * .lcdp-box-formulaire-page,:where(html[data-lcdp-css~="c085"]) .lcdp-page-content--avec-entete > .lcdp-page-header + .lcdp-box-formulaire-page {
   padding-top: var(--lcdp-space-1);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 :where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-public .lcdp-accueil-section {
@@ -9380,14 +7086,6 @@ body.lcdp-page-reserver {
   align-items: stretch;
   justify-items: stretch;
 }
-
-
-
-
-
-
-
-
 
 
 /* Étiquette statut membre commune (Mon compte, PLANIFIER et pages futures).
@@ -9534,30 +7232,6 @@ body.lcdp-page-reserver {
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 @media (max-width: 767px) {
   
   :where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre #message-accueil-membre + #mention-statut-membre {
@@ -9567,15 +7241,6 @@ body.lcdp-page-reserver {
     gap: clamp(15.04px, 3.29vh, 22.56px);
   }
 }
-
-
-
-
-
-
-
-
-
 
 
 :where(html[data-lcdp-css~="c085"]) :is(.lcdp-page-accueil-public, .lcdp-page-accueil-membre) :is(button, a, [role="button"]) {
@@ -10388,22 +8053,15 @@ body.lcdp-page-reserver {
 }
 
 
-
-
-
 :where(html[data-lcdp-css~="p06912beca6de"]) .lcdp-page-accueil-membre #lcdp-menu-central-slot,:where(html[data-lcdp-css~="p06912beca6de"]) .lcdp-page-accueil-membre #lcdp-menu-central-slot > *,:where(html[data-lcdp-css~="p06912beca6de"]) .lcdp-page-accueil-membre #lcdp-menu-central-slot .lcdp-accueil-actions {
   width: 100%;
   min-width: 0;
 }
 
 
-
 :where(html[data-lcdp-css~="pd802b67dbe10"]) #lcdp-accueil-contenu[hidden],:where(html[data-lcdp-css~="pd802b67dbe10"]) #lcdp-accueil-erreur[hidden] {
   display: none !important;
 }
-
-
-
 
 
 :where(html[data-lcdp-css~="pd802b67dbe10"]) .lcdp-page-accueil-membre #lcdp-menu-central-slot,:where(html[data-lcdp-css~="pd802b67dbe10"]) .lcdp-page-accueil-membre #lcdp-menu-central-slot > *,:where(html[data-lcdp-css~="pd802b67dbe10"]) .lcdp-page-accueil-membre #lcdp-menu-central-slot .lcdp-accueil-actions {
@@ -10456,9 +8114,6 @@ html:where([data-lcdp-css~="p34e91f4dcc86"] ) {
   line-height: 1.6;
   color: #e1e1e1;
 }
-
-
-
 
 
 html:where([data-lcdp-css~="pb7e3b489417d"] ) {
@@ -10514,9 +8169,6 @@ html:where([data-lcdp-css~="pb7e3b489417d"] ) {
 :where(html[data-lcdp-css~="p590d24011e87"]) #lcdp-accueil-contenu[hidden],:where(html[data-lcdp-css~="p590d24011e87"]) #lcdp-accueil-erreur[hidden] {
   display: none !important;
 }
-
-
-
 
 
 :where(html[data-lcdp-css~="p0fdefe76cf13"]) .lcdp-mise-a-jour {
@@ -10610,12 +8262,6 @@ html:where([data-lcdp-css~="pb7e3b489417d"] ) {
 }
 
 
-
-
-
-
-
-
 :where(html[data-lcdp-css~="pe8e93b40dc57"]) .lcdp-mise-a-jour {
   display: flex;
   flex-direction: column;
@@ -10641,17 +8287,6 @@ html:where([data-lcdp-css~="pb7e3b489417d"] ) {
   transform-origin: 96px 96px;
   animation: tourner 3.36s steps(12, end) infinite;
 }
-
-
-
-
-
-
-
-
-
-
-
 
 
 [data-lcdp-external-style="s0ba527f17571"] {
@@ -10758,7 +8393,6 @@ html.lcdp-compte-bloque body>*:not(#lcdp-compte-bloque) {
 }
 
 
-
 [data-lcdp-invitation-invites-overlay] {
   position: fixed !important;
   inset: 0 !important;
@@ -10834,9 +8468,6 @@ html.lcdp-compte-bloque body>*:not(#lcdp-compte-bloque) {
 }
 
 
-
-
-
 #form-mes-informations-membre [data-lcdp-box-champ-formulaire] + .lcdp-box-formulaire__actions, #form-mes-informations-membre .lcdp-box-formulaire__actions {
   margin-top: 0.55rem;
   margin-bottom: 0.55rem;
@@ -10870,7 +8501,6 @@ html.lcdp-compte-bloque body>*:not(#lcdp-compte-bloque) {
     margin-bottom: 0.5rem;
   }
 }
-
 
 
 .lcdp-admin-config-textarea {
@@ -11016,8 +8646,6 @@ html.lcdp-compte-bloque body>*:not(#lcdp-compte-bloque) {
 }
 
 
-
-
 .lcdp-acces-presence-sans-image {
   position: relative;
   isolation: isolate;
@@ -11094,119 +8722,20 @@ html.lcdp-compte-bloque body>*:not(#lcdp-compte-bloque) {
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* Zoom photo commun : +5 %, dans le cadre d'origine et sans mouvement sur écran tactile. */
  
 
 /* Variante commune : titre éditorial avec signature chromatique. */
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* Champ de mot de passe : léger espace avant la commande d'affichage.
    autocomplete conserve le ciblage quand le mot de passe devient visible. */
-
-
-
-
 
 
 /* Variante compacte facultative : mêmes contrôles et même charte. */
 
 
-
-
-
-
-
 /* Variante générique des boutons d'action hauts et étroits, activée par une classe. */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 .lcdp-email-editorial {
@@ -11370,42 +8899,11 @@ html.lcdp-compte-bloque body>*:not(#lcdp-compte-bloque) {
 }
 
 
-
-
-
-
-
 /* Étapes éditoriales : numérotation inspirée des documents légaux. */
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 @media (max-width: 767px) {
-  :where(html[data-lcdp-css~="c077"]) body.lcdp-page-reserver #lcdp-lightbox-slot .lcdp-planifier-entete-filtres {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 8px;
-    box-sizing: border-box;
-    width: 100%;
-    min-width: 0;
-    padding: 10px 14px 12px;
-    border-bottom: 1px solid #e9ece7;
-    background: #fff;
-  }
+  
   :where(html[data-lcdp-css~="c077"]) body.lcdp-page-reserver #lcdp-lightbox-slot .lcdp-planifier-entete-identite {
     display: flex;
     flex-direction: column;
@@ -11453,24 +8951,8 @@ html.lcdp-compte-bloque body>*:not(#lcdp-compte-bloque) {
   :where(html[data-lcdp-css~="c077"]) body.lcdp-page-reserver #lcdp-lightbox-slot .lcdp-planifier-entete-identite > .lcdp-planifier-departement-parc[hidden] {
     display: none !important;
   }
-  :where(html[data-lcdp-css~="c077"]) body.lcdp-page-reserver #lcdp-lightbox-slot .lcdp-planifier-entete-filtres > .lcdp-planifier-legende-autorisations {
-    box-sizing: border-box;
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    margin: 7px 0 0;
-    padding: 10px;
-    border: 1px solid #e8ebe5;
-    border-radius: 12px;
-    background: #f7f9f6;
-  }
-  :where(html[data-lcdp-css~="c077"]) body.lcdp-page-reserver #lcdp-lightbox-slot .lcdp-planifier-legende-autorisations .lcdp-box-legende__ligne {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    column-gap: 11px;
-    row-gap: 8px;
-  }
+  
+  
 }
 :where(html[data-lcdp-css~="c075"]) body.lcdp-page-reserver .lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"]:not(.lcdp-box-shift-detail-parc--page) > .lcdp-box-shift-detail-parc__card {
   width: 100%;
@@ -11483,15 +8965,6 @@ html.lcdp-compte-bloque body>*:not(#lcdp-compte-bloque) {
 }
 
 
-
-
-
-
-
-
-
-
-
   
   
 
@@ -11500,9 +8973,6 @@ html.lcdp-compte-bloque body>*:not(#lcdp-compte-bloque) {
   
   
   
-
-
-
 
 
 .lcdp-compte-rdv-da {
@@ -11566,9 +9036,6 @@ html.lcdp-compte-bloque body>*:not(#lcdp-compte-bloque) {
 }
 
 
-
-
-
 /* ========================================================================
    OBJET GENERIQUE : BOUTONS ET DIALOGUES — NORMALISATION 2026-11-05
    Une seule grammaire visuelle. Les classes historiques BOX ci-dessous sont
@@ -11596,29 +9063,14 @@ html.lcdp-compte-bloque body>*:not(#lcdp-compte-bloque) {
    de bouton (y compris hover) via les variables generiques. */
 
 
-
-
 /* Harmonisation Hello / Association / Le Club : titres historiques de Hello,
    textes à 13px (entre ancien rendu compact et rendu éditorial à 14px).
    Limité aux trois pages, sans effet sur les autres espaces. */
 
 
-
-
 /* Présentation commune des deux formulaires publics.
    Exclusivement activée par la classe portée par leurs pages HTML.
    Les configurations métier, sous-titres et contrôles restent indépendants. */
-
-
-
-
-
-
-
-
-
-
-
 
 
 /* Illustrations éditoriales — présentation uniforme sur Hello, Association et Le Club.
@@ -11635,7 +9087,6 @@ html.lcdp-compte-bloque body>*:not(#lcdp-compte-bloque) {
 
 /* Maintien de la taille commune aussi sur PC malgré l'ancienne règle c042
    qui imposait 10px à tous les paragraphes de la galerie. */
-
 
 
 /* Statut membre : mise en page commune, sans changer l'étiquette de référence.
@@ -11658,16 +9109,10 @@ html.lcdp-compte-bloque body>*:not(#lcdp-compte-bloque) {
    Les cartes et les dialogues conservent leurs spinners locaux. */
 
 
-
-
-
-
-
 /* PLANIFIER charge ses CSS après le socle : l'écran global reste opaque. */
 
 
 /* LCDP 2026-11-10 : photos Parc 16:9, galeries de fiche sur une colonne. */
-
 
 
 /* LCDP 2026-11-10 : format 16:9 des vignettes photographiques Parc. */
@@ -11676,18 +9121,12 @@ html.lcdp-compte-bloque body>*:not(#lcdp-compte-bloque) {
 /* LCDP 2026-11-10 : diaporama Parc photo et faces au format 16:9. */
 
 
-
-
-
 /* Texture commune des boutons d'action colorés — référence : accueil public.
    Les dimensions, les libellés, les variantes secondaires et les états désactivés
    restent inchangés. La priorité porte uniquement sur le dégradé et le relief. */
 
 
-
 /* La commande de planning de la fiche parc utilise historiquement l'orange. */
-
-
 
 
 /* Sous-variante facultative : bouton à deux niveaux, suivi d'une flèche.
@@ -11695,13 +9134,8 @@ html.lcdp-compte-bloque body>*:not(#lcdp-compte-bloque) {
    l'utilisent via leurs identifiants, sans modifier leur HTML ni leur JS. */
 
 
-
 /* Le premier niveau est le texte direct du span. Le second niveau est le strong.
    Pas de pseudo-classe de première ligne sur cette structure. */
-
-
-
-
 
 
 /* Composant commun : état de chargement des boutons d'action.
