@@ -4918,3 +4918,40 @@ to {
   display: inline-block !important;
 }
 
+/* Variantes des objets utilisées dans le parcours abonnement. */
+.lcdp-aboreza-choix-horaire__legende {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px 12px;
+  margin: 5px auto 15px;
+  font-size: .70rem;
+  color: #677269;
+}
+
+.lcdp-aboreza-choix-horaire__legende-item { display: inline-flex; align-items: center; gap: 5px; }
+
+/* ABO-RÉZA — Étape 3, choix de plage : validation explicite et visible.
+   Le JS n'intercepte que les plages libres lorsque ABO-RÉZA est actif. */
+
+
+#lcdp-planifier-jour-overlay-slot .lcdp-aboreza-choix-validation {
+  position: static;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 14px -3px -3px;
+  padding: 12px 8px 5px;
+  border-top: 1px solid #e2e8df;
+  border-radius: 0 0 9px 9px;
+  background: #fff;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+
+  #lcdp-planifier-jour-overlay-slot .lcdp-aboreza-choix-validation {
+    margin-top: 12px;
+  }
+}

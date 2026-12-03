@@ -67,26 +67,6 @@
   animation: lcdp-workflow-abonnement-exit 70ms ease-in both;
 }
 
-.lcdp-workflow-abonnement-box--email-duo .lcdp-box-dialogue-champ-inviter__actions {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--lcdp-space-2);
-  align-items: stretch;
-  justify-items: stretch;
-}
-
-.lcdp-workflow-abonnement-box--email-duo [data-lcdp-dialogue-inviter-back] {
-  order: 1;
-}
-
-.lcdp-workflow-abonnement-box--email-duo [data-lcdp-dialogue-inviter-next] {
-  order: 2;
-}
-
-.lcdp-workflow-abonnement-box--email-duo [data-lcdp-dialogue-inviter-skip] {
-  order: 3;
-  grid-column: 1 / -1;
-}
 
 @media (min-width: 768px) {
 .lcdp-box-workflow-abonnement {
@@ -137,12 +117,6 @@
   will-change: auto;
 }
 
-.lcdp-box-workflow-abonnement--aboreza-continu .lcdp-box-dialogue-bouton__actions {
-  width: 100%;
-  max-width: 520px;
-  margin-inline: auto;
-  gap: var(--lcdp-space-2);
-}
 
 @keyframes lcdp-aboreza-etape-entree {
   from { opacity: 0; transform: translateY(4px); }
@@ -197,34 +171,12 @@
   max-height: calc(100dvh - 32px);
 }
 
-.lcdp-box-workflow-abonnement--aboreza-continu .lcdp-aboreza-deuxieme-etape .lcdp-box-dialogue-bouton__actions,
-.lcdp-box-workflow-abonnement--aboreza-continu .lcdp-aboreza-recap-final .lcdp-box-dialogue-bouton__actions {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 16px;
-  max-width: 590px;
-  margin: 0 auto;
-}
-
 
 .lcdp-box-workflow-abonnement--aboreza-continu.lcdp-box-workflow-abonnement--choix-horaire .lcdp-box-workflow-abonnement__card {
   width: min(720px, 100%);
   height: auto;
   max-height: calc(100dvh - 32px);
 }
-
-.lcdp-aboreza-choix-horaire__legende {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 7px 12px;
-  margin: 5px auto 15px;
-  font-size: .70rem;
-  color: #677269;
-}
-
-.lcdp-aboreza-choix-horaire__legende-item { display: inline-flex; align-items: center; gap: 5px; }
 
 
 @media (max-width: 767px) {
@@ -250,11 +202,6 @@
   overflow-y: auto;
 }
 
-.lcdp-box-workflow-abonnement:has(select):not(.lcdp-aboreza-etape2) .lcdp-box-dialogue-bouton__actions {
-  gap: 10px;
-  justify-content: flex-start;
-}
-
 
 /* Étape 2 : la coque et la box intérieure se répartissent la hauteur.
    Les informations et les CGV défilent ; l'action conserve sa vraie place
@@ -274,9 +221,7 @@
   padding: 19px 19px 14px !important;
   overflow: hidden !important;
 }
-.lcdp-box-workflow-abonnement.lcdp-aboreza-etape2 .lcdp-box-workflow-abonnement__content,
-.lcdp-box-workflow-abonnement.lcdp-aboreza-etape2 .lcdp-box-workflow-abonnement__content > .lcdp-box-dialogue-bouton,
-.lcdp-box-workflow-abonnement.lcdp-aboreza-etape2 .lcdp-box-workflow-abonnement__content .lcdp-box-dialogue-bouton__card {
+.lcdp-box-workflow-abonnement.lcdp-aboreza-etape2 .lcdp-box-workflow-abonnement__content {
   box-sizing: border-box;
   display: flex !important;
   flex: 1 1 auto;
@@ -287,18 +232,6 @@
 }
 
 
-.lcdp-box-workflow-abonnement.lcdp-aboreza-etape2 .lcdp-box-dialogue-bouton__actions.lcdp-aboreza-etape2-actions {
-  display: flex !important;
-  flex: 1 1 auto;
-  flex-direction: column !important;
-  align-items: stretch !important;
-  justify-content: flex-start !important;
-  min-height: 0;
-  width: 100%;
-  margin: 0;
-  gap: 0;
-  overflow: hidden !important;
-}
 .lcdp-box-workflow-abonnement.lcdp-aboreza-etape2 .lcdp-aboreza-etape2-informations {
   box-sizing: border-box;
   flex: 1 1 auto;
@@ -321,30 +254,7 @@
 
 }
 
-/* ABO-RÉZA — Étape 3, choix de plage : validation explicite et visible.
-   Le JS n'intercepte que les plages libres lorsque ABO-RÉZA est actif. */
 
-
-#lcdp-planifier-jour-overlay-slot .lcdp-aboreza-choix-validation {
-  position: static;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  margin: 14px -3px -3px;
-  padding: 12px 8px 5px;
-  border-top: 1px solid #e2e8df;
-  border-radius: 0 0 9px 9px;
-  background: #fff;
-  text-align: center;
-}
-
-@media (max-width: 600px) {
-
-  #lcdp-planifier-jour-overlay-slot .lcdp-aboreza-choix-validation {
-    margin-top: 12px;
-  }
-}
 /* Quand ABO-RÉZA occupe la vue PLANIFIER, masquer les informations
    propres au parc (notamment « Aucun parc sélectionné »), pas le bandeau du site. */
 body.lcdp-page-reserver .lcdp-planifier-wrapper .lcdp-page-content:has(> #lcdp-aboreza-workflow-slot:not([hidden])) > .lcdp-page-header {
@@ -399,88 +309,11 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-box-workflow-abonnemen
   min-width: 0;
   min-height: 0;
 }
-/* Catalogue : listes structurées et commande de validation en bas du bloc. */
-
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-catalogue .lcdp-aboreza-catalogue__actions {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: stretch !important;
-  width: 100% !important;
-  max-width: none !important;
-  min-width: 0;
-  margin: 0 !important;
-  padding: 0 !important;
-  gap: 0 !important;
-}
-
-
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-catalogue__validation {
-  flex: 0 0 auto;
-  box-sizing: border-box;
-  width: 100%;
-  margin-top: 0;
-  padding: 14px 1px 1px;
-  border-top: 1px solid #ecefec;
-  background: #fff;
-}
 
 
 /* Autres étapes ABO-RÉZA : composants d'origine dans le même wrapper, sans fond. */
 body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-workflow-interne:not(.lcdp-aboreza-catalogue) > .lcdp-box-workflow-abonnement__card {
   padding: 18px 14px !important;
-}
-
-/* Étapes ABO-RÉZA non catalogue : les anciens dialogues et calendriers
-   restent des sections ordinaires à l'intérieur du wrapper PLANIFIER. */
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-workflow-interne .lcdp-box-dialogue-bouton {
-  position: static !important;
-  inset: auto !important;
-  z-index: auto !important;
-  display: block !important;
-  box-sizing: border-box;
-  width: 100% !important;
-  max-width: 100% !important;
-  min-width: 0 !important;
-  height: auto !important;
-  max-height: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  overflow: visible !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-workflow-interne .lcdp-box-dialogue-bouton__card {
-  position: relative !important;
-  box-sizing: border-box;
-  width: 100% !important;
-  max-width: 100% !important;
-  min-width: 0;
-  height: auto !important;
-  max-height: none !important;
-  margin: 0 !important;
-  overflow: visible !important;
-  background: #fff !important;
-  box-shadow: none !important;
-}
-
-/* ABO-RÉZA — calendrier du début d'abonnement, limité au wrapper PLANIFIER. */
-
-
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage__badge {
-  display: inline-flex;
-  align-items: center;
-  max-width: calc(100% - 40px);
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: #fff3d7;
-  color: #8a430c;
-  font-size: .68rem;
-  font-weight: 800;
-  letter-spacing: .025em;
-  line-height: 1.2;
-  text-transform: uppercase;
 }
 
 
@@ -491,36 +324,6 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-preparation > 
   border: 1px solid #e7e9e5 !important;
   border-radius: 28px !important;
   box-shadow: 0 18px 38px rgba(25, 38, 25, .1) !important;
-}
-
-/* Les propriétés visuelles sont désormais définies par .lcdp-ui-badge.
-   Ne conserver ici que les contraintes de position du workflow ABO-RÉZA. */
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-preparation__badge {
-  max-width: calc(100% - 55px);
-  margin: 0 0 12px !important;
-}
-
-
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-preparation .lcdp-box-dialogue-bouton__actions.lcdp-aboreza-preparation__contenu {
-  box-sizing: border-box !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: stretch !important;
-  justify-content: flex-start !important;
-  width: 100% !important;
-  max-width: none !important;
-  min-width: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  gap: 0 !important;
-}
-
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-preparation__regles {
-  display: flex;
-  flex-direction: column;
-  gap: 19px;
-  width: 100%;
-  margin-top: 25px !important;
 }
 
 
@@ -537,24 +340,6 @@ body.lcdp-page-reserver .lcdp-box-workflow-abonnement--recapitulatif .lcdp-box-w
 }
 
 
-body.lcdp-page-reserver .lcdp-paiement-refonte__paiement {
-  gap: 12px;
-}
-body.lcdp-page-reserver .lcdp-paiement-refonte .lcdp-workflow-paiement {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: stretch !important;
-  gap: 11px !important;
-  width: 100%;
-}
-
-
-body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
-  padding: 15px 30px 24px;
-  border-top: 1px solid #f0efed;
-}
-
-
 @media (max-width: 560px) {
   body.lcdp-page-reserver .lcdp-box-workflow-abonnement--recapitulatif .lcdp-box-workflow-abonnement__card {
     max-height: calc(100dvh - 12px);
@@ -562,7 +347,6 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   }
 
 
-  body.lcdp-page-reserver .lcdp-paiement-refonte__pied { padding: 12px 19px 20px; }
 }
 
 
@@ -656,19 +440,6 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-recapitulatif 
 }
 
 
-.lcdp-workflow-abonnement-alerte [data-lcdp-box-alerte] {
-  align-items: center;
-  justify-content: center;
-}
-
-.lcdp-workflow-abonnement-alerte [data-lcdp-alerte-actions],
-.lcdp-workflow-abonnement-alerte .lcdp-box-alerte__actions {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-}
-
-
 @keyframes lcdp-workflow-abonnement-enter {
   from {
     opacity: 0;
@@ -689,32 +460,4 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-recapitulatif 
   }
 }
 
-/* COMMANDE — consultation dense des étapes du parcours bienfaiteur.
-   La typographie et les champs restent gérés par FORMULAIRE / BOX TEXTE. */
-body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte--bienfaiteur .lcdp-paiement-refonte__contenu {
-  gap: 4px !important;
-  padding-block: 4px !important;
-}
-body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte--bienfaiteur .lcdp-paiement-refonte__identification {
-  min-height: 0;
-  gap: 4px;
-}
-body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte--bienfaiteur .lcdp-paiement-refonte__section {
-  gap: 4px !important;
-}
-body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte--bienfaiteur .lcdp-paiement-refonte__prix {
-  padding: 7px 10px !important;
-}
-body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte--bienfaiteur .lcdp-paiement-refonte__prix .lcdp-box-card-recaporder__list {
-  gap: 3px !important;
-}
-body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur .lcdp-paiement-refonte__pied {
-  padding-block: 10px 12px;
-}
 
-/* Mention légale des étapes de confirmation : avant le séparateur du pied. */
-body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur .lcdp-paiement-refonte__mention-cgv {
-  display: block;
-  padding: 0 var(--lcdp-space-3) var(--lcdp-space-2);
-  color: var(--lcdp-color-text-muted, #475569);
-}
