@@ -151,6 +151,12 @@
           window.location.assign(d.nextUrl);
           return;
         }
+        if (data?.reason === "key_in_use" && data.recoveryReady === true) {
+          champMdp.value = "";
+          effacerRetourMembreApresConnexion();
+          window.location.replace(construireUrlMembre("/ESPACE-MEMBRE/recuperation.html"));
+          return;
+        }
         if (data?.reason === "security_setup_required") {
           await finaliserSecuriteAvantConnexion(data);
           return;
@@ -311,8 +317,8 @@
   // Identité persistante du navigateur, commune aux sous-domaines de production.
   // L'effacement du cookie ne supprime jamais le propriétaire côté serveur.
   function obtenirIdentiteNavigateurMobile() {
-    const ua = navigator.userAgent || "";
-    if (!/iPhone|iPod|Android.*Mobile|Windows Phone/i.test(ua)) return null;
+    // RECOVERY exige aussi une identité de navigateur sur ordinateur.
+    // Le Worker ne l'attribue pas comme navigateur propriétaire hors mobile.
     const nom = "lcdp_navigateur_proprietaire";
     const lire = () => {
       const prefixe = nom + "=";
