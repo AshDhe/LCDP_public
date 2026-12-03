@@ -1,5 +1,5 @@
 /* Lot 8 bis — conteneur générique de boutons, extrait de lcdp-menu-burger.css. */
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-box-menu-bouton__list {
+:where(html) .lcdp-box-menu-bouton__list {
   width: 100%;
   max-width: 520px;
   margin-top: 0;
@@ -11,54 +11,24 @@
   justify-items: center;
 }
 
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-box-menu-bouton__list--single {
+:where(html) .lcdp-box-menu-bouton__list--single {
   max-width: 420px;
 }
 
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-text-strong-lead + .lcdp-box-menu-bouton__list,
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-text-strong-lead + .lcdp-box-menu-bouton__list--single {
+:where(html) .lcdp-text-strong-lead + .lcdp-box-menu-bouton__list,
+:where(html) .lcdp-text-strong-lead + .lcdp-box-menu-bouton__list--single {
   margin-top: calc(var(--lcdp-space-2) * -1);
   margin-bottom: var(--lcdp-space-3);
 }
 
 @media (min-width: 768px) {
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-box-menu-bouton__list,
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-box-menu-bouton__list--single {
+:where(html) .lcdp-box-menu-bouton__list,
+:where(html) .lcdp-box-menu-bouton__list--single {
     max-width: var(--lcdp-button-menu-width-desktop);
     align-items: center;
     justify-items: center;
   }
 }
-
-:where(html[data-lcdp-css~="c085"]) .lcdp-text-strong-lead + .lcdp-box-menu-bouton__list,:where(html[data-lcdp-css~="c085"]) .lcdp-text-strong-lead + .lcdp-box-menu-bouton__list--single {
-  margin-top: calc(var(--lcdp-space-2) * -1);
-  margin-bottom: var(--lcdp-space-3);
-}
-
-:where(html[data-lcdp-css~="c085"]) .lcdp-box-menu-bouton__list {
-  width: 100%;
-  max-width: 520px;
-  margin-top: 0;
-  margin-inline: auto;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--lcdp-space-2);
-  align-items: center;
-  justify-items: center;
-}
-
-:where(html[data-lcdp-css~="c085"]) .lcdp-box-menu-bouton__list--single {
-  max-width: 420px;
-}
-
-@media (min-width: 768px) {
-:where(html[data-lcdp-css~="c085"]) .lcdp-box-menu-bouton__list,:where(html[data-lcdp-css~="c085"]) .lcdp-box-menu-bouton__list--single {
-    max-width: var(--lcdp-button-menu-width-desktop);
-    align-items: center;
-    justify-items: center;
-  }
-}
-
 
 /* Audit transversal — lot 8 : navigation, menus et footer. */
 /* Origine : lcdp-bandeau-nav.css, ligne 234 */
