@@ -38,10 +38,15 @@
   </div>
 </section>
 
-<!-- Variante de consultation d'une dotation dont le montant est déjà déterminé. -->
-<template data-lcdp-card-dfa-mise-en-avant>
-  <article class="lcdp-box-card-dfa lcdp-box-card-dfa--mise-en-avant" data-lcdp-box-card-dfa>
-    <span class="lcdp-box-card-mise-en-avant__label">Dotation financière annuelle</span>
-    <strong class="lcdp-box-card-dfa__montant" data-lcdp-card-dfa-montant></strong>
+<!-- CARD DFA : produit et année d'attribution ; prix ventilé dans CARD PRIX. -->
+<template data-lcdp-card-dfa-produit data-lcdp-card-dfa-mise-en-avant>
+  <article class="lcdp-box-card-dfa lcdp-box-card-dfa--produit lcdp-box-card-dfa--mise-en-avant" data-lcdp-box-card-dfa>
+    <div class="lcdp-box-card-produit__ligne">
+      <strong class="lcdp-box-card-produit__nom">DFA personnelle <span data-lcdp-card-dfa-montant></span></strong>
+    </div>
+    <div class="lcdp-box-card-produit__ligne">
+      <span class="lcdp-box-card-produit__label">Attribution</span>
+      <span class="lcdp-box-card-produit__valeur" data-lcdp-card-dfa-attribution></span>
+    </div>
   </article>
 </template>

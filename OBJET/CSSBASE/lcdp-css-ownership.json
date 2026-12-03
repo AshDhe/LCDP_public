@@ -681,8 +681,9 @@
       },
       "statut": "Composition et variantes structurelles de la carte dans OBJETS-SPÉCIFIQUES ; textes et actions dans leurs propriétaires. COMMANDE organise uniquement le parcours et son intégration.",
       "variantes": [
-        "standard : abonnement souscrit",
-        "mise-en-avant : consultation d'une offre"
+        "standard : gestion d’un abonnement existant",
+        "souscrit : produit et période dans une carte",
+        "mise-en-avant : identité graphique optionnelle de la carte souscrit"
       ]
     },
     "carte-dfa": {
@@ -698,7 +699,8 @@
       "statut": "Carte autonome de dotation et confirmation ; feuille DFA dédiée supprimée. Contrôle statique ; validation navigateur non effectuée.",
       "variantes": [
         "standard : saisie et confirmation de dotation",
-        "mise-en-avant : consultation d'une dotation déterminée"
+        "produit : nom, montant et année d’attribution",
+        "mise-en-avant : identité graphique optionnelle de la carte produit"
       ]
     },
     "tunnel-commande": {
@@ -959,6 +961,13 @@
       "selecteur": ".lcdp-box-card-prix",
       "charge_par": "lcdp-central-mobile-first.css ou CSS propriétaire direct",
       "statut": "Ventilation autonome de trois lignes TTC / TVA / HT ; libellés et valeurs fournis par le consommateur. Les dimensions propres à COMMANDE restent dans lcdp-commande.css."
+    },
+    "carte-paiement": {
+      "html": "OBJET/HTMLBASE/04-card-paiement.html",
+      "css": "lcdp-objets-specifiques.css",
+      "selecteur": ".lcdp-box-card-paiement",
+      "charge_par": "lcdp-central-mobile-first.css ou CSS propriétaire direct",
+      "statut": "Conditions de paiement : liste d’échéances alimentée par le consommateur ; ne sélectionne aucun moyen de paiement et ne crée aucun échéancier métier. Dimensions de COMMANDE dans lcdp-commande.css."
     }
   }
 }

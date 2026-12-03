@@ -7013,40 +7013,71 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   body.lcdp-page-reserver .lcdp-paiement-refonte__pied { padding: 12px 19px 20px; }
 }
 
-/* CARD ABONNEMENT / CARD DFA — variantes de consultation mises en avant.
-   Identité graphique intrinsèque, indépendante du tunnel. */
-.lcdp-box-card-abonnement--mise-en-avant,
-.lcdp-box-card-dfa--mise-en-avant {
+/* CARD ABONNEMENT SOUSCRIT / CARD DFA — identité d'un produit et informations associées. */
+.lcdp-box-card-abonnement--souscrit,
+.lcdp-box-card-dfa--produit,
+.lcdp-box-card-paiement {
   box-sizing: border-box;
   width: 100%;
+  min-width: 0;
   margin: 0;
   padding: var(--lcdp-space-3);
   display: flex;
   flex-direction: column;
-  gap: var(--lcdp-space-1);
-  border: 1px solid #fcd873;
-  border-radius: 17px;
-  background: #fffbeb;
-  color: #92400e;
+  gap: var(--lcdp-space-2);
+  border: 1px solid var(--lcdp-color-border);
+  border-radius: var(--lcdp-radius-medium, 12px);
+  background: var(--lcdp-color-surface-soft, #fafaf9);
+  color: var(--lcdp-color-text);
   box-shadow: none;
   text-align: left;
 }
-.lcdp-box-card-mise-en-avant__ligne {
+.lcdp-box-card-abonnement--mise-en-avant,
+.lcdp-box-card-dfa--mise-en-avant {
+  border-color: #fcd873;
+  border-radius: 17px;
+  background: #fffbeb;
+  color: #92400e;
+}
+.lcdp-box-card-produit__ligne {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: var(--lcdp-space-1);
+  min-width: 0;
 }
-.lcdp-box-card-mise-en-avant__label {
+.lcdp-box-card-produit__nom {
+  font-weight: 700;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.lcdp-box-card-produit__label {
   font-size: .76rem;
   font-weight: 500;
   letter-spacing: .035em;
   text-transform: uppercase;
 }
-.lcdp-box-card-abonnement--mise-en-avant .lcdp-box-card-abonnement__value,
-.lcdp-box-card-dfa--mise-en-avant .lcdp-box-card-dfa__montant {
+.lcdp-box-card-produit__valeur {
+  font-weight: 500;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* CARD PAIEMENT — conditions de règlement, liste de une à plusieurs échéances. */
+.lcdp-box-card-paiement__titre {
+  margin: 0;
   font-weight: 700;
+}
+.lcdp-box-card-paiement__echeances {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lcdp-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lcdp-box-card-paiement__echeance {
   overflow-wrap: anywhere;
 }
 
