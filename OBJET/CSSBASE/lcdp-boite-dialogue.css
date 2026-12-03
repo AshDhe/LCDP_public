@@ -3328,6 +3328,26 @@ body.lcdp-page-reserver .lcdp-planifier-dialogue-etat .lcdp-box-dialogue-bouton_
 .lcdp-page-reserver .lcdp-box-shift-detail-parc--preparation .lcdp-box-shift-detail-parc__card { min-height:min(76dvh,740px); }
 
 /* LISTES D’INVITATIONS — conteneurs et variantes de dialogue. */
+.lcdp-box-card-listemails {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  z-index: 7000;
+  padding: var(--lcdp-space-3);
+  background: rgba(31, 42, 36, 0.46);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .lcdp-box-card-listemails {
+    padding: var(--lcdp-space-4);
+  }
+}
+
 .lcdp-box-card-listemails__card {
   position: relative;
   width: min(100%, 620px);
