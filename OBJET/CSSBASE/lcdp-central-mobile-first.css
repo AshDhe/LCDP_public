@@ -3,14 +3,14 @@
 @import url("./lcdp-menu-burger.css?v=20261201-tunnel-autonome-v2");
 @import url("./lcdp-footer.css?v=20261203-proprietaires-v1");
 @import url("./lcdp-wrapper.css?v=20261203-paiement-wrapper-v1");
-@import url("./lcdp-bouton-lien-picto.css?v=20261203-carte-departement-v1");
-@import url("./lcdp-boite-dialogue.css?v=20261203-facture-avoir-v1");
+@import url("./lcdp-bouton-lien-picto.css?v=20261203-cartes-dedoublonnage-v2");
+@import url("./lcdp-boite-dialogue.css?v=20261203-cartes-dedoublonnage-v2");
 @import url("./lcdp-formulaire.css?v=20261202-bon-commande-v1");
 @import url("./lcdp-invitation-abonnement.css");
 @import url("./lcdp-liste-commandes.css");
-@import url("./lcdp-box-texte.css?v=20261203-carte-departement-v1");
-@import url("./lcdp-objets-specifiques.css?v=20261203-carte-departement-v1");
-@import url("./lcdp-image.css?v=20261203-carte-departement-v1");
+@import url("./lcdp-box-texte.css?v=20261203-cartes-dedoublonnage-v2");
+@import url("./lcdp-objets-specifiques.css?v=20261203-cartes-dedoublonnage-v2");
+@import url("./lcdp-image.css?v=20261203-cartes-dedoublonnage-v2");
 @import url("./lcdp-attente.css?v=20261202-etat-attente-v2");
 @import url("./lcdp-commande.css?v=20261203-commande-proprietaire-v3");
 @import url("./lcdp-planning.css");
@@ -5698,16 +5698,10 @@ body.lcdp-page-reserver {
   max-width: none;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-:where(html[data-lcdp-css~="c070"]) .lcdp-box-fiche-parc__actions-style .lcdp-box-fiche-parc__actions-grid > .lcdp-box-card-parc__action:last-child {
-  grid-column: 1 / -1;
-}
 @media (min-width: 768px) {
   :where(html[data-lcdp-css~="c070"]) .lcdp-box-fiche-parc__actions-style .lcdp-box-fiche-parc__actions-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     max-width: 720px;
-  }
-  :where(html[data-lcdp-css~="c070"]) .lcdp-box-fiche-parc__actions-style .lcdp-box-fiche-parc__actions-grid > .lcdp-box-card-parc__action:last-child {
-    grid-column: auto;
   }
 }
 :where(html[data-lcdp-css~="c070"]) .lcdp-page-reserver .lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"] .lcdp-box-fiche-parc__actions {
@@ -5717,14 +5711,16 @@ body.lcdp-page-reserver {
 :where(html[data-lcdp-css~="c070"]) .lcdp-box-fiche-parc__actions-list {
   gap: 6px !important;
 }
-:where(html[data-lcdp-css~="c070"]) .lcdp-box-fiche-parc__actions-style .lcdp-box-fiche-parc__actions-grid .lcdp-box-card-parc__action,:where(html[data-lcdp-css~="c070"]) .lcdp-box-fiche-parc__actions-list .lcdp-box-card-parc__action,:where(html[data-lcdp-css~="c070"]) .lcdp-fiche-parc__commande-detail .lcdp-box-calendrier-mois__actions-parc .lcdp-box-card-parc__action,:where(html[data-lcdp-css~="c070"]) .lcdp-box-fiche-parc__actions-list .lcdp-box-fiche-parc__action,:where(html[data-lcdp-css~="c070"]) .lcdp-fiche-parc__commande-detail .lcdp-box-calendrier-mois__actions-parc .lcdp-box-fiche-parc__action {
+:where(html[data-lcdp-css~="c070"]) .lcdp-box-fiche-parc__actions-list .lcdp-box-fiche-parc__action,
+:where(html[data-lcdp-css~="c070"]) .lcdp-fiche-parc__commande-detail .lcdp-box-calendrier-mois__actions-parc .lcdp-box-fiche-parc__action {
   min-height: 42px !important;
   padding: 6px 10px !important;
   gap: 5px !important;
   font-size: 0.88rem !important;
   line-height: 1.06 !important;
 }
-:where(html[data-lcdp-css~="c070"]) .lcdp-box-fiche-parc__actions-style .lcdp-box-fiche-parc__actions-grid .lcdp-box-card-parc__action-icone,:where(html[data-lcdp-css~="c070"]) .lcdp-box-fiche-parc__actions-list .lcdp-box-card-parc__action-icone,:where(html[data-lcdp-css~="c070"]) .lcdp-fiche-parc__commande-detail .lcdp-box-calendrier-mois__actions-parc .lcdp-box-card-parc__action-icone,:where(html[data-lcdp-css~="c070"]) .lcdp-box-fiche-parc__actions-list .lcdp-box-fiche-parc__action-icone,:where(html[data-lcdp-css~="c070"]) .lcdp-fiche-parc__commande-detail .lcdp-box-calendrier-mois__actions-parc .lcdp-box-fiche-parc__action-icone {
+:where(html[data-lcdp-css~="c070"]) .lcdp-box-fiche-parc__actions-list .lcdp-box-fiche-parc__action-icone,
+:where(html[data-lcdp-css~="c070"]) .lcdp-fiche-parc__commande-detail .lcdp-box-calendrier-mois__actions-parc .lcdp-box-fiche-parc__action-icone {
   width: 18px !important;
   height: 18px !important;
   flex: 0 0 18px !important;
@@ -5744,7 +5740,8 @@ body.lcdp-page-reserver {
   :where(html[data-lcdp-css~="c070"]) .lcdp-box-fiche-parc__actions-style .lcdp-box-fiche-parc__actions-grid > :last-child {
     grid-column: auto !important;
   }
-  :where(html[data-lcdp-css~="c070"]) .lcdp-box-fiche-parc__actions-style .lcdp-box-fiche-parc__actions-grid .lcdp-box-card-parc__action,:where(html[data-lcdp-css~="c070"]) .lcdp-box-fiche-parc__actions-list .lcdp-box-card-parc__action,:where(html[data-lcdp-css~="c070"]) .lcdp-fiche-parc__commande-detail .lcdp-box-calendrier-mois__actions-parc .lcdp-box-card-parc__action,:where(html[data-lcdp-css~="c070"]) .lcdp-box-fiche-parc__actions-list .lcdp-box-fiche-parc__action,:where(html[data-lcdp-css~="c070"]) .lcdp-fiche-parc__commande-detail .lcdp-box-calendrier-mois__actions-parc .lcdp-box-fiche-parc__action {
+  :where(html[data-lcdp-css~="c070"]) .lcdp-box-fiche-parc__actions-list .lcdp-box-fiche-parc__action,
+:where(html[data-lcdp-css~="c070"]) .lcdp-fiche-parc__commande-detail .lcdp-box-calendrier-mois__actions-parc .lcdp-box-fiche-parc__action {
     width: auto !important;
     min-width: 0 !important;
     min-height: 36px !important;
@@ -5754,7 +5751,8 @@ body.lcdp-page-reserver {
     align-self: center !important;
     font-size: 0.84rem !important;
   }
-  :where(html[data-lcdp-css~="c070"]) .lcdp-box-fiche-parc__actions-style .lcdp-box-fiche-parc__actions-grid .lcdp-box-card-parc__action-icone,:where(html[data-lcdp-css~="c070"]) .lcdp-box-fiche-parc__actions-list .lcdp-box-card-parc__action-icone,:where(html[data-lcdp-css~="c070"]) .lcdp-fiche-parc__commande-detail .lcdp-box-calendrier-mois__actions-parc .lcdp-box-card-parc__action-icone,:where(html[data-lcdp-css~="c070"]) .lcdp-box-fiche-parc__actions-list .lcdp-box-fiche-parc__action-icone,:where(html[data-lcdp-css~="c070"]) .lcdp-fiche-parc__commande-detail .lcdp-box-calendrier-mois__actions-parc .lcdp-box-fiche-parc__action-icone {
+  :where(html[data-lcdp-css~="c070"]) .lcdp-box-fiche-parc__actions-list .lcdp-box-fiche-parc__action-icone,
+:where(html[data-lcdp-css~="c070"]) .lcdp-fiche-parc__commande-detail .lcdp-box-calendrier-mois__actions-parc .lcdp-box-fiche-parc__action-icone {
     width: 16px !important;
     height: 16px !important;
     flex-basis: 16px !important;
@@ -5785,54 +5783,6 @@ body.lcdp-page-reserver {
   justify-content: flex-start !important;
   flex-wrap: wrap !important;
   gap: var(--lcdp-space-2) !important;
-}
-:where(html[data-lcdp-css~="c070"]) .lcdp-fiche-parc__commande-detail .lcdp-box-fiche-parc__actions-barre .lcdp-box-card-parc__action {
-  width: auto !important;
-  min-width: 0 !important;
-  max-width: 100% !important;
-  min-height: 50px !important;
-  margin: 0 !important;
-  padding: 10px 9px !important;
-  border-width: 2px !important;
-  border-style: solid !important;
-  border-radius: var(--lcdp-radius-button) !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 8px !important;
-  flex: 0 0 auto !important;
-  font-size: clamp(0.9072rem, 4.32vw, 1.0584rem) !important;
-  line-height: 1.12 !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.01em !important;
-  text-align: center !important;
-  text-transform: none !important;
-  white-space: nowrap !important;
-  box-shadow: none !important;
-}
-:where(html[data-lcdp-css~="c070"]) .lcdp-fiche-parc__commande-detail .lcdp-box-fiche-parc__actions-barre .lcdp-box-card-parc__action-icone {
-  width: 27.72px !important;
-  height: 27.72px !important;
-  flex: 0 0 27.72px !important;
-  display: block !important;
-  object-fit: contain !important;
-  pointer-events: none !important;
-}
-:where(html[data-lcdp-css~="c070"]) .lcdp-fiche-parc__commande-detail .lcdp-box-fiche-parc__actions-barre .lcdp-box-card-parc__action-libelle {
-  min-width: 0 !important;
-  overflow-wrap: anywhere !important;
-}
-@media (min-width: 768px) {
-  :where(html[data-lcdp-css~="c070"]) .lcdp-fiche-parc__commande-detail .lcdp-box-fiche-parc__actions-barre .lcdp-box-card-parc__action {
-    min-height: 52px !important;
-    padding: 10px 13px !important;
-    font-size: 1.16424rem !important;
-  }
-  :where(html[data-lcdp-css~="c070"]) .lcdp-fiche-parc__commande-detail .lcdp-box-fiche-parc__actions-barre .lcdp-box-card-parc__action-icone {
-    width: 29.04px !important;
-    height: 29.04px !important;
-    flex: 0 0 29.04px !important;
-  }
 }
 :where(html:not(:has(> body.lcdp-fiche-parc-publique))):where(html[data-lcdp-css~="c070"]) .lcdp-box-fiche-parc__contact-label {
   text-decoration: underline;
@@ -5865,11 +5815,6 @@ body.lcdp-page-reserver {
   border: 2px solid #f2a23a !important;
   color: #fff !important;
 }
-:where(html[data-lcdp-css~="c070"]) .lcdp-box-fiche-parc--planifier-tunnel [data-lcdp-fiche-parc-action-partager] .lcdp-box-card-parc__action-icone {
-  width: 21px !important;
-  height: 21px !important;
-  flex: 0 0 21px !important;
-}
 @media (min-width:768px) {
   :where(html[data-lcdp-css~="c070"]) .lcdp-box-fiche-parc--planifier-tunnel [data-lcdp-fiche-parc-action-partager] {
     min-height: 39px !important;
@@ -5884,18 +5829,12 @@ body.lcdp-page-reserver {
 }
 
 
-:where(html[data-lcdp-css~="c070"]) .lcdp-box-fiche-parc--planifier-tunnel [data-lcdp-fiche-parc-action-partager] .lcdp-box-card-parc__action-icone {
-  filter: brightness(0) invert(1) !important;
-}
 :where(html[data-lcdp-css~="c070"]) .lcdp-box-fiche-parc__departement {
   margin: 5px 0 2px;
   font-size: .82rem;
   line-height: 1.3;
   font-weight: 400;
   color: var(--lcdp-color-text-muted,#606b60);
-}
-:where(html[data-lcdp-css~="c070"]) .lcdp-box-fiche-parc--planifier-tunnel [data-lcdp-fiche-parc-action-partager] .lcdp-box-card-parc__action-libelle {
-  color: #fff !important;
 }
 @media (max-width: 767px) {
   :where(html[data-lcdp-css~="c070"]) .lcdp-box-fiche-parc__card {
@@ -6088,9 +6027,6 @@ body.lcdp-page-reserver {
 }
 
 
-:where(html[data-lcdp-css~="c077"]) .lcdp-box-workflow-reservation--planning-reservation .lcdp-box-card-reservation-membre {
-  margin-top: var(--lcdp-space-2);
-}
 
   
 
@@ -6374,9 +6310,6 @@ body.lcdp-page-reserver {
 :where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-card .lcdp-box-dialogue-champ__content {
   max-height: none;
 }
-:where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-card .lcdp-box-liste-card {
-  text-align: left;
-}
 :where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver [data-lcdp-box-calendrier-mois] .lcdp-planifier-plage--non-ouverte {
   visibility: visible !important;
   box-sizing: border-box;
@@ -6406,52 +6339,6 @@ body.lcdp-page-reserver {
   }
   :where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-card .lcdp-box-commande-bar__actions > .lcdp-button {
     width: 100% !important;
-  }
-  :where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-card .lcdp-box-card-parc__actions--reserver {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    gap: 6px;
-    align-items: stretch;
-  }
-  :where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-card .lcdp-box-card-parc__actions--reserver > .lcdp-button {
-    flex: 1 1 0;
-    width: 0;
-    min-width: 0;
-    max-width: none;
-    min-height: 38px;
-    padding: 6px 5px;
-    
-    white-space: nowrap;
-    overflow-wrap: normal;
-    gap: 4px;
-  }
-  :where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-card .lcdp-box-card-parc__actions--reserver .lcdp-box-card-parc__action-icone {
-    width: 17px;
-    height: 17px;
-    flex: 0 0 17px;
-  }
-}
-:where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-card .lcdp-box-card-parc__actions--reserver > .lcdp-button {
-  min-height: 36px;
-  padding: 6px 9px;
-  font-size: 0.78rem;
-  gap: 5px;
-}
-@media (min-width: 768px) {
-  :where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-card .lcdp-box-card-parc__actions--reserver > .lcdp-button {
-    width: auto;
-    min-width: 0;
-    max-width: none;
-    min-height: 34px;
-    padding: 5px 8px;
-    font-size: 0.73rem;
-    gap: 4px;
-  }
-  :where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-card .lcdp-box-card-parc__actions--reserver .lcdp-box-card-parc__action-icone {
-    width: 17px;
-    height: 17px;
-    flex: 0 0 17px;
   }
 }
 :where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-card .lcdp-planifier-picto-planning {
@@ -6942,60 +6829,9 @@ body.lcdp-page-reserver {
 
 
 
-:where(html[data-lcdp-css~="c073"]) .lcdp-box-liste-card--planning-membre .lcdp-box-liste-card__header {
-  gap: var(--lcdp-space-2);
-}
-:where(html[data-lcdp-css~="c073"]) .lcdp-box-liste-card--planning-membre .lcdp-box-liste-card__heading[hidden] {
-  display: none;
-}
-:where(html[data-lcdp-css~="c073"]) .lcdp-box-liste-card--planning-membre .lcdp-box-liste-card__list {
-  opacity: 1;
-  transform: translateY(0);
-  transition: opacity 160ms ease, transform 160ms ease;
-}
-:where(html[data-lcdp-css~="c073"]) .lcdp-box-liste-card--planning-membre .lcdp-box-liste-card__list--transition {
-  opacity: 0;
-  transform: translateY(6px);
-}
-:where(html[data-lcdp-css~="c073"]) .lcdp-box-liste-card--planning-membre .lcdp-box-card-reservation-membre {
-  width: 100%;
-  max-width: none;
-}
-
-:where(html[data-lcdp-css~="c073"]) .lcdp-box-liste-card--planning-membre.lcdp-box-liste-card--mode-agenda {
-  gap: 0;
-}
-:where(html[data-lcdp-css~="c073"]) .lcdp-box-liste-card--planning-membre.lcdp-box-liste-card--mode-agenda .lcdp-box-liste-card__header {
-  display: none;
-}
-:where(html[data-lcdp-css~="c073"]) .lcdp-box-liste-card--planning-membre.lcdp-box-liste-card--mode-liste {
-  width: 100%;
-  padding: var(--lcdp-space-3);
-  border: 1px solid var(--lcdp-color-border);
-  border-radius: var(--lcdp-radius-large);
-  background: var(--lcdp-color-surface);
-}
-:where(html[data-lcdp-css~="c073"]) .lcdp-box-liste-card--planning-membre.lcdp-box-liste-card--mode-liste .lcdp-box-liste-card__header {
-  width: 100%;
-  display: block;
-  padding-bottom: var(--lcdp-space-3);
-  border-bottom: 1px solid var(--lcdp-color-border);
-}
-:where(html[data-lcdp-css~="c073"]) .lcdp-box-liste-card--planning-membre.lcdp-box-liste-card--mode-liste .lcdp-box-liste-card__commande {
-  width: 100%;
-  min-width: 0;
-  max-width: none;
-}
-:where(html[data-lcdp-css~="c073"]) .lcdp-box-liste-card--planning-membre.lcdp-box-liste-card--mode-liste .lcdp-box-liste-card__list {
-  padding-top: var(--lcdp-space-3);
-}
 
 
-:where(html[data-lcdp-css~="c073"]) .lcdp-box-liste-card--planning-membre [data-lcdp-commande-bar-actions] {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--lcdp-space-2);
-}
+
 :where(html[data-lcdp-css~="c073"]) .lcdp-planning-membre-periode-tabs {
   width: 100%;
   display: grid;
@@ -7006,12 +6842,6 @@ body.lcdp-page-reserver {
   width: 100%;
   max-width: none;
   margin: 0;
-}
-@media (min-width: 768px) {
-  :where(html[data-lcdp-css~="c073"]) .lcdp-box-liste-card--planning-membre [data-lcdp-commande-bar-actions] {
-    grid-template-columns: minmax(0, 1fr) minmax(180px, 0.72fr);
-    align-items: stretch;
-  }
 }
 :where(html[data-lcdp-css~="c074"]) .lcdp-box-card-listemails {
   box-sizing: border-box;
@@ -7359,31 +7189,8 @@ body.lcdp-page-reserver {
 :where(html[data-lcdp-css~="c048"]) .lcdp-box-workflow-reservation--planning-reservation .lcdp-planning-reservation-vue[hidden] {
   display: none !important;
 }
-:where(html[data-lcdp-css~="c048"]) .lcdp-box-workflow-reservation--planning-reservation .lcdp-box-card-acces-parc--inline {
-  position: relative;
-  inset: auto;
-  z-index: auto;
-  width: 100%;
-  padding: 0;
-  background: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  display: block;
-}
 :where(html[data-lcdp-css~="c048"]) .lcdp-box-workflow-reservation--planning-reservation .lcdp-box-card-acces-parc--inline .lcdp-box-card-acces-parc__card {
   width: 100%;
-  max-height: none;
-  overflow: visible;
-  padding: var(--lcdp-space-4);
-  box-shadow: none;
-}
-:where(html[data-lcdp-css~="c048"]) .lcdp-box-workflow-reservation--planning-reservation .lcdp-box-card-acces-parc--inline .lcdp-box-card-acces-parc__header {
-  width: 100%;
-  padding-right: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--lcdp-space-3);
 }
 :where(html[data-lcdp-css~="c048"]) .lcdp-box-workflow-reservation--planning-reservation .lcdp-box-card-acces-parc--inline .lcdp-box-card-acces-parc__retour-row {
   width: 100%;
@@ -7392,53 +7199,16 @@ body.lcdp-page-reserver {
   justify-content: flex-start;
   margin: 0 0 var(--lcdp-space-3);
 }
-:where(html[data-lcdp-css~="c048"]) .lcdp-box-workflow-reservation--planning-reservation .lcdp-box-card-acces-parc--inline .lcdp-box-card-acces-parc__close--retour {
-  position: static;
-  width: auto;
-  height: auto;
-  min-width: 0;
-  min-height: 36px;
-  padding: 7px 13px;
-  border: 1px solid var(--lcdp-color-border);
-  border-radius: 999px;
-  background: #ffffff;
-  color: var(--lcdp-color-text);
-  font-size: 0.92rem;
-  line-height: 1;
-  font-weight: 600;
-  white-space: nowrap;
-  flex: 0 0 auto;
-}
-:where(html[data-lcdp-css~="c048"]) .lcdp-box-workflow-reservation--planning-reservation .lcdp-box-card-acces-parc--inline .lcdp-box-card-acces-parc__close--retour:hover {
-  border-color: var(--lcdp-color-logo-green);
-  color: var(--lcdp-color-logo-green);
-}
-:where(html[data-lcdp-css~="c048"]) .lcdp-box-workflow-reservation--planning-reservation .lcdp-box-card-acces-parc--inline .lcdp-box-card-acces-parc__title {
-  width: 100%;
-  min-width: 0;
-  flex: 0 0 auto;
-}
 @media (prefers-reduced-motion: reduce) {
   :where(html[data-lcdp-css~="c048"]) .lcdp-box-workflow-reservation--planning-reservation .lcdp-planning-reservation-vue {
     animation: none;
   }
 }
-@media (min-width: 768px) {
-  :where(html[data-lcdp-css~="c048"]) .lcdp-box-workflow-reservation--planning-reservation .lcdp-box-card-acces-parc--inline .lcdp-box-card-acces-parc__card {
-    padding: var(--lcdp-space-5);
-  }
-}
 
 
 
-:where(html[data-lcdp-css~="c048"]) .lcdp-box-card-acces-parc,:where(html[data-lcdp-css~="c048"]) .lcdp-box-card-acces-parc *,:where(html[data-lcdp-css~="c048"]) .lcdp-box-workflow-reservation--planning-reservation .lcdp-box-card-acces-parc--inline,:where(html[data-lcdp-css~="c048"]) .lcdp-box-workflow-reservation--planning-reservation .lcdp-box-card-acces-parc--inline * {
-  box-sizing: border-box;
-}
-:where(html[data-lcdp-css~="c048"]) .lcdp-box-card-acces-parc__card,:where(html[data-lcdp-css~="c048"]) .lcdp-box-workflow-reservation--planning-reservation .lcdp-box-card-acces-parc--inline .lcdp-box-card-acces-parc__card {
+:where(html[data-lcdp-css~="c048"]) .lcdp-box-workflow-reservation--planning-reservation .lcdp-box-card-acces-parc--inline .lcdp-box-card-acces-parc__card {
   width: 100% !important;
-  max-width: 100% !important;
-  min-width: 0 !important;
-  overflow-x: hidden !important;
 }
 
 
@@ -7452,10 +7222,6 @@ body.lcdp-page-reserver {
     overflow-x: hidden !important;
     overflow-y: auto !important;
     -webkit-overflow-scrolling: touch;
-  }
-  :where(html[data-lcdp-css~="c048"]) .lcdp-box-workflow-reservation--planning-reservation .lcdp-box-card-acces-parc--inline,:where(html[data-lcdp-css~="c048"]) .lcdp-box-workflow-reservation--planning-reservation .lcdp-box-card-acces-parc--inline .lcdp-box-card-acces-parc__card {
-    max-height: none !important;
-    overflow-x: hidden !important;
   }
   
 }
@@ -7474,23 +7240,10 @@ body.lcdp-page-reserver {
  
 :where(html[data-lcdp-css~="c048"]) .lcdp-box-workflow-reservation--planning-reservation .lcdp-box-card-acces-parc--inline .lcdp-box-card-acces-parc__retour-row {
   width: 100% !important;
-  max-width: 100% !important;
   display: flex !important;
   align-items: center !important;
   justify-content: flex-start !important;
   margin: 0 !important;
-  padding: 0 !important;
-  text-align: left !important;
-}
-:where(html[data-lcdp-css~="c048"]) .lcdp-box-workflow-reservation--planning-reservation .lcdp-box-card-acces-parc--inline .lcdp-box-card-acces-parc__close--retour {
-  margin: 0 !important;
-  align-self: flex-start !important;
-}
-:where(html[data-lcdp-css~="c048"]) .lcdp-box-workflow-reservation--planning-reservation .lcdp-box-card-acces-parc--inline .lcdp-box-card-acces-parc__header {
-  margin-top: calc(-1 * var(--lcdp-space-2)) !important;
-}
-:where(html[data-lcdp-css~="c048"]) .lcdp-box-workflow-reservation--planning-reservation .lcdp-box-card-acces-parc--inline [data-lcdp-card-acces-parc-close],:where(html[data-lcdp-css~="c048"]) .lcdp-box-workflow-reservation--planning-reservation .lcdp-box-card-acces-parc--inline .lcdp-box-card-acces-parc__close:not(.lcdp-box-card-acces-parc__close--retour) {
-  display: none !important;
 }
 
 

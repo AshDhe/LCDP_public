@@ -460,10 +460,6 @@ body.lcdp-planifier-origine-alerte #lcdp-commande-bar-reserver-slot .lcdp-box-co
      du composant central, insuffisante pour les boutons et la description. */
   box-sizing: border-box;
   width: 100%;
-  aspect-ratio: 16 / 9 !important;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
 }
 .lcdp-planifier-parcs-diaporama .lcdp-box-card-parc-diaporama__face {
   box-sizing: border-box;
@@ -473,19 +469,24 @@ body.lcdp-planifier-origine-alerte #lcdp-commande-bar-reserver-slot .lcdp-box-co
 .lcdp-planifier-parcs-diaporama .lcdp-box-card-parc-diaporama__face--verso {
   padding: 12px !important;
   overflow-x: hidden;
-  overflow-y: auto !important;
   scrollbar-width: thin;
   scrollbar-color: #cbd4c6 transparent;
   overscroll-behavior: contain;
 }
 
 /* Les composants chargés après PLANIFIER ne doivent pas couper le verso. */
-.lcdp-planifier-parcs-diaporama .lcdp-box-card-parc-diaporama__contenu,
-.lcdp-planifier-parcs-diaporama .lcdp-box-card-parc-diaporama__face--verso .lcdp-box-card-parc__body {
+.lcdp-planifier-parcs-diaporama .lcdp-box-card-parc-diaporama__contenu {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
   height: auto !important;
+  overflow: visible !important;
+}
+
+.lcdp-planifier-parcs-diaporama .lcdp-box-card-parc-diaporama__face--verso .lcdp-box-card-parc__body {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
   overflow: visible !important;
 }
 
@@ -510,7 +511,6 @@ body.lcdp-planifier-origine-alerte #lcdp-commande-bar-reserver-slot .lcdp-box-co
   margin: 0;
   padding-right: 34px !important;
   font-size: clamp(.98rem, 2.3vw, 1.12rem) !important;
-  line-height: 1.2 !important;
   -webkit-line-clamp: unset !important;
   line-clamp: unset !important;
   overflow-wrap: anywhere;

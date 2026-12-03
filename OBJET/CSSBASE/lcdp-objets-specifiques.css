@@ -673,14 +673,20 @@ display: flex;
 gap: var(--lcdp-space-2);
 }
 
-.lcdp-box-card-reservation-membre__date,
-.lcdp-box-card-reservation-membre__place {
+.lcdp-box-card-reservation-membre__date {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: var(--lcdp-space-2);
   width: 100%;
   min-width: 0;
+}
+
+.lcdp-box-card-reservation-membre__place {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--lcdp-space-2);
 }
 
 
@@ -5940,11 +5946,8 @@ body.lcdp-page-reserver .lcdp-box-calendrier-mois__card > .lcdp-aboreza-suivi {
 }
 
 :where(html[data-lcdp-css~="c058"]) .lcdp-box-card-parc-diaporama__face--verso .lcdp-box-card-parc__description {
-  display: flex;
   align-items: flex-start;
-  gap: 5px;
   width: 100%;
-  min-height: 0;
   margin: 0;
   padding: 7px 0 0;
   border-top: 1px solid #edf0eb;
@@ -5952,21 +5955,14 @@ body.lcdp-page-reserver .lcdp-box-calendrier-mois__card > .lcdp-aboreza-suivi {
   font-size: 0.70rem;
   line-height: 1.34;
   text-align: left;
-  overflow: hidden;
 }
 
 :where(html[data-lcdp-css~="c058"]) .lcdp-box-card-parc-diaporama__face--verso .lcdp-box-card-parc__description [data-lcdp-card-parc-description-texte] {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
   line-clamp: 3;
-  flex: 1 1 auto;
-  min-width: 0;
-  overflow: hidden;
 }
 
 :where(html[data-lcdp-css~="c058"]) .lcdp-box-card-parc-diaporama__face--verso .lcdp-box-card-parc__description-icone:not([hidden]) {
-  display: block;
   flex: 0 0 13px;
   width: 13px;
   height: 13px;
@@ -6172,289 +6168,54 @@ body.lcdp-page-reserver .lcdp-box-calendrier-mois__card > .lcdp-aboreza-suivi {
   }
 }
 
-:where(html[data-lcdp-css~="c059"]) .lcdp-box-card-parc {
-  width: 100%;
-  overflow: hidden;
-  border: 1px solid var(--lcdp-color-border);
-  border-radius: var(--lcdp-radius-large);
-  background: var(--lcdp-color-surface);
-  box-shadow: 0 12px 30px rgba(31, 42, 36, 0.08);
-  display: flex;
-  flex-direction: column;
-}
 
-:where(html[data-lcdp-css~="c059"]) .lcdp-box-card-parc__body {
-  width: 100%;
-  padding: var(--lcdp-space-3);
-  display: flex;
-  flex-direction: column;
-  gap: var(--lcdp-space-3);
-}
 
-@media (min-width: 768px) {
-:where(html[data-lcdp-css~="c059"]) .lcdp-box-card-parc {
-    flex-direction: row;
-    align-items: stretch;
-  }
-}
 
-@media (min-width: 768px) {
-:where(html[data-lcdp-css~="c059"]) .lcdp-box-card-parc__body {
-    flex: 1;
-    padding: var(--lcdp-space-4);
-    justify-content: space-between;
-  }
-}
 
-:where(html[data-lcdp-css~="c063"]) .lcdp-box-card-reservation-membre {
-  --lcdp-reservation-invitation-color: #7b5aa6;
-  width: 100%;
-  margin: 0 auto;
-  border: 1px solid var(--lcdp-color-border);
-  border-radius: var(--lcdp-radius-large);
-  background: var(--lcdp-color-surface);
-  text-align: left;
-  grid-template-columns: minmax(0, 1fr);
-}
 
-:where(html[data-lcdp-css~="c063"]) .lcdp-box-card-reservation-membre--avec-image {
-  grid-template-columns: 92px minmax(0, 1fr);
-  
-}
 
-:where(html[data-lcdp-css~="c063"]) .lcdp-box-card-reservation-membre--invitation {
-  border-color: rgba(123, 90, 166, 0.42);
-}
 
-:where(html[data-lcdp-css~="c063"]) .lcdp-box-card-reservation-membre.lcdp-box-card-reservation-membre--prochaine,:where(html[data-lcdp-css~="c063"]) .lcdp-box-card-reservation-membre[data-lcdp-prochaine-reservation="true"] {
-  border: 2px solid var(--lcdp-color-orange, #f2a23a) !important;
-  box-shadow: 0 12px 30px rgba(31, 42, 36, 0.08), 0 0 0 1px rgba(242, 162, 58, 0.18);
-}
 
-:where(html[data-lcdp-css~="c063"]) .lcdp-box-card-reservation-membre__body {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
 
-:where(html[data-lcdp-css~="c063"]) .lcdp-box-card-reservation-membre__content {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  min-width: 0;
-}
-
-:where(html[data-lcdp-css~="c063"]) .lcdp-box-card-reservation-membre__date,:where(html[data-lcdp-css~="c063"]) .lcdp-box-card-reservation-membre__place {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--lcdp-space-2);
-  width: 100%;
-  min-width: 0;
-}
-
-:where(html[data-lcdp-css~="c063"]) .lcdp-box-card-reservation-membre--passe {
-  opacity: 0.72;
-}
-
-@media (max-width: 420px) {
-:where(html[data-lcdp-css~="c063"]) .lcdp-box-card-reservation-membre--avec-image {
-    grid-template-columns: 78px minmax(0, 1fr);
-    gap: var(--lcdp-space-2);
-  }
-}
-
-@media (min-width: 768px) {
-:where(html[data-lcdp-css~="c063"]) .lcdp-box-card-reservation-membre {
-    width: min(100%, 760px);
-    padding: var(--lcdp-space-4);
-  }
-}
-
-@media (min-width: 768px) {
-:where(html[data-lcdp-css~="c063"]) .lcdp-box-card-reservation-membre--avec-image {
-    grid-template-columns: 150px minmax(0, 1fr);
-    gap: var(--lcdp-space-4);
-  }
-}
-
-@media (min-width: 768px) {
-:where(html[data-lcdp-css~="c063"]) .lcdp-box-card-reservation-membre__body {
-    justify-content: center;
-  }
-}
-
-@media (min-width: 768px) {
-:where(html[data-lcdp-css~="c063"]) .lcdp-box-card-reservation-membre__date,:where(html[data-lcdp-css~="c063"]) .lcdp-box-card-reservation-membre__place {
-    justify-content: flex-start;
-  }
-}
-
-:where(html[data-lcdp-css~="c063"]) .lcdp-box-card-reservation-membre__body {
-  gap: var(--lcdp-space-2);
-}
-
-:where(html[data-lcdp-css~="c063"]) .lcdp-box-card-reservation-membre__content {
-  gap: var(--lcdp-space-2);
-}
 
 :where(html[data-lcdp-css~="c063"]) .lcdp-box-card-reservation-membre__place {
-  
-  flex-direction: column;
+  gap: var(--lcdp-space-2);
+}
+
+
+
+
+
+
+
+
+
+:where(html[data-lcdp-css~="c063"]) .lcdp-box-card-reservation-membre__place {
   
   
   gap: 10px;
-  width: 100%;
-  min-width: 0;
 }
 
-:where(html[data-lcdp-css~="c063"]) .lcdp-box-card-reservation-membre__place-line {
-  display: inline-flex;
-  align-items: baseline;
-  justify-content: flex-start;
-  flex-wrap: wrap;
-  gap: 6px 10px;
-  max-width: 100%;
-  min-width: 0;
-}
 
-@media (max-width: 420px) {
-:where(html[data-lcdp-css~="c063"]) .lcdp-box-card-reservation-membre__place {
-    gap: 8px;
-  }
-}
 
-@media (min-width: 768px) {
-:where(html[data-lcdp-css~="c063"]) .lcdp-box-card-reservation-membre__place {
-    gap: 10px;
-  }
-}
 
-:where(html[data-lcdp-css~="c063"]) .lcdp-box-card-reservation-membre {
-  padding: 0;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  box-shadow: 0 12px 30px rgba(31, 42, 36, 0.08);
-}
 
-:where(html[data-lcdp-css~="c063"]) .lcdp-box-card-reservation-membre--avec-image {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-}
 
-:where(html[data-lcdp-css~="c063"]) .lcdp-box-card-reservation-membre__body {
-  flex: 1;
-  width: 100%;
-  padding: var(--lcdp-space-3);
-  justify-content: space-between;
-}
 
-:where(html[data-lcdp-css~="c063"]) .lcdp-box-card-reservation-membre--annulee {
-  opacity: 0.68;
-  border-style: dashed;
-}
 
-@media (min-width: 768px) {
-:where(html[data-lcdp-css~="c063"]) .lcdp-box-card-reservation-membre,:where(html[data-lcdp-css~="c063"]) .lcdp-box-card-reservation-membre--avec-image {
-    flex-direction: row;
-    align-items: stretch;
-  }
-}
 
-@media (min-width: 768px) {
-:where(html[data-lcdp-css~="c063"]) .lcdp-box-card-reservation-membre__body {
-    padding: var(--lcdp-space-4);
-  }
-}
 
-:where(html[data-lcdp-css~="c048"]) .lcdp-box-card-acces-parc {
-  position: fixed;
-  inset: 0;
-  z-index: 5400;
-  padding: var(--lcdp-space-3);
-  background: rgba(31, 42, 36, 0.36);
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
 
-:where(html[data-lcdp-css~="c048"]) .lcdp-box-card-acces-parc__card {
-  position: relative;
-  width: min(100%, 760px);
-  max-height: calc(100vh - (var(--lcdp-space-3) * 2));
-  overflow: auto;
-  padding: var(--lcdp-space-4);
-  border: 1px solid var(--lcdp-color-border);
-  border-radius: var(--lcdp-radius-large);
-  background: rgba(255, 255, 255, 0.98);
-  box-shadow: 0 18px 50px rgba(31, 42, 36, 0.20);
-  display: flex;
-  flex-direction: column;
-  gap: var(--lcdp-space-3);
-  box-sizing: border-box;
-}
 
-:where(html[data-lcdp-css~="c048"]) .lcdp-box-card-acces-parc__bloc {
-  width: 100%;
-  padding: var(--lcdp-space-3);
-  border: 1px solid var(--lcdp-color-border);
-  border-radius: var(--lcdp-radius-medium);
-  background: var(--lcdp-color-surface);
-  box-sizing: border-box;
-}
 
-@media (min-width: 768px) {
-:where(html[data-lcdp-css~="c048"]) .lcdp-box-card-acces-parc {
-    padding: var(--lcdp-space-4);
-  }
-}
 
-@media (min-width: 768px) {
-:where(html[data-lcdp-css~="c048"]) .lcdp-box-card-acces-parc__card {
-    max-height: calc(100vh - (var(--lcdp-space-4) * 2));
-    padding: var(--lcdp-space-5);
-    gap: var(--lcdp-space-4);
-  }
-}
 
-@media (min-width: 768px) {
-:where(html[data-lcdp-css~="c048"]) .lcdp-box-card-acces-parc__bloc {
-    padding: var(--lcdp-space-4);
-  }
-}
 
-@media (max-width: 767px) {
-:where(html[data-lcdp-css~="c048"]) .lcdp-box-card-acces-parc {
-    align-items: center;
-    padding: var(--lcdp-space-2);
-  }
-}
 
-@media (max-width: 767px) {
-:where(html[data-lcdp-css~="c048"]) .lcdp-box-card-acces-parc__card {
-    max-height: calc(100dvh - (var(--lcdp-space-2) * 2));
-    overflow-y: auto !important;
-    -webkit-overflow-scrolling: touch;
-  }
-}
 
-@supports not (height: 100dvh) {
-@media (max-width: 767px) {
-:where(html[data-lcdp-css~="c048"]) .lcdp-box-card-acces-parc__card {
-      max-height: calc(100vh - (var(--lcdp-space-2) * 2));
-    }
-}
-}
 
 :where(html[data-lcdp-css~="c058"]) .lcdp-box-card-parc-diaporama__scene {
-  width: 100%;
   aspect-ratio: 1 / 1;
-  height: auto;
 }
 
 :where(html[data-lcdp-css~="c058"]) .lcdp-box-card-parc-diaporama.is-retourne .lcdp-box-card-parc-diaporama__scene {
@@ -6463,58 +6224,31 @@ body.lcdp-page-reserver .lcdp-box-calendrier-mois__card > .lcdp-aboreza-suivi {
 }
 
 :where(html[data-lcdp-css~="c058"]) .lcdp-box-card-parc-diaporama__face {
-  position: absolute;
-  inset: 0;
   box-sizing: border-box;
-  overflow: hidden;
   border: 1px solid #e6eae5;
   border-radius: 18px;
   background: #fff;
   box-shadow: 0 2px 8px rgb(23 36 27 / 7%);
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
 }
 
 :where(html[data-lcdp-css~="c058"]) .lcdp-box-card-parc-diaporama__face--recto {
   padding: 8px;
-  transform: rotateY(0deg);
-  visibility: visible;
 }
 
 :where(html[data-lcdp-css~="c058"]) .lcdp-box-card-parc-diaporama__face--verso {
   padding: 10px 12px 11px;
-  transform: rotateY(180deg);
-  visibility: hidden;
   border-top: 3px solid #526a40;
 }
 
-:where(html[data-lcdp-css~="c058"]) .lcdp-box-card-parc-diaporama.is-retourne .lcdp-box-card-parc-diaporama__face--recto {
-  transform: rotateY(-180deg);
-  visibility: hidden;
-}
 
-:where(html[data-lcdp-css~="c058"]) .lcdp-box-card-parc-diaporama.is-retourne .lcdp-box-card-parc-diaporama__face--verso {
-  transform: rotateY(0deg);
-  visibility: visible;
-}
 
 :where(html[data-lcdp-css~="c058"]) .lcdp-box-card-parc-diaporama__contenu {
-  width: 100%;
   height: 100%;
-  min-width: 0;
 }
 
 :where(html[data-lcdp-css~="c058"]) .lcdp-box-card-parc-diaporama__face--verso .lcdp-box-card-parc__body {
   box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  width: 100%;
-  height: 100%;
-  min-width: 0;
   gap: 8px;
-  padding: 0;
-  overflow: hidden;
 }
 
 :where(html[data-lcdp-css~="c058"]) .lcdp-box-card-parc-diaporama__face--verso .lcdp-box-card-parc__text {
@@ -6522,7 +6256,6 @@ body.lcdp-page-reserver .lcdp-box-calendrier-mois__card > .lcdp-aboreza-suivi {
   flex-direction: column;
   min-width: 0;
   gap: 2px;
-  overflow: hidden;
 }
 
 :where(html[data-lcdp-css~="c058"]) .lcdp-box-card-parc-diaporama.is-ready .lcdp-box-card-parc-diaporama__face--recto, :where(html[data-lcdp-css~="c058"]) .lcdp-box-card-parc-diaporama.is-ready .lcdp-box-card-parc-diaporama__face--verso {
@@ -6552,7 +6285,8 @@ body.lcdp-page-reserver .lcdp-box-calendrier-mois__card > .lcdp-aboreza-suivi {
 }
 
 @media (prefers-reduced-motion: reduce) {
-:where(html[data-lcdp-css~="c058"]) .lcdp-box-card-parc-diaporama__face, :where(html[data-lcdp-css~="c058"]) .lcdp-box-card-parc-diaporama__face--recto, :where(html[data-lcdp-css~="c058"]) .lcdp-box-card-parc-diaporama__face--verso, :where(html[data-lcdp-css~="c058"]) .lcdp-box-card-parc-diaporama.is-ready .lcdp-box-card-parc-diaporama__face--recto, :where(html[data-lcdp-css~="c058"]) .lcdp-box-card-parc-diaporama.is-ready .lcdp-box-card-parc-diaporama__face--verso {
+:where(html[data-lcdp-css~="c058"]) .lcdp-box-card-parc-diaporama__face--recto,
+:where(html[data-lcdp-css~="c058"]) .lcdp-box-card-parc-diaporama__face--verso {
     transition: none;
   }
 }
@@ -6598,12 +6332,10 @@ body.lcdp-page-reserver .lcdp-box-calendrier-mois__card > .lcdp-aboreza-suivi {
 }
 
 :where(html[data-lcdp-css~="c072"]) .lcdp-box-liste-card-diaporama {
-  width: 100%;
   min-width: 0;
 }
 
 :where(html[data-lcdp-css~="c072"]) .lcdp-box-liste-card-diaporama__list {
-  display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
   gap: 12px;
