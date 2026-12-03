@@ -2,16 +2,16 @@
 @import url("./lcdp-bandeau-nav.css?v=20261203-proprietaires-v1");
 @import url("./lcdp-menu-burger.css?v=20261201-tunnel-autonome-v2");
 @import url("./lcdp-footer.css?v=20261203-proprietaires-v1");
-@import url("./lcdp-wrapper.css?v=20261203-macle-proprietaires-v1");
-@import url("./lcdp-bouton-lien-picto.css?v=20261203-diginum-v1");
+@import url("./lcdp-wrapper.css?v=20261203-accueils-proprietaires-v1");
+@import url("./lcdp-bouton-lien-picto.css?v=20261203-accueils-proprietaires-v1");
 @import url("./lcdp-boite-dialogue.css?v=20261203-diginum-v1");
 @import url("./lcdp-formulaire.css?v=20261203-diginum-v1");
 @import url("./lcdp-invitation-abonnement.css?v=20261203-card-membre-v1");
 @import url("./lcdp-liste-commandes.css");
-@import url("./lcdp-box-texte.css?v=20261203-macle-proprietaires-v1");
+@import url("./lcdp-box-texte.css?v=20261203-accueils-proprietaires-v1");
 @import url("./lcdp-objets-specifiques.css?v=20261203-diginum-v1");
 @import url("./lcdp-image.css?v=20261203-macle-proprietaires-v1");
-@import url("./lcdp-attente.css?v=20261203-macle-proprietaires-v1");
+@import url("./lcdp-attente.css?v=20261203-accueils-proprietaires-v1");
 @import url("./lcdp-commande.css?v=20261203-commande-proprietaire-v3");
 @import url("./lcdp-planning.css?v=20261203-planning-simplification-v9");
 @import url("./lcdp-filtre.css?v=20261203-filtre-dedoublonnage-v3");
@@ -36,12 +36,6 @@
 }
 .lcdp-alerte-droits--action-jaune [data-lcdp-alerte-ok]:hover {
   background: var(--lcdp-color-orange-hover); border-color: var(--lcdp-color-orange-hover); color: var(--lcdp-color-text);
-}
-.lcdp-alerte-accueil-ouvrir [data-lcdp-alerte-ok] {
-  background: var(--lcdp-color-blue); border-color: var(--lcdp-color-blue); color: #fff;
-}
-.lcdp-alerte-accueil-ouvrir [data-lcdp-alerte-ok]:hover {
-  background: var(--lcdp-color-blue-hover); border-color: var(--lcdp-color-blue-hover); color: #fff;
 }
 
 
@@ -1822,27 +1816,8 @@
 :where(html[data-lcdp-css~="c016"]) .lcdp-upload-img__liste[hidden] {
   display: none !important;
 }
-:where(html[data-lcdp-css~="c002"]) .lcdp-page-accueil-admin .lcdp-page-section,:where(html[data-lcdp-css~="c002"]) .lcdp-page-admin-interieure .lcdp-page-section {
-  padding-top: var(--lcdp-space-3);
-  padding-bottom: var(--lcdp-space-4);
-}
-:where(html[data-lcdp-css~="c002"]) .lcdp-page-accueil-admin .lcdp-page-container,:where(html[data-lcdp-css~="c002"]) .lcdp-page-admin-interieure .lcdp-page-container {
-  max-width: 1500px;
-}
-:where(html[data-lcdp-css~="c002"]) .lcdp-admin-accueil-layout,:where(html[data-lcdp-css~="c002"]) .lcdp-admin-page-layout {
-  width: 100%;
-  display: grid;
-  grid-template-columns: minmax(190px, 220px) minmax(0, 1fr);
-  gap: var(--lcdp-space-3);
-  align-items: start;
-}
 
 
-@media (max-width: 899px) {
-  :where(html[data-lcdp-css~="c002"]) .lcdp-admin-accueil-layout,:where(html[data-lcdp-css~="c002"]) .lcdp-admin-page-layout {
-    grid-template-columns: 1fr;
-  }
-}
 
 
 :where(html[data-lcdp-css~="c000"]) .lcdp-editeur-contenu {
@@ -2642,87 +2617,8 @@
 :where(html[data-lcdp-css~="c018"]) .lcdp-page-parrains-admin [data-lcdp-table-lecture-admin-body] td {
   white-space: pre-line;
 }
-:where(html[data-lcdp-css~="c020"]) .lcdp-page-accueil-coach {
-  --lcdp-coach-accent: var(--lcdp-color-coach, #8660c8);
-  --lcdp-coach-ink: var(--lcdp-color-text, #253329);
-  --lcdp-coach-border: var(--lcdp-color-border, #d8dbd5);
-}
 
-:where(html[data-lcdp-css~="c020"]) #lcdp-accueil-contenu[hidden],
-:where(html[data-lcdp-css~="c020"]) #lcdp-accueil-erreur[hidden] {
-  display: none !important;
-}
 
-:where(html[data-lcdp-css~="c020"]) .lcdp-page-accueil-coach .lcdp-site-main .lcdp-page-container {
-  box-sizing: border-box;
-  width: min(100% - 40px, 1000px);
-  max-width: 1000px;
-  margin-inline: auto;
-}
-:where(html[data-lcdp-css~="c020"]) .lcdp-page-accueil-coach .lcdp-accueil-coach-content {
-  width: 100%;
-  max-width: none;
-  margin: 0;
-  padding: clamp(30px, 5vw, 64px) 0 68px;
-}
-:where(html[data-lcdp-css~="c020"]) .lcdp-coach-entete {
-  margin-bottom: 28px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--lcdp-coach-border);
-}
-:where(html[data-lcdp-css~="c020"]) .lcdp-coach-surtitre {
-  color: var(--lcdp-coach-accent);
-  font-size: .82rem;
-  letter-spacing: .09em;
-  line-height: 1.4;
-  margin: 0 0 10px;
-}
-:where(html[data-lcdp-css~="c020"]) .lcdp-page-accueil-coach .lcdp-pro-titre {
-  color: var(--lcdp-coach-ink);
-  font-size: clamp(1.65rem, 3.2vw, 2.1rem);
-  line-height: 1.23;
-  font-weight: 400;
-  margin: 0;
-}
-:where(html[data-lcdp-css~="c020"]) .lcdp-coach-principal {
-  width: 100%;
-  min-width: 0;
-}
-:where(html[data-lcdp-css~="c020"]) .lcdp-page-accueil-coach #lcdp-menu-central-slot [data-lcdp-menu-bouton-list].lcdp-accueil-actions {
-  box-sizing: border-box;
-  display: grid !important;
-  grid-template-columns: repeat(3, minmax(0,1fr));
-  align-items: stretch;
-  gap: 18px;
-  width: 100%;
-  max-width: none;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-:where(html[data-lcdp-css~="c020"]) .lcdp-page-accueil-coach .lcdp-action-orange {
-  background: #e89423;
-}
-:where(html[data-lcdp-css~="c020"]) .lcdp-page-accueil-coach .lcdp-action-green {
-  background: #55733f;
-}
-:where(html[data-lcdp-css~="c020"]) .lcdp-page-accueil-coach .lcdp-action-coach {
-  background: #8660c8;
-}
-@media (max-width: 760px) {
-  :where(html[data-lcdp-css~="c020"]) .lcdp-page-accueil-coach #lcdp-menu-central-slot [data-lcdp-menu-bouton-list].lcdp-accueil-actions {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-}
-@media (max-width: 640px) {
-  :where(html[data-lcdp-css~="c020"]) .lcdp-page-accueil-coach .lcdp-site-main .lcdp-page-container {
-    width: calc(100% - 32px);
-  }
-  :where(html[data-lcdp-css~="c020"]) .lcdp-page-accueil-coach .lcdp-accueil-coach-content {
-    padding: 30px 0 42px;
-  }
-}
 
 
 :where(html[data-lcdp-css~="c025"]) .lcdp-page-faq-admin .lcdp-admin-page-content {
@@ -3197,16 +3093,6 @@
   border-color: var(--lcdp-color-orange-hover);
   color: var(--lcdp-color-text);
 }
-:where(html[data-lcdp-css~="c033"]) .lcdp-alerte-accueil-ouvrir [data-lcdp-alerte-ok] {
-  background: var(--lcdp-color-blue);
-  border-color: var(--lcdp-color-blue);
-  color: #fff;
-}
-:where(html[data-lcdp-css~="c033"]) .lcdp-alerte-accueil-ouvrir [data-lcdp-alerte-ok]:hover {
-  background: var(--lcdp-color-blue-hover);
-  border-color: var(--lcdp-color-blue-hover);
-  color: #fff;
-}
 
 
   
@@ -3356,27 +3242,8 @@
 
 
 
-:where(html[data-lcdp-css~="c001"]) .lcdp-page-accueil-admin .lcdp-page-section,:where(html[data-lcdp-css~="c001"]) .lcdp-page-admin-interieure .lcdp-page-section {
-  padding-top: var(--lcdp-space-3);
-  padding-bottom: var(--lcdp-space-4);
-}
-:where(html[data-lcdp-css~="c001"]) .lcdp-page-accueil-admin .lcdp-page-container,:where(html[data-lcdp-css~="c001"]) .lcdp-page-admin-interieure .lcdp-page-container {
-  max-width: 1500px;
-}
-:where(html[data-lcdp-css~="c001"]) .lcdp-admin-accueil-layout,:where(html[data-lcdp-css~="c001"]) .lcdp-admin-page-layout {
-  width: 100%;
-  display: grid;
-  grid-template-columns: minmax(190px, 220px) minmax(0, 1fr);
-  gap: var(--lcdp-space-3);
-  align-items: start;
-}
 
 
-@media (max-width: 899px) {
-  :where(html[data-lcdp-css~="c001"]) .lcdp-admin-accueil-layout,:where(html[data-lcdp-css~="c001"]) .lcdp-admin-page-layout {
-    grid-template-columns: 1fr;
-  }
-}
 
 
 :where(html[data-lcdp-css~="c001"]) .lcdp-table-lecture-admin {
@@ -3514,41 +3381,8 @@
 }
 
 
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-public .lcdp-accueil-section {
-  flex: 1 1 auto;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding-bottom: clamp(24px, 6vh, 56px);
-}
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-public .lcdp-accueil-container,:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-public .lcdp-accueil-content,:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-public #lcdp-menu-central-slot {
-  flex: 1 1 auto;
-  display: flex;
-  width: 100%;
-}
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-public .lcdp-accueil-container {
-  align-items: flex-start;
-  justify-content: center;
-}
 
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-public #lcdp-menu-central-slot {
-  align-items: flex-start;
-  justify-content: center;
-}
 
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-public .lcdp-accueil-actions {
-  width: 100%;
-  max-width: 460px;
-  min-height: auto;
-  margin: 0 auto;
-  align-self: center;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  gap: clamp(16px, 3.5vh, 24px);
-  align-items: stretch;
-  justify-items: stretch;
-}
 
 
 /* Étiquette statut membre commune (Mon compte, PLANIFIER et pages futures).
@@ -3595,93 +3429,15 @@
   
   
   
-  :where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-public .lcdp-accueil-content,:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-public .lcdp-accueil-actions {
-    max-width: 500px;
-  }
-  :where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-public .lcdp-accueil-actions {
-    min-height: auto;
-    justify-content: flex-start;
-    gap: clamp(34px, 6vh, 76px);
-  }
-  
+      
   :where(html[data-lcdp-css~="c085"]) #mention-suspension-abonnement-membre,:where(html[data-lcdp-css~="c085"]) .lcdp-mention-suspension-abonnement {
     flex-direction: row;
     gap: var(--lcdp-space-2);
   }
 }
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre .lcdp-accueil-main {
-  flex: 1 0 auto;
-  display: flex;
-  align-items: stretch;
-  justify-content: center;
-  padding-bottom: 0;
-}
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre .lcdp-accueil-section {
-  flex: 1 1 auto;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding-bottom: clamp(24px, 6vh, 56px);
-}
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre .lcdp-accueil-container,:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre .lcdp-accueil-content,:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre #lcdp-menu-central-slot {
-  flex: 1 1 auto;
-  display: flex;
-  width: 100%;
-}
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre .lcdp-accueil-container {
-  align-items: flex-start;
-  justify-content: center;
-}
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre .lcdp-accueil-content {
-  max-width: 460px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  gap: var(--lcdp-space-4);
-}
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre .lcdp-accueil-header {
-  gap: var(--lcdp-space-1);
-}
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre #lcdp-menu-central-slot {
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  gap: var(--lcdp-space-4);
-}
 
 
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre .lcdp-text-strong-lead + .lcdp-accueil-actions {
-  margin-top: 0;
-  margin-bottom: 0;
-}
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre .lcdp-accueil-actions {
-  width: 100%;
-  max-width: 460px;
-  min-height: auto;
-  margin: 0 auto;
-  align-self: center;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  gap: clamp(16px, 3.5vh, 24px);
-  align-items: stretch;
-  justify-items: stretch;
-}
 
-@media (min-width: 768px) {
-  :where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre .lcdp-accueil-content,:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre .lcdp-accueil-actions {
-    max-width: 500px;
-  }
-  :where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre #lcdp-menu-central-slot {
-    gap: var(--lcdp-space-4);
-  }
-  :where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre .lcdp-accueil-actions {
-    min-height: auto;
-    justify-content: flex-start;
-    gap: clamp(34px, 6vh, 76px);
-  }
-  
-}
 :where(html[data-lcdp-css~="c085"]) html.lcdp-compte-bloque,:where(html[data-lcdp-css~="c085"]) html.lcdp-compte-bloque body {
   
   color: #fff !important;
@@ -3695,167 +3451,11 @@
 }
 
 
-@media (max-width: 767px) {
-  
-  :where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre #message-accueil-membre + #mention-statut-membre {
-    margin-top: calc(-1 * var(--lcdp-space-2) - (var(--lcdp-space-4) - var(--lcdp-space-2)) * 0.08);
-  }
-  :where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre .lcdp-accueil-actions {
-    gap: clamp(15.04px, 3.29vh, 22.56px);
-  }
-}
 
 
-:where(html[data-lcdp-css~="c085"]) :is(.lcdp-page-accueil-public, .lcdp-page-accueil-membre) :is(button, a, [role="button"]) {
-  -webkit-tap-highlight-color: transparent;
-}
-:where(html[data-lcdp-css~="c085"]) :is(.lcdp-page-accueil-public, .lcdp-page-accueil-membre) :is(button, a, [role="button"]):focus:not(:focus-visible) {
-  outline: none;
-}
-:where(html[data-lcdp-css~="c085"]) :is(.lcdp-page-accueil-public, .lcdp-page-accueil-membre) .lcdp-accueil-intro {
-  width: 100%;
-  min-height: 84px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 11px;
-}
-:where(html[data-lcdp-css~="c085"]) :is(.lcdp-page-accueil-public, .lcdp-page-accueil-membre) .lcdp-accueil-intro > .lcdp-accueil-mention,:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre .lcdp-accueil-intro > #mention-statut-membre.lcdp-mention-connexion {
-  margin: 0 auto;
-}
-@media (max-width: 350px) {
-  :where(html[data-lcdp-css~="c085"]) :is(.lcdp-page-accueil-public, .lcdp-page-accueil-membre) .lcdp-accueil-intro {
-    min-height: 110px;
-  }
-}
-@media (min-width: 768px) {
-  :where(html[data-lcdp-css~="c085"]) :is(.lcdp-page-accueil-public, .lcdp-page-accueil-membre) .lcdp-accueil-intro {
-    min-height: 93px;
-    gap: 12px;
-  }
-}
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach .lcdp-accueil-main {
-  flex: 1 0 auto;
-  display: flex;
-  align-items: stretch;
-  justify-content: center;
-  padding-bottom: 0;
-}
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach .lcdp-accueil-section {
-  flex: 1 1 auto;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding-bottom: clamp(24px, 6vh, 56px);
-}
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach .lcdp-accueil-container,:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach .lcdp-accueil-content,:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach #lcdp-menu-central-slot {
-  flex: 1 1 auto;
-  display: flex;
-  width: 100%;
-}
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach .lcdp-accueil-container {
-  align-items: flex-start;
-  justify-content: center;
-}
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach .lcdp-accueil-content {
-  max-width: 460px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  gap: var(--lcdp-space-4);
-}
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach .lcdp-accueil-header {
-  gap: var(--lcdp-space-1);
-}
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach #lcdp-menu-central-slot {
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  gap: var(--lcdp-space-4);
-}
 
 
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach .lcdp-text-strong-lead + .lcdp-accueil-actions {
-  margin-top: 0;
-  margin-bottom: 0;
-}
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach .lcdp-accueil-actions {
-  width: 100%;
-  max-width: 460px;
-  min-height: auto;
-  margin: 0 auto;
-  align-self: center;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  gap: clamp(16px, 3.5vh, 24px);
-  align-items: stretch;
-  justify-items: stretch;
-}
 
-@media (min-width: 768px) {
-  :where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach .lcdp-accueil-content,:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach .lcdp-accueil-actions {
-    max-width: 500px;
-  }
-  :where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach #lcdp-menu-central-slot {
-    gap: var(--lcdp-space-4);
-  }
-  :where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach .lcdp-accueil-actions {
-    min-height: auto;
-    justify-content: flex-start;
-    gap: clamp(34px, 6vh, 76px);
-  }
-  
-}
-@media (max-width: 767px) {
-  :where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach .lcdp-site-main > .lcdp-page-section {
-    padding-top: calc(var(--lcdp-space-5) * 0.42);
-  }
-  :where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach #message-accueil-coach + #mention-statut-coach {
-    margin-top: calc(-1 * var(--lcdp-space-2) - (var(--lcdp-space-4) - var(--lcdp-space-2)) * 0.08);
-  }
-  :where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach .lcdp-accueil-actions {
-    gap: clamp(15.04px, 3.29vh, 22.56px);
-  }
-}
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach :is(button, a, [role="button"]) {
-  -webkit-tap-highlight-color: transparent;
-}
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach :is(button, a, [role="button"]):focus:not(:focus-visible) {
-  outline: none;
-}
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach .lcdp-accueil-intro {
-  width: 100%;
-  min-height: 84px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 11px;
-}
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach .lcdp-accueil-intro > .lcdp-accueil-mention,:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach .lcdp-accueil-intro > #mention-statut-coach.lcdp-mention-connexion {
-  margin: 0 auto;
-}
-@media (max-width: 350px) {
-  :where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach .lcdp-accueil-intro {
-    min-height: 110px;
-  }
-}
-@media (min-width: 768px) {
-  :where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach .lcdp-accueil-intro {
-    min-height: 93px;
-    gap: 12px;
-  }
-}
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach #mention-statut-coach.lcdp-mention-connexion {
-  margin-bottom: 0;
-  font-size: 1.08rem;
-  line-height: 1.25;
-  font-weight: 700;
-  letter-spacing: 0.035em;
-  text-transform: uppercase;
-}
 :where(html[data-lcdp-css~="p1b69c481a97b"]) .lcdp-card-parc-admin {
   width: min(100%, 1100px);
   margin: 0 auto;
@@ -3932,26 +3532,12 @@
   margin: 0;
   line-height: 1.2;
 }
-:where(html[data-lcdp-css~="p06912beca6de"]) #lcdp-accueil-contenu[hidden],:where(html[data-lcdp-css~="p06912beca6de"]) #lcdp-accueil-erreur[hidden] {
-  display: none !important;
-}
 
 
-:where(html[data-lcdp-css~="p06912beca6de"]) .lcdp-page-accueil-membre #lcdp-menu-central-slot,:where(html[data-lcdp-css~="p06912beca6de"]) .lcdp-page-accueil-membre #lcdp-menu-central-slot > *,:where(html[data-lcdp-css~="p06912beca6de"]) .lcdp-page-accueil-membre #lcdp-menu-central-slot .lcdp-accueil-actions {
-  width: 100%;
-  min-width: 0;
-}
 
 
-:where(html[data-lcdp-css~="pd802b67dbe10"]) #lcdp-accueil-contenu[hidden],:where(html[data-lcdp-css~="pd802b67dbe10"]) #lcdp-accueil-erreur[hidden] {
-  display: none !important;
-}
 
 
-:where(html[data-lcdp-css~="pd802b67dbe10"]) .lcdp-page-accueil-membre #lcdp-menu-central-slot,:where(html[data-lcdp-css~="pd802b67dbe10"]) .lcdp-page-accueil-membre #lcdp-menu-central-slot > *,:where(html[data-lcdp-css~="pd802b67dbe10"]) .lcdp-page-accueil-membre #lcdp-menu-central-slot .lcdp-accueil-actions {
-  width: 100%;
-  min-width: 0;
-}
 html:where([data-lcdp-css~="p1041f3aa6456"] ) {
   font-family: var(--lcdp-font-main);
   background: #151718;
@@ -4050,9 +3636,6 @@ html:where([data-lcdp-css~="pb7e3b489417d"] ) {
 :where(html[data-lcdp-css~="pb7e3b489417d"]) form {
   margin-top: 20px;
 }
-:where(html[data-lcdp-css~="p590d24011e87"]) #lcdp-accueil-contenu[hidden],:where(html[data-lcdp-css~="p590d24011e87"]) #lcdp-accueil-erreur[hidden] {
-  display: none !important;
-}
 
 
 :where(html[data-lcdp-css~="p0fdefe76cf13"]) .lcdp-mise-a-jour {
@@ -4082,10 +3665,6 @@ html:where([data-lcdp-css~="pb7e3b489417d"] ) {
 }
 
 
-:where(html[data-lcdp-css~="padbc791a1579"]) .lcdp-page-accueil-public #lcdp-menu-central-slot,:where(html[data-lcdp-css~="padbc791a1579"]) .lcdp-page-accueil-public #lcdp-menu-central-slot > *,:where(html[data-lcdp-css~="padbc791a1579"]) .lcdp-page-accueil-public #lcdp-menu-central-slot .lcdp-accueil-actions {
-  width: 100%;
-  min-width: 0;
-}
 
 :where(html[data-lcdp-css~="padbc791a1579"]) #le-club {
   width: 100%;
@@ -4797,14 +4376,6 @@ html.lcdp-compte-bloque body>*:not(#lcdp-compte-bloque) {
 /* Statut membre : mise en page commune, sans changer l'étiquette de référence.
    Accueil : l'étiquette précède désormais le salut, celui-ci reste discret.
    PLANIFIER : respirations au-dessus et au-dessous comme sur Mon compte. */
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre .lcdp-accueil-intro > #mention-statut-membre.lcdp-etiquette-statut-membre {
-  margin: var(--lcdp-space-3) auto var(--lcdp-space-2);
-}
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre #message-accueil-membre {
-  font-weight: 400;
-  font-size: 1rem;
-  line-height: 1.4;
-}
 
 
 /* Source commune du spinner de chargement plein écran.

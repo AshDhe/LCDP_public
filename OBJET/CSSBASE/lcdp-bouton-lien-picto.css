@@ -9455,3 +9455,52 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-ligne-
   width: 24px;
   height: 24px;
 }
+
+/* Accueils — variantes des composants existants, sans feuille de page. */
+:where(body:not(.public-home), body.lcdp-page-accueil-membre) .lcdp-alerte-accueil-ouvrir [data-lcdp-alerte-ok] {
+  background: var(--lcdp-color-blue); border-color: var(--lcdp-color-blue); color: #fff;
+}
+
+:where(body:not(.public-home), body.lcdp-page-accueil-membre) .lcdp-alerte-accueil-ouvrir [data-lcdp-alerte-ok]:hover {
+  background: var(--lcdp-color-blue-hover); border-color: var(--lcdp-color-blue-hover); color: #fff;
+}
+
+:where(html[data-lcdp-css~="c020"]) .lcdp-page-accueil-coach .lcdp-action-orange {
+  background: #e89423;
+}
+
+:where(html[data-lcdp-css~="c020"]) .lcdp-page-accueil-coach .lcdp-action-green {
+  background: #55733f;
+}
+
+:where(html[data-lcdp-css~="c020"]) .lcdp-page-accueil-coach .lcdp-action-coach {
+  background: #8660c8;
+}
+
+:where(body:not(.public-home), body.lcdp-page-accueil-membre) :where(html[data-lcdp-css~="c033"]) .lcdp-alerte-accueil-ouvrir [data-lcdp-alerte-ok] {
+  background: var(--lcdp-color-blue);
+  border-color: var(--lcdp-color-blue);
+  color: #fff;
+}
+
+:where(body:not(.public-home), body.lcdp-page-accueil-membre) :where(html[data-lcdp-css~="c033"]) .lcdp-alerte-accueil-ouvrir [data-lcdp-alerte-ok]:hover {
+  background: var(--lcdp-color-blue-hover);
+  border-color: var(--lcdp-color-blue-hover);
+  color: #fff;
+}
+
+:where(html[data-lcdp-css~="c085"]) :is(.lcdp-page-accueil-public, .lcdp-page-accueil-membre) :is(button, a, [role="button"]) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(html[data-lcdp-css~="c085"]) :is(.lcdp-page-accueil-public, .lcdp-page-accueil-membre) :is(button, a, [role="button"]):focus:not(:focus-visible) {
+  outline: none;
+}
+
+:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach :is(button, a, [role="button"]) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach :is(button, a, [role="button"]):focus:not(:focus-visible) {
+  outline: none;
+}
