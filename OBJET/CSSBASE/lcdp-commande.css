@@ -649,3 +649,17 @@ body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur div.lcdp-paiement-re
 body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur div.lcdp-paiement-refonte__contenu:has(> h3.lcdp-text-strong-left) > .lcdp-box-card-dfa--produit {
   gap: 8px;
 }
+
+/* COMMANDE — surface de lecture unique dans le wrapper permanent.
+   Le wrapper conserve sa structure, son défilement et ses dimensions.
+   Seule la coque interne de la commande bienfaiteur perd son cadre visuel. */
+body.lcdp-page-reserver .lcdp-planifier-wrapper:has(#lcdp-aboreza-workflow-slot:not([hidden]) .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte--bienfaiteur),
+body.lcdp-page-reserver .lcdp-planifier-wrapper:has(#lcdp-aboreza-workflow-slot:not([hidden]) .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte--bienfaiteur) > .lcdp-site-main {
+  background: #fff;
+}
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-recapitulatif > .lcdp-box-workflow-abonnement__card:has(.lcdp-paiement-refonte--bienfaiteur) {
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+  box-shadow: none !important;
+}
