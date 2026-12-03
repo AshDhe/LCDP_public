@@ -2408,3 +2408,320 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__option-prix--echeances {
     align-items: center;
   }
 }
+
+/* FILTRE — composants propres à FORMULAIRE. */
+:is(#lcdp-planning-calendrier-slot,#lcdp-alerte-planifier-slot,#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue) .lcdp-planning-filtres__select {
+        display:block;
+        appearance:none;
+        width:100%;
+        min-width:0;
+        height:37px;
+        margin:0;
+        padding:6px 32px 6px 13px;
+        border:1px solid #e7e5e4;
+        border-radius:12px;
+        background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a8a29e' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m19 9-7 7-7-7'/%3E%3C/svg%3E") no-repeat right 10px center;
+        color:#292524;
+        font-size:12px;
+        font-weight:700;
+        line-height:1.4;
+        cursor:pointer;
+      }
+
+:is(#lcdp-planning-calendrier-slot,#lcdp-alerte-planifier-slot,#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue) .lcdp-planning-filtres__select:focus-visible {
+        outline:2px solid var(--lcdp-color-focus);
+        outline-offset:2px;
+        border-color:var(--lcdp-color-logo-green);
+      }
+
+:is(#lcdp-planning-calendrier-slot,#lcdp-alerte-planifier-slot,#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue) .lcdp-planning-filtres__option {
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        gap:8px;
+        min-width:0;
+        min-height:37px;
+        padding:6px 9px;
+        border:1px solid rgba(var(--lcdp-rgb-planifier-accent),.3);
+        border-radius:12px;
+        background:rgba(var(--lcdp-rgb-planifier-selection-surface),.5);
+        color:#292524;
+        font-size:12px;
+        font-weight:700;
+        line-height:1.3;
+        cursor:pointer;
+      }
+
+:is(#lcdp-planning-calendrier-slot,#lcdp-alerte-planifier-slot,#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue) .lcdp-planning-filtres__option:hover {
+        background:var(--lcdp-color-planifier-selection-surface);
+      }
+
+:is(#lcdp-planning-calendrier-slot,#lcdp-alerte-planifier-slot,#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue) .lcdp-planning-filtres__option input[type="checkbox"] {
+        flex:0 0 16px;
+        width:16px;
+        height:16px;
+        min-height:16px;
+        margin:0;
+        accent-color:var(--lcdp-color-logo-green);
+        cursor:pointer;
+      }
+
+@media (min-width:768px) {
+:is(#lcdp-planning-calendrier-slot,#lcdp-alerte-planifier-slot,#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue) .lcdp-planning-filtres__select {
+    height:41px;
+    padding-top:8px;
+    padding-bottom:8px;
+  }
+
+:is(#lcdp-planning-calendrier-slot,#lcdp-alerte-planifier-slot,#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue) .lcdp-planning-filtres__option {
+    min-height:41px;
+    padding-top:8px;
+    padding-bottom:8px;
+  }
+
+}
+body.lcdp-mes-acces-page .lcdp-box-liste-card--planning-membre .lcdp-mes-acces-filtres-coach .lcdp-planifier-filtre-categorie__input {
+  display:inline-grid!important;
+  appearance:none!important;
+  -webkit-appearance:none!important;
+  position:relative!important;
+  inset:auto!important;
+  place-items:center!important;
+  flex:none!important;
+  order:initial!important;
+  width:15px!important;
+  min-width:15px!important;
+  max-width:15px!important;
+  height:15px!important;
+  min-height:15px!important;
+  margin:0!important;
+  padding:0!important;
+  border:1px solid #e59834!important;
+  border-radius:50%!important;
+  background:#e59834!important;
+  opacity:1!important;
+  visibility:visible!important;
+  pointer-events:none!important;
+}
+
+body.lcdp-mes-acces-page .lcdp-box-liste-card--planning-membre .lcdp-mes-acces-filtres-coach .lcdp-planifier-filtre-categorie__input:checked::after {
+  content:"";
+  width:4px;
+  height:7px;
+  border:solid #fff;
+  border-width:0 2px 2px 0;
+  transform:translateY(-1px) rotate(45deg);
+}
+
+@media(max-width:360px) {
+body.lcdp-mes-acces-page .lcdp-box-liste-card--planning-membre .lcdp-mes-acces-filtres-coach .lcdp-planifier-filtre-categorie__input {
+    width:14px!important;min-width:14px!important;max-width:14px!important;height:14px!important;min-height:14px!important;
+  }
+
+}
+:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-alerte-planifier-slot input.lcdp-planning-filtres__select {
+  appearance:auto;
+  background-image:none;
+  padding-right:12px;
+}
+
+:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-alerte-planifier-slot input.lcdp-planning-filtres__select:focus-visible {
+  border-color:var(--lcdp-color-logo-green);
+}
+
+:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-invites .lcdp-planifier-filtre-categorie__input {
+  position:absolute;
+  opacity:0;
+  width:1px;
+  height:1px;
+}
+
+.lcdp-page-reserver .lcdp-planifier-filtre-categorie__input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.lcdp-planifier-acces-option { display:inline-flex; align-self:center; align-items:center; gap:9px; width:216px; max-width:100%; min-height:38px; padding:7px 11px; border-radius:var(--lcdp-radius-small); font-size:0.9rem; font-weight:700; color:white; cursor:pointer; }
+
+.lcdp-planifier-acces-option input { width:18px; height:18px; margin:0; flex:none; accent-color:var(--lcdp-color-primary); }
+
+.lcdp-planifier-acces-option--famille { background:#626262; }
+
+.lcdp-planifier-acces-option--coach { background:var(--lcdp-color-coach); }
+
+.lcdp-planifier-acces-option--famille-coach { background:#287a53; }
+
+:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-planifier-filtre-categorie__input {
+  /* Le CSS du composant masquait encore l'input : rétablir la vraie case. */
+  display: inline-block !important;
+  position: static !important;
+  inset: auto !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  appearance: auto;
+  width: 17px !important;
+  min-width: 17px;
+  height: 17px !important;
+  min-height: 17px;
+  flex: 0 0 17px;
+  margin: 0;
+  padding: 0;
+  pointer-events: auto !important;
+  clip: auto !important;
+  clip-path: none !important;
+  transform: none !important;
+  cursor: pointer;
+}
+
+:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-planifier-filtre-categorie__input {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative !important;
+  display: inline-grid !important;
+  place-items: center;
+  background: #fff;
+  border: 1px solid #899189;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-planifier-filtre-categorie__input:checked {
+  border-color: transparent;
+}
+
+:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-planifier-filtre-categorie__input:checked::after {
+  content: "";
+  display: block;
+  width: 5px;
+  height: 9px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+
+:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-planifier-filtre-categorie__input:checked[value="duo"]::after {
+  content: none !important;
+  display: none !important;
+}
+
+:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-planifier-filtre-categorie__input:focus-visible {
+  outline: 2px solid #344f2e;
+  outline-offset: 2px;
+}
+
+:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-planifier-filtre-categorie__input:checked[value="duo"] { background: #e59834; }
+
+:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-planifier-filtre-categorie__input:checked[value="famille"] { background: #626262; }
+
+:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-planifier-filtre-categorie__input:checked[value="coach"] { background: #8660c8; }
+
+:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-planifier-filtre-categorie__input:checked[value="famille-coach"] { background: #4e6838; }
+
+:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-planifier-filtre-categorie__input[value="duo"] { accent-color: #e59834; }
+
+:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-planifier-filtre-categorie__input[value="famille"] { accent-color: #626262; }
+
+:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-planifier-filtre-categorie__input[value="coach"] { accent-color: #8660c8; }
+
+:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-planifier-filtre-categorie__input[value="famille-coach"] { accent-color: #4e6838; }
+
+body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-planifier-legende-autorisations .lcdp-planifier-filtre-categorie:has(.lcdp-planifier-filtre-categorie__input:checked) {
+  background: #fff9ec !important;
+  border-color: #f5d58e !important;
+}
+
+body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-planifier-legende-autorisations .lcdp-planifier-filtre-categorie__input {
+  order: 2;
+  flex: 0 0 17px;
+  width: 17px !important;
+  min-width: 17px;
+  height: 17px !important;
+  min-height: 17px;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border-radius: 50% !important;
+  border: 1px solid #cbd5e1;
+  background: transparent;
+  cursor: pointer;
+}
+
+body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-planifier-filtre-categorie__input:checked {
+  background: #e59834 !important;
+  border-color: #e59834 !important;
+}
+
+body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-planifier-filtre-categorie__input:focus-visible {
+  outline: 2px solid var(--lcdp-color-espace-accent, #4e6838);
+  outline-offset: 3px;
+}
+
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-filtre-categorie:has(.lcdp-planifier-filtre-categorie__input:checked) {
+  background: #fff9ec;
+  border-color: #f5d58e;
+}
+
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-filtre-categorie__input {
+  display: inline-grid;
+  position: static;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  place-items: center;
+  flex: 0 0 17px;
+  width: 17px;
+  height: 17px;
+  margin: 0 0 0 auto;
+  border: 1px solid #cbd5e1;
+  border-radius: 50%;
+  appearance: none;
+  background: transparent;
+}
+
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-filtre-categorie__input:checked {
+  background: #e59834;
+  border-color: #e59834;
+}
+
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-filtre-categorie__input:checked:not([value="duo"])::after {
+  content: "";
+  width: 5px;
+  height: 9px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-jour .lcdp-planifier-filtre-categorie__input {
+  flex: 0 0 17px !important;
+  box-sizing: border-box;
+  width: 17px !important;
+  min-width: 17px !important;
+  max-width: 17px !important;
+  height: 17px !important;
+  min-height: 17px !important;
+  max-height: 17px !important;
+  padding: 0 !important;
+  margin-left: auto !important;
+  pointer-events: auto !important;
+}
+
+#lcdp-alerte-planifier-slot input.lcdp-planning-filtres__select {
+  appearance:auto;
+  background-image:none;
+  padding-right:12px;
+}
+
+#lcdp-alerte-planifier-slot input.lcdp-planning-filtres__select:focus-visible {
+  border-color:var(--lcdp-color-logo-green);
+}
+
+#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-invites .lcdp-planifier-filtre-categorie__input {
+  position:absolute;
+  opacity:0;
+  width:1px;
+  height:1px;
+}
+
