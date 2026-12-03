@@ -7064,27 +7064,32 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   overflow-wrap: anywhere;
 }
 
-/* CARD ABO SOUSCRIT — nom, détail et période : les dates restent près du libellé. */
-.lcdp-box-card-abo-souscrit {
-  padding: 7px 10px;
-  gap: 4px;
+/* CARD ABO SOUSCRIT / CARD DFA PRODUIT — même grille de deux lignes.
+   La carte conserve ses dimensions propriétaires, même dans les parcours
+   historiques qui fixent encore le padding et le gap de DFA. */
+.lcdp-box-card-abo-souscrit,
+.lcdp-box-card-dfa--produit {
+  display: grid;
+  grid-template-rows: minmax(24px, auto) minmax(20px, auto);
+  align-content: center;
+  padding: 8px 10px !important;
+  gap: 4px !important;
   font-size: 13px;
   line-height: 1.5;
 }
-.lcdp-box-card-abo-souscrit--mise-en-avant {
-  padding: 14px;
-  gap: 8px;
-}
-.lcdp-box-card-abo-souscrit__entete {
+.lcdp-box-card-abo-souscrit__entete,
+.lcdp-box-card-dfa--produit > .lcdp-box-card-produit__ligne:first-child {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px;
 }
-.lcdp-box-card-abo-souscrit__periode {
+.lcdp-box-card-abo-souscrit__periode,
+.lcdp-box-card-dfa--produit > .lcdp-box-card-produit__ligne:last-child {
   display: flex;
   align-items: baseline;
+  align-content: center;
   justify-content: flex-start;
   flex-wrap: wrap;
   gap: 2px 8px;
