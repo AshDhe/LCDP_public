@@ -5073,3 +5073,1080 @@ body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-entete-f
 #lcdp-lightbox-slot .lcdp-alerte-calendrier-hote .lcdp-box-calendrier-mois__weekdays {
   margin:12px 0 5px;font-size:12px;color:var(--lcdp-color-text-muted);
 }
+
+/* PLANNING — règles des calendriers et parcours récupérées du CENTRAL.
+   Étape 1 : transfert des sélecteurs existants ; aucune ventilation à ce stade. */
+.lcdp-planifier-heure-entete-date { font-weight: 700; color: #263a2b; }
+
+.lcdp-planifier-heure-entete-parc { font-size: .90rem; color: #59675d; }
+
+#lcdp-lightbox-slot .lcdp-planifier-plage--acces-personnel {
+  position: relative;
+  box-shadow: inset 5px 0 0 #c74c45;
+}
+
+.lcdp-box-calendrier-an__actions .lcdp-button {
+  width: 100%;
+  max-width: none;
+  margin-top: 0;
+}
+
+body.lcdp-page-reserver {
+  --lcdp-reserver-footer-height: 56px;
+  --lcdp-reserver-actions-footer-height: 78px;
+}
+
+@media (max-width: 767px) {
+body.lcdp-page-reserver {
+    --lcdp-reserver-actions-footer-height: 70px;
+  }
+
+}
+.lcdp-planning-membre-periode-tabs {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--lcdp-space-2);
+}
+
+.lcdp-planning-membre-periode-button,
+.lcdp-planning-membre-affichage-button {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+@media (max-width: 767px) {
+body.lcdp-page-reserver .lcdp-box-commande-bar__actions {
+    justify-content: center;
+  }
+
+}
+.lcdp-page-reserver
+  .lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"]
+  .lcdp-box-fiche-parc__actions {
+  margin-top: 6px !important;
+}
+
+.lcdp-planifier-admin .lcdp-planifier-plage--duo,
+.lcdp-planifier-admin .lcdp-planifier-heure--duo { background: #f2a23a !important; }
+
+.lcdp-planifier-admin .lcdp-planifier-plage--famille,
+.lcdp-planifier-admin .lcdp-planifier-heure--famille { background: #626262 !important; }
+
+.lcdp-planifier-admin .lcdp-planifier-plage--coach,
+.lcdp-planifier-admin .lcdp-planifier-heure--coach { background: #8660c8 !important; }
+
+.lcdp-planifier-admin .lcdp-planifier-plage--famille-coach,
+.lcdp-planifier-admin .lcdp-planifier-heure--famille-coach { background: #287a53 !important; }
+
+.lcdp-planifier-admin .lcdp-planifier-choix-plage:not(.lcdp-planifier-heure--fermee) { color: #ffffff !important; }
+
+.lcdp-planifier-admin .lcdp-planifier-jauge--60 { --lcdp-jauge-largeur: 60%; }
+
+.lcdp-planifier-admin .lcdp-planifier-jauge--80 { --lcdp-jauge-largeur: 80%; }
+
+.lcdp-planifier-admin .lcdp-planifier-jauge--100 { --lcdp-jauge-largeur: 100%; }
+
+.lcdp-planifier-admin .lcdp-planifier-heure--fermee { background: transparent !important; border: 1px solid #dce2e5 !important; color: #616b70 !important; }
+
+.lcdp-planning-en-cours { display: grid; gap: 1rem; max-height: 55vh; overflow-y: auto; }
+
+.lcdp-planning-en-cours__carte { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 0.5rem; text-align: left; align-items: center; }
+
+.lcdp-planning-en-cours__photo { width: 72px; height: 64px; object-fit: cover; border-radius: var(--lcdp-radius-small); }
+
+.lcdp-planning-en-cours__carte > button { grid-column: 1 / -1; justify-self: center; }
+
+.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-choix-plage {
+      min-height: 68px;
+      padding: 12px 8px;
+      font-weight: 700;
+      white-space: normal;
+      text-align: center;
+    }
+
+.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-choix-plage:disabled {
+      cursor: not-allowed;
+      opacity: .55;
+    }
+
+.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-heure--fermee {
+      background: transparent !important;
+      border: 1px solid #dce2e5 !important;
+      color: #616b70 !important;
+    }
+
+.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot
+    .lcdp-planifier-choix-plage[data-indisponible] { cursor: pointer; }
+
+.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot
+    .lcdp-planifier-choix-plage[data-indisponible="passee"] { opacity: .55; }
+
+.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot
+    .lcdp-planifier-heure--reservation { box-shadow: inset 7px 0 #ef6a59; }
+
+.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot
+    .lcdp-planifier-heure--invitation { box-shadow: inset 7px 0 #f5b1a6; }
+
+.lcdp-page-reserver .lcdp-planifier-nom-parc:not([hidden]),
+.lcdp-page-reserver .lcdp-planifier-departement-parc:not([hidden]) {
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+    }
+
+.lcdp-page-reserver .lcdp-planifier-nom-parc {
+      margin: 2px 0 0;
+      padding: 0;
+      font-size: 1.2em !important; /* +20 % par rapport au nom précédent */
+      line-height: 1.25;
+      font-weight: 800 !important;
+      color: #111111 !important;
+      text-align: left;
+    }
+
+.lcdp-page-reserver .lcdp-planifier-departement-parc {
+      margin: 0;
+      color: var(--lcdp-color-text, #343836);
+      font-size: 0.83rem;
+      line-height: 1.25;
+      font-weight: 500;
+    }
+
+.lcdp-planifier-parcs-card { width:min(calc(100vw - 36px),720px); max-height:calc(100svh - 36px); overflow-y:auto; }
+
+.lcdp-planifier-parcs-card .lcdp-box-dialogue-champ__content { max-height:none; }
+
+.lcdp-planifier-parcs-card .lcdp-box-liste-card { text-align:left; }
+
+.lcdp-page-reserver [data-lcdp-box-calendrier-mois] .lcdp-planifier-plage--non-ouverte {
+      visibility: visible !important;
+      box-sizing: border-box;
+      border: 1px solid #dce2e5 !important;
+      background: transparent !important;
+      border-radius: 3px; /* Même arrondi que les plages colorées sur mobile. */
+    }
+
+@media (min-width: 768px) {
+.lcdp-page-reserver [data-lcdp-box-calendrier-mois] .lcdp-planifier-plage--non-ouverte {
+        border-radius: 5px; /* Même arrondi que les plages colorées sur ordinateur. */
+      }
+
+}
+.lcdp-page-reserver [data-lcdp-box-calendrier-mois]
+    .lcdp-planifier-jour--abonnement-paye {
+      background: #e5f4e9 !important;
+      border-color: #b7dac1 !important;
+    }
+
+.lcdp-planifier-parcs-card .lcdp-planifier-picto-planning { display:inline-flex; align-items:center; justify-content:center; }
+
+.lcdp-planifier-parcs-card .lcdp-planifier-picto-planning svg { width:100%; height:100%; color:inherit; }
+
+body.lcdp-page-reserver #lcdp-lightbox-slot [data-lcdp-box-shift-detail-parc] { z-index: 5500; }
+
+.lcdp-planifier-parcs-card .lcdp-box-dialogue-champ__title { margin-bottom:4px; }
+
+.lcdp-planifier-parcs-departement { display:block; text-align:center; font-weight:400; margin:0 0 var(--lcdp-space-2); }
+
+.lcdp-planifier-parcs-card #bouton-voir-carte { color:#fff; }
+
+.lcdp-planifier-parcs-card #bouton-voir-carte:hover { color:#fff; }
+
+.lcdp-planifier-partage-confirmation [data-lcdp-alerte-message] { font-size:1.5rem !important; line-height:1.25; font-weight:700; }
+
+.lcdp-planifier-partage-confirmation [data-lcdp-alerte-ok] { background:#55733f !important; border-color:#55733f !important; color:#fff !important; }
+
+.lcdp-planifier-parcs-card #lcdp-liste-card-parcs-slot[hidden] { display:none !important; }
+
+.lcdp-page-reserver .lcdp-box-shift-detail-parc--preparation .lcdp-box-shift-detail-parc__card { min-height:min(76dvh,740px); }
+
+.lcdp-page-reserver [data-lcdp-box-alerte] [data-lcdp-alerte-message] { font-size:1.3rem; }
+
+.lcdp-page-reserver .lcdp-planifier-plage--duo,
+.lcdp-page-reserver .lcdp-planifier-heure--duo { background: #f2a23a !important; }
+
+.lcdp-page-reserver .lcdp-planifier-plage--famille,
+.lcdp-page-reserver .lcdp-planifier-heure--famille { background: #626262 !important; }
+
+.lcdp-page-reserver .lcdp-planifier-plage--coach,
+.lcdp-page-reserver .lcdp-planifier-heure--coach { background: #8660c8 !important; }
+
+.lcdp-page-reserver .lcdp-planifier-plage--famille-coach,
+.lcdp-page-reserver .lcdp-planifier-heure--famille-coach { background: #287a53 !important; }
+
+.lcdp-page-reserver .lcdp-planifier-choix-plage:not(.lcdp-planifier-heure--fermee) { color: #ffffff !important; }
+
+.lcdp-page-reserver .lcdp-planifier-jauge--60 { --lcdp-jauge-largeur: 60%; }
+
+.lcdp-page-reserver .lcdp-planifier-jauge--80 { --lcdp-jauge-largeur: 80%; }
+
+.lcdp-page-reserver .lcdp-planifier-jauge--100 { --lcdp-jauge-largeur: 100%; }
+
+.lcdp-box-workflow-reservation--planning-reservation .lcdp-planning-reservation-vues {
+  width: 100%;
+}
+
+.lcdp-box-workflow-reservation--planning-reservation .lcdp-planning-reservation-vue {
+  width: 100%;
+  animation: lcdp-planning-reservation-vue-entree 180ms ease-out both;
+}
+
+.lcdp-box-workflow-reservation--planning-reservation .lcdp-planning-reservation-vue[hidden] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+.lcdp-box-workflow-reservation--planning-reservation .lcdp-planning-reservation-vue {
+    animation: none;
+  }
+
+}
+.lcdp-planifier-parcs-card .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] { display:flex; flex-direction:column; align-items:stretch; gap:var(--lcdp-space-2); }
+
+.lcdp-planifier-parcs-card .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] > button { width:100% !important; justify-content:center !important; }
+
+@media (min-width: 768px) {
+.lcdp-planifier-parcs-card .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+  }
+
+.lcdp-planifier-parcs-card .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] > button {
+    width: auto !important;
+    flex: 0 0 auto !important;
+    max-width: 100% !important;
+  }
+
+}
+:where(html[data-lcdp-css~="c015"]) .lcdp-planning-parc-admin__entete {
+  margin-bottom: .9rem;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-planning-parc-admin__titre {
+  margin: 0;
+  text-align: center;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-planning-parc-admin__mois-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 0 1.15rem;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-planning-parc-admin__mois-nav strong {
+  min-width: 175px;
+  text-align: center;
+  font-size: 1.13rem;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-planning-parc-admin__mois-nav button {
+  border: 1px solid #55733f;
+  background: #fff;
+  color: #55733f;
+  border-radius: 9px;
+  min-height: 38px;
+  min-width: 44px;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-planning-parc-admin__mois-nav button:disabled {
+  opacity: .4;
+  cursor: wait;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-planning-parc-admin__shift [data-lcdp-shift-detail-parc-content] {
+  min-width: 0;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-planning-parc-admin__shift .lcdp-box-fiche-parc__actions-barre {
+  display: none;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-planning-parc-admin__message {
+  margin: 0 0 1rem;
+  padding: .8rem 1rem;
+  border: 1px solid currentColor;
+  border-radius: .8rem;
+  font-weight: 600;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-planning-parc-admin__message--erreur {
+  color: #8b1f1f;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin #lcdp-planning-parc-table-slot {
+  width: 100%;
+  min-width: 0;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-planning-parc-admin__outils {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 0 0 14px;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-planning-parc-admin__ouvertures {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  color: #263f2e;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-planning-parc-admin__ouvertures input {
+  width: 19px;
+  height: 19px;
+  accent-color: #55733f;
+  cursor: pointer;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-planning-parc-admin__indice {
+  color: #526256;
+  font-size: 13px;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-planning-parc-admin__scroll-haut {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  height: 17px;
+  margin-bottom: 7px;
+  scrollbar-width: auto;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-planning-parc-admin__scroll-haut[hidden] {
+  display: none;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-planning-parc-admin__scroll-haut-interieur {
+  height: 1px;
+}
+
+:where(html[data-lcdp-css~="c070"]) .lcdp-fiche-parc__commande-detail .lcdp-box-calendrier-mois__actions-parc .lcdp-button,
+:where(html[data-lcdp-css~="c070"]) .lcdp-fiche-parc__commande-detail .lcdp-box-calendrier-mois__actions-parc .lcdp-box-fiche-parc__partage {
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  min-height: 44px !important;
+  margin: 0 !important;
+  padding: 10px 18px !important;
+  align-self: flex-start !important;
+  flex: 0 0 auto !important;
+  box-sizing: border-box;
+  font-size: 0.95rem !important;
+  line-height: 1.1 !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+:where(html[data-lcdp-css~="c070"]) .lcdp-fiche-parc__commande-detail .lcdp-box-calendrier-mois__actions-parc .lcdp-button,
+:where(html[data-lcdp-css~="c070"]) .lcdp-fiche-parc__commande-detail .lcdp-box-calendrier-mois__actions-parc .lcdp-box-fiche-parc__partage {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    align-self: center !important;
+  }
+
+}
+:where(html[data-lcdp-css~="c070"]) .lcdp-page-reserver .lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"] .lcdp-box-fiche-parc__actions {
+  margin-top: 6px !important;
+}
+
+:where(html[data-lcdp-css~="c070"]) .lcdp-fiche-parc__commande-detail .lcdp-box-calendrier-mois__actions-parc .lcdp-box-fiche-parc__action {
+  min-height: 42px !important;
+  padding: 6px 10px !important;
+  gap: 5px !important;
+  font-size: 0.88rem !important;
+  line-height: 1.06 !important;
+}
+
+:where(html[data-lcdp-css~="c070"]) .lcdp-fiche-parc__commande-detail .lcdp-box-calendrier-mois__actions-parc .lcdp-box-fiche-parc__action-icone {
+  width: 18px !important;
+  height: 18px !important;
+  flex: 0 0 18px !important;
+}
+
+@media (min-width: 768px) {
+:where(html[data-lcdp-css~="c070"]) .lcdp-fiche-parc__commande-detail .lcdp-box-calendrier-mois__actions-parc .lcdp-box-fiche-parc__action {
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 36px !important;
+    padding: 5px 11px !important;
+    gap: 5px !important;
+    flex: 0 0 auto !important;
+    align-self: center !important;
+    font-size: 0.84rem !important;
+  }
+
+:where(html[data-lcdp-css~="c070"]) .lcdp-fiche-parc__commande-detail .lcdp-box-calendrier-mois__actions-parc .lcdp-box-fiche-parc__action-icone {
+    width: 16px !important;
+    height: 16px !important;
+    flex-basis: 16px !important;
+  }
+
+}
+:where(html[data-lcdp-css~="c077"]) .lcdp-planning-en-cours {
+  display: grid;
+  gap: 1rem;
+  max-height: 55vh;
+  overflow-y: auto;
+}
+
+:where(html[data-lcdp-css~="c077"]) .lcdp-planning-en-cours__carte {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 0.5rem;
+  text-align: left;
+  align-items: center;
+}
+
+:where(html[data-lcdp-css~="c077"]) .lcdp-planning-en-cours__photo {
+  width: 72px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: var(--lcdp-radius-small);
+}
+
+:where(html[data-lcdp-css~="c077"]) .lcdp-planning-en-cours__carte > button {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-choix-plage {
+  min-height: 68px;
+  padding: 12px 8px;
+  font-weight: 700;
+  white-space: normal;
+  text-align: center;
+}
+
+:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-choix-plage:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+}
+
+:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-heure--fermee {
+  background: transparent !important;
+  border: 1px solid #dce2e5 !important;
+  color: #616b70 !important;
+}
+
+:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-choix-plage[data-indisponible] {
+  cursor: pointer;
+}
+
+:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-choix-plage[data-indisponible="passee"] {
+  opacity: .55;
+}
+
+:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-heure--reservation {
+  box-shadow: inset 7px 0 #ef6a59;
+}
+
+:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-heure--invitation {
+  box-shadow: inset 7px 0 #f5b1a6;
+}
+
+:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-planifier-nom-parc:not([hidden]),
+:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-planifier-departement-parc:not([hidden]) {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-planifier-nom-parc {
+  margin: 2px 0 0;
+  padding: 0;
+  font-size: 1.2em !important;
+  line-height: 1.25;
+  font-weight: 800 !important;
+  color: #111111 !important;
+  text-align: left;
+}
+
+:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-planifier-departement-parc {
+  margin: 0;
+  color: var(--lcdp-color-text, #343836);
+  font-size: 0.83rem;
+  line-height: 1.25;
+  font-weight: 500;
+}
+
+:where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-card {
+  width: min(calc(100vw - 36px),720px);
+  max-height: calc(100svh - 36px);
+  overflow-y: auto;
+}
+
+:where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-card .lcdp-box-dialogue-champ__content {
+  max-height: none;
+}
+
+:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver [data-lcdp-box-calendrier-mois] .lcdp-planifier-plage--non-ouverte {
+  visibility: visible !important;
+  box-sizing: border-box;
+  border: 1px solid #dce2e5 !important;
+  background: transparent !important;
+  border-radius: 3px;
+}
+
+@media (min-width: 768px) {
+:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver [data-lcdp-box-calendrier-mois] .lcdp-planifier-plage--non-ouverte {
+    border-radius: 5px;
+  }
+
+}
+:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver [data-lcdp-box-calendrier-mois] .lcdp-planifier-jour--abonnement-paye {
+  background: #e5f4e9 !important;
+  border-color: #b7dac1 !important;
+}
+
+@media (max-width: 767px) {
+:where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-card .lcdp-box-commande-bar__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+:where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-card .lcdp-box-commande-bar__actions > .lcdp-button {
+    width: 100% !important;
+  }
+
+}
+:where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-card .lcdp-planifier-picto-planning {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-card .lcdp-planifier-picto-planning svg {
+  width: 100%;
+  height: 100%;
+  color: inherit;
+}
+
+:where(html[data-lcdp-css~="c077"]) body.lcdp-page-reserver #lcdp-lightbox-slot [data-lcdp-box-shift-detail-parc] {
+  z-index: 5500;
+}
+
+:where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-card .lcdp-box-dialogue-champ__title {
+  margin-bottom: 4px;
+}
+
+:where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-departement {
+  display: block;
+  text-align: center;
+  font-weight: 400;
+  margin: 0 0 var(--lcdp-space-2);
+}
+
+:where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-card #bouton-voir-carte {
+  color: #fff;
+}
+
+:where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-card #bouton-voir-carte:hover {
+  color: #fff;
+}
+
+:where(html[data-lcdp-css~="c077"]) .lcdp-planifier-partage-confirmation [data-lcdp-alerte-message] {
+  font-size: 1.5rem !important;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+:where(html[data-lcdp-css~="c077"]) .lcdp-planifier-partage-confirmation [data-lcdp-alerte-ok] {
+  background: #55733f !important;
+  border-color: #55733f !important;
+  color: #fff !important;
+}
+
+:where(html[data-lcdp-css~="c077"]) .lcdp-planifier-parcs-card #lcdp-liste-card-parcs-slot[hidden] {
+  display: none !important;
+}
+
+:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-box-shift-detail-parc--preparation .lcdp-box-shift-detail-parc__card {
+  min-height: min(76dvh,740px);
+}
+
+:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver [data-lcdp-box-alerte] [data-lcdp-alerte-message] {
+  font-size: 1.3rem;
+}
+
+:where(html[data-lcdp-css~="c077"]) #lcdp-planifier-fiche-overlay-slot > [data-lcdp-box-shift-detail-parc] {
+  z-index: 5500;
+}
+
+:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-planifier-plage--duo,
+:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-planifier-heure--duo {
+  background: #f2a23a !important;
+}
+
+:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-planifier-plage--famille,
+:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-planifier-heure--famille {
+  background: #626262 !important;
+}
+
+:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-planifier-plage--coach,
+:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-planifier-heure--coach {
+  background: #8660c8 !important;
+}
+
+:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-planifier-plage--famille-coach,
+:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-planifier-heure--famille-coach {
+  background: #287a53 !important;
+}
+
+:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-planifier-choix-plage:not(.lcdp-planifier-heure--fermee) {
+  color: #ffffff !important;
+}
+
+:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-planifier-jauge--60 {
+  --lcdp-jauge-largeur: 60%;
+}
+
+:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-planifier-jauge--80 {
+  --lcdp-jauge-largeur: 80%;
+}
+
+:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-planifier-jauge--100 {
+  --lcdp-jauge-largeur: 100%;
+}
+
+:where(html[data-lcdp-css~="c045"]) .lcdp-box-calendrier-mois-abonnement__actions .lcdp-button {
+  width: 100%;
+  max-width: none;
+  margin-top: 0;
+}
+
+:where(html[data-lcdp-css~="c073"]) .lcdp-planning-membre-periode-tabs {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--lcdp-space-2);
+}
+
+:where(html[data-lcdp-css~="c073"]) .lcdp-planning-membre-periode-button,
+:where(html[data-lcdp-css~="c073"]) .lcdp-planning-membre-affichage-button {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+:where(html[data-lcdp-css~="c048"]) .lcdp-box-workflow-reservation--planning-reservation .lcdp-planning-reservation-vues {
+  width: 100%;
+}
+
+:where(html[data-lcdp-css~="c048"]) .lcdp-box-workflow-reservation--planning-reservation .lcdp-planning-reservation-vue {
+  width: 100%;
+  animation: lcdp-planning-reservation-vue-entree 180ms ease-out both;
+}
+
+:where(html[data-lcdp-css~="c048"]) .lcdp-box-workflow-reservation--planning-reservation .lcdp-planning-reservation-vue[hidden] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+:where(html[data-lcdp-css~="c048"]) .lcdp-box-workflow-reservation--planning-reservation .lcdp-planning-reservation-vue {
+    animation: none;
+  }
+
+}
+:where(html[data-lcdp-css~="c052"]) .lcdp-planifier-admin .lcdp-planifier-plage--duo,
+:where(html[data-lcdp-css~="c052"]) .lcdp-planifier-admin .lcdp-planifier-heure--duo {
+  background: #f2a23a !important;
+}
+
+:where(html[data-lcdp-css~="c052"]) .lcdp-planifier-admin .lcdp-planifier-plage--famille,
+:where(html[data-lcdp-css~="c052"]) .lcdp-planifier-admin .lcdp-planifier-heure--famille {
+  background: #626262 !important;
+}
+
+:where(html[data-lcdp-css~="c052"]) .lcdp-planifier-admin .lcdp-planifier-plage--coach,
+:where(html[data-lcdp-css~="c052"]) .lcdp-planifier-admin .lcdp-planifier-heure--coach {
+  background: #8660c8 !important;
+}
+
+:where(html[data-lcdp-css~="c052"]) .lcdp-planifier-admin .lcdp-planifier-plage--famille-coach,
+:where(html[data-lcdp-css~="c052"]) .lcdp-planifier-admin .lcdp-planifier-heure--famille-coach {
+  background: #287a53 !important;
+}
+
+:where(html[data-lcdp-css~="c052"]) .lcdp-planifier-admin .lcdp-planifier-choix-plage:not(.lcdp-planifier-heure--fermee) {
+  color: #ffffff !important;
+}
+
+:where(html[data-lcdp-css~="c052"]) .lcdp-planifier-admin .lcdp-planifier-jauge--60 {
+  --lcdp-jauge-largeur: 60%;
+}
+
+:where(html[data-lcdp-css~="c052"]) .lcdp-planifier-admin .lcdp-planifier-jauge--80 {
+  --lcdp-jauge-largeur: 80%;
+}
+
+:where(html[data-lcdp-css~="c052"]) .lcdp-planifier-admin .lcdp-planifier-jauge--100 {
+  --lcdp-jauge-largeur: 100%;
+}
+
+:where(html[data-lcdp-css~="c052"]) .lcdp-planifier-admin [data-lcdp-box-calendrier-mois] .lcdp-planifier-plage--non-ouverte {
+  visibility: visible !important;
+  box-sizing: border-box;
+  border: 1px solid #dce2e5 !important;
+  background: transparent !important;
+  border-radius: 3px;
+}
+
+@media (min-width: 768px) {
+:where(html[data-lcdp-css~="c052"]) .lcdp-planifier-admin [data-lcdp-box-calendrier-mois] .lcdp-planifier-plage--non-ouverte {
+    border-radius: 5px;
+  }
+
+}
+:where(html[data-lcdp-css~="c052"]) .lcdp-planifier-admin .lcdp-planifier-heure--fermee {
+  background: transparent !important;
+  border: 1px solid #dce2e5 !important;
+  color: #616b70 !important;
+}
+
+:where(html[data-lcdp-css~="c046"]) .lcdp-box-calendrier-mois__actions-parc .lcdp-button {
+  width: auto;
+  max-width: none;
+  min-height: 40px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+:where(html:not(:has(> body.lcdp-fiche-parc-publique))):where(html[data-lcdp-css~="c075"]) .lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"] .lcdp-box-shift-detail-parc__close {
+  position: absolute;
+  top: var(--lcdp-space-4);
+  right: var(--lcdp-space-4);
+  float: none;
+  margin: 0;
+}
+
+:where(html[data-lcdp-css~="c075"]) .lcdp-box-shift-detail-parc .lcdp-box-calendrier-mois--shift-detail .lcdp-fiche-parc__commande-detail {
+  margin-top: 12px !important;
+}
+
+@media (min-width: 768px) {
+:where(html:not(:has(> body.lcdp-fiche-parc-publique))):where(html[data-lcdp-css~="c075"]) .lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"] .lcdp-box-shift-detail-parc__close {
+    top: var(--lcdp-space-5);
+    right: var(--lcdp-space-5);
+  }
+
+}
+@media (max-width: 767px) {
+:where(html[data-lcdp-css~="c064"]) body.lcdp-page-reserver .lcdp-box-commande-bar__actions {
+    justify-content: center;
+  }
+
+}
+:where(html[data-lcdp-css~="c043"]) .lcdp-box-calendrier-an__actions .lcdp-button {
+  width: 100%;
+  max-width: none;
+  margin-top: 0;
+}
+
+:where(html[data-lcdp-css~="c071"]) .lcdp-planning-etape {
+  margin: 1.25rem 0 0.75rem;
+  font-weight: 700;
+}
+
+:where(html[data-lcdp-css~="c071"]) .lcdp-planning-checkin {
+  margin-top: 1.25rem;
+}
+
+:where(html[data-lcdp-css~="c071"]) .lcdp-planning-avec-membre {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+:where(html[data-lcdp-css~="c071"]) .lcdp-planning-jauge-membre {
+  position: absolute;
+  z-index: 3;
+  inset: 0 auto 0 0;
+  width: 20%;
+  height: 100%;
+  box-sizing: border-box;
+  background: #587242;
+  color: #fff;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.1;
+  overflow-wrap: normal;
+}
+
+:where(html[data-lcdp-css~="c058"]) .lcdp-box-card-parc-diaporama__face--verso .lcdp-planifier-picto-planning {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+}
+
+:where(html[data-lcdp-css~="c058"]) .lcdp-box-card-parc-diaporama__face--verso .lcdp-planifier-picto-planning svg {
+  width: 15px;
+  height: 15px;
+}
+
+:where(html[data-lcdp-css~="c072"]) .lcdp-planifier-parcs-diaporama[hidden] {
+  display: none !important;
+}
+
+:where(html[data-lcdp-css~="c072"]) .lcdp-planifier-parcs-card .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+}
+
+:where(html[data-lcdp-css~="c072"]) .lcdp-planifier-parcs-card .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] > button {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: auto !important;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 41px;
+  padding: 8px 9px;
+  border: 1px solid #e4e8e3;
+  border-radius: 12px;
+  background: #f6f7f5;
+  color: #485848;
+  font-family: var(--lcdp-font-main);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  box-shadow: none;
+}
+
+:where(html[data-lcdp-css~="c072"]) .lcdp-planifier-parcs-card .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] > button:first-child {
+  background: #fff8ea;
+  border-color: #f4e5c8;
+  color: #b77922;
+}
+
+:where(html[data-lcdp-css~="c072"]) .lcdp-planifier-parcs-card .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] > button:hover {
+  background: #eaeee9;
+}
+
+:where(html[data-lcdp-css~="c072"]) .lcdp-planifier-parcs-card .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] > button:first-child:hover {
+  background: #fff0d3;
+}
+
+:where(html[data-lcdp-css~="c072"]) .lcdp-planifier-parcs-card .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] > button .lcdp-box-commande-bar__libelle {
+  color: inherit !important;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+:where(html[data-lcdp-css~="c072"]) .lcdp-planifier-parcs-card .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] > button .lcdp-box-commande-bar__icone {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  filter: none;
+}
+
+:where(html[data-lcdp-css~="c072"]) .lcdp-planifier-parcs-card .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] > button:focus-visible {
+  outline: 2px solid #526a40;
+  outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+:where(html[data-lcdp-css~="c072"]) .lcdp-planifier-parcs-card .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] {
+    justify-content: center;
+    gap: 12px;
+  }
+
+:where(html[data-lcdp-css~="c072"]) .lcdp-planifier-parcs-card .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] > button {
+    flex: 0 1 auto;
+    min-width: 130px;
+    padding: 9px 15px;
+    font-size: 0.72rem;
+  }
+
+}
+:where(html[data-lcdp-css~="c039"]) body.lcdp-page-reserver {
+  --lcdp-reserver-footer-height: 56px;
+  --lcdp-reserver-actions-footer-height: 78px;
+}
+
+@media (max-width: 767px) {
+:where(html[data-lcdp-css~="c039"]) body.lcdp-page-reserver {
+    --lcdp-reserver-actions-footer-height: 70px;
+  }
+
+}
+.lcdp-planning-conteneur-haut {
+  position: relative;
+  z-index: 9000;
+}
+
+.lcdp-planning-couche-urgence {
+  position: fixed;
+  inset: 0;
+  z-index: 12000;
+  pointer-events: auto;
+}
+
+.lcdp-planning-alerte-urgence {
+  position: fixed;
+  inset: 0;
+  z-index: 12001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lcdp-planning-parc-admin__scroll-haut-interieur {
+  width: max-content;
+  min-width: 100%;
+  height: 1px;
+}
+
+.lcdp-planning-fond-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.lcdp-planning-remplissage--gris-moyen {
+  fill: #9ca09e;
+}
+
+.lcdp-planning-remplissage--bleu-clair {
+  fill: #cfe3f7;
+}
+
+.lcdp-planning-remplissage--bleu-fonce {
+  fill: #2f6fb3;
+}
+
+.lcdp-planning-remplissage--violet {
+  fill: #7b5aa6;
+}
+
+.lcdp-planning-remplissage--orange-clair {
+  fill: #ffd8a8;
+}
+
+.lcdp-planning-remplissage--orange-fonce {
+  fill: #f2a23a;
+}
+
+.lcdp-planning-remplissage--blanc {
+  fill: #fff;
+}
+
+.lcdp-planning-jauge-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.lcdp-planning-jauge-remplissage {
+  fill: #343836;
+}
+
+.lcdp-planning-parc-admin__scroll-haut-mesure {
+  display: block;
+  width: auto;
+  max-width: none;
+  height: 1px;
+}
+
+@media (max-width: 767px) {
+:where(html[data-lcdp-css~="c077"]) body.lcdp-page-reserver #lcdp-lightbox-slot .lcdp-planifier-entete-identite {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    width: 100%;
+    min-width: 0;
+  }
+
+:where(html[data-lcdp-css~="c077"]) body.lcdp-page-reserver #lcdp-lightbox-slot .lcdp-planifier-entete-parc {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    width: 100%;
+    min-width: 0;
+  }
+
+:where(html[data-lcdp-css~="c077"]) body.lcdp-page-reserver #lcdp-lightbox-slot .lcdp-planifier-entete-parc > .lcdp-planifier-nom-parc:not([hidden]) {
+    display: block;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+    color: #202a22;
+    font-size: clamp(1rem, 4.5vw, 1.28rem);
+    font-weight: 800;
+    line-height: 1.25;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+:where(html[data-lcdp-css~="c077"]) body.lcdp-page-reserver #lcdp-lightbox-slot .lcdp-planifier-entete-identite > .lcdp-planifier-departement-parc:not([hidden]) {
+    display: block;
+    align-self: flex-start;
+    margin: 2px 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #778277;
+    font-size: .75rem;
+    font-weight: 500;
+    line-height: 1.3;
+    text-align: left;
+    white-space: normal;
+  }
+
+:where(html[data-lcdp-css~="c077"]) body.lcdp-page-reserver #lcdp-lightbox-slot .lcdp-planifier-entete-identite > .lcdp-planifier-departement-parc[hidden] {
+    display: none !important;
+  }
+
+}
+:where(html[data-lcdp-css~="c075"]) body.lcdp-page-reserver .lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"]:not(.lcdp-box-shift-detail-parc--page) > .lcdp-box-shift-detail-parc__card {
+  width: 100%;
+  max-width: 520px;
+  max-height: calc(100dvh - 16px);
+  min-width: 0;
+  padding: 14px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+:where(html[data-lcdp-css~="c085"]) .lcdp-page-reserver .lcdp-page-header > #mention-statut-membre.lcdp-etiquette-statut-membre {
+  margin: var(--lcdp-space-3) auto var(--lcdp-space-4);
+}
+
