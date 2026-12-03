@@ -9225,3 +9225,114 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-ligne-
   float: right;
 }
 
+/* MA CLÉ — variantes transférées du parcours et compatibilité historique. */
+:where(html[data-lcdp-css~="c007"]) .lcdp-page-cle-admin #lcdp-cle-onglets-slot [data-lcdp-onglet] {
+  width: 100%;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+:where(html[data-lcdp-css~="c021"], html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-cle-ecran--saisie [data-lcdp-cle-submit] {
+  background: #ffffff;
+}
+
+:where(html[data-lcdp-css~="c021"], html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-cle-cancel {
+  width: auto;
+  min-width: 0;
+  min-height: 0;
+  align-self: center;
+  padding: 8px 16px;
+  background: transparent;
+  border-color: #ffffff;
+  color: #ffffff;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+:where(html[data-lcdp-css~="c021"], html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-cle-cancel:hover,
+:where(html[data-lcdp-css~="c021"], html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-cle-cancel:focus-visible {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--lcdp-color-blue);
+}
+
+:where(html[data-lcdp-css~="c021"], html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-page-cle-du-parc [data-lcdp-dialogue-champ-cancel] {
+  border-color: var(--lcdp-color-blue);
+  color: var(--lcdp-color-blue);
+}
+
+:where(html[data-lcdp-css~="c021"], html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-page-cle-du-parc [data-lcdp-dialogue-champ-cancel]:hover,
+:where(html[data-lcdp-css~="c021"], html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-page-cle-du-parc [data-lcdp-dialogue-champ-cancel]:focus-visible {
+  border-color: var(--lcdp-color-blue-hover);
+  color: var(--lcdp-color-blue-hover);
+}
+
+:where(html[data-lcdp-css~="c021"], html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-page-cle-du-parc [data-lcdp-dialogue-champ-submit] {
+  background: var(--lcdp-color-blue);
+  border-color: var(--lcdp-color-blue);
+  color: #ffffff;
+}
+
+:where(html[data-lcdp-css~="c021"], html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-page-cle-du-parc [data-lcdp-dialogue-champ-submit]:hover,
+:where(html[data-lcdp-css~="c021"], html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-page-cle-du-parc [data-lcdp-dialogue-champ-submit]:focus-visible {
+  background: var(--lcdp-color-blue-hover);
+  border-color: var(--lcdp-color-blue-hover);
+  color: #ffffff;
+}
+
+:where(html[data-lcdp-css~="c021"], html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-page-cle-du-parc [data-lcdp-alerte-ok] {
+  background: var(--lcdp-color-blue);
+  border-color: var(--lcdp-color-blue);
+  color: #ffffff;
+}
+
+:where(html[data-lcdp-css~="c021"], html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-page-cle-du-parc [data-lcdp-alerte-ok]:hover,
+:where(html[data-lcdp-css~="c021"], html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-page-cle-du-parc [data-lcdp-alerte-ok]:focus-visible {
+  background: var(--lcdp-color-blue-hover);
+  border-color: var(--lcdp-color-blue-hover);
+  color: #ffffff;
+}
+
+:where(html[data-lcdp-css~="c021"], html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-acces-bas {
+  margin-top: auto; width: 100%; display: flex; justify-content: center; padding-bottom: env(safe-area-inset-bottom);
+}
+
+:where(html[data-lcdp-css~="c021"], html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-acces-camera {
+  width: min(240px,100%); height: auto; flex: 0 0 auto; border: 0; border-radius: 0; background: transparent; display: block; padding: 0; opacity: 1;
+}
+
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-page-cle-du-parc .lcdp-ma-cle-pilote__continuer {
+  margin-top: auto;
+}
+
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-page-cle-du-parc .lcdp-ma-cle-detail__reessayer {
+  display: block;
+  width: max-content;
+  min-height: 44px;
+  margin: 0 auto var(--lcdp-space-3, 12px);
+}
+
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-page-cle-du-parc .lcdp-ma-cle-pilote__continuer:disabled {
+  cursor: progress;
+  opacity: 0.55;
+}
+
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-cle-alerte-dialogue .lcdp-cle-alerte-urgence,
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-cle-alerte-dialogue .lcdp-cle-alerte-option {
+  box-sizing: border-box; display: flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 48px; margin: 0 0 9px; padding: 10px 12px;
+  border-radius: 8px; border: 1px solid transparent; font: inherit; font-weight: 600;
+  line-height: 1.3; text-align: center; text-decoration: none;
+}
+
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-cle-alerte-dialogue .lcdp-cle-alerte-urgence {
+  background: #a52222; color: #fff;
+}
+
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-cle-alerte-dialogue .lcdp-cle-alerte-option:disabled {
+  background: #eee; border-color: #ddd; color: #666; opacity: 1; cursor: default;
+}
+
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-cle-alerte-dialogue :focus-visible {
+  outline: 2px solid #222; outline-offset: 3px;
+}

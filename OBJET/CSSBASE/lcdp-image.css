@@ -1411,6 +1411,77 @@ width: 100%;
   }
 }
 
+/* MA CLÉ — variantes transférées du parcours et compatibilité historique. */
+:where(html[data-lcdp-css~="c021"]) .lcdp-cle-wait__image {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
 
+:where(html[data-lcdp-css~="c021"]) .lcdp-acces-camera-image {
+  display: block;
+  height: auto;
+}
 
+:where(html[data-lcdp-css~="c021"]) .lcdp-acces-presence img {
+  display: block;
+  height: auto;
+}
 
+:where(html[data-lcdp-css~="c021"]) .lcdp-acces-video {
+  display: block;
+}
+
+:where(html[data-lcdp-css~="c021"]) .lcdp-presence-image {
+  display: block;
+}
+
+.lcdp-acces-presence-fond {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+:where(html[data-lcdp-css~="c021"], html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-acces-camera-image {
+  width: 100%;
+}
+
+:where(html[data-lcdp-css~="c021"], html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-acces-presence img {
+  width: 100%;
+}
+
+:where(html[data-lcdp-css~="c021"], html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-acces-video {
+  width:100%;max-width:420px;max-height:55vh;object-fit:contain;background:#000;margin:0 auto
+}
+
+:where(html[data-lcdp-css~="c021"], html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-presence-image {
+  width:100%;max-width:480px;max-height:80vh;object-fit:contain;margin:auto
+}
+
+:where(html[data-lcdp-css~="c021"], html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-acces[data-screen="access_confirmed"] .lcdp-presence-image {
+  max-height:35vh
+}
+
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-page-cle-du-parc .lcdp-ma-cle-detail__photo-bloc {
+  padding: var(--lcdp-space-2);
+  border: 1px solid var(--lcdp-color-border);
+  border-radius: var(--lcdp-radius-medium);
+  margin: 0;
+  background: var(--lcdp-color-surface);
+}
+
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-page-cle-du-parc .lcdp-ma-cle-detail__photo {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--lcdp-radius-small);
+}
+
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) body.lcdp-page-cle-du-parc .lcdp-ma-cle-wrapper .lcdp-presence-image,
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) body.lcdp-page-cle-du-parc .lcdp-ma-cle-wrapper .lcdp-acces-video {
+  max-width: 100%;
+  max-height: min(55dvh, 460px);
+}

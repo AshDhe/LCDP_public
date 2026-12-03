@@ -1416,3 +1416,130 @@ body.lcdp-stripe-page .lcdp-app-wrapper > main.lcdp-stripe .lcdp-stripe__corps {
 /* PLANNING — dernières variantes des composants propriétaires. */
 .lcdp-page-accueil-membre .lcdp-app-wrapper { position: relative; }
 
+/* MA CLÉ — variantes transférées du parcours et compatibilité historique. */
+:where(html[data-lcdp-css~="c007"]) .lcdp-page-cle-admin .lcdp-admin-page-content,:where(html[data-lcdp-css~="c007"]) #lcdp-cle-onglets-slot,:where(html[data-lcdp-css~="c007"]) .lcdp-cle-admin__table,:where(html[data-lcdp-css~="c007"]) .lcdp-cle-admin__edition {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+:where(html[data-lcdp-css~="c007"]) .lcdp-cle-admin__entete {
+  margin: 0 0 var(--lcdp-space-4);
+}
+
+:where(html[data-lcdp-css~="c007"]) .lcdp-cle-admin__barre-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 0 var(--lcdp-space-4);
+}
+
+:where(html[data-lcdp-css~="c007"]) .lcdp-page-cle-admin #lcdp-cle-onglets-slot [data-lcdp-wraper-onglets-navigation] {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+}
+
+@media (max-width:700px) {
+  :where(html[data-lcdp-css~="c007"]) .lcdp-page-cle-admin #lcdp-cle-onglets-slot [data-lcdp-wraper-onglets-navigation] {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+}
+:where(html[data-lcdp-css~="c021"]) .lcdp-page-cle-du-parc {
+  min-height: 100vh;
+  background: var(--lcdp-color-surface, #ffffff);
+}
+
+:where(html[data-lcdp-css~="c021"]) .lcdp-page-cle-du-parc .lcdp-site-main {
+  width: 100%;
+}
+
+:where(html[data-lcdp-css~="c021"]) .lcdp-cle-ecran {
+  width: 100%;
+}
+
+:where(html[data-lcdp-css~="c021"]) .lcdp-cle-ecran[hidden] {
+  display: none;
+}
+
+:where(html[data-lcdp-css~="c021"]) .lcdp-cle-workflow {
+  width: 100%;
+}
+
+:where(html[data-lcdp-css~="c021"]) .lcdp-cle-workflow[hidden] {
+  display: none !important;
+}
+
+:where(html[data-lcdp-css~="c021"]) .lcdp-page-cle-du-parc.is-cle-active,:where(html[data-lcdp-css~="c021"]) .lcdp-page-cle-du-parc.is-cle-active .lcdp-site-page,:where(html[data-lcdp-css~="c021"]) .lcdp-page-cle-du-parc.is-cle-active .lcdp-site-main {
+  background: var(--lcdp-color-logo-green);
+}
+
+:where(html[data-lcdp-css~="c021"], html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-cle-box {
+  width: min(100%, 520px);
+  margin: 0 auto;
+}
+
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) body.lcdp-page-cle-du-parc.is-cle-active .lcdp-ma-cle-wrapper > .lcdp-site-main {
+  background: var(--lcdp-color-logo-green);
+}
+
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) body.lcdp-page-cle-du-parc.is-cle-active.is-cle-overstay .lcdp-ma-cle-wrapper > .lcdp-site-main {
+  background: var(--lcdp-color-orange);
+}
+
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) body.lcdp-page-cle-du-parc .lcdp-ma-cle-wrapper > .lcdp-ma-cle-navigation-slot {
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid #e2e8f0;
+  background: #fff;
+}
+
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) body.lcdp-page-cle-du-parc .lcdp-ma-cle-wrapper > .lcdp-site-main > .lcdp-page-section {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 14px 12px 24px;
+}
+
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) body.lcdp-page-cle-du-parc .lcdp-ma-cle-wrapper .lcdp-page-container.lcdp-page-content {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) body.lcdp-page-cle-du-parc .lcdp-ma-cle-wrapper .lcdp-page-content.lcdp-stack-large {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) body.lcdp-page-cle-du-parc .lcdp-ma-cle-wrapper .lcdp-acces,
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) body.lcdp-page-cle-du-parc .lcdp-ma-cle-wrapper .lcdp-cle-workflow {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) body.lcdp-page-cle-du-parc .lcdp-ma-cle-wrapper .lcdp-cle-box {
+  width: 100%;
+  max-width: 100%;
+}
+
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) body.lcdp-page-cle-du-parc .lcdp-ma-cle-wrapper .lcdp-box-formulaire-page__inner {
+  max-width: 100%;
+}
+
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) body.lcdp-page-cle-du-parc .lcdp-ma-cle-wrapper > #lcdp-bandeau-slot,
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) body.lcdp-page-cle-du-parc .lcdp-ma-cle-wrapper > #lcdp-footer-slot,
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) body.lcdp-page-cle-du-parc .lcdp-ma-cle-wrapper > .lcdp-ma-cle-navigation-slot {
+  flex-shrink: 0;
+}

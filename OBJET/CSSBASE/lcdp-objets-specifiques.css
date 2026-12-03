@@ -6655,3 +6655,55 @@ body.lcdp-page-reserver .lcdp-planifier-parcs-diaporama .lcdp-box-card-parc-diap
 }
 .lcdp-box-card-membre--choix { display:flex; flex-direction:column; align-items:center; gap:2px; min-width:0; }
 .lcdp-box-card-membre > [hidden], .lcdp-box-card-membre__identite > [hidden] { display:none !important; }
+
+/* MA CLÉ — variantes transférées du parcours et compatibilité historique. */
+:where(html[data-lcdp-css~="c007"]) .lcdp-cle-suivi__carte {
+  padding: var(--lcdp-space-4);
+  margin: var(--lcdp-space-4) 0;
+  border: 1px solid var(--lcdp-color-border);
+  border-radius: var(--lcdp-radius-medium);
+}
+
+:where(html[data-lcdp-css~="c021"]) .lcdp-acces {
+  color: var(--lcdp-color-text);
+  font: 17px/1.45 var(--lcdp-font-main);
+  box-sizing: border-box;
+}
+
+:where(html[data-lcdp-css~="c021"]) .lcdp-acces[hidden] {
+  display: none !important;
+}
+
+:where(html[data-lcdp-css~="c021"]) .lcdp-acces * {
+  box-sizing: border-box;
+}
+
+.lcdp-acces-presence-sans-image {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.lcdp-acces-presence-sans-image>p {
+  position: relative;
+  z-index: 1;
+}
+
+:where(html[data-lcdp-css~="c021"], html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-acces {
+  position: relative; width: min(100%,520px); min-height: 650px; margin: 0 auto; padding: 28px 24px 24px; display: flex; flex-direction: column; align-items: center; background: var(--lcdp-color-surface);
+}
+
+:where(html[data-lcdp-css~="c021"], html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-acces-reservation {
+  width: 100%; text-align: center;
+}
+
+:where(html[data-lcdp-css~="c021"], html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-acces-presence {
+  width: 100%; min-height: 250px; margin-top: 40px; border-radius: var(--lcdp-radius-medium); display: flex; align-items: center; justify-content: center; color: #fff; text-align: center;
+}
+
+@media (max-width: 359px) {
+  :where(html[data-lcdp-css~="c021"], html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-acces {
+    padding-left: 18px; padding-right: 18px;
+  }
+
+}

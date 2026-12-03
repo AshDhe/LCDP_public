@@ -2284,26 +2284,7 @@ body.lcdp-page-mon-compte #lcdp-lightbox-slot > :is(.lcdp-compte-dialogue-alias,
   }
 }
 
-:where(html[data-lcdp-css~="c021"]) .lcdp-acces-lightbox {
-  position: absolute;
-  inset: 0;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  padding: 22px;
-  background: rgba(0,0,0,.45);
-}
 
-:where(html[data-lcdp-css~="c021"]) .lcdp-acces-lightbox-contenu {
-  width: 100%;
-  padding: 28px 20px;
-  border-radius: var(--lcdp-radius-medium);
-  background: var(--lcdp-color-surface);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 18px;
-}
 
 #dialogue-selfie {
   width: min(92vw,440px);
@@ -3429,4 +3410,24 @@ body.lcdp-page-reserver .lcdp-planifier-dialogue-etat .lcdp-box-dialogue-bouton_
 
 [data-lcdp-invitation-invites-overlay] .lcdp-box-card-listinvites-oui-non__header {
   padding-right: 0 !important;
+}
+
+/* MA CLÉ — variantes transférées du parcours et compatibilité historique. */
+:where(html[data-lcdp-css~="c021"], html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-acces-lightbox {
+  position: absolute; inset: 0; z-index: 10; display: flex; align-items: center; padding: 22px; background: rgba(0,0,0,.45);
+}
+
+:where(html[data-lcdp-css~="c021"], html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-acces-lightbox-contenu {
+  width: 100%; padding: 28px 20px; border-radius: var(--lcdp-radius-medium); background: var(--lcdp-color-surface); display: flex; flex-direction: column; align-items: center; gap: 18px;
+}
+
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-page-cle-du-parc .lcdp-cle-alerte-dialogue {
+  box-sizing: border-box; width: min(360px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px); overflow: auto; padding: 20px;
+  border: 0; border-radius: 12px; background: #fff; color: #242424;
+  text-align: center; box-shadow: 0 8px 36px #0003;
+}
+
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-cle-alerte-dialogue::backdrop {
+  background: rgba(0,0,0,.55);
 }

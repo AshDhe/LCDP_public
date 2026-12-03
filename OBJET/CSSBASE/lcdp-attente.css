@@ -738,3 +738,36 @@ html[data-lcdp-da-initialisation] #lcdp-attente-da-public {position:fixed;inset:
   opacity: 0.72;
   pointer-events: none;
 }
+
+/* MA CLÉ — variantes transférées du parcours et compatibilité historique. */
+:where(html[data-lcdp-css~="c007"]) .lcdp-cle-admin__chargement {
+  margin: 0;
+  padding: var(--lcdp-space-4);
+  border: 1px solid var(--lcdp-color-border);
+  border-radius: var(--lcdp-radius-medium);
+  background: var(--lcdp-color-surface-soft);
+}
+
+:where(html[data-lcdp-css~="c021"]) .lcdp-cle-wait {
+  width: 100%;
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:where(html[data-lcdp-css~="c021"]) .lcdp-cle-wait[hidden] {
+  display: none !important;
+}
+
+:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-cle-wait {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--lcdp-color-surface, #ffffff);
+}
