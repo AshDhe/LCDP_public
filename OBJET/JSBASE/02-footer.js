@@ -277,8 +277,8 @@
         let data = null;
         try {data = await reponse.json();} catch { /* Une réponse HTML est possible. */ }
         succes = reponse.ok && data?.ok === true;
-        message = succes ? (typeof data?.message === 'string' && data.message ? data.message : 'Votre demande de vérification a été envoyée.') :
-          reponse.status === 429 ? 'Service occupé. Réessayez dans quelques instants.' :
+        message = succes ? (typeof data?.message === 'string' && data.message ? data.message : 'Votre demande de vérification est enregistrée.') :
+          reponse.status === 429 ? (typeof data?.message === 'string' && data.message ? data.message : 'Nombre de demandes limité. Réessayez plus tard.') :
           (typeof data?.message === 'string' && data.message ? data.message : 'Envoi impossible. Réessayez plus tard.');
       } catch {message = 'Envoi non confirmé. Réessayez plus tard.';}
       finally {window.LCDP_chargement.masquer(attente);}
