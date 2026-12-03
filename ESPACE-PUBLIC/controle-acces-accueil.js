@@ -157,7 +157,8 @@
     annuler?.addEventListener('click',fermer,{signal:controller.signal});
     boutonAbonner?.addEventListener('click', () => {
       fermer();
-      window.location.href = urlMembre(chemin.planifier) + '?mode=aboreza';
+      const source = /\/accueil-membre\.html$/.test(location.pathname) ? 'accueil-membre' : 'accueil-public';
+      window.location.href = urlMembre(chemin.planifier) + '?mode=aboreza&origine='+source;
     }, {signal:controller.signal});
     boite.addEventListener('click',event=>{
       if (event.target === boite) fermer();
