@@ -303,7 +303,10 @@
   const boutonsSouscription = [souscrire, bienfaiteur].filter(Boolean);
   for (const bouton of boutonsSouscription) {
     try {
-      const destination = urlMembre("/ESPACE-MEMBRE/reserver-membre.html?mode=aboreza&origine=boutique&vue=" + (bouton === bienfaiteur ? "dfa" : "abonnement"));
+      // Distinguer les deux points d'entrée publics du même workflow.
+      const source = bouton === bienfaiteur && /\/membre-bienfaiteur\.html$/.test(window.location.pathname)
+        ? "membre-bienfaiteur" : "boutique";
+      const destination = urlMembre("/ESPACE-MEMBRE/reserver-membre.html?mode=aboreza&origine=" + source + "&vue=" + (bouton === bienfaiteur ? "dfa" : "abonnement"));
       if (bouton === carteAbonnement) bouton.dataset.lcdpDestinationAbonnement = destination;
       else bouton.href = destination;
     } catch (error) {
