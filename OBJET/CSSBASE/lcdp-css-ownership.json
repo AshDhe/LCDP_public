@@ -636,12 +636,16 @@
         "OBJET/HTMLBASE/04-card-jour-in-calendrier-mois.html",
         "OBJET/HTMLBASE/04-card-heure-in-calendrier-jour.html"
       ],
-      "responsabilite": "Calendriers annuels, mensuels, journaliers, grilles et variantes de présentation ; les autres objets restent dans leurs CSS propriétaires.",
-      "statut": "CSS maître PLANNING : première extraction des sélecteurs des calendriers et parcours depuis CENTRAL. PLANIFIER et CHOIX PLANIFIER restent à consolider ; ventilation et audit des doublons après regroupement. Validation navigateur requise.",
+      "responsabilite": "CSS maître des calendriers annuels, mensuels et journaliers, grilles, créneaux, parcours PLANIFIER et CHOIX PLANIFIER ; ventilation des composants génériques après regroupement.",
+      "statut": "Regroupement intégral des anciennes feuilles PLANIFIER et CHOIX PLANIFIER dans PLANNING, après extraction des règles du CENTRAL. Les anciennes feuilles ne contiennent plus de déclarations locales et servent uniquement de compatibilité. Ventilation, dédoublonnage et validation navigateur distincts.",
       "consommateurs": [
         "LCDP_public/ESPACE-PUBLIC/fiche-parc.html",
         "LCDP_membre/ESPACE-MEMBRE/mes-informations.html",
         "Pages chargeant lcdp-central-mobile-first.css"
+      ],
+      "anciens_chargeurs": [
+        "lcdp-planifier.css",
+        "lcdp-planifier-choix.css"
       ]
     },
     "paiement": {
