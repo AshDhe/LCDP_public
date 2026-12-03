@@ -837,8 +837,11 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__ferm
 
 .lcdp-button-accueil-blue {
   background: var(--lcdp-color-blue);
-  border-color: var(--lcdp-color-blue);
+  border: 1px solid var(--lcdp-color-blue);
   color: #ffffff;
+  text-shadow: none;
+  appearance: none;
+  -webkit-appearance: none;
 }
 
 .lcdp-button-accueil-blue:hover {
@@ -1142,7 +1145,8 @@ html .lcdp-button:is(.lcdp-button-primary,.lcdp-button-accueil-green) {
   --lcdp-button-texture-shadow: var(--lcdp-espace-ombre-bouton, rgb(16 185 129 / 10%));
 }
 
-html .lcdp-button:is(.lcdp-button-accueil-blue,.lcdp-button-accueil-coach) {
+html .lcdp-button:is(.lcdp-button-accueil-blue,.lcdp-button-accueil-coach),
+html :is(.lcdp-button--compact,.lcdp-dialogue-ref__bouton).lcdp-button-accueil-blue {
   --lcdp-button-texture: linear-gradient(to bottom right, #346cb2, #28548c);
   --lcdp-button-texture-shadow: rgb(59 130 246 / 10%);
 }
@@ -1162,15 +1166,18 @@ html .lcdp-fiche-parc__commande-detail .lcdp-button.lcdp-button-primary {
   --lcdp-button-texture-shadow: rgb(245 158 11 / 10%);
 }
 
-html .lcdp-button:is(.lcdp-button-orange,.lcdp-button-primary,.lcdp-button-accueil-blue,.lcdp-button-compte--parc,.lcdp-button-compte--coach,.lcdp-button-compte--membre,.lcdp-button-accueil-orange,.lcdp-button-accueil-green,.lcdp-button-accueil-coach):not(.is-disabled,[aria-disabled="true"]):is(:not(:disabled),[aria-busy="true"]):not(:has(> .lcdp-button-compte__icone)) {
+html .lcdp-button:is(.lcdp-button-orange,.lcdp-button-primary,.lcdp-button-accueil-blue,.lcdp-button-compte--parc,.lcdp-button-compte--coach,.lcdp-button-compte--membre,.lcdp-button-accueil-orange,.lcdp-button-accueil-green,.lcdp-button-accueil-coach):not(.is-disabled,[aria-disabled="true"]):is(:not(:disabled),[aria-busy="true"]):not(:has(> .lcdp-button-compte__icone)),
+html :is(.lcdp-button--compact,.lcdp-dialogue-ref__bouton).lcdp-button-accueil-blue:not(.is-disabled,[aria-disabled="true"]):is(:not(:disabled),[aria-busy="true"]):not(:has(> .lcdp-button-compte__icone)) {
   background-image: var(--lcdp-button-texture) !important;
 }
 
-html .lcdp-button:is(.lcdp-button-orange,.lcdp-button-primary,.lcdp-button-accueil-blue,.lcdp-button-compte--parc,.lcdp-button-compte--coach,.lcdp-button-compte--membre,.lcdp-button-accueil-orange,.lcdp-button-accueil-green,.lcdp-button-accueil-coach):not(.is-disabled):is(:not(:disabled),[aria-busy="true"]):not(:has(> .lcdp-button-compte__icone)) {
+html .lcdp-button:is(.lcdp-button-orange,.lcdp-button-primary,.lcdp-button-accueil-blue,.lcdp-button-compte--parc,.lcdp-button-compte--coach,.lcdp-button-compte--membre,.lcdp-button-accueil-orange,.lcdp-button-accueil-green,.lcdp-button-accueil-coach):not(.is-disabled):is(:not(:disabled),[aria-busy="true"]):not(:has(> .lcdp-button-compte__icone)),
+html :is(.lcdp-button--compact,.lcdp-dialogue-ref__bouton).lcdp-button-accueil-blue:not(.is-disabled,[aria-disabled="true"]):is(:not(:disabled),[aria-busy="true"]):not(:has(> .lcdp-button-compte__icone)) {
   box-shadow: 0 10px 15px -3px var(--lcdp-button-texture-shadow), 0 4px 6px -4px var(--lcdp-button-texture-shadow) !important;
 }
 
-html .lcdp-button:is(.lcdp-button-orange,.lcdp-button-primary,.lcdp-button-accueil-blue,.lcdp-button-compte--parc,.lcdp-button-compte--coach,.lcdp-button-compte--membre,.lcdp-button-accueil-orange,.lcdp-button-accueil-green,.lcdp-button-accueil-coach):not(:disabled,.is-disabled):hover:not(:has(> .lcdp-button-compte__icone)) {
+html .lcdp-button:is(.lcdp-button-orange,.lcdp-button-primary,.lcdp-button-accueil-blue,.lcdp-button-compte--parc,.lcdp-button-compte--coach,.lcdp-button-compte--membre,.lcdp-button-accueil-orange,.lcdp-button-accueil-green,.lcdp-button-accueil-coach):not(:disabled,.is-disabled):hover:not(:has(> .lcdp-button-compte__icone)),
+html :is(.lcdp-button--compact,.lcdp-dialogue-ref__bouton).lcdp-button-accueil-blue:not(:disabled,.is-disabled,[aria-disabled="true"]):hover:not(:has(> .lcdp-button-compte__icone)) {
   box-shadow: 0 20px 25px -5px var(--lcdp-button-texture-shadow), 0 8px 10px -6px var(--lcdp-button-texture-shadow) !important;
 }
 
@@ -4073,6 +4080,11 @@ body.lcdp-formulaire-unifie .lcdp-box-formulaire__actions .lcdp-button-primary:w
   font-weight: 800;
   cursor: pointer;
   transition: background-color .15s ease, color .15s ease, transform .15s ease;
+}
+
+/* La variante bleue compacte reprend le poids typographique du bouton standard. */
+:is(.lcdp-button--compact,.lcdp-dialogue-ref__bouton).lcdp-button-accueil-blue {
+  font-weight: 600;
 }
 
 :is(.lcdp-button--neutre,.lcdp-dialogue-ref__bouton--secondaire) {
