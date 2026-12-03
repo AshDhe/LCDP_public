@@ -315,31 +315,37 @@ body.lcdp-app-page {
   flex-direction: column;
 }
 
-/* Tout tunnel occupe le viewport ; les pages de navigation gardent le wrapper standard.
-   Le marqueur du verrou de sortie est partagé par les tunnels autonomes et intégrés.
-   Les parcours de compte intégrés utilisent déjà leur propre marqueur de présence. */
-@media screen {
-  body:has(> .lcdp-app-wrapper:is(.lcdp-app-wriper--sans, :has(> :is(.lcdp-site-main, .public-home__main) > [data-lcdp-compte-parcours]:not([hidden])))) {
-    margin: 0;
-    padding: 0;
-    overflow: hidden;
-  }
-  .lcdp-app-wrapper:is(.lcdp-app-wriper--sans, :has(> :is(.lcdp-site-main, .public-home__main) > [data-lcdp-compte-parcours]:not([hidden]))) {
-    width: 100%;
-    max-width: none;
-    height: 100vh;
-    height: 100dvh;
-    max-height: none;
-    margin: 0;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-  }
-}
-
 .lcdp-app-wrapper.lcdp-app-wriper--sans > .lcdp-site-main {
   flex: 1 1 auto;
   min-height: 0;
+}
+
+/* TUNNELS INTÉGRÉS — occuper la surface INTÉRIEURE du wrapper permanent.
+   Aucun changement de dimensions, de marge, de bordure ou d'arrondi
+   du wrapper général ; le main reste l'unique zone de défilement. */
+.lcdp-app-wrapper > :is(.lcdp-site-main, .public-home__main):has(:is(.lcdp-box-workflow-commande[role="region"], [data-lcdp-compte-parcours]:not([hidden]), #lcdp-planifier-jour-overlay-slot:not([hidden]), [data-lcdp-cle-workflow]:not([hidden]))) {
+  padding: 0 !important;
+}
+.lcdp-app-wrapper > .lcdp-site-main:has(:is(.lcdp-box-workflow-commande[role="region"], #lcdp-planifier-jour-overlay-slot:not([hidden]), [data-lcdp-cle-workflow]:not([hidden]))) > .lcdp-page-section,
+.lcdp-app-wrapper > .lcdp-site-main:has(:is(.lcdp-box-workflow-commande[role="region"], #lcdp-planifier-jour-overlay-slot:not([hidden]), [data-lcdp-cle-workflow]:not([hidden]))) > .lcdp-page-section > .lcdp-page-container,
+.lcdp-app-wrapper > .lcdp-site-main:has(:is(.lcdp-box-workflow-commande[role="region"], #lcdp-planifier-jour-overlay-slot:not([hidden]), [data-lcdp-cle-workflow]:not([hidden]))) > .lcdp-page-section > .lcdp-page-container > .lcdp-page-content {
+  box-sizing: border-box;
+  min-height: 100%;
+  width: 100%;
+  padding: 0 !important;
+  margin: 0;
+}
+.lcdp-app-wrapper :is(.lcdp-box-workflow-commande[role="region"], .lcdp-box-workflow-reservation--planning-page, [data-lcdp-compte-parcours]:not([hidden]), [data-lcdp-cle-workflow]:not([hidden]), #lcdp-aboreza-workflow-slot:not([hidden]), #lcdp-planifier-jour-overlay-slot:not([hidden])) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none !important;
+  min-height: 100%;
+  margin: 0 !important;
+}
+.lcdp-app-wrapper .lcdp-box-workflow-commande[role="region"] > .lcdp-box-workflow-commande__card,
+.lcdp-app-wrapper .lcdp-box-workflow-reservation--planning-page > .lcdp-box-workflow-reservation__card {
+  width: 100% !important;
+  max-width: none !important;
 }
 
 /* Factures et avoirs : largeur A4 à l'écran, défilement dans le wrapper commun. */
