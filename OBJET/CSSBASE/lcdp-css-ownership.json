@@ -390,7 +390,19 @@
       "charge_par": "lcdp-central-mobile-first.css ; Accueil public autonome (chargement direct).",
       "statut": "Gabarit applicatif mobile-first unique, indépendant de c085 ; dimensions du wrapper moderne publié conservées.",
       "variantes": "Écran sans navigation, accueil, document juridique, document A4 imprimable, sécurité sombre ; paiement Stripe autonome sur le conteneur commun.",
-      "exceptions": "Les règles du conteneur administratif .lcdp-site-page hors wrapper et les états de parcours restent distincts ; les objets internes sont hors périmètre."
+      "exceptions": "Les règles du conteneur administratif .lcdp-site-page hors wrapper et les états de parcours restent distincts ; les objets internes sont hors périmètre.",
+      "composition_accueils": {
+        "css": "lcdp-wrapper.css",
+        "css_proprietaires": [
+          "lcdp-bouton-lien-picto.css",
+          "lcdp-box-texte.css",
+          "lcdp-attente.css",
+          "lcdp-bandeau-nav.css",
+          "lcdp-footer.css",
+          "lcdp-objets-specifiques.css"
+        ],
+        "statut": "Composition de page, non un objet spécifique. Variantes historiques public, membre, coach, parc et administration transférées du CENTRAL vers leurs propriétaires. Styles transversaux de suspension d'abonnement et styles HTML locaux hors lot. Contrôle statique des déclarations finales à sélecteur identique sur 12 largeurs ; validation navigateur nécessaire."
+      }
     },
     "bouton-lien-picto": {
       "css": "lcdp-bouton-lien-picto.css",
@@ -917,18 +929,6 @@
         "lcdp-bouton-lien-picto.css"
       ],
       "statut": "Composition du pavé numérique et variante montant dans OBJETS-SPÉCIFIQUES ; affichage et messages dans FORMULAIRE, modal et verrouillage dans BOÎTE-DIALOGUE, touches et pictogrammes dans BOUTON-LIEN-PICTO. Copies c082 et espacements redondants retirés du CENTRAL et des modules. Valeur de police du central publié conservée. HTML/JS conservés ; validation navigateur à effectuer."
-    },
-    "accueils-composition": {
-      "css": "lcdp-wrapper.css",
-      "css_proprietaires": [
-        "lcdp-bouton-lien-picto.css",
-        "lcdp-box-texte.css",
-        "lcdp-attente.css",
-        "lcdp-bandeau-nav.css",
-        "lcdp-footer.css",
-        "lcdp-objets-specifiques.css"
-      ],
-      "statut": "Composition de page, non un objet spécifique. Variantes historiques public, membre, coach, parc et administration transférées du CENTRAL vers leurs propriétaires, sélecteurs et déclarations conservés. Les styles transversaux de suspension d'abonnement restent hors lot. Validation navigateur nécessaire."
     }
   }
 }
