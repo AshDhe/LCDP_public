@@ -815,6 +815,26 @@
         "carte-acces-planifie"
       ],
       "statut": "Objet générique de composition d'une collection de cartes : liste, grille, encadrement optionnel. Indépendant de WRAPPER. Les variantes d'intégration propres à PLANNING, PLANIFIER et MES ACCÈS restent hors de ce lot."
+    },
+    "carte-departement": {
+      "css": "lcdp-objets-specifiques.css",
+      "html": "OBJET/HTMLBASE/04-carte-dynamique.html",
+      "selecteur": ".lcdp-carte-dynamique",
+      "charge_par": "CSS propriétaires directs ou CENTRAL MOBILE FIRST",
+      "donnees": [
+        "OBJET/DATA/04-carte-dynamique.geojson"
+      ],
+      "dependances": {
+        "lcdp-box-texte.css": "titre, statut, noms de localités et description du cartouche",
+        "lcdp-bouton-lien-picto.css": "zoom, fermeture, marqueurs de parcs et repères géographiques",
+        "lcdp-formulaire.css": "champs et libellés des filtres",
+        "lcdp-image.css": "média du cartouche"
+      },
+      "composition": [
+        "carte-parc",
+        "carte-parc-diaporama"
+      ],
+      "statut": "Structure cartographique unique : vue carte des listes, fiche parc et navigation PLANIFIER. Variantes existantes conservées ; carte nationale distincte. Sélecteurs HTML/JS conservés."
     }
   }
 }

@@ -3413,3 +3413,43 @@ body.lcdp-page-reserver .lcdp-aboreza-suivi__libelle {
 }
 
 .lcdp-box-liste-card-diaporama__message {box-sizing:border-box;width:100%;margin:12px auto;padding:16px 12px;border:1px solid #dce4da;border-radius:14px;background:#fff;box-shadow:0 3px 12px rgba(35,55,35,.08);color:#263e2f;font-weight:600;text-align:center;line-height:1.5;}
+
+/* CARTE DÉPARTEMENT — titre, état, libellés géographiques et description du cartouche. */
+.lcdp-carte-dynamique__title {
+  margin: 0;
+  font-size: clamp(1.45rem, 2vw, 2rem);
+  line-height: 1.1;
+}
+
+.lcdp-carte-dynamique__status {
+  min-height: 1.25rem;
+  margin: 0 0 8px;
+  font-size: 0.92rem;
+  line-height: 1.25rem;
+}
+
+.lcdp-carte-dynamique__localite-label {
+  fill: #111111;
+  font-family: inherit;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  paint-order: normal;
+  stroke: none;
+  stroke-width: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 767px) {
+  .lcdp-carte-dynamique--fiche-parc .lcdp-carte-dynamique__localite-label {
+    paint-order: stroke fill;
+    stroke: rgba(255, 255, 255, 0.96);
+    stroke-width: 3px;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+}
+
+.lcdp-carte-dynamique__card-slot .lcdp-box-card-parc__description {
+  display: none !important;
+}

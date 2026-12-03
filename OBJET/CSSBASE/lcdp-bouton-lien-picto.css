@@ -3324,9 +3324,6 @@ body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot
   stroke: #b97171;
 }
 
-.lcdp-carte-dynamique__card-slot .lcdp-box-card-parc__description {
-  display: none !important;
-}
 
 .lcdp-carte-dynamique__card-slot .lcdp-box-card-parc__actions .lcdp-button {
   width: 100%;
@@ -8461,4 +8458,21 @@ body.lcdp-page-reserver .lcdp-aboreza-suivi__case--faite {
 :where(html[data-lcdp-css~="c058"]) .lcdp-box-card-parc-diaporama__face--verso .lcdp-box-card-parc__action-libelle {
     white-space: normal;
   }
+}
+
+/* CARTE DÉPARTEMENT — repères géographiques et variante de navigation PLANIFIER. */
+.lcdp-carte-dynamique__localite-marker {
+  fill: #111111;
+  stroke: #ffffff;
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.lcdp-planifier-parcs-carte .lcdp-carte-dynamique__marker {
+  fill:var(--lcdp-color-orange, #f2a23a) !important;
+}
+
+.lcdp-planifier-parcs-carte .lcdp-carte-dynamique__marker:focus-visible {
+  stroke-width:4;
 }
