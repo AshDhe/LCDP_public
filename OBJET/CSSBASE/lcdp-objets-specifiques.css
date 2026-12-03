@@ -7013,3 +7013,82 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   body.lcdp-page-reserver .lcdp-paiement-refonte__pied { padding: 12px 19px 20px; }
 }
 
+/* CARD ABONNEMENT / CARD DFA — variantes de consultation mises en avant.
+   Identité graphique intrinsèque, indépendante du tunnel. */
+.lcdp-box-card-abonnement--mise-en-avant,
+.lcdp-box-card-dfa--mise-en-avant {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: var(--lcdp-space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--lcdp-space-1);
+  border: 1px solid #fcd873;
+  border-radius: 17px;
+  background: #fffbeb;
+  color: #92400e;
+  box-shadow: none;
+  text-align: left;
+}
+.lcdp-box-card-mise-en-avant__ligne {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--lcdp-space-1);
+}
+.lcdp-box-card-mise-en-avant__label {
+  font-size: .76rem;
+  font-weight: 500;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+}
+.lcdp-box-card-abonnement--mise-en-avant .lcdp-box-card-abonnement__value,
+.lcdp-box-card-dfa--mise-en-avant .lcdp-box-card-dfa__montant {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* CARD PRIX — ventilation autonome TTC / TVA / HT, sans dépendance au bon de commande. */
+.lcdp-box-card-prix {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: var(--lcdp-space-3);
+  border: 1px solid #e7e5e4;
+  border-radius: 12px;
+  background: #fafaf9;
+  color: #57534e;
+}
+.lcdp-box-card-prix__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lcdp-space-2);
+  margin: 0;
+}
+.lcdp-box-card-prix__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--lcdp-space-2);
+  min-width: 0;
+  font-size: .84rem;
+  line-height: 1.5;
+}
+.lcdp-box-card-prix__row dt {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.lcdp-box-card-prix__row dd {
+  flex: 0 0 auto;
+  margin: 0;
+  white-space: nowrap;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.lcdp-box-card-prix__row:first-child dd {
+  color: #292524;
+  font-weight: 600;
+}
