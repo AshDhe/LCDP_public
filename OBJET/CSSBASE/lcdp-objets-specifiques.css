@@ -353,7 +353,7 @@
 .lcdp-app-wrapper .lcdp-accordeon .lcdp-accordeon__item { transition: none; }
 }
 
-/* OBJET : LISTE DE CARTES */
+/* OBJET : LISTE CARTE — structure commune (parcs, accès planifiés et autres cartes). */
 .lcdp-box-liste-card {
   width: 100%;
   display: flex;
@@ -372,13 +372,7 @@
   width: 100%;
 }
 
-.lcdp-box-liste-card__title {
-  margin: 0;
-  font-size: 1.35rem;
-  line-height: 1.2;
-  font-weight: 700;
-  color: var(--lcdp-color-text);
-}
+
 
 .lcdp-box-liste-card__tools {
   width: 100%;
@@ -388,20 +382,9 @@
   background: var(--lcdp-color-surface-soft);
 }
 
-.lcdp-box-liste-card__message {
-  width: 100%;
-  margin: 0;
-  padding: var(--lcdp-space-3);
-  border: 1px solid var(--lcdp-color-border);
-  border-radius: var(--lcdp-radius-medium);
-  background: var(--lcdp-color-surface-soft);
-  color: var(--lcdp-color-text);
-  font-weight: 400;
-}
 
-.lcdp-box-liste-card__message[data-lcdp-message-type="erreur"] {
-  border-color: var(--lcdp-color-orange);
-}
+
+
 
 .lcdp-box-liste-card__list {
   width: 100%;
@@ -702,8 +685,7 @@ gap: var(--lcdp-space-2);
 
 
 
-/* OBJET : LISTE DE CARTES DIAPORAMA */
-/* Variante dédiée au diaporama, indépendante des listes existantes. */
+/* LISTE CARTE — variante diaporama. */
 .lcdp-box-liste-card-diaporama { width:100%; }
 .lcdp-box-liste-card-diaporama__list { display:grid; grid-template-columns:minmax(0,1fr); gap:var(--lcdp-space-3); }
 @media (min-width:768px) { .lcdp-box-liste-card-diaporama__list { grid-template-columns:repeat(2,minmax(0,1fr)); } }
@@ -724,8 +706,8 @@ gap: var(--lcdp-space-2);
 
 .lcdp-dactif-nom {flex:1;min-width:0;font-weight:650;overflow-wrap:anywhere;}
 
-/* OBJET : LISTE DE CARTES DIAPORAMA — état vide et contenu. */
-.lcdp-box-liste-card-diaporama__message {box-sizing:border-box;width:100%;margin:12px auto;padding:16px 12px;border:1px solid #dce4da;border-radius:14px;background:#fff;box-shadow:0 3px 12px rgba(35,55,35,.08);color:#263e2f;font-weight:600;text-align:center;line-height:1.5;}
+/* LISTE CARTE — état vide traité dans BOX-TEXTE. */
+
 
 
 /* OBJET : CARTE LISTE INVITÉS — titre en consultation. */
@@ -6583,4 +6565,42 @@ body.lcdp-page-reserver .lcdp-box-calendrier-mois__card > .lcdp-aboreza-suivi {
   flex-wrap: wrap !important;
   gap: 6px 10px !important;
   max-width: 100% !important;
+}
+
+/* OBJET : LISTE CARTE — variantes encadrée et diaporama, disposition commune. */
+.lcdp-box-liste-card__commande {
+  width: 100%;
+}
+
+.lcdp-box-liste-card--encadree {
+  box-sizing: border-box;
+  padding: var(--lcdp-space-3);
+  border: 1px solid var(--lcdp-color-border);
+  border-radius: var(--lcdp-radius-large);
+  background: var(--lcdp-color-surface);
+}
+
+@media (min-width: 768px) {
+.lcdp-box-liste-card--encadree {
+    padding: var(--lcdp-space-4);
+  }
+}
+
+:where(html[data-lcdp-css~="c072"]) .lcdp-box-liste-card-diaporama {
+  width: 100%;
+  min-width: 0;
+}
+
+:where(html[data-lcdp-css~="c072"]) .lcdp-box-liste-card-diaporama__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+:where(html[data-lcdp-css~="c072"]) .lcdp-box-liste-card-diaporama__list {
+    gap: 16px;
+  }
 }
