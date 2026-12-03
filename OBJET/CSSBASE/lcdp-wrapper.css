@@ -179,6 +179,21 @@ body.lcdp-app-page {
   background: rgb(248 250 252 / 50%);
   scrollbar-width: thin;
 }
+
+/* WRAPPER — surface unique pour le bon de commande bienfaiteur intégré.
+   Le wrapper porte le fond ; la coque interne ne porte aucun cadre graphique.
+   Périmètre existant conservé, sans modifier la surface standard des autres pages. */
+body.lcdp-page-reserver .lcdp-planifier-wrapper:has(#lcdp-aboreza-workflow-slot:not([hidden]) .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte--bienfaiteur),
+body.lcdp-page-reserver .lcdp-planifier-wrapper:has(#lcdp-aboreza-workflow-slot:not([hidden]) .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte--bienfaiteur) > .lcdp-site-main {
+  background: #fff;
+}
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-recapitulatif > .lcdp-box-workflow-abonnement__card:has(.lcdp-paiement-refonte--bienfaiteur) {
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+  box-shadow: none !important;
+}
+
 .lcdp-app-wrapper > .lcdp-site-main > .lcdp-page-section {
   box-sizing: border-box;
   width: 100%;
