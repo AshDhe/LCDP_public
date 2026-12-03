@@ -642,3 +642,27 @@ body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur .lcdp-box-card-prix_
   font-size: .76rem;
   line-height: 1.35;
 }
+
+/* COMMANDE — respiration des étapes de confirmation 1 à 3.
+   Le titre de rubrique h3 est présent uniquement dans ces étapes.
+   Le récapitulatif (étape 4) et le bon restent en consultation dense.
+   Seul le corps est ajusté : le bandeau et la progression ne bougent pas. */
+body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte--bienfaiteur div.lcdp-paiement-refonte__contenu:has(> h3.lcdp-text-strong-left) {
+  gap: 12px !important;
+  padding-bottom: 12px !important;
+}
+body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur div.lcdp-paiement-refonte__contenu:has(> h3.lcdp-text-strong-left) > .lcdp-box-formulaire__fields {
+  --lcdp-form-gap: 8px;
+}
+body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur div.lcdp-paiement-refonte__contenu:has(> h3.lcdp-text-strong-left) .lcdp-box-champ-formulaire[data-lcdp-box-champ-formulaire] {
+  padding: 8px 10px;
+}
+body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur div.lcdp-paiement-refonte__contenu:has(> h3.lcdp-text-strong-left) > :is(.lcdp-box-card-abonnement--souscrit, .lcdp-box-card-dfa--produit) {
+  gap: 8px;
+}
+body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur div.lcdp-paiement-refonte__contenu:has(> h3.lcdp-text-strong-left) > .lcdp-box-card-prix {
+  padding: 11px 12px;
+}
+body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur div.lcdp-paiement-refonte__contenu:has(> h3.lcdp-text-strong-left) .lcdp-box-card-prix__list {
+  gap: 6px;
+}
