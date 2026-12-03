@@ -3751,49 +3751,9 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 
 #lcdp-planifier-fiche-overlay-slot > [data-lcdp-box-shift-detail-parc] { z-index: 5500; }
 
-.lcdp-box-card-listemails {
-  box-sizing: border-box;
-  position: fixed;
-  inset: 0;
-  z-index: 7000;
-  padding: var(--lcdp-space-3);
-  background: rgba(31, 42, 36, 0.46);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
 
-.lcdp-box-card-listemails__card {
-  position: relative;
-  width: min(100%, 620px);
-  max-height: calc(100vh - (var(--lcdp-space-3) * 2));
-  overflow: auto;
-  padding: 24px 20px 22px;
-  border: 1px solid var(--lcdp-color-border);
-  border-radius: var(--lcdp-radius-large);
-  background: var(--lcdp-color-surface);
-  box-shadow: 0 18px 50px rgba(31, 42, 36, 0.18);
-}
 
-.lcdp-box-card-listemails__title {
-  margin: 0 0 var(--lcdp-space-3) 0;
-  text-align: center;
-  font-size: 1.45rem;
-  color: var(--lcdp-color-text);
-}
 
-.lcdp-box-card-listemails__message {
-  margin: 0 0 var(--lcdp-space-3);
-  padding: var(--lcdp-space-2);
-  border: 1px solid var(--lcdp-color-border);
-  border-radius: var(--lcdp-radius-medium);
-  background: var(--lcdp-color-surface-soft);
-  color: var(--lcdp-color-text-muted);
-  text-align: center;
-  font-weight: 700;
-}
 
 .lcdp-box-card-listemails__list {
   margin: 0;
@@ -3822,16 +3782,6 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
   justify-items: center;
 }
 
-@media (min-width: 768px) {
-.lcdp-box-card-listemails {
-    padding: var(--lcdp-space-4);
-  }
-
-.lcdp-box-card-listemails__card {
-    padding: var(--lcdp-space-5);
-  }
-
-}
 
 
 
@@ -6638,3 +6588,76 @@ body.lcdp-page-reserver .lcdp-planifier-parcs-diaporama .lcdp-box-card-parc-diap
   margin-top: calc(-1 * var(--lcdp-space-2)) !important;
 }
 
+/* LISTES D’INVITATIONS — composition des listes et cartes de personnes. */
+.lcdp-box-card-listemails {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  z-index: 7000;
+  padding: var(--lcdp-space-3);
+  background: rgba(31, 42, 36, 0.46);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .lcdp-box-card-listemails {
+    padding: var(--lcdp-space-4);
+  }
+}
+
+.lcdp-box-card-listinvites-oui-non__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lcdp-box-card-listinvites-oui-non__item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 12px 12px 14px;
+  border: 1px solid rgba(31, 42, 36, 0.14);
+  border-radius: 18px;
+  background: #ffffff;
+}
+
+.lcdp-box-card-listinvites-oui-non__item--cancd {
+  background: rgba(31, 42, 36, 0.05);
+}
+
+.lcdp-box-card-listinvites-oui-non__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+@media (min-width: 620px) {
+  .lcdp-box-card-listinvites-oui-non__actions {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+}
+
+.lcdp-box-card-listinvites-oui-non__item--lecture {
+  display: block;
+}
+
+[data-lcdp-invitation-invites-overlay] .lcdp-box-card-listinvites-oui-non__actions {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  gap: 10px 12px !important;
+  align-items: stretch !important;
+  justify-items: stretch !important;
+  margin-top: 18px !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
