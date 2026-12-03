@@ -587,6 +587,22 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte--bien
   min-height: 0;
   gap: 4px;
 }
+
+/* COMMANDE — ligne de navigation stable sur les quatre étapes.
+   Référence étape 1 : titre clamp(1.25rem, 5vw, 1.75rem) × 1.18,
+   étiquette 16px × 1.45 + 12px de padding, et 4px entre les deux.
+   Les titres compacts occupent ce même espace, centrés verticalement. */
+body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte--bienfaiteur header.lcdp-paiement-refonte__contenu > .lcdp-paiement-refonte__identification {
+  box-sizing: border-box;
+  min-height: calc(clamp(1.475rem, 5.9vw, 2.065rem) + 39.2px);
+  padding-block: 0;
+  justify-content: center;
+}
+/* Le titre récapitulatif sur deux lignes conserve la même réserve verticale. */
+body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte--bienfaiteur header.lcdp-paiement-refonte__contenu > .lcdp-paiement-refonte__identification > .lcdp-text-strong-lead {
+  font-size: clamp(.875rem, 3.2vw, 1rem);
+  line-height: 1.18;
+}
 body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte--bienfaiteur .lcdp-paiement-refonte__section {
   gap: 4px !important;
 }
