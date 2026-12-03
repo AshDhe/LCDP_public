@@ -645,10 +645,18 @@
       ]
     },
     "paiement": {
-      "css": "lcdp-paiement.css",
-      "charge_par": "lcdp-central-mobile-first.css ; chargement autonome via le chargeur canonique",
-      "statut": "Stripe Elements autonome et intégré : uniquement la composition de l’en-tête et du corps. Structure, focus, formulaires, texte, logo et cartes dans leurs propriétaires.",
-      "exceptions": "Anciens chemins et ancien écran CB supprimés ; paiement CB actuel via la boîte de dialogue de référence ; dimensions et visibilité Stripe mutualisées ; récapitulatif de commande dans COMMANDE ; contrôle statique, validation visuelle non effectuée."
+      "css": "lcdp-wrapper.css",
+      "charge_par": "lcdp-central-mobile-first.css ou chargement direct du propriétaire",
+      "dependances": {
+        "lcdp-formulaire.css": "champs et hôte Stripe Elements",
+        "lcdp-bouton-lien-picto.css": "actions, focus et commandes",
+        "lcdp-box-texte.css": "titres, messages et montants",
+        "lcdp-image.css": "logo",
+        "lcdp-objets-specifiques.css": "résumé et détail du règlement",
+        "lcdp-boite-dialogue.css": "dialogues de règlement des impayés",
+        "lcdp-attente.css": "attente"
+      },
+      "statut": "Gabarit de règlement Stripe autonome et intégré ; aucune responsabilité de mise en page propre à une feuille PAIEMENT. Le bon de commande reste un objet spécifique distinct, COMMANDE organise les étapes précédentes."
     },
     "bon-de-commande": {
       "html": "OBJET/HTMLBASE/objet-bon-de-commande.html",
