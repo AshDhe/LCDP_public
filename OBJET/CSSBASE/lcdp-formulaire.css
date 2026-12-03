@@ -2725,3 +2725,77 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete
   height:1px;
 }
 
+/* PLANNING — ventilation des composants et variantes d'affichage. */
+:where(html[data-lcdp-css~="p5be7b884ee8e"]) .planning-head select,
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-head select {
+  min-width: 150px;
+  padding: 10px;
+  border: 1px solid #aaa;
+  border-radius: 6px;
+}
+
+:where(html[data-lcdp-css~="p5be7b884ee8e"]) .planning-table input[type=checkbox],
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-table input[type=checkbox] {
+  appearance: none;
+  width: 21px;
+  height: 21px;
+  border: 1px solid #8a9489;
+  border-radius: 3px;
+  background: #fff;
+  cursor: pointer;
+  vertical-align: middle;
+  margin: 0;
+}
+
+:where(html[data-lcdp-css~="p5be7b884ee8e"]) .planning-table input[type=checkbox]:checked,
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-table input[type=checkbox]:checked {
+  background: #969e98;
+  box-shadow: inset 0 0 0 3px #969e98;
+}
+
+:where(html[data-lcdp-css~="p5be7b884ee8e"]) .planning-table input[type=checkbox]:checked:after,
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-table input[type=checkbox]:checked:after {
+  content: "✓";
+  color: white;
+  display: block;
+  font-size: 16px;
+  line-height: 18px;
+}
+
+:where(html[data-lcdp-css~="p5be7b884ee8e"]) .planning-table input:focus-visible,
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-table input:focus-visible {
+  outline: 3px solid #386dbe;
+  outline-offset: 1px;
+}
+
+:where(html[data-lcdp-css~="p5be7b884ee8e"]) .planning-table input:disabled,
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-table input:disabled {
+  cursor: default;
+  opacity: .65;
+}
+
+:where(html[data-lcdp-css~="p5be7b884ee8e"]) .planning-table input[type=number],
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-table input[type=number] {
+  width: 44px;
+  padding: 3px;
+  font-size: 12px;
+  border: 1px solid #b8c1b5;
+  border-radius: 3px;
+}
+
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-table input[type=checkbox].planning-case-modifiee,
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-table input[type=checkbox].planning-case-modifiee:checked {
+  border: 2px solid #d07c17 !important;
+  background: #e19a35 !important;
+  box-shadow: 0 0 0 2px #f8e2b6 !important;
+}
+
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-table input[type=checkbox].planning-case-modifiee:not(:checked) {
+  background: #fff5e5 !important;
+}
+
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-table input[type=checkbox].planning-case-modifiee:checked:after {
+  color: #fff;
+  font-weight: 700;
+}
+
