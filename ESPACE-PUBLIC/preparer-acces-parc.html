@@ -28,6 +28,7 @@
     if (location.hash) history.replaceState(null,"",location.pathname+location.search);
   </script>
   <script src="../config.js"></script>
+  <script src="../OBJET/JSBASE/04-verrouillage-tunnel.js?v=20261203-v1" defer></script>
   <script src="../OBJET/JSBASE/affichage-legal.js" defer></script>
   <script src="preparer-acces-parc.js?v=20261203-qr-objet-v1" defer></script>
 </head>
@@ -44,7 +45,7 @@
       document.body.classList.add("public-home--loading");
     }
   </script>
-  <div class="lcdp-site-page lcdp-app-wrapper lcdp-app-wriper--sans public-home__app">
+  <div class="lcdp-site-page lcdp-app-wrapper lcdp-app-wriper--sans public-home__app" data-lcdp-tunnel>
     <main class="lcdp-site-main">
       <section class="lcdp-page-section" aria-labelledby="titre-preparation">
         <div class="lcdp-page-container">
