@@ -255,46 +255,19 @@
 }
 
 
-/* Quand ABO-RÉZA occupe la vue PLANIFIER, masquer les informations
-   propres au parc (notamment « Aucun parc sélectionné »), pas le bandeau du site. */
-body.lcdp-page-reserver .lcdp-planifier-wrapper .lcdp-page-content:has(> #lcdp-aboreza-workflow-slot:not([hidden])) > .lcdp-page-header {
-  display: none !important;
-}
 
-/* ABO-RÉZA — étapes intégrées au wrapper permanent de PLANIFIER.
-   Aucun fond de modale, aucun positionnement hors du site : bandeau et footer visibles. */
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot[hidden] { display: none !important; }
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot {
-  box-sizing: border-box;
-  display: block;
-  width: 100%;
-  min-width: 0;
-  margin: 0 auto 18px;
-}
+/* COMMANDE — région intégrée à son propre emplacement dans le wrapper. */
 body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-workflow-interne {
-  outline: none; /* Coque de région focalisée par programme, sans masquer le focus de ses commandes. */
+  outline: none;
   position: static !important;
   inset: auto !important;
   z-index: auto !important;
-  display: block !important;
-  box-sizing: border-box;
-  width: 100% !important;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  margin: 0 !important;
   padding: 0 !important;
   overflow: visible !important;
-  background: transparent !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
 }
 body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-workflow-interne > .lcdp-box-workflow-commande__card {
   box-sizing: border-box;
-  width: 100% !important;
-  max-width: 100% !important;
   height: auto !important;
-  min-height: 0 !important;
   max-height: none !important;
   margin: 0 !important;
   padding: 0 !important;
@@ -304,9 +277,7 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-box-workflow-commande_
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  min-height: 0;
 }
-
 
 /* Autres étapes ABO-RÉZA : composants d'origine dans le même wrapper, sans fond. */
 body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-workflow-interne:not(.lcdp-aboreza-catalogue) > .lcdp-box-workflow-commande__card {
@@ -314,71 +285,12 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-workflow-inter
 }
 
 
-/* ABO-RÉZA — écran de préparation : présentation uniquement, sans effet sur le tunnel. */
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-preparation > .lcdp-box-workflow-commande__card {
-  max-width: 560px !important;
-  margin-inline: auto !important;
-}
 
 
-/* PAIEMENT — récapitulatif client ABO-RÉZA 2026-11-11.
-   Habillage local de la carte : aucune modification des données ni du tunnel Stripe. */
-body.lcdp-page-reserver .lcdp-box-workflow-commande--recapitulatif .lcdp-box-workflow-commande__card {
-  box-sizing: border-box;
-  width: min(100%, 720px);
-  max-height: calc(100dvh - 24px);
-  padding: 0 !important;
-  border-radius: 26px;
-  overflow-y: auto;
-  background: #fff;
-}
-
-
-@media (max-width: 560px) {
-  body.lcdp-page-reserver .lcdp-box-workflow-commande--recapitulatif .lcdp-box-workflow-commande__card {
-    max-height: calc(100dvh - 12px);
-    border-radius: 22px;
-  }
-
-
-}
-
-
-/* Récapitulatif de commande — présentation spécifique. */
-/* Règles du parcours Réserver — ancien style HTML, avant variantes existantes. */
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-recapitulatif {
-      position: static !important;
-      inset: auto !important;
-      display: block !important;
-      width: 100% !important;
-      max-height: none !important;
-      padding: 0 !important;
-      background: transparent !important;
-    }
-
+/* Récapitulatif intégré : seul le contenu de commande définit ses espacements. */
 body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-recapitulatif > .lcdp-box-workflow-commande__card {
-      display: block !important;
-      box-sizing: border-box;
-      width: min(100%, 720px) !important;
-      max-width: 720px !important;
-      max-height: none !important;
-      height: auto !important;
-      margin: 0 auto !important;
-      padding: 0 !important;
-      overflow: visible !important;
-    }
-
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-recapitulatif .lcdp-box-workflow-commande__content {
-      display: block !important;
-      height: auto !important;
-      min-height: 0 !important;
-      max-height: none !important;
-      overflow: visible !important;
-    }
-
-
-
-
+  padding: 0 !important;
+}
 
 /* Parcours de commande bienfaiteur : espacement entre les objets de chaque étape. */
 body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte--bienfaiteur header.lcdp-paiement-refonte__contenu > .lcdp-box-carousel--progression,

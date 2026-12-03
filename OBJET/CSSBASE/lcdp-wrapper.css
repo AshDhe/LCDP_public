@@ -326,9 +326,9 @@ body.lcdp-app-page {
 .lcdp-app-wrapper > :is(.lcdp-site-main, .public-home__main):has(:is(.lcdp-box-workflow-commande[role="region"], [data-lcdp-compte-parcours]:not([hidden]), #lcdp-planifier-jour-overlay-slot:not([hidden]), [data-lcdp-cle-workflow]:not([hidden]))) {
   padding: 0 !important;
 }
-.lcdp-app-wrapper > .lcdp-site-main:has(:is(.lcdp-box-workflow-commande[role="region"], #lcdp-planifier-jour-overlay-slot:not([hidden]), [data-lcdp-cle-workflow]:not([hidden]))) > .lcdp-page-section,
-.lcdp-app-wrapper > .lcdp-site-main:has(:is(.lcdp-box-workflow-commande[role="region"], #lcdp-planifier-jour-overlay-slot:not([hidden]), [data-lcdp-cle-workflow]:not([hidden]))) > .lcdp-page-section > .lcdp-page-container,
-.lcdp-app-wrapper > .lcdp-site-main:has(:is(.lcdp-box-workflow-commande[role="region"], #lcdp-planifier-jour-overlay-slot:not([hidden]), [data-lcdp-cle-workflow]:not([hidden]))) > .lcdp-page-section > .lcdp-page-container > .lcdp-page-content {
+.lcdp-app-wrapper > .lcdp-site-main:has(:is(#lcdp-planifier-jour-overlay-slot:not([hidden]), [data-lcdp-cle-workflow]:not([hidden]))) > .lcdp-page-section,
+.lcdp-app-wrapper > .lcdp-site-main:has(:is(#lcdp-planifier-jour-overlay-slot:not([hidden]), [data-lcdp-cle-workflow]:not([hidden]))) > .lcdp-page-section > .lcdp-page-container,
+.lcdp-app-wrapper > .lcdp-site-main:has(:is(#lcdp-planifier-jour-overlay-slot:not([hidden]), [data-lcdp-cle-workflow]:not([hidden]))) > .lcdp-page-section > .lcdp-page-container > .lcdp-page-content {
   box-sizing: border-box;
   min-height: 100%;
   width: 100%;
@@ -346,6 +346,43 @@ body.lcdp-app-page {
 .lcdp-app-wrapper .lcdp-box-workflow-reservation--planning-page > .lcdp-box-workflow-reservation__card {
   width: 100% !important;
   max-width: none !important;
+}
+
+/* PLANNING et COMMANDE : deux vues alternatives, jamais imbriquées.
+   Le main conserve son défilement et sa hauteur disponible. */
+.lcdp-app-wrapper > .lcdp-site-main > :is(.lcdp-box-workflow-planning, #lcdp-aboreza-workflow-slot)[hidden] {
+  display: none !important;
+}
+.lcdp-app-wrapper > .lcdp-site-main:has(> #lcdp-aboreza-workflow-slot:not([hidden])) {
+  display: flex;
+  flex-direction: column;
+  padding: 0 !important;
+  gap: 0;
+}
+.lcdp-app-wrapper > .lcdp-site-main > #lcdp-aboreza-workflow-slot:not([hidden]) {
+  flex: 1 0 auto;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.lcdp-app-wrapper > .lcdp-site-main > #lcdp-aboreza-workflow-slot > .lcdp-box-workflow-commande[role="region"] {
+  flex: 1 0 auto;
+  display: flex !important;
+  flex-direction: column;
+}
+.lcdp-app-wrapper > .lcdp-site-main > #lcdp-aboreza-workflow-slot > .lcdp-box-workflow-commande[role="region"] > .lcdp-box-workflow-commande__card {
+  flex: 1 0 auto;
+  display: flex !important;
+  flex-direction: column;
+}
+.lcdp-app-wrapper > .lcdp-site-main > #lcdp-aboreza-workflow-slot > .lcdp-box-workflow-commande[role="region"] > .lcdp-box-workflow-commande__card > .lcdp-box-workflow-commande__content {
+  flex: 1 0 auto;
+}
+.lcdp-app-wrapper > .lcdp-site-main > .lcdp-box-workflow-planning:not([hidden]) {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
 }
 
 /* Factures et avoirs : largeur A4 à l'écran, défilement dans le wrapper commun. */
