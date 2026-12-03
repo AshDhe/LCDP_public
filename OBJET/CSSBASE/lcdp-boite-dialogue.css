@@ -3139,3 +3139,170 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-preparation .l
 /* FILTRE — composants propres à BOITE-DIALOGUE. */
 .lcdp-planifier-acces-dialogue .lcdp-box-dialogue-champ__content { align-items:center; }
 
+/* PLANNING — première ventilation : dialogues et composants de CHOIX PLANIFIER. */
+.lcdp-planifier-parcs-card .lcdp-box-dialogue-champ__content { max-height:none; }
+
+.lcdp-planifier-parcs-card.lcdp-box-dialogue-champ__card {
+  box-sizing: border-box;
+  width: min(calc(100vw - 32px), 480px) !important;
+  min-width: 0;
+  max-width: 480px !important;
+  max-height: calc(100dvh - 24px);
+  min-height: 0 !important;
+  height: auto !important;
+  overflow-y: auto;
+  padding: 22px 14px 16px !important;
+}
+
+.lcdp-planifier-parcs-card .lcdp-box-dialogue-champ__content {
+  min-width: 0;
+  margin-bottom: 0;
+  gap: 10px;
+}
+
+body.lcdp-page-reserver [data-lcdp-box-dialogue-bouton] .lcdp-box-dialogue-bouton__card {
+  box-sizing: border-box;
+  width: min(calc(100vw - 30px), 450px);
+  max-width: 450px;
+  padding: clamp(18px, 4vw, 26px);
+}
+
+body.lcdp-page-reserver [data-lcdp-box-dialogue-bouton] .lcdp-box-dialogue-bouton__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-inline: auto;
+  width: 100%;
+}
+
+.lcdp-planifier-parcs-card.lcdp-box-dialogue-champ__card {
+  width: min(calc(100vw - 24px), 440px) !important;
+  max-width: 440px !important;
+  padding: 18px 13px 15px !important;
+}
+
+body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-parcs-inline.lcdp-box-dialogue-champ {
+  position: static !important;
+  inset: auto !important;
+  z-index: auto !important;
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0 !important;
+  margin: 0;
+  border: 0;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-parcs-card.lcdp-box-dialogue-champ__card {
+  box-sizing: border-box;
+  width: 100% !important;
+  min-width: 0;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0;
+  padding: 14px 10px 16px !important;
+  overflow: visible;
+  border: 1px solid #e4eae4;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(31,42,36,.08);
+}
+
+body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-box-dialogue-champ__content {
+  min-width: 0;
+  margin: 0;
+}
+
+body.lcdp-page-reserver .lcdp-planifier-dialogue-etat .lcdp-box-dialogue-bouton__card {
+  box-sizing: border-box;
+  width: min(calc(100vw - 32px), 420px);
+  max-width: 420px;
+  padding: 28px 24px 24px;
+  border-radius: var(--lcdp-ui-dialog-radius, 16px);
+  gap: 16px;
+}
+
+body.lcdp-page-reserver .lcdp-planifier-dialogue-etat .lcdp-box-dialogue-bouton__actions {
+  gap: 12px;
+}
+
+@media (max-width: 480px) {
+body.lcdp-page-reserver .lcdp-planifier-dialogue-etat .lcdp-box-dialogue-bouton__card {
+    padding: 26px 20px 22px;
+    gap: 14px;
+  }
+
+}
+#lcdp-lightbox-slot .lcdp-planifier-choix {
+  --lcdp-modal-shadow:0 25px 50px -12px rgba(0,0,0,.28);
+  --lcdp-modal-backdrop:rgba(28,25,23,.50);
+  position:fixed;inset:0;z-index:5000;display:flex;align-items:center;justify-content:center;
+  box-sizing:border-box;padding:16px;background:var(--lcdp-modal-backdrop,rgba(28,25,23,.50));
+  backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);
+  color:#292524;font-family:inherit;-webkit-font-smoothing:antialiased;
+}
+
+#lcdp-lightbox-slot .lcdp-planifier-choix *,
+#lcdp-lightbox-slot .lcdp-planifier-choix *::before,
+#lcdp-lightbox-slot .lcdp-planifier-choix *::after {box-sizing:border-box}
+
+#lcdp-lightbox-slot .lcdp-planifier-choix__card {
+  position:relative;width:100%;max-width:448px;max-height:calc(100dvh - 32px);overflow-y:auto;
+  border:1px solid rgba(0,0,0,.05);border-radius:var(--lcdp-modal-radius,24px);padding:24px;
+  background:var(--lcdp-modal-surface,#fff);box-shadow:var(--lcdp-modal-shadow,0 25px 50px -12px rgba(0,0,0,.28));
+}
+
+#lcdp-lightbox-slot .lcdp-planifier-choix__head {text-align:center}
+
+#lcdp-lightbox-slot .lcdp-planifier-choix__options {
+  display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:24px;
+}
+
+#lcdp-lightbox-slot .lcdp-planifier-choix__details {flex:1;min-width:0}
+
+#lcdp-lightbox-slot .lcdp-planifier-choix__line {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+@media(min-width:640px) {
+#lcdp-lightbox-slot .lcdp-planifier-choix__card {padding:28px}
+
+}
+@media(max-width:370px) {
+#lcdp-lightbox-slot .lcdp-planifier-choix__card {padding:20px 16px}
+
+}
+@media(prefers-reduced-motion:reduce) {
+#lcdp-lightbox-slot .lcdp-planifier-choix * {transition:none!important}
+
+}
+.lcdp-page-accueil-membre .lcdp-app-wrapper #lcdp-lightbox-slot .lcdp-planifier-choix {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5000;
+}
+
+.lcdp-page-accueil-membre .lcdp-app-wrapper #lcdp-lightbox-slot .lcdp-planifier-choix__card {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.lcdp-panier-planning .lcdp-box-dialogue-bouton__card {
+  width: min(calc(100vw - 24px), 620px); max-height: calc(100dvh - 24px); overflow-y: auto;
+  box-sizing: border-box; padding-inline: 12px;
+}
+
+.lcdp-panier-planning .lcdp-box-dialogue-bouton__actions { margin-top: 0.5rem; }
+
+@media (min-width: 768px) {
+.lcdp-panier-planning .lcdp-box-dialogue-bouton__card { padding-inline: 24px; }
+
+}
