@@ -348,6 +348,17 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte--bien
 body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte--bienfaiteur header.lcdp-paiement-refonte__contenu:has(> .lcdp-paiement-refonte__identification > .lcdp-boxtext__title) {
   padding-top: 12px !important;
 }
+/* Navigation COMMANDE : chevrons aux extrémités, progression toujours centrée. */
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-box-carousel--progression .lcdp-box-carousel__navigation {
+  width: 100%;
+  grid-template-columns: 24px minmax(0, 1fr) 24px;
+}
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-box-carousel--progression .lcdp-box-carousel__navigation > :first-child {
+  justify-self: start;
+}
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-box-carousel--progression .lcdp-box-carousel__navigation > :last-child {
+  justify-self: end;
+}
 /* Le titre récapitulatif sur deux lignes conserve la même réserve verticale. */
 body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte--bienfaiteur header.lcdp-paiement-refonte__contenu > .lcdp-paiement-refonte__identification > .lcdp-text-strong-lead {
   font-size: clamp(.875rem, 3.2vw, 1rem);
