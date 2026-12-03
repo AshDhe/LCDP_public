@@ -815,7 +815,8 @@
       "composition": [
         "carte-parc",
         "carte-parc-diaporama",
-        "carte-acces-planifie"
+        "carte-acces-planifie",
+        "carte-membre"
       ],
       "statut": "Objet générique de composition d'une collection de cartes : liste, grille, encadrement optionnel. Indépendant de WRAPPER. Les variantes d'intégration propres à PLANNING, PLANIFIER et MES ACCÈS restent hors de ce lot."
     },
@@ -872,6 +873,25 @@
         "lcdp-bouton-lien-picto.css": "commandes existantes"
       },
       "statut": "Liste de personnes et formulaire d'invitation ; sélecteurs et contrats JS conservés. Copies c053/c054/c074 retirées du CENTRAL publié, variantes utiles conservées ; contrôle statique, validation navigateur requise."
+    },
+    "carte-membre": {
+      "css": "lcdp-objets-specifiques.css",
+      "html": "OBJET/HTMLBASE/04-card-membre.html",
+      "selecteur": ".lcdp-box-card-membre",
+      "dependances": {
+        "lcdp-image.css": "portrait et avatar facultatifs",
+        "lcdp-box-texte.css": "identité et informations",
+        "lcdp-bouton-lien-picto.css": "actions contextuelles"
+      },
+      "variantes": [
+        "standard",
+        "invitation",
+        "lecture",
+        "compacte",
+        "dactif",
+        "choix"
+      ],
+      "statut": "Carte de personne réutilisable dans LISTE CARD. Gabarit neutre, informations et commandes optionnelles ; variantes de compatibilité des parcours existants."
     }
   }
 }
