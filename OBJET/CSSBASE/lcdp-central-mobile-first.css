@@ -3,13 +3,13 @@
 @import url("./lcdp-menu-burger.css?v=20261201-tunnel-autonome-v2");
 @import url("./lcdp-footer.css?v=20261203-proprietaires-v1");
 @import url("./lcdp-wrapper.css?v=20261203-macle-proprietaires-v1");
-@import url("./lcdp-bouton-lien-picto.css?v=20261203-progression-appel-v1");
-@import url("./lcdp-boite-dialogue.css?v=20261203-macle-proprietaires-v1");
-@import url("./lcdp-formulaire.css?v=20261203-progression-appel-v1");
+@import url("./lcdp-bouton-lien-picto.css?v=20261203-diginum-v1");
+@import url("./lcdp-boite-dialogue.css?v=20261203-diginum-v1");
+@import url("./lcdp-formulaire.css?v=20261203-diginum-v1");
 @import url("./lcdp-invitation-abonnement.css?v=20261203-card-membre-v1");
 @import url("./lcdp-liste-commandes.css");
 @import url("./lcdp-box-texte.css?v=20261203-macle-proprietaires-v1");
-@import url("./lcdp-objets-specifiques.css?v=20261203-macle-proprietaires-v1");
+@import url("./lcdp-objets-specifiques.css?v=20261203-diginum-v1");
 @import url("./lcdp-image.css?v=20261203-macle-proprietaires-v1");
 @import url("./lcdp-attente.css?v=20261203-macle-proprietaires-v1");
 @import url("./lcdp-commande.css?v=20261203-commande-proprietaire-v3");
@@ -679,18 +679,6 @@
   
 }
 
-/* ===================================================================
-   OBJET : DIGINUM
-   SOURCE INTÉGRÉE : 07-box-diginum.css
-   Présentation intégrée — aucun chargement externe nécessaire.
-   =================================================================== */
-/* OBJET 07-box-diginum — surface isolée, réutilisable sur mobile et ordinateur. */
-@media (max-width: 360px) {
-  .lcdp-box-diginum__touches { gap: 4px; }
-}
-@media (max-height: 590px) {
-  .lcdp-box-diginum__touches { gap: 4px; }
-}
 
 /* ===================================================================
    OBJET : CARD JOUR IN CALENDRIER MOIS
@@ -2871,122 +2859,6 @@
 }
 
 
-:where(html[data-lcdp-css~="c082"]) .lcdp-box-diginum {
-  position: fixed;
-  inset: 0;
-  z-index: 10000;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
-  box-sizing: border-box;
-  background: rgba(30, 35, 33, .61);
-  overscroll-behavior: contain;
-}
-:where(html[data-lcdp-css~="c082"]) .lcdp-box-diginum[hidden],:where(html[data-lcdp-css~="c082"]) .lcdp-box-diginum__message[hidden] {
-  display: none !important;
-}
-:where(html[data-lcdp-css~="c082"]) .lcdp-box-diginum__card {
-  box-sizing: border-box;
-  width: min(100%, 194px);
-  max-height: 100%;
-  overflow-y: auto;
-  padding: 10px 8px 11px;
-  border-radius: 14px;
-  background: #fff;
-  box-shadow: 0 16px 45px rgba(0, 0, 0, .20);
-  color: #141414;
-  font-family: var(--lcdp-font-main);
-  text-align: center;
-  scrollbar-width: thin;
-}
-:where(html[data-lcdp-css~="c082"]) .lcdp-box-diginum__title {
-  margin: 0 0 10px;
-  color: #26352a;
-  font-size: clamp(16.5px, 4.4vw, 18px);
-  line-height: 1.32;
-  font-weight: 650;
-  letter-spacing: 0;
-}
-:where(html[data-lcdp-css~="c082"]) .lcdp-box-diginum__display {
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  height: 39px;
-  margin: 0 0 9px;
-  padding: 7px 10px;
-  border: 2px solid #929da5;
-  border-radius: 9px;
-  background: #edf0f2;
-  color: #16191b;
-  font: inherit;
-  font-size: 19px;
-  font-weight: 550;
-  line-height: 1.2;
-  letter-spacing: .04em;
-  text-align: center;
-  opacity: 1;
-  -webkit-text-fill-color: #16191b;
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, .075);
-  cursor: default;
-}
-:where(html[data-lcdp-css~="c082"]) .lcdp-box-diginum__display::placeholder {
-  color: #aeb6bc;
-  -webkit-text-fill-color: #aeb6bc;
-  opacity: 1;
-  letter-spacing: 0;
-  font-size: 16px;
-  font-style: italic;
-  font-weight: 400;
-}
-:where(html[data-lcdp-css~="c082"]) .lcdp-box-diginum__touches {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 4px;
-}
-:where(html[data-lcdp-css~="c082"]) .lcdp-box-diginum__message {
-  margin: 13px 0 0;
-  color: #a12626;
-  font-size: .84rem;
-  line-height: 1.35;
-  text-align: center;
-}
-:where(html[data-lcdp-css~="c082"]) .lcdp-box-diginum__sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  border: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-@media (max-width: 360px) {
-  :where(html[data-lcdp-css~="c082"]) .lcdp-box-diginum__card {
-    padding: 10px 8px 12px;
-    border-radius: 15px;
-  }
-  :where(html[data-lcdp-css~="c082"]) .lcdp-box-diginum__touches {
-    gap: 4px;
-  }
-}
-@media (max-height: 590px) {
-  :where(html[data-lcdp-css~="c082"]) .lcdp-box-diginum__card {
-    padding-top: 9px;
-    padding-bottom: 9px;
-  }
-  :where(html[data-lcdp-css~="c082"]) .lcdp-box-diginum__title {
-    margin-bottom: 8px;
-  }
-  :where(html[data-lcdp-css~="c082"]) .lcdp-box-diginum__display {
-    height: 36px;
-    margin-bottom: 8px;
-  }
-  :where(html[data-lcdp-css~="c082"]) .lcdp-box-diginum__touches {
-    gap: 4px;
-  }
-}
 
 
 
@@ -4578,10 +4450,6 @@ html.lcdp-compte-bloque body>*:not(#lcdp-compte-bloque) {
 .lcdp-coda-no-margin {
   margin: 0;
 }
-.lcdp-diginum-svg-action {
-  width: 24px;
-  height: 24px;
-}
 .lcdp-invitation-active {
   pointer-events: auto;
 }
@@ -4605,9 +4473,6 @@ html.lcdp-compte-bloque body>*:not(#lcdp-compte-bloque) {
 
 .lcdp-mes-infos-bouton-masque {
   display: none !important;
-}
-.lcdp-diginum-scroll-verrouille {
-  overflow: hidden !important;
 }
 
 .lcdp-camera-selfie-miroir {
