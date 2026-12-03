@@ -58,12 +58,10 @@
         "LCDP_public/ESPACE-PUBLIC/hello.css",
         "LCDP_public/ESPACE-PUBLIC/faq-accordeon.css",
         "LCDP_public/ESPACE-PUBLIC/faq-admin.css",
-        "LCDP_public/ESPACE-PUBLIC/fiche-parc.css",
         "LCDP_public/OBJET/BOX/04-box-card-produit-in-facture.css",
         "LCDP_public/OBJET/BOX/04-box-card-map-parc.css",
         "LCDP_public/OBJET/BOX/02-box-bandeau-nav.css — bandeau public commun, design home",
-        "LCDP_public/OBJET/BOX/04-box-card-coordonnees-facture.css",
-        "LCDP_public/OBJET/BOX/04-box-fiche-parc.css"
+        "LCDP_public/OBJET/BOX/04-box-card-coordonnees-facture.css"
       ],
       "modules_actives": [
         "c011",
@@ -75,14 +73,12 @@
         "c023",
         "c024",
         "c025",
-        "c026",
         "c034",
         "c049",
         "c055",
-        "c061",
-        "c070"
+        "c061"
       ],
-      "ligne_css": 1547,
+      "ligne_css": 671,
       "source_unique": false
     },
     {
@@ -461,8 +457,17 @@
     "fiche-parc": {
       "css": "lcdp-objets-specifiques.css",
       "html": "OBJET/HTMLBASE/04-fiche-parc.html",
-      "charge_par": "lcdp-central-mobile-first.css",
-      "statut": "Fiche Parc : objets spécifiques, wrapper, image, box-texte, bouton-lien-picto attente et planning ; aucune feuille dédiée."
+      "charge_par": "Imports directs sur la fiche publique ; CSS propriétaires importés par le CENTRAL pour les parcours historiques.",
+      "statut": "Fiche Parc : composition dans OBJETS-SPÉCIFIQUES ; wrapper, images, textes, commandes, attente et planning dans les propriétaires existants. Solde c026/c070 retiré du CENTRAL publié et du module 02 ; aucune feuille dédiée. Contrôle statique ; validation navigateur à effectuer.",
+      "css_proprietaires": [
+        "lcdp-objets-specifiques.css",
+        "lcdp-wrapper.css",
+        "lcdp-image.css",
+        "lcdp-box-texte.css",
+        "lcdp-bouton-lien-picto.css",
+        "lcdp-attente.css",
+        "lcdp-planning.css"
+      ]
     },
     "liste-commandes": {
       "css": "lcdp-liste-commandes.css",
