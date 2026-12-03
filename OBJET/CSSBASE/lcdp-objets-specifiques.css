@@ -1441,13 +1441,13 @@ body.lcdp-mes-acces-page .lcdp-app-wrapper > .lcdp-site-main > .lcdp-planning-vu
 
 
 
-/* OBJET : préparation de l’accès */
+/* OBJET : QR CODE — conteneur de présentation ; image dans IMAGE, consignes dans BOX-TEXTE. */
 
 
 
 
 
-body.lcdp-security-tunnel #preparation-qr {
+body.lcdp-security-tunnel :is(#preparation-qr,.lcdp-qr-code) {
   margin-top: 12px;
   padding: 14px;
   border: 1px solid #f1f5f9;
@@ -1456,7 +1456,8 @@ body.lcdp-security-tunnel #preparation-qr {
   text-align: center;
 }
 
-body.lcdp-security-tunnel #preparation-qr[hidden] { display: none !important; }
+body.lcdp-security-tunnel #preparation-qr[hidden],
+.lcdp-qr-code[hidden] { display: none !important; }
 
 
 

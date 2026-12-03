@@ -1275,7 +1275,7 @@ module.exports = QRCode;
   let parcoursClos=false;
   let messageConfirmation=null;
   const utiliseTelephone=document.getElementById("utilise-telephone");
-  const panneauQr=document.getElementById("preparation-qr");
+  let panneauQr=document.getElementById("preparation-qr");
   const attente=document.getElementById("attente-preparation");
   const afficherAttente=(actif,texte="Validation en cours…")=>{
     attente.setAttribute("aria-label",texte);
@@ -1474,11 +1474,35 @@ module.exports = QRCode;
     if(inscriptionTerminee)destination.searchParams.set("source","inscription-terminee");
     location.assign(destination.href);
   }
+  // Le gabarit QR n'est chargé que pour les écrans ordinateur qui en ont besoin.
+  // Aucun jeton ni donnée de sécurité n'est transmis au chargeur de fragment.
+  if (!mobile && (modeActualisation || flow)) {
+    try {
+      const url = new URL("../OBJET/HTMLBASE/04-qr-code.html?v=20261203-qr-objet-v1", location.href);
+      const reponse = await fetch(url, {credentials:"same-origin", cache:"no-cache", referrerPolicy:"no-referrer", signal:AbortSignal.timeout(8000)});
+      if (!reponse.ok) throw new Error("Gabarit QR indisponible.");
+      const template = document.createElement("template");
+      template.innerHTML = (await reponse.text()).trim();
+      const objet = template.content.querySelector("[data-lcdp-qr-code]");
+      const image = objet?.querySelector("[data-lcdp-qr-code-image]");
+      if (!objet || !image || image.tagName !== "IMG" || image.hasAttribute("src")) throw new Error("Gabarit QR incomplet.");
+      objet.id = "preparation-qr";
+      image.id = "qr-geolocalisation";
+      objet.hidden = true;
+      panneauQr.replaceWith(objet);
+      panneauQr = objet;
+    } catch (e) {
+      erreurInitialisation("Le QR code n’a pas pu être préparé. Reprenez le parcours pour réessayer.");
+      return;
+    }
+  }
   if(modeActualisation){
     flow="";tokenConfirmation="";
     document.getElementById("identification-actualisation").hidden=false;
-    document.getElementById("qr-geolocalisation").src=QR_ACTUALISATION;
-    if(!mobile) panneauQr.hidden=false;
+    if(!mobile) {
+      document.getElementById("qr-geolocalisation").src=QR_ACTUALISATION;
+      panneauQr.hidden=false;
+    }
     document.getElementById("etape-securite").hidden=false;
     document.getElementById("etape-securite").textContent="Sécurité du compte";
     document.getElementById("titre-preparation").textContent="Mise à jour géolocalisation";
