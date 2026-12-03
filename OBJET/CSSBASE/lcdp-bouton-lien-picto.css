@@ -114,6 +114,11 @@ body.lcdp-connexion-membre #lcdp-bandeau-slot .lcdp-box-bandeau-nav__logo-link {
   transition: background-color 200ms ease, color 200ms ease;
 }
 
+/* Menu membre : compacter les lignes des groupes, sans toucher au compte ni aux séparations. */
+.lcdp-box-menu-burger--membre .lcdp-box-menu-burger__list > :is([data-lcdp-menu-role="standard"], [data-lcdp-menu-role="faq"]) {
+  min-height: 36px;
+}
+
 /* Origine : lcdp-menu-burger.css, ligne 98 */
 .lcdp-box-menu-burger__link:hover, .lcdp-box-menu-burger .lcdp-box-menu-burger__button-link:hover, .lcdp-box-menu-burger__link:focus-visible, .lcdp-box-menu-burger .lcdp-box-menu-burger__button-link:focus-visible {
   background: rgba(248,250,252,.8);
@@ -199,6 +204,10 @@ body.lcdp-connexion-membre #lcdp-bandeau-slot .lcdp-box-bandeau-nav__logo-link {
   color: #334155;
   font-weight: 700;
   transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.lcdp-box-menu-burger--membre .lcdp-box-menu-burger__list > .lcdp-box-menu-burger__link--boutique {
+  padding-block: 8px;
 }
 
 /* Origine : lcdp-menu-burger.css, ligne 193 */
