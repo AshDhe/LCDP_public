@@ -31,13 +31,17 @@
 </head>
 
 <body class="lcdp-app-page lcdp-typographie-editoriale-commune">
-  <div id="lcdp-attente-arrivee" class="lcdp-attente-plein-ecran" role="status" hidden aria-label="Chargement de la page">
+  <div id="lcdp-attente-arrivee" class="lcdp-attente-plein-ecran" role="status" aria-label="Chargement de la page">
     <div class="lcdp-loading-spinner" aria-hidden="true">
       <svg class="lcdp-loading-spinner__track" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"></circle></svg>
       <svg class="lcdp-loading-spinner__arc" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="75"></circle></svg>
       <span class="lcdp-loading-spinner__dot"></span>
     </div>
   </div>
+  <script>
+    // Secours si le script d’initialisation ne se charge pas.
+    window.setTimeout(() => document.getElementById("lcdp-attente-arrivee")?.remove(), 15000);
+  </script>
 
   <div class="lcdp-site-page lcdp-app-wrapper">
 
