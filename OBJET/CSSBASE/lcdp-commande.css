@@ -364,10 +364,21 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte--bien
 }
 body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-paiement-refonte--bienfaiteur .lcdp-paiement-refonte__pied {
   box-sizing: border-box;
-  width: auto;
-  margin-inline: 32px;
+  position: relative;
+  width: 100% !important;
+  margin-inline: 0 !important;
   padding-block: 10px 12px;
-  padding-inline: 8px;
+  padding-inline: 40px !important;
+  border-top: 0 !important;
+}
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-paiement-refonte--bienfaiteur .lcdp-paiement-refonte__pied::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline: 32px;
+  height: 1px;
+  background: #f0efed;
+  pointer-events: none;
 }
 
 /* COMMANDE — intégration des cartes de consultation et de ventilation. */
