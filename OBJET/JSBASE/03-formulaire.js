@@ -493,7 +493,7 @@
   // Objet de consultation indépendant : conserve les champs et leurs écouteurs.
   function rendreRubriqueRepliable(rubrique, { deployee = false } = {}) {
     if (!rubrique || rubrique.hasAttribute("data-lcdp-rubrique-repliable")) return;
-    const titre = rubrique.querySelector(":scope > .lcdp-boxtext__title");
+    const titre = rubrique.querySelector(":scope > :is(.lcdp-boxtext__title, .lcdp-box-champ-formulaire__heading)");
     if (!titre?.id) return;
 
     const contenu = document.createElement("div");

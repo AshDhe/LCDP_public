@@ -1681,15 +1681,23 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
 }
 
 /* Rubrique de formulaire repliable, indépendante de la FAQ. */
-.lcdp-box-formulaire[data-lcdp-rubrique-repliable] > .lcdp-boxtext__title {
+:is(.lcdp-box-formulaire, .lcdp-box-formulaire--lecture-compacte)[data-lcdp-rubrique-repliable] > :is(.lcdp-boxtext__title, .lcdp-box-champ-formulaire__heading) {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--lcdp-space-1);
 }
-.lcdp-box-formulaire[data-lcdp-rubrique-repliable] > .lcdp-boxtext__title > span {
+:is(.lcdp-box-formulaire, .lcdp-box-formulaire--lecture-compacte)[data-lcdp-rubrique-repliable] > :is(.lcdp-boxtext__title, .lcdp-box-champ-formulaire__heading) > span {
   min-width: 0;
   overflow-wrap: anywhere;
+}
+/* Densité de consultation : même champ propriétaire, sans surépaisseur. */
+.lcdp-box-formulaire--lecture-dense .lcdp-box-formulaire__fields {
+  --lcdp-form-gap: 4px;
+}
+.lcdp-box-formulaire--lecture-dense .lcdp-box-champ-formulaire[data-lcdp-box-champ-formulaire] {
+  min-height: 0;
+  padding: 4px 10px;
 }
 .lcdp-box-formulaire__contenu-repliable[hidden] {
   display: none !important;
