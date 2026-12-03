@@ -435,9 +435,9 @@
     // Le retour du tunnel désigne la rubrique et le bouton précis de départ.
     const urlRetour = new URL(window.location.href);
     const retour = urlRetour.searchParams.get("retour");
-    const cibleRetour = retour === "bienfaiteur" ? bienfaiteur : retour === "abonnement" ? souscrire : null;
+    const cibleRetour = retour === "dfa" ? don : retour === "bienfaiteur" ? bienfaiteur : retour === "abonnement" ? souscrire : null;
     if (cibleRetour) {
-      urlRetour.hash = retour === "bienfaiteur" ? "dfa" : "boutique";
+      urlRetour.hash = retour === "bienfaiteur" || retour === "dfa" ? "dfa" : "boutique";
       urlRetour.searchParams.delete("retour");
       window.history.replaceState(window.history.state,"",urlRetour.href);
     }
@@ -487,7 +487,7 @@
       await ouvrirDialogueBoutique(situation);
       return;
     }
-    window.location.assign(urlMembre("/ESPACE-MEMBRE/dfa-membre.html?v=20261126-dfa-direct-v9"));
+    window.location.assign(urlMembre("/ESPACE-MEMBRE/dfa-membre.html?origine=boutique&vue=versement"));
     return true;
   }, true);
 
