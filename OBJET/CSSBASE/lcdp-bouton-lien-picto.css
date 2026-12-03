@@ -6562,6 +6562,22 @@ html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-hom
   --lcdp-badge-bordure: #f6d9a0;
   --lcdp-badge-texte: #8a430c;
 }
+/* Variante sans bordure du badge de démarrage : seules les différences avec le badge commun. */
+.lcdp-ui-badge--demarrage {
+  padding: 5px 10px;
+  border: 0;
+  font-size: .68rem;
+  letter-spacing: .025em;
+}
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage__badge {
+  max-width: calc(100% - 40px);
+}
+/* Les propriétés visuelles sont désormais définies par .lcdp-ui-badge.
+   Ne conserver ici que les contraintes de position du workflow ABO-RÉZA. */
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-preparation__badge {
+  max-width: calc(100% - 55px);
+  margin: 0 0 12px !important;
+}
 /* Conserve la métrique exacte du surtitre d'accueil. */
 .lcdp-ui-badge--eyebrow {
   padding: 6px 12px;
