@@ -255,12 +255,16 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__prix
 }
 
 /* Densité de consultation : même champ propriétaire, sans surépaisseur. */
-:where(body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur) .lcdp-box-formulaire--lecture-dense .lcdp-box-formulaire__fields:not(.lcdp-commande-adresse *) {
+:where(body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur) .lcdp-box-formulaire--lecture-dense .lcdp-box-formulaire__fields {
   --lcdp-form-gap: 4px;
 }
-:where(body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur) .lcdp-box-formulaire--lecture-dense .lcdp-box-champ-formulaire[data-lcdp-box-champ-formulaire]:not(.lcdp-commande-adresse *) {
+:where(body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur) .lcdp-box-formulaire--lecture-dense .lcdp-box-champ-formulaire[data-lcdp-box-champ-formulaire] {
   min-height: 0;
   padding: 4px 10px;
+}
+/* Densité COMMANDE : le champ modifiable réserve la hauteur de son picto propriétaire. */
+:where(body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur) .lcdp-box-formulaire--lecture-dense .lcdp-box-champ-formulaire--modifiable[data-lcdp-box-champ-formulaire] {
+  min-height: calc(var(--lcdp-champ-modifiable-action-size, 32px) + 8px);
 }
 
 /* Variantes des objets utilisées dans le parcours abonnement. */
