@@ -1,8 +1,8 @@
-/* Règles du parcours Réserver — ancien style HTML, avant variantes existantes. */
+/* WORKFLOW COMMANDE : région intégrée et véritable dialogue de paiement. */
 
 
-/* Lightbox de paiement uniquement : exclut le workflow COMMANDE intégré. */
-.lcdp-box-workflow-commande:not([role="region"]) {
+/* Dialogue de paiement : géométrie réservée au rôle dialog. */
+.lcdp-box-workflow-commande[role="dialog"] {
   position: fixed;
   inset: 0;
   z-index: 5000;
@@ -15,7 +15,7 @@
   justify-content: center;
 }
 
-.lcdp-box-workflow-commande:not([role="region"]) > .lcdp-box-workflow-commande__card {
+.lcdp-box-workflow-commande[role="dialog"] > .lcdp-box-workflow-commande__card {
   position: relative;
   width: min(100%, 560px);
   max-height: calc(100vh - (var(--lcdp-space-3) * 2));
@@ -28,20 +28,7 @@
   transition: none;
 }
 
-.lcdp-box-workflow-commande--emails-famille:not([role="region"]) .lcdp-box-workflow-commande__card {
-  width: min(100%, 860px);
-}
-
-.lcdp-box-workflow-commande--calendrier-mois:not([role="region"]) .lcdp-box-workflow-commande__card {
-  width: min(100%, 760px);
-}
-
-.lcdp-box-workflow-commande--calendrier-an:not([role="region"]) .lcdp-box-workflow-commande__card {
-  width: min(100%, 820px);
-}
-
-.lcdp-box-workflow-commande--recapitulatif:not([role="region"]) .lcdp-box-workflow-commande__card,
-.lcdp-box-workflow-commande--paiement:not([role="region"]) .lcdp-box-workflow-commande__card {
+.lcdp-box-workflow-commande--recapitulatif[role="dialog"] > .lcdp-box-workflow-commande__card {
   width: min(100%, 760px);
 }
 
@@ -69,11 +56,11 @@
 
 
 @media (min-width: 768px) {
-.lcdp-box-workflow-commande:not([role="region"]) {
+.lcdp-box-workflow-commande[role="dialog"] {
     padding: var(--lcdp-space-4);
   }
 
-.lcdp-box-workflow-commande:not([role="region"]) > .lcdp-box-workflow-commande__card {
+.lcdp-box-workflow-commande[role="dialog"] > .lcdp-box-workflow-commande__card {
     max-height: calc(100vh - (var(--lcdp-space-4) * 2));
     padding: var(--lcdp-space-5);
   }
@@ -90,138 +77,14 @@
 
 }
 
-.lcdp-box-workflow-commande--aboreza-continu:not([role="region"]) {
-  z-index: 5100;
-}
-
-.lcdp-box-workflow-commande--aboreza-continu:not([role="region"]) .lcdp-box-workflow-commande__card {
-  width: min(100%, 680px);
-  height: min(540px, calc(100dvh - 36px));
-  min-height: 0;
-  max-height: calc(100dvh - 36px);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-.lcdp-box-workflow-commande--aboreza-continu:not([role="region"]) .lcdp-box-workflow-commande__content {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-gutter: stable;
-}
-
-.lcdp-box-workflow-commande--aboreza-continu:not([role="region"]) .lcdp-workflow-commande-box {
-  animation: lcdp-aboreza-etape-entree 120ms ease-out both;
-  will-change: auto;
-}
-
-
-@keyframes lcdp-aboreza-etape-entree {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@media (min-width: 768px) {
-.lcdp-box-workflow-commande--aboreza-continu:not([role="region"]) .lcdp-box-workflow-commande__card {
-    height: min(540px, calc(100dvh - 48px));
-    max-height: calc(100dvh - 48px);
-  }
-
-}
-
-@media (max-width: 767px) {
-.lcdp-box-workflow-commande--aboreza-continu:not([role="region"]) {
-    padding: var(--lcdp-space-2);
-  }
-
-.lcdp-box-workflow-commande--aboreza-continu:not([role="region"]) .lcdp-box-workflow-commande__card {
-    width: 100%;
-    height: calc(100dvh - (var(--lcdp-space-2) * 2));
-    max-height: calc(100dvh - (var(--lcdp-space-2) * 2));
-    padding: var(--lcdp-space-3);
-  }
-
-.lcdp-box-workflow-commande--aboreza-continu:not([role="region"]) .lcdp-box-workflow-commande__content {
-    scrollbar-gutter: auto;
-  }
-
-}
-
-@media (prefers-reduced-motion: reduce) {
-.lcdp-box-workflow-commande--aboreza-continu:not([role="region"]) .lcdp-workflow-commande-box {
-    animation: none;
-  }
-
-}
-
-
-.lcdp-box-workflow-commande--aboreza-continu:not([role="region"]):has(.lcdp-aboreza-deuxieme-etape) .lcdp-box-workflow-commande__card,
-.lcdp-box-workflow-commande--aboreza-continu:not([role="region"]):has(.lcdp-aboreza-recap-final) .lcdp-box-workflow-commande__card {
-  width: min(700px, 100%);
-  height: min(670px, calc(100dvh - 32px));
-  max-height: calc(100dvh - 32px);
-}
-
-.lcdp-box-workflow-commande--aboreza-continu:not([role="region"]):has(.lcdp-aboreza-modal-compact) .lcdp-box-workflow-commande__card {
-  width: min(560px, 100%);
-  height: auto;
-  min-height: 210px;
-  max-height: calc(100dvh - 32px);
-}
-
-
-.lcdp-box-workflow-commande--aboreza-continu:not([role="region"]).lcdp-box-workflow-commande--choix-horaire:not([role="region"]) .lcdp-box-workflow-commande__card {
-  width: min(720px, 100%);
-  height: auto;
-  max-height: calc(100dvh - 32px);
-}
-
-
-@media (max-width: 767px) {
-.lcdp-box-workflow-commande--aboreza-continu:not([role="region"]):has(.lcdp-aboreza-modal-compact) .lcdp-box-workflow-commande__card,
-  .lcdp-box-workflow-commande--aboreza-continu:not([role="region"]).lcdp-box-workflow-commande--choix-horaire:not([role="region"]) .lcdp-box-workflow-commande__card { height: auto; max-height: calc(100dvh - 18px); }
-
-.lcdp-box-workflow-commande--aboreza-continu:not([role="region"]):has(.lcdp-aboreza-deuxieme-etape) .lcdp-box-workflow-commande__card { height: calc(100dvh - 18px); }
-
-
-}
-
-/* LOT 2 — transfert depuis lcdp-planifier.css ; règles à reventiler. */
-
-/* ABO-RÉZA — 05-11-2026 : étapes 1/2 compactes et bouton Planifier permanent.
-   Réservé au workflow d'abonnement ; ne modifie aucun autre dialogue. */
-.lcdp-box-workflow-commande:not([role="region"]):has(select):not(.lcdp-aboreza-etape2) > .lcdp-box-workflow-commande__card {
-  box-sizing: border-box;
-  width: min(100%, 440px) !important;
-  min-height: 0 !important;
-  height: auto !important;
-  max-height: calc(100dvh - 28px) !important;
-  padding: 22px 20px 20px !important;
-  overflow-y: auto;
-}
-
-
 /* Étape 2 : la coque et la box intérieure se répartissent la hauteur.
    Les informations et les CGV défilent ; l'action conserve sa vraie place
    hors de cette zone, avec son gestionnaire de clic d'origine. */
-.lcdp-box-workflow-commande.lcdp-aboreza-etape2:not([role="region"]) {
-  box-sizing: border-box;
-  padding: 12px !important;
-}
 .lcdp-box-workflow-commande.lcdp-aboreza-etape2 > .lcdp-box-workflow-commande__card {
   display: flex !important;
   flex-direction: column !important;
   box-sizing: border-box;
   min-height: 0 !important;
-}
-.lcdp-box-workflow-commande.lcdp-aboreza-etape2:not([role="region"]) > .lcdp-box-workflow-commande__card {
-  width: min(100%, 590px) !important;
-  max-width: 590px !important;
-  max-height: min(90dvh, 680px) !important;
-  padding: 19px 19px 14px !important;
-  overflow: hidden !important;
 }
 .lcdp-box-workflow-commande.lcdp-aboreza-etape2 .lcdp-box-workflow-commande__content {
   box-sizing: border-box;
@@ -247,14 +110,6 @@
   scrollbar-color: #abb5a6 transparent;
 }
 
-@media (max-width: 480px) {
-  .lcdp-box-workflow-commande.lcdp-aboreza-etape2:not([role="region"]) > .lcdp-box-workflow-commande__card {
-    max-height: calc(100dvh - 24px) !important;
-    padding: 15px 12px 12px !important;
-  }
-
-
-}
 
 
 
