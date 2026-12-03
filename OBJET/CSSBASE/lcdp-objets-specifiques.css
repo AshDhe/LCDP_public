@@ -7014,7 +7014,7 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
 }
 
 /* CARD ABONNEMENT SOUSCRIT / CARD DFA — identité d'un produit et informations associées. */
-.lcdp-box-card-abonnement--souscrit,
+.lcdp-box-card-abo-souscrit,
 .lcdp-box-card-dfa--produit,
 .lcdp-box-card-paiement {
   box-sizing: border-box;
@@ -7032,7 +7032,7 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   box-shadow: none;
   text-align: left;
 }
-.lcdp-box-card-abonnement--mise-en-avant,
+.lcdp-box-card-abo-souscrit--mise-en-avant,
 .lcdp-box-card-dfa--mise-en-avant {
   border-color: #fcd873;
   border-radius: 17px;
@@ -7064,6 +7064,32 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   overflow-wrap: anywhere;
 }
 
+/* CARD ABO SOUSCRIT — nom, détail et période : les dates restent près du libellé. */
+.lcdp-box-card-abo-souscrit {
+  padding: 7px 10px;
+  gap: 4px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.lcdp-box-card-abo-souscrit--mise-en-avant {
+  padding: 14px;
+  gap: 8px;
+}
+.lcdp-box-card-abo-souscrit__entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lcdp-box-card-abo-souscrit__periode {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+}
+
 /* CARD PAIEMENT — conditions de règlement, liste de une à plusieurs échéances. */
 .lcdp-box-card-paiement__titre {
   margin: 0;
@@ -7086,7 +7112,7 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  padding: var(--lcdp-space-3);
+  padding: 7px 10px;
   border: 1px solid #e7e5e4;
   border-radius: 12px;
   background: #fafaf9;
@@ -7095,17 +7121,17 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
 .lcdp-box-card-prix__list {
   display: flex;
   flex-direction: column;
-  gap: var(--lcdp-space-2);
+  gap: 3px;
   margin: 0;
 }
 .lcdp-box-card-prix__row {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: var(--lcdp-space-2);
+  gap: 8px;
   min-width: 0;
-  font-size: .84rem;
-  line-height: 1.5;
+  font-size: .76rem;
+  line-height: 1.35;
 }
 .lcdp-box-card-prix__row dt {
   flex: 1 1 auto;

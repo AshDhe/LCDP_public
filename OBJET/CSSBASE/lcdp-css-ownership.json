@@ -681,9 +681,7 @@
       },
       "statut": "Composition et variantes structurelles de la carte dans OBJETS-SPÉCIFIQUES ; textes et actions dans leurs propriétaires. COMMANDE organise uniquement le parcours et son intégration.",
       "variantes": [
-        "standard : gestion d’un abonnement existant",
-        "souscrit : produit et période dans une carte",
-        "mise-en-avant : identité graphique optionnelle de la carte souscrit"
+        "standard : gestion d’un abonnement existant"
       ]
     },
     "carte-dfa": {
@@ -960,7 +958,7 @@
       "css": "lcdp-objets-specifiques.css",
       "selecteur": ".lcdp-box-card-prix",
       "charge_par": "lcdp-central-mobile-first.css ou CSS propriétaire direct",
-      "statut": "Ventilation autonome de trois lignes TTC / TVA / HT ; libellés et valeurs fournis par le consommateur. Les dimensions propres à COMMANDE restent dans lcdp-commande.css."
+      "statut": "Ventilation autonome TTC / TVA / HT, identité et dimensions dans OBJETS-SPÉCIFIQUES. COMMANDE ne règle que l'espacement externe."
     },
     "carte-paiement": {
       "html": "OBJET/HTMLBASE/04-card-paiement.html",
@@ -968,6 +966,30 @@
       "selecteur": ".lcdp-box-card-paiement",
       "charge_par": "lcdp-central-mobile-first.css ou CSS propriétaire direct",
       "statut": "Conditions de paiement : liste d’échéances alimentée par le consommateur ; ne sélectionne aucun moyen de paiement et ne crée aucun échéancier métier. Dimensions de COMMANDE dans lcdp-commande.css."
+    },
+    "carte-abo-souscrit": {
+      "html": "OBJET/HTMLBASE/04-card-abo-souscrit.html",
+      "css": "lcdp-objets-specifiques.css",
+      "selecteur": ".lcdp-box-card-abo-souscrit",
+      "dependances": {
+        "lcdp-bouton-lien-picto.css": "bouton Détail"
+      },
+      "variantes": [
+        "standard",
+        "mise-en-avant"
+      ],
+      "statut": "Nom, durée, période et accès facultatif à CARD ABO STANDARD DETAIL ; aucun style interne dans COMMANDE."
+    },
+    "carte-abo-standard-detail": {
+      "html": "OBJET/HTMLBASE/04-card-abo-standard-detail.html",
+      "js": "OBJET/JSBASE/04-card-abo-standard-detail.js",
+      "css": "lcdp-objets-specifiques.css",
+      "selecteur": ".lcdp-box-card-abo-standard-detail",
+      "dependances": {
+        "lcdp-box-texte.css": "libellés",
+        "lcdp-bouton-lien-picto.css": "pastilles et actions"
+      },
+      "statut": "Fragment commun du tableau des abonnements et de la consultation Détail ; mêmes données, souscription facultative."
     }
   }
 }

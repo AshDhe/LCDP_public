@@ -617,28 +617,17 @@ body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur .lcdp-paiement-refon
 }
 
 /* COMMANDE — intégration des cartes de consultation et de ventilation. */
-body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur :is(.lcdp-box-card-abonnement--souscrit, .lcdp-box-card-dfa--produit, .lcdp-box-card-paiement) {
+body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur :is(.lcdp-box-card-dfa--produit, .lcdp-box-card-paiement) {
   padding: 7px 10px;
   gap: 4px;
   font-size: 13px;
   line-height: 1.5;
 }
-body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur :is(.lcdp-box-card-abonnement--mise-en-avant, .lcdp-box-card-dfa--mise-en-avant) {
+body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur .lcdp-box-card-dfa--mise-en-avant {
   padding: 14px;
 }
 body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur .lcdp-box-card-paiement__echeances {
   gap: 3px;
-  font-size: .76rem;
-  line-height: 1.35;
-}
-body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur .lcdp-box-card-prix {
-  padding: 7px 10px;
-}
-body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur .lcdp-box-card-prix__list {
-  gap: 3px;
-}
-body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur .lcdp-box-card-prix__row {
-  gap: 8px;
   font-size: .76rem;
   line-height: 1.35;
 }
@@ -657,12 +646,6 @@ body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur div.lcdp-paiement-re
 body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur div.lcdp-paiement-refonte__contenu:has(> h3.lcdp-text-strong-left) .lcdp-box-champ-formulaire[data-lcdp-box-champ-formulaire] {
   padding: 8px 10px;
 }
-body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur div.lcdp-paiement-refonte__contenu:has(> h3.lcdp-text-strong-left) > :is(.lcdp-box-card-abonnement--souscrit, .lcdp-box-card-dfa--produit) {
+body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur div.lcdp-paiement-refonte__contenu:has(> h3.lcdp-text-strong-left) > .lcdp-box-card-dfa--produit {
   gap: 8px;
-}
-body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur div.lcdp-paiement-refonte__contenu:has(> h3.lcdp-text-strong-left) > .lcdp-box-card-prix {
-  padding: 11px 12px;
-}
-body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur div.lcdp-paiement-refonte__contenu:has(> h3.lcdp-text-strong-left) .lcdp-box-card-prix__list {
-  gap: 6px;
 }
