@@ -1254,10 +1254,6 @@ body.lcdp-page-reserver.lcdp-reserver-actions-footer-active .lcdp-site-main {
 @media(max-height:610px){ .public-home__bandeau-reserve { --lcdp-bandeau-taille:clamp(32px,9vh,52px); } }
 
 /* Variante de l'objet ALERTE PLANIFIER intégrée au socle propriétaire de MON COMPTE. */
-:where(html[data-lcdp-compte-css-autonome]) body.lcdp-page-mon-compte > .lcdp-app-wrapper {
-  position:relative;
-  isolation:isolate;
-}
 
 /* PAIEMENT — règles transférées du tunnel, sélecteurs et valeurs conservés. */
 .lcdp-stripe-page *,.lcdp-stripe-page *::before,.lcdp-stripe-page *::after {box-sizing:border-box}
@@ -1848,4 +1844,15 @@ body.lcdp-stripe-page .lcdp-app-wrapper > main.lcdp-stripe .lcdp-stripe__corps {
 
 :where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre .lcdp-accueil-intro > #mention-statut-membre.lcdp-etiquette-statut-membre {
   margin: var(--lcdp-space-3) auto var(--lcdp-space-2);
+}
+
+/* Rationalisation : QUESTIONNAIRE et ALERTE PLANIFIER — règles existantes, sans changement de valeurs. */
+body.lcdp-page-accueil-membre > .public-home__app.lcdp-app-wrapper {
+  position:relative;
+  isolation:isolate;
+}
+
+body.lcdp-page-mon-compte > .lcdp-app-wrapper {
+  position:relative;
+  isolation:isolate;
 }

@@ -2,15 +2,15 @@
 @import url("./lcdp-bandeau-nav.css?v=20261203-proprietaires-v1");
 @import url("./lcdp-menu-burger.css?v=20261201-tunnel-autonome-v2");
 @import url("./lcdp-footer.css?v=20261203-proprietaires-v1");
-@import url("./lcdp-wrapper.css?v=20261203-accueils-proprietaires-v2");
-@import url("./lcdp-bouton-lien-picto.css?v=20261203-accueils-proprietaires-v2");
-@import url("./lcdp-boite-dialogue.css?v=20261203-diginum-v1");
-@import url("./lcdp-formulaire.css?v=20261203-diginum-v1");
+@import url("./lcdp-wrapper.css?v=20261203-questionnaire-alerte-v1");
+@import url("./lcdp-bouton-lien-picto.css?v=20261203-questionnaire-alerte-v1");
+@import url("./lcdp-boite-dialogue.css?v=20261203-questionnaire-alerte-v1");
+@import url("./lcdp-formulaire.css?v=20261203-questionnaire-alerte-v1");
 @import url("./lcdp-invitation-abonnement.css?v=20261203-card-membre-v1");
 @import url("./lcdp-liste-commandes.css");
-@import url("./lcdp-box-texte.css?v=20261203-accueils-proprietaires-v2");
-@import url("./lcdp-objets-specifiques.css?v=20261203-diginum-v1");
-@import url("./lcdp-image.css?v=20261203-macle-proprietaires-v1");
+@import url("./lcdp-box-texte.css?v=20261203-questionnaire-alerte-v1");
+@import url("./lcdp-objets-specifiques.css?v=20261203-questionnaire-alerte-v1");
+@import url("./lcdp-image.css?v=20261203-questionnaire-alerte-v1");
 @import url("./lcdp-attente.css?v=20261203-accueils-proprietaires-v2");
 @import url("./lcdp-commande.css?v=20261203-commande-proprietaire-v3");
 @import url("./lcdp-planning.css?v=20261203-planning-simplification-v9");
@@ -1110,102 +1110,6 @@
 
 
 
-
-.lcdp-box-questionnaire {
-  display: grid;
-  gap: clamp(16px, 3vw, 23px);
-  min-width: 0;
-  width: 100%;
-  color: var(--lcdp-color-text, #1f2a24);
-  font-family: var(--lcdp-font-main);
-  line-height: 1.55;
-}
-
-.lcdp-box-questionnaire__entete {
-  padding: 0 35px 16px 0;
-  border-bottom: 1px solid var(--lcdp-color-border, #dce2da);
-}
-
-.lcdp-box-questionnaire__titre {
-  margin: 0;
-  font-size: clamp(1.35rem, 4vw, 1.8rem);
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  font-weight: 600;
-  color: var(--lcdp-color-primary, #234438);
-}
-
-.lcdp-box-questionnaire__introduction {
-  display: grid;
-  gap: 8px;
-  padding-inline: 1px;
-  font-size: 1rem;
-}
-
-.lcdp-box-questionnaire__introduction p,
-.lcdp-box-questionnaire__texte {
-  margin: 0;
-  font-size: 0.98rem;
-  line-height: 1.58;
-  overflow-wrap: anywhere;
-}
-
-.lcdp-box-questionnaire__section {
-  display: grid;
-  gap: 9px;
-  padding: clamp(14px, 3vw, 20px);
-  border: 1px solid var(--lcdp-color-border, #dce2da);
-  border-radius: var(--lcdp-radius-medium, 16px);
-  background: var(--lcdp-color-surface, #fff);
-}
-
-.lcdp-box-questionnaire__section-titre {
-  margin: 0;
-  color: var(--lcdp-color-primary, #234438);
-  font-size: 1.07rem;
-  line-height: 1.32;
-  font-weight: 600;
-}
-
-.lcdp-box-questionnaire__section--valorisee {
-  border-color: rgba(85, 115, 63, 0.36);
-  background: var(--lcdp-color-surface-soft, #f7f7f4);
-}
-
-.lcdp-box-questionnaire__actions {
-  width: 100%;
-  padding: 5px 0 0;
-  border-top: 1px solid var(--lcdp-color-border, #dce2da);
-}
-
-/* Coque du formulaire : les champs et validations restent pilotés par
-   le composant générique 03-box-formulaire, sans redéfinition de ses inputs. */
-.lcdp-box-questionnaire--formulaire {
-  gap: 0;
-}
-
-.lcdp-box-questionnaire--formulaire .lcdp-box-formulaire {
-  width: 100%;
-  min-width: 0;
-}
-
-.lcdp-box-questionnaire--formulaire .lcdp-box-formulaire {
-  margin: 0;
-}
-
-@media (max-width: 480px) {
-  
-
-  
-
-  .lcdp-box-questionnaire__entete {
-    padding-right: 30px;
-  }
-
-  .lcdp-box-questionnaire__section {
-    padding: 15px 13px;
-  }
-}
 
 /* OBJET : 05-TABLE-LECTURE | CSS source rationalise */
 .lcdp-table-lecture,
@@ -3111,101 +3015,7 @@
   
 
 
-:where(html[data-lcdp-css~="c064"]) .lcdp-box-commande-bar {
-  width: 100%;
-  min-width: 0;
-  max-width: none;
-  flex: 0 0 auto;
-  align-self: stretch;
-  box-sizing: border-box;
-}
-:where(html[data-lcdp-css~="c064"]) .lcdp-box-commande-bar__actions {
-  width: 100%;
-  min-width: 0;
-  max-width: none;
-  margin-inline: auto;
-  padding-inline: 8px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--lcdp-space-2);
-  box-sizing: border-box;
-}
-:where(html[data-lcdp-css~="c064"]) .lcdp-box-commande-bar__actions .lcdp-button {
-  width: auto !important;
-  min-width: 0 !important;
-  max-width: 100% !important;
-  flex: 0 0 auto !important;
-  min-height: 40px !important;
-  height: auto !important;
-  margin: 0 !important;
-  padding: 7px 12px !important;
-  border-radius: 8px !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 8px !important;
-  font-family: var(--lcdp-font-main) !important;
-  font-size: 0.82rem !important;
-  line-height: 1.15 !important;
-  font-weight: 700 !important;
-  letter-spacing: 0 !important;
-  text-align: center !important;
-  white-space: nowrap !important;
-  overflow-wrap: normal;
-  text-wrap: balance;
-  box-sizing: border-box;
-}
-:where(html[data-lcdp-css~="c064"]) .lcdp-box-commande-bar__icone {
-  width: 20px;
-  height: 20px;
-  flex: 0 0 20px;
-  display: block;
-  object-fit: contain;
-}
-:where(html[data-lcdp-css~="c064"]) .lcdp-box-commande-bar__actions #bouton-changer-departement:not(:has(.lcdp-box-commande-bar__icone))::before,:where(html[data-lcdp-css~="c064"]) .lcdp-box-commande-bar__actions #bouton-demander-ia:not(:has(.lcdp-box-commande-bar__icone))::before {
-  content: "";
-  width: 20px;
-  height: 20px;
-  flex: 0 0 20px;
-  display: block;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: contain;
-  filter: brightness(0) invert(1);
-}
-:where(html[data-lcdp-css~="c064"]) .lcdp-box-commande-bar__actions #bouton-changer-departement:not(:has(.lcdp-box-commande-bar__icone))::before {
-  background-image: url("../IMAG/PICTO/picto-changer-donnees.svg");
-}
-:where(html[data-lcdp-css~="c064"]) .lcdp-box-commande-bar__actions #bouton-demander-ia:not(:has(.lcdp-box-commande-bar__icone))::before {
-  background-image: url("../IMAG/PICTO/picto-recherche-ia.svg");
-}
-:where(html[data-lcdp-css~="c064"]) .lcdp-box-commande-bar__libelle {
-  min-width: 0;
-}
-:where(html[data-lcdp-css~="c064"]) .lcdp-box-commande-bar__actions .lcdp-button-primary .lcdp-box-commande-bar__icone,:where(html[data-lcdp-css~="c064"]) .lcdp-box-commande-bar__actions .lcdp-button-orange .lcdp-box-commande-bar__icone {
-  filter: brightness(0) invert(1);
-}
-:where(html[data-lcdp-css~="c064"]) .lcdp-box-commande-bar__actions > :first-child,:where(html[data-lcdp-css~="c064"]) .lcdp-box-commande-bar__actions > :last-child {
-  margin: 0 !important;
-}
-:where(html[data-lcdp-css~="c064"]) .lcdp-box-commande-bar--encadree {
-  padding: 10px;
-  border: 1px solid var(--lcdp-color-border);
-  border-radius: var(--lcdp-radius-large);
-  background: var(--lcdp-color-surface);
-}
-:where(html[data-lcdp-css~="c064"]) .lcdp-box-commande-bar__actions #bouton-demander-ia,
-:where(html[data-lcdp-css~="c064"]) .lcdp-box-commande-bar__actions #bouton-demander-ia:hover,
-:where(html[data-lcdp-css~="c064"]) .lcdp-box-commande-bar__actions #bouton-demander-ia:focus,
-:where(html[data-lcdp-css~="c064"]) .lcdp-box-commande-bar__actions #bouton-demander-ia:active {
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-}
-:where(html[data-lcdp-css~="c064"]) .lcdp-box-commande-bar__actions #bouton-demander-ia svg {
-  color: inherit !important;
-}
+
 
 
 

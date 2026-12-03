@@ -1968,39 +1968,15 @@ html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-hom
    Activation limitée à la page migrée ; feuilles historiques conservées pour les autres consommateurs. */
 
 
-:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-alerte-planifier-slot .lcdp-alerte-etat {
-  margin:10px 0;font-size:13px;color:var(--lcdp-color-text-muted);
-}
-
-:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-box-dialogue-bouton__title {
-  margin:0 0 6px;
-}
-
-:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-box-dialogue-bouton__text {
-  margin:0 0 10px;
-}
-
-:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-critere__titre {
-  font-size:10px;
-  font-weight:700;
-  line-height:1.3;
-  letter-spacing:.06em;
-  text-transform:uppercase;
-  color:#a8a29e;
-}
-
-:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-critere__maximum {
-  color:#a8a29e;
-  font-size:10px;
-  line-height:1.2;
-}
 
 
-:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-formulaire .lcdp-alerte-etat {
-  margin:0;
-  font-size:12px;
-  color:var(--lcdp-color-text-muted);
-}
+
+
+
+
+
+
+
 
 
 /* TABLOABO — textes, libellés et sous-titre. */
@@ -4820,4 +4796,88 @@ body.lcdp-page-reserver .lcdp-planifier-wrapper #lcdp-planifier-jour-overlay-slo
   font-weight: 400;
   font-size: 1rem;
   line-height: 1.4;
+}
+
+/* Rationalisation : QUESTIONNAIRE et ALERTE PLANIFIER — règles existantes, sans changement de valeurs. */
+.lcdp-box-questionnaire__titre {
+  margin: 0;
+  font-size: clamp(1.35rem, 4vw, 1.8rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  color: var(--lcdp-color-primary, #234438);
+}
+
+.lcdp-box-questionnaire__introduction p,
+.lcdp-box-questionnaire__texte {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.58;
+  overflow-wrap: anywhere;
+}
+
+.lcdp-box-questionnaire__section-titre {
+  margin: 0;
+  color: var(--lcdp-color-primary, #234438);
+  font-size: 1.07rem;
+  line-height: 1.32;
+  font-weight: 600;
+}
+
+#lcdp-alerte-planifier-slot .lcdp-alerte-etat {
+  margin:10px 0;font-size:13px;color:var(--lcdp-color-text-muted);
+}
+
+#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-box-dialogue-bouton__title {
+  margin:0 0 6px;
+}
+
+#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-box-dialogue-bouton__text {
+  margin:0 0 10px;
+}
+
+#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-critere__titre {
+  font-size:10px;
+  font-weight:700;
+  line-height:1.3;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:#a8a29e;
+}
+
+#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-critere__maximum {
+  color:#a8a29e;
+  font-size:10px;
+  line-height:1.2;
+}
+
+#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-formulaire .lcdp-alerte-etat {
+  margin:0;
+  font-size:12px;
+  color:var(--lcdp-color-text-muted);
+}
+
+#lcdp-planning-calendrier-slot .lcdp-box-liste-card__title.lcdp-editorial-eyebrow {
+  font-size: 14px;
+  color: #64748b;
+}
+
+body.lcdp-mes-acces-page .lcdp-mes-acces-entree__titre {
+  margin:0;
+  color:var(--lcdp-color-primary, var(--lcdp-color-planifier-accent));
+  font-size:1.15rem;
+  line-height:1.4;
+}
+
+body.lcdp-mes-acces-page .lcdp-mes-acces-entree__texte {
+  margin:0;
+  padding:var(--lcdp-space-3, 12px);
+  color:var(--lcdp-color-text, #1f2937);
+  background:var(--lcdp-color-surface-soft, #f8faf7);
+  border:1px solid var(--lcdp-color-border, #dbe2d9);
+  border-radius:var(--lcdp-radius-medium, 12px);
+  line-height:1.55;
+  font-size:0.9rem;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
 }

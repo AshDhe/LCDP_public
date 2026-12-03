@@ -6300,39 +6300,14 @@ html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-hom
 
 /* Variantes des objets ALERTE PLANIFIER et DA intégrées au socle propriétaire de MON COMPTE.
    Activation limitée à la page migrée ; feuilles historiques conservées pour les autres consommateurs. */
-:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-critere__retirer {
-  flex:0 0 auto;
-  border:0;
-  padding:0 2px;
-  color:var(--lcdp-color-text-muted);
-  background:transparent;
-  font-size:17px;
-  line-height:1;
-  cursor:pointer;
-}
 
-:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-critere__saisie button {
-  flex:0 0 auto;
-}
 
-:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-critere > .lcdp-button {
-  align-self:stretch;
-}
 
-:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-formulaire__actions .lcdp-button {
-  box-sizing:border-box;
-  width:auto;
-  max-width:100%;
-  min-width:0;
-  min-height:36px;
-  margin:0;
-  padding:7px 10px;
-  font-size:12px;
-}
 
-:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-critere > .lcdp-button {
-  width:100%;
-}
+
+
+
+
 
 
 :where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-alerte-calendrier-hote .lcdp-box-calendrier-mois__nav-button {
@@ -6349,9 +6324,7 @@ html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-hom
   width:32px;height:32px;cursor:pointer;
 }
 
-:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-lightbox-slot .lcdp-recherche-express-dialogue .lcdp-express-dates button[aria-pressed="true"] {
-  background:var(--lcdp-color-planifier-date-active);color:#fff;border-color:var(--lcdp-color-planifier-date-active)
-}
+
 
 
 /* Commandes de consultation compacte : variante des propriétaires existants. */
@@ -9503,4 +9476,44 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-ligne-
 
 :where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach :is(button, a, [role="button"]):focus:not(:focus-visible) {
   outline: none;
+}
+
+/* Rationalisation : QUESTIONNAIRE et ALERTE PLANIFIER — règles existantes, sans changement de valeurs. */
+#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-critere__retirer {
+  flex:0 0 auto;
+  border:0;
+  padding:0 2px;
+  color:var(--lcdp-color-text-muted);
+  background:transparent;
+  font-size:17px;
+  line-height:1;
+  cursor:pointer;
+}
+
+#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-critere__saisie button {
+  flex:0 0 auto;
+}
+
+#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-critere > .lcdp-button {
+  align-self:stretch;
+}
+
+#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-critere .lcdp-button,
+#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-formulaire__actions .lcdp-button {
+  box-sizing:border-box;
+  width:auto;
+  max-width:100%;
+  min-width:0;
+  min-height:36px;
+  margin:0;
+  padding:7px 10px;
+  font-size:12px;
+}
+
+#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-critere > .lcdp-button {
+  width:100%;
+}
+
+#lcdp-lightbox-slot .lcdp-recherche-express-dialogue .lcdp-express-dates button[aria-pressed="true"] {
+  background:var(--lcdp-color-planifier-date-active);color:#fff;border-color:var(--lcdp-color-planifier-date-active)
 }

@@ -4315,21 +4315,12 @@ body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :i
 
 /* Variantes des objets ALERTE PLANIFIER et DA intégrées au socle propriétaire de MON COMPTE.
    Activation limitée à la page migrée ; feuilles historiques conservées pour les autres consommateurs. */
-:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-alerte-planifier-slot .lcdp-alerte-resultats {
-  margin-top:16px;
-}
 
-:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-alerte-planifier-slot .lcdp-alerte-liste {
-  list-style:none;padding:0;margin:14px 0;display:grid;gap:10px;
-}
 
-:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-alerte-planifier-slot .lcdp-alerte-liste > li {
-  padding:12px;border:1px solid var(--lcdp-color-border);border-radius:var(--lcdp-radius-medium);background:var(--lcdp-color-surface);
-}
 
-:where(html[data-lcdp-compte-css-autonome] body.lcdp-page-mon-compte) #lcdp-alerte-planifier-slot .lcdp-alerte-liste__actions {
-  display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;
-}
+
+
+
 
 
 
@@ -6740,4 +6731,84 @@ body.lcdp-page-reserver .lcdp-planifier-parcs-diaporama .lcdp-box-card-parc-diap
     padding-left: 18px; padding-right: 18px;
   }
 
+}
+
+/* Rationalisation : QUESTIONNAIRE et ALERTE PLANIFIER — règles existantes, sans changement de valeurs. */
+.lcdp-box-questionnaire {
+  display: grid;
+  gap: clamp(16px, 3vw, 23px);
+  min-width: 0;
+  width: 100%;
+  color: var(--lcdp-color-text, #1f2a24);
+  font-family: var(--lcdp-font-main);
+  line-height: 1.55;
+}
+
+.lcdp-box-questionnaire__entete {
+  padding: 0 35px 16px 0;
+  border-bottom: 1px solid var(--lcdp-color-border, #dce2da);
+}
+
+.lcdp-box-questionnaire__introduction {
+  display: grid;
+  gap: 8px;
+  padding-inline: 1px;
+  font-size: 1rem;
+}
+
+.lcdp-box-questionnaire__section {
+  display: grid;
+  gap: 9px;
+  padding: clamp(14px, 3vw, 20px);
+  border: 1px solid var(--lcdp-color-border, #dce2da);
+  border-radius: var(--lcdp-radius-medium, 16px);
+  background: var(--lcdp-color-surface, #fff);
+}
+
+.lcdp-box-questionnaire__section--valorisee {
+  border-color: rgba(85, 115, 63, 0.36);
+  background: var(--lcdp-color-surface-soft, #f7f7f4);
+}
+
+.lcdp-box-questionnaire__actions {
+  width: 100%;
+  padding: 5px 0 0;
+  border-top: 1px solid var(--lcdp-color-border, #dce2da);
+}
+
+@media (max-width: 480px) {
+  .lcdp-box-questionnaire__entete {
+      padding-right: 30px;
+    }
+}
+
+@media (max-width: 480px) {
+  .lcdp-box-questionnaire__section {
+      padding: 15px 13px;
+    }
+}
+
+#lcdp-alerte-planifier-slot .lcdp-alerte-resultats {
+  margin-top:16px;
+}
+
+#lcdp-alerte-planifier-slot .lcdp-alerte-liste {
+  list-style:none;padding:0;margin:14px 0;display:grid;gap:10px;
+}
+
+#lcdp-alerte-planifier-slot .lcdp-alerte-liste > li {
+  padding:12px;border:1px solid var(--lcdp-color-border);border-radius:var(--lcdp-radius-medium);background:var(--lcdp-color-surface);
+}
+
+#lcdp-alerte-planifier-slot .lcdp-alerte-liste__actions {
+  display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;
+}
+
+body.lcdp-mes-acces-page .lcdp-planning-vue-secondaire .lcdp-mes-acces-entree {
+  display:flex;
+  flex-direction:column;
+  gap:var(--lcdp-space-2, 8px);
+  min-width:0;
+  text-align:left;
+  white-space:normal;
 }
