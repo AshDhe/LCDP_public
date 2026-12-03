@@ -315,6 +315,28 @@ body.lcdp-app-page {
   flex-direction: column;
 }
 
+/* Tout tunnel occupe le viewport ; les pages de navigation gardent le wrapper standard.
+   Le marqueur du verrou de sortie est partagé par les tunnels autonomes et intégrés.
+   Les parcours de compte intégrés utilisent déjà leur propre marqueur de présence. */
+@media screen {
+  body:has(> .lcdp-app-wrapper:is(.lcdp-app-wriper--sans, :has(> :is(.lcdp-site-main, .public-home__main) > [data-lcdp-compte-parcours]:not([hidden])))) {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  .lcdp-app-wrapper:is(.lcdp-app-wriper--sans, :has(> :is(.lcdp-site-main, .public-home__main) > [data-lcdp-compte-parcours]:not([hidden]))) {
+    width: 100%;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
 .lcdp-app-wrapper.lcdp-app-wriper--sans > .lcdp-site-main {
   flex: 1 1 auto;
   min-height: 0;
