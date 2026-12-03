@@ -6973,3 +6973,9 @@ body.lcdp-mes-acces-page .lcdp-planning-vue-secondaire .lcdp-mes-acces-entree {
 :where(html[data-lcdp-css~="c080"]) .lcdp-table-lecture__table[data-lcdp-table-lecture="privileges-abonnements"] :is(th,td):nth-child(1) { width: 24% !important; }
 :where(html[data-lcdp-css~="c080"]) .lcdp-table-lecture__table[data-lcdp-table-lecture="privileges-abonnements"] :is(th,td):nth-child(2) { width: 40% !important; }
 :where(html[data-lcdp-css~="c080"]) .lcdp-table-lecture__table[data-lcdp-table-lecture="privileges-abonnements"] :is(th,td):nth-child(3) { width: 36% !important; }
+
+/* Objet spécifique : compte à rebours (échéance calculée par le serveur). */
+.lcdp-compte-a-rebours { display:flex; flex-direction:column; align-items:center; gap:4px; text-align:center; }
+.lcdp-compte-a-rebours[hidden] { display:none !important; }
+.lcdp-compte-a-rebours__mention { margin:0; font-size:.875rem; color:inherit; }
+.lcdp-compte-a-rebours__temps { font:700 2rem/1.2 var(--lcdp-font-main); font-variant-numeric:tabular-nums; color:inherit; }
