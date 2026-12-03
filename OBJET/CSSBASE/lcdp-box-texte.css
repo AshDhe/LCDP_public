@@ -4368,3 +4368,148 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot
   margin-top: 12px !important;
 }
 
+/* PLANNING — dernières variantes des composants propriétaires. */
+.lcdp-box-calendrier-mois__message {
+  margin: 0 0 var(--lcdp-space-3);
+  padding: var(--lcdp-space-3);
+  border: 1px solid var(--lcdp-color-border);
+  border-radius: var(--lcdp-radius-medium);
+  background: var(--lcdp-color-surface-soft);
+  color: var(--lcdp-color-text-muted);
+  font-weight: 700;
+  text-align: center;
+}
+
+.lcdp-box-calendrier-jour__message {
+  margin: 0 0 var(--lcdp-space-3);
+  padding: var(--lcdp-space-3);
+  border: 1px solid var(--lcdp-color-border);
+  border-radius: var(--lcdp-radius-medium);
+  background: var(--lcdp-color-surface-soft);
+  color: var(--lcdp-color-text-muted);
+  font-weight: 700;
+  text-align: center;
+}
+
+.lcdp-box-calendrier-jour--planning-lecture
+.lcdp-box-calendrier-jour__message {
+  font-weight: 600;
+}
+
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage .lcdp-box-calendrier-an__year-title {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  margin: 0 !important;
+  color: #929a92 !important;
+  font-size: .78rem !important;
+  font-weight: 800 !important;
+  line-height: 1.3;
+  letter-spacing: .04em;
+}
+
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage .lcdp-box-calendrier-an__year-title::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: #eceeeb;
+}
+
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage__mois-annee {
+  color: #929a92;
+  font-size: .69rem;
+  font-weight: 550;
+  line-height: 1.2;
+}
+
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage .lcdp-box-calendrier-an__month[aria-pressed="true"] .lcdp-aboreza-demarrage__mois-annee { color: #e8f1e0; }
+
+.lcdp-box-calendrier-an__message {
+  margin: var(--lcdp-space-3) 0 0;
+  padding: var(--lcdp-space-3);
+  border: 1px solid var(--lcdp-color-border);
+  border-radius: var(--lcdp-radius-medium);
+  background: var(--lcdp-color-surface-soft);
+  color: var(--lcdp-color-text-muted);
+  font-weight: 700;
+  text-align: center;
+}
+
+.lcdp-box-calendrier-an__year-title {
+  margin: 0 0 var(--lcdp-space-3);
+  color: var(--lcdp-color-text);
+  font-size: 1.45rem;
+  text-align: center;
+}
+
+.lcdp-planifier-parcs-departement { display:block; text-align:center; font-weight:400; margin:0 0 var(--lcdp-space-2); }
+
+.lcdp-planifier-partage-confirmation [data-lcdp-alerte-message] { font-size:1.5rem !important; line-height:1.25; font-weight:700; }
+
+.lcdp-page-reserver [data-lcdp-box-alerte] [data-lcdp-alerte-message] { font-size:1.3rem; }
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-planning-parc-admin__message {
+  margin: 0 0 1rem;
+  padding: .8rem 1rem;
+  border: 1px solid currentColor;
+  border-radius: .8rem;
+  font-weight: 600;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-planning-parc-admin__message--erreur {
+  color: #8b1f1f;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-planning-parc-admin__indice {
+  color: #526256;
+  font-size: 13px;
+}
+
+.lcdp-planning-etape {
+  margin: 1.25rem 0 0.75rem;
+  font-weight: 700;
+}
+
+:where(html[data-lcdp-css~="c072"]) .lcdp-planifier-parcs-card .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] > button .lcdp-box-commande-bar__libelle {
+  color: inherit !important;
+  font-size: inherit;
+}
+
+.lcdp-planifier-parcs-card .lcdp-planifier-parcs-departement {
+  margin: 0 0 10px;
+  font-size: .83rem;
+  line-height: 1.3;
+}
+
+.lcdp-planifier-parcs-card .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] > button .lcdp-box-commande-bar__libelle {
+  display: inline-block;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  font-size: inherit !important;
+  font-weight: inherit;
+  line-height: inherit;
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+body.lcdp-page-reserver .lcdp-planifier-wrapper .lcdp-page-header > .lcdp-title-page-center {
+  margin: 5px 0 0;
+  font-size: 24px;
+  line-height: 1.25;
+  letter-spacing: -.025em;
+}
+
+body.lcdp-page-reserver .lcdp-planifier-wrapper #lcdp-planifier-jour-overlay-slot .lcdp-aboreza-choix-horaire__consigne {
+  margin: 0 0 9px;
+  font-size: .81rem;
+  text-align: center;
+}
+
+.lcdp-panier-planning__compte { margin: 0.4rem 0 1rem; font-size: 0.9rem; }
+
+.lcdp-panier-planning__offre h3 { margin: 0 0 .5rem; font-size: 1rem; }
+
+.lcdp-panier-planning__offre p { margin: .5rem 0; font-size: .9rem; }
+

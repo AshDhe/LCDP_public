@@ -9216,3 +9216,64 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot
   font-weight: 800;
 }
 
+/* PLANNING — dernières variantes des composants propriétaires. */
+.lcdp-planning-membre-periode-button,
+.lcdp-planning-membre-affichage-button {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.lcdp-planifier-parcs-card #bouton-voir-carte { color:#fff; }
+
+.lcdp-planifier-parcs-card #bouton-voir-carte:hover { color:#fff; }
+
+.lcdp-planifier-partage-confirmation [data-lcdp-alerte-ok] { background:#55733f !important; border-color:#55733f !important; color:#fff !important; }
+
+.lcdp-planifier-parcs-diaporama .lcdp-box-card-parc__badge--nouveau {
+  background: #55733f !important;
+}
+
+body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-ligne-parc .lcdp-planifier-parc-en-tete.lcdp-ui-badge--green,
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-ligne-parc .lcdp-planifier-parc-en-tete.lcdp-ui-badge--green {
+  --lcdp-badge-fond: #deefdf;
+  --lcdp-badge-bordure: #b7d4ba;
+  font-size: clamp(.85rem, 3.15vw, 1rem);
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__sort-button {
+  min-width: 23px;
+  min-height: 24px;
+  padding: 1px 5px;
+  font-size: 14px;
+  line-height: 1;
+}
+
+@media (min-width:768px) {
+:where(html[data-lcdp-css~="c070"]) .lcdp-box-fiche-parc--planifier-tunnel [data-lcdp-fiche-parc-action-partager] {
+    min-height: 39px !important;
+    padding: 7.5px 9.75px !important;
+    font-size: .87318rem !important;
+  }
+
+}
+:where(html[data-lcdp-css~="c075"]) .lcdp-box-shift-detail-parc__alerte-close {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--lcdp-ui-dialog-border, rgba(31, 42, 36, 0.14));
+  background: var(--lcdp-ui-close-bg, #f7f7f4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+:where(html[data-lcdp-css~="c075"]) .lcdp-box-shift-detail-parc__alerte-close:hover {
+  background: var(--lcdp-ui-close-hover, #e9eee6);
+}
+
+:where(html[data-lcdp-css~="p5be7b884ee8e"]) .operation button,
+:where(html[data-lcdp-css~="p929bc4e76737"]) .operation button {
+  float: right;
+}
+

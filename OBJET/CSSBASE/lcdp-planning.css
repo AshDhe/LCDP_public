@@ -146,7 +146,6 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage .lcd
   align-items: flex-start;
   justify-content: flex-start;
   flex-wrap: wrap;
-  gap: var(--lcdp-space-2);
 }
 
 .lcdp-fiche-parc__commande-detail
@@ -336,17 +335,6 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage .lcd
   gap: 5px;
   min-height: calc((68px * 6) + (5px * 5));
   align-content: start;
-}
-
-.lcdp-box-calendrier-mois__message {
-  margin: 0 0 var(--lcdp-space-3);
-  padding: var(--lcdp-space-3);
-  border: 1px solid var(--lcdp-color-border);
-  border-radius: var(--lcdp-radius-medium);
-  background: var(--lcdp-color-surface-soft);
-  color: var(--lcdp-color-text-muted);
-  font-weight: 700;
-  text-align: center;
 }
 
 @media (min-width: 768px) {
@@ -785,7 +773,6 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage .lcd
 }
 
 .lcdp-box-card-jour-in-calendrier-mois__slot--multicolore {
-  background: var(--lcdp-plage-fond);
   border-color: transparent;
 }
 
@@ -795,7 +782,6 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage .lcd
 }
 
 .lcdp-box-card-jour-in-calendrier-mois__slot--avec-jauge::after {
-  content: "";
   position: absolute;
   z-index: 1;
   inset: 0 auto 0 0;
@@ -972,17 +958,6 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage .lcd
   margin-inline: auto;
 }
 
-.lcdp-box-calendrier-jour__message {
-  margin: 0 0 var(--lcdp-space-3);
-  padding: var(--lcdp-space-3);
-  border: 1px solid var(--lcdp-color-border);
-  border-radius: var(--lcdp-radius-medium);
-  background: var(--lcdp-color-surface-soft);
-  color: var(--lcdp-color-text-muted);
-  font-weight: 700;
-  text-align: center;
-}
-
 @media (min-width: 768px) {
 .lcdp-box-calendrier-jour {
     padding: var(--lcdp-space-4);
@@ -1028,11 +1003,6 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage .lcd
   font-weight: 700;
   text-align: center;
   text-transform: capitalize;
-}
-
-.lcdp-box-calendrier-jour--planning-lecture
-.lcdp-box-calendrier-jour__message {
-  font-weight: 600;
 }
 
 .lcdp-fiche-parc__planning-jour-box
@@ -1276,7 +1246,6 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage .lcd
 }
 
 .lcdp-box-card-heure-in-calendrier-jour--multicolore {
-  background: var(--lcdp-heure-fond);
   border-color: var(--lcdp-color-border-strong);
   color: var(--lcdp-color-text);
 }
@@ -1288,7 +1257,6 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage .lcd
 }
 
 .lcdp-box-card-heure-in-calendrier-jour--avec-jauge::after {
-  content: "";
   position: absolute;
   z-index: 1;
   inset: 0 auto 0 0;
@@ -1691,25 +1659,6 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage__ann
   min-width: 0;
 }
 
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage .lcdp-box-calendrier-an__year-title {
-  display: flex !important;
-  align-items: center;
-  gap: 12px;
-  margin: 0 !important;
-  color: #929a92 !important;
-  font-size: .78rem !important;
-  font-weight: 800 !important;
-  line-height: 1.3;
-  letter-spacing: .04em;
-}
-
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage .lcdp-box-calendrier-an__year-title::after {
-  content: "";
-  height: 1px;
-  flex: 1;
-  background: #eceeeb;
-}
-
 body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage .lcdp-box-calendrier-an__months {
   display: grid !important;
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
@@ -1723,15 +1672,6 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage__moi
   font-weight: 750;
   line-height: 1.2;
 }
-
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage__mois-annee {
-  color: #929a92;
-  font-size: .69rem;
-  font-weight: 550;
-  line-height: 1.2;
-}
-
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage .lcdp-box-calendrier-an__month[aria-pressed="true"] .lcdp-aboreza-demarrage__mois-annee { color: #e8f1e0; }
 
 /* Origine : lcdp-commande.css — sélecteurs transférés, conditions responsives conservées. */
 
@@ -1838,17 +1778,6 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage .lcd
   border-bottom: 1px solid var(--lcdp-color-border);
 }
 
-.lcdp-box-calendrier-an__message {
-  margin: var(--lcdp-space-3) 0 0;
-  padding: var(--lcdp-space-3);
-  border: 1px solid var(--lcdp-color-border);
-  border-radius: var(--lcdp-radius-medium);
-  background: var(--lcdp-color-surface-soft);
-  color: var(--lcdp-color-text-muted);
-  font-weight: 700;
-  text-align: center;
-}
-
 .lcdp-box-calendrier-an__navigation {
   display: flex;
   align-items: center;
@@ -1872,13 +1801,6 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage .lcd
   grid-template-columns: 1fr;
   gap: var(--lcdp-space-4);
   padding-top: var(--lcdp-space-3);
-}
-
-.lcdp-box-calendrier-an__year-title {
-  margin: 0 0 var(--lcdp-space-3);
-  color: var(--lcdp-color-text);
-  font-size: 1.45rem;
-  text-align: center;
 }
 
 .lcdp-box-calendrier-an__months {
@@ -2017,7 +1939,6 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage .lcd
       bottom: 0;
       left: 0;
       pointer-events: none;
-      background: #b93737;
     }
 
 .lcdp-page-reserver [data-lcdp-card-jour-mois-slot].lcdp-planifier-plage--invitation-recue::before {
@@ -2108,19 +2029,6 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage .lcd
   margin-bottom: 2px;
 }
 
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois__slots {
-  width: 100%;
-  min-height: 0;
-  flex: 1 1 auto;
-  gap: 2px;
-}
-
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois__slot {
-  min-height: 5px;
-  padding: 0 1px;
-  border-radius: 3px;
-}
-
 @media (min-width: 600px) {
 :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__header {
     padding: 16px 54px 16px 18px;
@@ -2153,14 +2061,6 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage .lcd
 }
 
 @media (min-width: 900px) {
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__card {
-    max-width: 760px;
-    padding: 17px 20px 22px;
-  }
-
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__header {
-    padding: 20px 55px 18px 20px;
-  }
 
 :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__body {
     padding-top: 13px;
@@ -2168,19 +2068,12 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage .lcd
 
 :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__month {
     min-width: 185px;
-    font-size: 1.72rem;
   }
 
 :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__grid,
-  :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__weekdays {
+:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__weekdays {
     width: 100%;
-    max-width: 660px;
     margin-inline: auto;
-    gap: 12px;
-  }
-
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__grid {
-    grid-auto-rows: 80px;
   }
 
 :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois {
@@ -2190,24 +2083,13 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage .lcd
     aspect-ratio: auto;
   }
 
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois__number {
-    margin-bottom: 4px;
-    font-size: .9rem;
-  }
-
 :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois__slots {
     flex: 0 0 auto;
-    width: calc(100% - 16px);
     min-height: 0;
     margin-inline: auto;
-    grid-template-rows: repeat(5, 6px);
   }
 
 :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois__slot {
-    height: 6px;
-    min-height: 6px;
-    max-height: 6px;
-    flex: 0 0 6px;
     border-radius: 3px;
   }
 
@@ -2244,7 +2126,6 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage .lcd
 
 :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__grid {
     min-height: 0;
-    grid-auto-rows: 66px;
   }
 
 :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois__number {
@@ -2351,16 +2232,6 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-sl
 
 body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-box-calendrier-mois__body {
   padding-top: 8px;
-}
-
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-box-calendrier-mois__navigation {
-  gap: 6px;
-  margin-bottom: 10px;
-}
-
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-box-calendrier-mois__month {
-  min-width: 0;
-  font-size: clamp(1.06rem, 4.3vw, 1.3rem);
 }
 
 body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-box-calendrier-mois__grid,
@@ -2611,16 +2482,9 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-sl
 }
 
 body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__grid {
-  grid-auto-rows: 42px !important;
-}
-
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
 [data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois {
   min-height: 0 !important;
   height: 100% !important;
-  padding: 2px 3px !important;
-  gap: 1px !important;
 }
 
 body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
@@ -2632,7 +2496,6 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-sl
 body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
 [data-lcdp-box-calendrier-mois] .lcdp-box-card-jour-in-calendrier-mois__slots {
   flex: 0 0 auto !important;
-  align-content: center;
 }
 
 body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
@@ -2760,8 +2623,6 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-sl
 .lcdp-box-card-jour-in-calendrier-mois--planning-lecture:not(.lcdp-box-card-jour-in-calendrier-mois--closed):not(.lcdp-box-card-jour-in-calendrier-mois--past)
 [data-lcdp-card-jour-mois-slot].lcdp-planifier-plage--non-ouverte:not([hidden]):not(.lcdp-planifier-plage--acces-personnel):not(.lcdp-planifier-plage--invitation-recue):not(.lcdp-planifier-plage--acces-et-invitation) {
   background: #ffffff !important;
-  border: 1px solid #a3adb0 !important;
-  box-shadow: 0 0 0 0.3px #a3adb0 !important;
   visibility: visible !important;
 }
 
@@ -3015,13 +2876,6 @@ body.lcdp-page-reserver {
   gap: var(--lcdp-space-2);
 }
 
-.lcdp-planning-membre-periode-button,
-.lcdp-planning-membre-affichage-button {
-  width: 100%;
-  max-width: none;
-  margin: 0;
-}
-
 @media (max-width: 767px) {
 body.lcdp-page-reserver .lcdp-box-commande-bar__actions {
     justify-content: center;
@@ -3093,8 +2947,6 @@ body.lcdp-page-reserver .lcdp-box-commande-bar__actions {
 .lcdp-page-reserver #lcdp-planifier-jour-overlay-slot
     .lcdp-planifier-heure--invitation { box-shadow: inset 7px 0 #f5b1a6; }
 
-.lcdp-planifier-parcs-card { width:min(calc(100vw - 36px),720px); max-height:calc(100svh - 36px); overflow-y:auto; }
-
 .lcdp-planifier-parcs-card .lcdp-box-liste-card { text-align:left; }
 
 .lcdp-page-reserver [data-lcdp-box-calendrier-mois] .lcdp-planifier-plage--non-ouverte {
@@ -3119,21 +2971,7 @@ body.lcdp-page-reserver .lcdp-box-commande-bar__actions {
 
 body.lcdp-page-reserver #lcdp-lightbox-slot [data-lcdp-box-shift-detail-parc] { z-index: 5500; }
 
-.lcdp-planifier-parcs-departement { display:block; text-align:center; font-weight:400; margin:0 0 var(--lcdp-space-2); }
-
-.lcdp-planifier-parcs-card #bouton-voir-carte { color:#fff; }
-
-.lcdp-planifier-parcs-card #bouton-voir-carte:hover { color:#fff; }
-
-.lcdp-planifier-partage-confirmation [data-lcdp-alerte-message] { font-size:1.5rem !important; line-height:1.25; font-weight:700; }
-
-.lcdp-planifier-partage-confirmation [data-lcdp-alerte-ok] { background:#55733f !important; border-color:#55733f !important; color:#fff !important; }
-
 .lcdp-planifier-parcs-card #lcdp-liste-card-parcs-slot[hidden] { display:none !important; }
-
-.lcdp-page-reserver .lcdp-box-shift-detail-parc--preparation .lcdp-box-shift-detail-parc__card { min-height:min(76dvh,740px); }
-
-.lcdp-page-reserver [data-lcdp-box-alerte] [data-lcdp-alerte-message] { font-size:1.3rem; }
 
 .lcdp-page-reserver .lcdp-planifier-plage--duo,
 .lcdp-page-reserver .lcdp-planifier-heure--duo { background: #f2a23a !important; }
@@ -3174,14 +3012,7 @@ body.lcdp-page-reserver #lcdp-lightbox-slot [data-lcdp-box-shift-detail-parc] { 
   }
 
 }
-.lcdp-planifier-parcs-card .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] { flex-direction:column; gap:var(--lcdp-space-2); }
 
-@media (min-width: 768px) {
-.lcdp-planifier-parcs-card .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] {
-    flex-direction: row;
-  }
-
-}
 :where(html[data-lcdp-css~="c015"]) .lcdp-planning-parc-admin__entete {
   margin-bottom: .9rem;
 }
@@ -3208,18 +3039,6 @@ body.lcdp-page-reserver #lcdp-lightbox-slot [data-lcdp-box-shift-detail-parc] { 
   display: none;
 }
 
-:where(html[data-lcdp-css~="c015"]) .lcdp-planning-parc-admin__message {
-  margin: 0 0 1rem;
-  padding: .8rem 1rem;
-  border: 1px solid currentColor;
-  border-radius: .8rem;
-  font-weight: 600;
-}
-
-:where(html[data-lcdp-css~="c015"]) .lcdp-planning-parc-admin__message--erreur {
-  color: #8b1f1f;
-}
-
 :where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin #lcdp-planning-parc-table-slot {
   width: 100%;
   min-width: 0;
@@ -3241,18 +3060,6 @@ body.lcdp-page-reserver #lcdp-lightbox-slot [data-lcdp-box-shift-detail-parc] { 
   color: #263f2e;
   font-size: 14px;
   font-weight: 650;
-}
-
-:where(html[data-lcdp-css~="c015"]) .lcdp-planning-parc-admin__ouvertures input {
-  width: 19px;
-  height: 19px;
-  accent-color: #55733f;
-  cursor: pointer;
-}
-
-:where(html[data-lcdp-css~="c015"]) .lcdp-planning-parc-admin__indice {
-  color: #526256;
-  font-size: 13px;
 }
 
 :where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-planning-parc-admin__scroll-haut {
@@ -3287,11 +3094,6 @@ body.lcdp-page-reserver #lcdp-lightbox-slot [data-lcdp-box-shift-detail-parc] { 
 
 }
 
-.lcdp-planning-etape {
-  margin: 1.25rem 0 0.75rem;
-  font-weight: 700;
-}
-
 .lcdp-planning-checkin {
   margin-top: 1.25rem;
 }
@@ -3324,11 +3126,6 @@ body.lcdp-page-reserver #lcdp-lightbox-slot [data-lcdp-box-shift-detail-parc] { 
 :where(html[data-lcdp-css~="c072"]) .lcdp-planifier-parcs-card .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] {
   flex-direction: row;
   gap: 8px;
-}
-
-:where(html[data-lcdp-css~="c072"]) .lcdp-planifier-parcs-card .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] > button .lcdp-box-commande-bar__libelle {
-  color: inherit !important;
-  font-size: inherit;
 }
 
 @media (min-width: 768px) {
@@ -3553,11 +3350,6 @@ body.lcdp-planifier-origine-alerte #lcdp-commande-bar-reserver-slot .lcdp-box-co
    Les composants d'autres pages conservent leurs dimensions d'origine. */
 
 /* Sélection des parcs : fenêtre et vignettes réellement compactes. */
-.lcdp-planifier-parcs-card .lcdp-planifier-parcs-departement {
-  margin: 0 0 10px;
-  font-size: .83rem;
-  line-height: 1.3;
-}
 .lcdp-planifier-parcs-card .lcdp-commande-parcs-modes {
   padding: 6px 7px;
   margin: 0;
@@ -3571,118 +3363,18 @@ body.lcdp-planifier-origine-alerte #lcdp-commande-bar-reserver-slot .lcdp-box-co
   gap: 9px;
   width: 100%;
 }
-.lcdp-planifier-parcs-card .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] > button .lcdp-box-commande-bar__libelle {
-  display: inline-block;
-  flex: 0 1 auto;
-  min-width: 0;
-  max-width: 100%;
-  font-size: inherit !important;
-  font-weight: inherit;
-  line-height: inherit;
-  white-space: normal !important;
-  overflow-wrap: anywhere;
-  text-align: center;
-}
-.lcdp-planifier-parcs-diaporama,
-.lcdp-planifier-parcs-diaporama .lcdp-box-liste-card-diaporama {
+.lcdp-planifier-parcs-diaporama {
   width: 100%;
   min-width: 0;
   margin: 0;
 }
-.lcdp-planifier-parcs-diaporama .lcdp-box-liste-card-diaporama__list {
-  display: grid !important;
-  /* Une seule colonne tant que la fenêtre PARC est limitée à 480 px. */
-  grid-template-columns: minmax(0, 1fr) !important;
-  gap: 12px !important;
-  width: 100%;
-  min-width: 0;
-  align-items: start;
-}
-.lcdp-planifier-parcs-diaporama .lcdp-box-card-parc-diaporama {
-  min-width: 0;
-  width: 100%;
-  grid-column: auto !important;
-}
-.lcdp-planifier-parcs-diaporama .lcdp-box-card-parc-diaporama__scene,
-.lcdp-planifier-parcs-diaporama .lcdp-box-card-parc-diaporama.is-retourne .lcdp-box-card-parc-diaporama__scene {
-  /* Même emprise au recto et au verso : jamais la hauteur fixe 206/232px
-     du composant central, insuffisante pour les boutons et la description. */
-  box-sizing: border-box;
-  width: 100%;
-}
-.lcdp-planifier-parcs-diaporama .lcdp-box-card-parc-diaporama__face {
-  box-sizing: border-box;
-  border-radius: 12px;
-}
-
-.lcdp-planifier-parcs-diaporama .lcdp-box-card-parc-diaporama__face--verso {
-  padding: 12px !important;
-  overflow-x: hidden;
-  scrollbar-width: thin;
-  scrollbar-color: #cbd4c6 transparent;
-  overscroll-behavior: contain;
-}
 
 /* Les composants chargés après PLANIFIER ne doivent pas couper le verso. */
-.lcdp-planifier-parcs-diaporama .lcdp-box-card-parc-diaporama__contenu {
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  height: auto !important;
-  overflow: visible !important;
-}
-
-.lcdp-planifier-parcs-diaporama .lcdp-box-card-parc-diaporama__face--verso .lcdp-box-card-parc__body {
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  overflow: visible !important;
-}
-
-.lcdp-planifier-parcs-diaporama .lcdp-box-card-parc-diaporama__face--verso .lcdp-box-card-parc__body {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  justify-content: flex-start;
-  gap: 9px;
-  padding: 0 !important;
-}
 
 /* Dans une petite fenêtre, éviter deux boutons comprimés dans des sous-colonnes. */
-.lcdp-planifier-parcs-diaporama .lcdp-box-card-parc-diaporama__face--verso .lcdp-box-card-parc__actions--reserver {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  width: 100% !important;
-  max-width: none !important;
-  align-self: stretch !important;
-  flex-shrink: 0;
-  gap: 8px;
-}
 
 /* Éviter le ruban bleu NOUVEAU de l'ancien composant. */
-.lcdp-planifier-parcs-diaporama .lcdp-box-card-parc__badge--nouveau {
-  background: #55733f !important;
-}
-.lcdp-planifier-parcs-diaporama .lcdp-box-card-parc-diaporama__nom-dos {
-  font-size: .96rem;
-  line-height: 1.25;
-  padding-right: 28px;
-}
-.lcdp-planifier-parcs-diaporama .lcdp-box-card-parc-diaporama__fermer {
-  width: 25px;
-  height: 25px;
-  font-size: 1rem;
-}
-.lcdp-planifier-parcs-diaporama .lcdp-box-card-parc__actions--reserver,
-.lcdp-planifier-parcs-diaporama .lcdp-box-card-parc-diaporama__actions {
-  gap: 5px;
-}
 /* Les cartes réelles conservent leurs images et actions fonctionnelles. */
-.lcdp-planifier-parcs-diaporama .lcdp-box-card-parc__media {
-  height: 100%;
-  min-height: 0;
-  aspect-ratio: auto;
-}
 
 /* PC uniquement : le calendrier mensuel rétrécit sans modifier la version mobile. */
 
@@ -3696,16 +3388,6 @@ body.lcdp-planifier-origine-alerte #lcdp-commande-bar-reserver-slot .lcdp-box-co
   }
 }
 /* Les deux actions du verso restent côte à côte sur mobile comme sur PC. */
-@media (max-width: 767px) {
-  .lcdp-planifier-parcs-diaporama .lcdp-box-card-parc-diaporama__face--verso .lcdp-box-card-parc__actions--reserver {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    align-items: stretch !important;
-    gap: 6px !important;
-    width: 100%;
-    min-width: 0;
-  }
-}
 
 /* 2026-11-05 — Alignement du bouton de relance de la carte (erreurs uniquement). */
 body.lcdp-page-reserver .lcdp-planifier-parcs-card .lcdp-planifier-parcs-carte > p {
@@ -3754,54 +3436,8 @@ body.lcdp-page-reserver .lcdp-planifier-parcs-card .lcdp-planifier-parcs-carte >
    Les dimensions du recto et du verso restent identiques pour le retournement. */
 
 /* Liste de parcs : fenêtre et photos moins imposantes. */
-.lcdp-planifier-parcs-diaporama .lcdp-box-liste-card-diaporama__list {
-  gap: 10px !important;
-}
-.lcdp-planifier-parcs-diaporama .lcdp-box-card-parc-diaporama {
-  width: min(100%, 370px) !important;
-  max-width: 370px;
-  margin-inline: auto;
-}
-.lcdp-planifier-parcs-diaporama .lcdp-box-card-parc-diaporama__scene,
-.lcdp-planifier-parcs-diaporama .lcdp-box-card-parc-diaporama.is-retourne .lcdp-box-card-parc-diaporama__scene {
-  width: 100% !important;
-  aspect-ratio: 16 / 9 !important;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-}
-.lcdp-planifier-parcs-diaporama .lcdp-box-card-parc-diaporama__nom {
-  padding: 10px 12px;
-  font-size: clamp(1rem, 3vw, 1.22rem);
-}
 /* Verso : composition centrée sur la hauteur disponible, fond doux.
    En cas de description plus longue, le défilement reste dans la face. */
-.lcdp-planifier-parcs-diaporama .lcdp-box-card-parc-diaporama__face--verso {
-  box-sizing: border-box;
-  background: #f5f7f3 !important;
-  padding: 10px 12px !important;
-  overflow-x: hidden !important;
-  overflow-y: auto !important;
-}
-.lcdp-planifier-parcs-diaporama .lcdp-box-card-parc-diaporama__face--verso .lcdp-box-card-parc-diaporama__contenu {
-  display: flex;
-  flex-direction: column;
-  min-height: 100%;
-}
-.lcdp-planifier-parcs-diaporama .lcdp-box-card-parc-diaporama__face--verso .lcdp-box-card-parc__body {
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: center !important;
-  gap: 9px !important;
-  flex: 1 1 auto;
-  min-height: 100%;
-  height: auto !important;
-}
-@media (max-width: 767px) {
-  .lcdp-planifier-parcs-diaporama .lcdp-box-card-parc-diaporama__face--verso .lcdp-box-card-parc__actions--reserver {
-    gap: 5px !important;
-  }
-}
 
 /* Planning mensuel : barres 30 % moins longues, 40 % moins épaisses.
    Les cinq plages, leurs couleurs et leurs jauges d'occupation sont conservées. */
@@ -3836,12 +3472,6 @@ body.lcdp-page-reserver .lcdp-planifier-wrapper .lcdp-page-content.lcdp-stack-la
 body.lcdp-page-reserver .lcdp-planifier-wrapper .lcdp-page-header {
   margin: 0;
 }
-body.lcdp-page-reserver .lcdp-planifier-wrapper .lcdp-page-header > .lcdp-title-page-center {
-  margin: 5px 0 0;
-  font-size: 24px;
-  line-height: 1.25;
-  letter-spacing: -.025em;
-}
 body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot {
   width: 100%;
   min-width: 0;
@@ -3855,11 +3485,6 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-sl
 /* Le contenu conserve sa largeur mobile même quand le viewport dépasse 900 px.
    Cela neutralise les agrandissements de la grille et du bandeau de filtres. */
 
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-planifier-entete-identite {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-}
 body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-planifier-entete-parc {
   width: 100%;
   flex: none;
@@ -3988,11 +3613,6 @@ body.lcdp-page-reserver .lcdp-planifier-wrapper #lcdp-planifier-jour-overlay-slo
   text-align: center;
   overflow-wrap: normal;
 }
-body.lcdp-page-reserver .lcdp-planifier-wrapper #lcdp-planifier-jour-overlay-slot .lcdp-aboreza-choix-horaire__consigne {
-  margin: 0 0 9px;
-  font-size: .81rem;
-  text-align: center;
-}
 @media (max-width: 359px) {
   
   body.lcdp-page-reserver .lcdp-planifier-wrapper #lcdp-planifier-jour-overlay-slot .lcdp-planifier-choix-plage {
@@ -4032,25 +3652,6 @@ body.lcdp-page-reserver .lcdp-planifier-carte-cartouche.lcdp-planifier-parcs-dia
   margin: 14px 0 0;
   padding: 0;
 }
-body.lcdp-page-reserver .lcdp-planifier-carte-cartouche.lcdp-planifier-parcs-diaporama
-.lcdp-box-card-parc-diaporama__scene,
-body.lcdp-page-reserver .lcdp-planifier-carte-cartouche.lcdp-planifier-parcs-diaporama
-.lcdp-box-card-parc-diaporama.is-retourne .lcdp-box-card-parc-diaporama__scene {
-  aspect-ratio: 16 / 9 !important;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-}
-body.lcdp-page-reserver .lcdp-planifier-carte-cartouche.lcdp-planifier-parcs-diaporama
-.lcdp-box-card-parc-diaporama__face--verso {
-  padding: 16px 14px !important;
-}
-body.lcdp-page-reserver .lcdp-planifier-carte-cartouche.lcdp-planifier-parcs-diaporama
-.lcdp-box-card-parc-diaporama__face--verso .lcdp-box-card-parc__body {
-  justify-content: flex-start !important;
-  min-height: 0 !important;
-  gap: 13px !important;
-}
 
 /* Le vert des boutons est défini dans cssbase.css pour toutes les cartes.
    Maintenir uniquement l'ancienne couleur effective du bouton Planning. */
@@ -4058,29 +3659,17 @@ body.lcdp-page-reserver .lcdp-planifier-carte-cartouche.lcdp-planifier-parcs-dia
 /* Accès personnel planifié : rouge sur toute la plage, quel que soit le parc consulté. */
 body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot
 .lcdp-planifier-choix-plage.lcdp-planifier-heure--reservation {
-  --lcdp-heure-fond: #b93737 !important;
-  background: #b93737 !important;
   background-image: none !important;
-  border-color: #a82c2c !important;
 }
 
 /* Invitation reçue : corail existant sur toute la plage. */
 body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot
 .lcdp-planifier-choix-plage.lcdp-planifier-heure--invitation {
-  --lcdp-heure-fond: #f5b1a6 !important;
-  background: #f5b1a6 !important;
   background-image: none !important;
-  border-color: #f5b1a6 !important;
-  color: #343836 !important;
 }
 
 /* LCDP 2026-11-10 : PLANIFIER — format photo Parc unique 16:9.
    Neutralise les anciens carrés, la galerie deux colonnes et les hauteurs fixes. */
-body.lcdp-page-reserver .lcdp-planifier-parcs-diaporama .lcdp-box-card-parc-diaporama__scene,
-body.lcdp-page-reserver .lcdp-planifier-parcs-diaporama .lcdp-box-card-parc-diaporama.is-retourne .lcdp-box-card-parc-diaporama__scene {
-  aspect-ratio: 16 / 9 !important; height: auto !important;
-  min-height: 0 !important; max-height: none !important;
-}
 /* 2026-11-10 — Message d'information sur la carte d'un département sans parc.
    L'emprise du département et ses commandes de zoom restent visibles. */
 body.lcdp-page-reserver .lcdp-planifier-carte-hote .lcdp-carte-dynamique__map-shell {
@@ -4120,7 +3709,6 @@ body.lcdp-page-reserver .lcdp-planifier-carte-hote .lcdp-planifier-carte-sans-pa
 /* PLANIFIER : identité et bouton CHANGER sur une seule ligne.
    Conserver la marge à droite réservée à la croix de fermeture. */
 body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-planifier-entete-identite {
-  gap: 6px !important;
   min-width: 0;
 }
 
@@ -4162,23 +3750,17 @@ body.lcdp-page-reserver .lcdp-planifier-wrapper .lcdp-page-header .lcdp-planifie
   font-size: clamp(1rem, 3.7vw, 1.16rem);
   font-weight: 750;
   line-height: 1.3;
-  text-align: left;
   overflow-wrap: anywhere;
 }
 body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
 .lcdp-planifier-entete-identite {
   display: flex !important;
   flex-direction: row !important;
-  justify-content: space-between;
-  gap: 8px !important;
   width: 100%;
 }
 body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
 .lcdp-planifier-entete-identite .lcdp-planifier-entete-parc {
-  display: flex;
-  flex: 1 1 auto;
   min-width: 0;
-  width: auto;
 }
 
 /* PLANIFIER : alignement géométrique de l'en-tête du calendrier.
@@ -4268,7 +3850,6 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-sl
   padding: 7px 0 0;
   border-top: 1px solid #f1f5f9;
   font-family: var(--lcdp-font-main);
-  font-size: .75rem;
   line-height: 1.25;
 }
 body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-planifier-legende-planning .lcdp-box-legende__contenu,
@@ -4344,12 +3925,6 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete
   min-width: 0;
   margin: 0 0 10px;
 }
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-jour .lcdp-planifier-entete-identite {
-  align-items: flex-start !important;
-  justify-content: space-between !important;
-  gap: 8px;
-  padding-right: 37px;
-}
 body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-jour .lcdp-planifier-entete-parc {
   display: flex !important;
   flex-direction: column !important;
@@ -4398,16 +3973,21 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-legend
   border-top: 1px solid #f1f5f9;
   color: var(--lcdp-color-text-muted);
   font-family: var(--lcdp-font-main);
-  font-size: .66rem;
-  line-height: 1.25;
 }
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-legende-horaires .lcdp-box-legende__contenu,
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-legende-horaires .lcdp-box-legende__ligne {
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-legende-horaires .lcdp-box-legende__contenu {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
   gap: 5px 12px;
+  width: 100%;
+}
+
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-legende-horaires .lcdp-box-legende__ligne {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
   width: 100%;
 }
 body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-legende-horaires .lcdp-box-legende__item {
@@ -4419,12 +3999,6 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-legend
 
 /* Vue horaires : structure PLANIFIER / CHANGER, filtres, parc, consigne, date. */
 body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-jour .lcdp-planifier-jour-ligne-titre {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: flex-start;
-  flex-wrap: wrap;
-  gap: 8px;
   min-width: 0;
   width: 100%;
 }
@@ -4495,7 +4069,6 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete
   display: flex !important;
   flex-direction: row !important;
   justify-content: flex-start !important;
-  gap: 12px !important;
   width: 100%;
   min-height: 34px;
   padding: 0 38px 0 0 !important;
@@ -4562,12 +4135,6 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-ligne-
 }
 /* Variante du badge partagé : seule l'identité d'un parc sélectionné
    gagne en lisibilité, sur ordinateur comme sur mobile. */
-body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-ligne-parc .lcdp-planifier-parc-en-tete.lcdp-ui-badge--green,
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-ligne-parc .lcdp-planifier-parc-en-tete.lcdp-ui-badge--green {
-  --lcdp-badge-fond: #deefdf;
-  --lcdp-badge-bordure: #b7d4ba;
-  font-size: clamp(.85rem, 3.15vw, 1rem);
-}
 
 /* PLANIFIER — profil visuel local pour les dialogues d'état déjà planifié/invité.
    Réutilise le composant c036 et ses boutons ; aucune modification globale. */
@@ -4575,7 +4142,7 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-ligne-
 /* OBJET : PLANNING — MES ACCÈS */
 #lcdp-planning-calendrier-slot .lcdp-planning-carte-visite.is-retourne .lcdp-planning-verso-actions {margin-top:3px !important;}
 
-#lcdp-planning-calendrier-slot .lcdp-planning-carte-visite .lcdp-planning-verso-actions {align-items:center;flex-wrap:wrap;gap:8px !important;margin-top:8px !important;
+#lcdp-planning-calendrier-slot .lcdp-planning-carte-visite .lcdp-planning-verso-actions {margin-top:8px !important;
 
       display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;
       align-items:stretch!important;width:100%!important;min-width:0!important;
@@ -4612,71 +4179,9 @@ html:not(.lcdp-planning-membre-ready) body.lcdp-mes-acces-page > .lcdp-app-wrapp
 /* La boîte de choix PLANIFIER appartient au wrapper applicatif commun.
    Le masque et sa carte restent dans le cadre 448px / 850px du composant
    .lcdp-app-wrapper (CSSBASE central), sans fenêtre fixe sur le viewport. */
-.lcdp-page-accueil-membre .lcdp-app-wrapper { position: relative; }
 
 /* PLANNING — seconde récupération CENTRAL : parcours, panier, tableaux parc/admin,
    légendes et variantes de réservation. Regroupement avant ventilation. */
-
-.lcdp-box-liste-card--planning-membre .lcdp-box-liste-card__header {
-  gap: var(--lcdp-space-2);
-}
-
-.lcdp-box-liste-card--planning-membre .lcdp-box-liste-card__heading[hidden] {
-  display: none;
-}
-
-.lcdp-box-liste-card--planning-membre .lcdp-box-liste-card__list {
-  opacity: 1;
-  transform: translateY(0);
-  transition: opacity 160ms ease, transform 160ms ease;
-}
-
-.lcdp-box-liste-card--planning-membre .lcdp-box-liste-card__list--transition {
-  opacity: 0;
-  transform: translateY(6px);
-}
-
-.lcdp-box-liste-card--planning-membre .lcdp-box-card-reservation-membre {
-  width: 100%;
-  max-width: none;
-}
-
-.lcdp-box-liste-card--planning-membre.lcdp-box-liste-card--mode-agenda {
-  gap: 0;
-}
-
-.lcdp-box-liste-card--planning-membre.lcdp-box-liste-card--mode-agenda
-  .lcdp-box-liste-card__header {
-  display: none;
-}
-
-.lcdp-box-liste-card--planning-membre.lcdp-box-liste-card--mode-liste {
-  width: 100%;
-  padding: var(--lcdp-space-3);
-  border: 1px solid var(--lcdp-color-border);
-  border-radius: var(--lcdp-radius-large);
-  background: var(--lcdp-color-surface);
-}
-
-.lcdp-box-liste-card--planning-membre.lcdp-box-liste-card--mode-liste
-  .lcdp-box-liste-card__header {
-  width: 100%;
-  display: block;
-  padding-bottom: var(--lcdp-space-3);
-  border-bottom: 1px solid var(--lcdp-color-border);
-}
-
-.lcdp-box-liste-card--planning-membre.lcdp-box-liste-card--mode-liste
-  .lcdp-box-liste-card__commande {
-  width: 100%;
-  min-width: 0;
-  max-width: none;
-}
-
-.lcdp-box-liste-card--planning-membre.lcdp-box-liste-card--mode-liste
-  .lcdp-box-liste-card__list {
-  padding-top: var(--lcdp-space-3);
-}
 
 .lcdp-box-liste-card--planning-membre
   [data-lcdp-commande-bar-actions] {
@@ -4838,12 +4343,6 @@ to {
   width: 100%;
 }
 
-.lcdp-box-workflow-reservation--planning-reservation .lcdp-box-card-reservation-membre {
-  margin-top: var(--lcdp-space-2);
-}
-
-.lcdp-panier-planning__compte { margin: 0.4rem 0 1rem; font-size: 0.9rem; }
-
 .lcdp-panier-planning__table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 0.8rem; }
 
 .lcdp-panier-planning__table th,
@@ -4881,47 +4380,6 @@ to {
 
 .lcdp-panier-planning__offre { text-align: left; padding: var(--lcdp-space-3, 1rem); margin-bottom: var(--lcdp-space-2, .5rem); border: 1px solid var(--lcdp-color-border); border-radius: var(--lcdp-radius-small); background: var(--lcdp-color-surface); }
 
-.lcdp-panier-planning__offre h3 { margin: 0 0 .5rem; font-size: 1rem; }
-
-.lcdp-panier-planning__offre p { margin: .5rem 0; font-size: .9rem; }
-
-.lcdp-box-workflow-reservation--planning-reservation .lcdp-box-card-acces-parc--inline {
-  position: relative;
-  inset: auto;
-  z-index: auto;
-  width: 100%;
-  padding: 0;
-  background: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  display: block;
-}
-
-.lcdp-box-workflow-reservation--planning-reservation .lcdp-box-card-acces-parc--inline .lcdp-box-card-acces-parc__card {
-  width: 100%;
-  max-height: none;
-  overflow: visible;
-  padding: var(--lcdp-space-4);
-  box-shadow: none;
-}
-
-.lcdp-box-workflow-reservation--planning-reservation .lcdp-box-card-acces-parc--inline .lcdp-box-card-acces-parc__header {
-  width: 100%;
-  padding-right: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--lcdp-space-3);
-}
-
-.lcdp-box-workflow-reservation--planning-reservation .lcdp-box-card-acces-parc--inline .lcdp-box-card-acces-parc__retour-row {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  margin: 0 0 var(--lcdp-space-3);
-}
-
 @keyframes lcdp-planning-reservation-vue-entree {
 from {
     opacity: 0;
@@ -4934,22 +4392,8 @@ to {
   }
 
 }
-@media (min-width: 768px) {
-.lcdp-box-workflow-reservation--planning-reservation .lcdp-box-card-acces-parc--inline .lcdp-box-card-acces-parc__card {
-    padding: var(--lcdp-space-5);
-  }
-
-}
-.lcdp-box-workflow-reservation--planning-reservation .lcdp-box-card-acces-parc--inline,
 .lcdp-box-workflow-reservation--planning-reservation .lcdp-box-card-acces-parc--inline * {
   box-sizing: border-box;
-}
-
-.lcdp-box-workflow-reservation--planning-reservation .lcdp-box-card-acces-parc--inline .lcdp-box-card-acces-parc__card {
-  width: 100% !important;
-  max-width: 100% !important;
-  min-width: 0 !important;
-  overflow-x: hidden !important;
 }
 
 @media (max-width: 767px) {
@@ -4960,12 +4404,6 @@ to {
     -webkit-overflow-scrolling: touch;
   }
 
-.lcdp-box-workflow-reservation--planning-reservation .lcdp-box-card-acces-parc--inline,
-.lcdp-box-workflow-reservation--planning-reservation .lcdp-box-card-acces-parc--inline .lcdp-box-card-acces-parc__card {
-    max-height: none !important;
-    overflow-x: hidden !important;
-  }
-
 }
 @supports not (height: 100dvh) {
 @media (max-width: 767px) {
@@ -4974,20 +4412,6 @@ to {
     }
 
 }
-}
-.lcdp-box-workflow-reservation--planning-reservation .lcdp-box-card-acces-parc--inline .lcdp-box-card-acces-parc__retour-row {
-  width: 100% !important;
-  max-width: 100% !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  text-align: left !important;
-}
-
-.lcdp-box-workflow-reservation--planning-reservation .lcdp-box-card-acces-parc--inline .lcdp-box-card-acces-parc__header {
-  margin-top: calc(-1 * var(--lcdp-space-2)) !important;
 }
 
 .lcdp-box-workflow-reservation--planning-reservation .lcdp-box-card-acces-parc--inline [data-lcdp-card-acces-parc-close] {
@@ -5113,29 +4537,8 @@ to {
   gap: 4px;
 }
 
-:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__sort-button {
-  min-width: 23px;
-  min-height: 24px;
-  padding: 1px 5px;
-  font-size: 14px;
-  line-height: 1;
-}
-
 :where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__filters th {
   padding: 5px 4px;
-}
-
-:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__filter-input,
-:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__filters input,
-:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__filters select {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-  box-sizing: border-box;
-  padding: 6px 5px;
-  font-size: 12px;
-  height: 32px;
 }
 
 :where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__cell-action {
@@ -5247,30 +4650,6 @@ to {
   display: none;
 }
 
-@media (min-width:768px) {
-:where(html[data-lcdp-css~="c070"]) .lcdp-box-fiche-parc--planifier-tunnel [data-lcdp-fiche-parc-action-partager] {
-    min-height: 39px !important;
-    padding: 7.5px 9.75px !important;
-    font-size: .87318rem !important;
-  }
-
-}
-
-:where(html[data-lcdp-css~="c075"]) .lcdp-box-shift-detail-parc__alerte-close {
-  width: 40px;
-  height: 40px;
-  border: 1px solid var(--lcdp-ui-dialog-border, rgba(31, 42, 36, 0.14));
-  background: var(--lcdp-ui-close-bg, #f7f7f4);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: background-color 150ms ease, border-color 150ms ease;
-}
-
-:where(html[data-lcdp-css~="c075"]) .lcdp-box-shift-detail-parc__alerte-close:hover {
-  background: var(--lcdp-ui-close-hover, #e9eee6);
-}
-
 :where(html[data-lcdp-css~="p5be7b884ee8e"]) [hidden],
 :where(html[data-lcdp-css~="p929bc4e76737"]) [hidden] {
   display: none !important;
@@ -5343,11 +4722,17 @@ to {
 
 :where(html[data-lcdp-css~="p5be7b884ee8e"]) .planning-table th,
 :where(html[data-lcdp-css~="p5be7b884ee8e"]) .planning-table td,
-:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-table th,
-:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-table td {
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-table th {
   border-right: 1px solid #d6dad4;
   border-bottom: 1px solid #d6dad4;
   min-width: 40px;
+  height: 34px;
+  padding: 3px;
+}
+
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-table td {
+  border-right: 1px solid #d6dad4;
+  border-bottom: 1px solid #d6dad4;
   height: 34px;
   padding: 3px;
 }
@@ -5433,11 +4818,6 @@ to {
   border: 1px solid #d1d8cd;
   border-radius: 8px;
   margin: 10px 0;
-}
-
-:where(html[data-lcdp-css~="p5be7b884ee8e"]) .operation button,
-:where(html[data-lcdp-css~="p929bc4e76737"]) .operation button {
-  float: right;
 }
 
 :where(html[data-lcdp-css~="p5be7b884ee8e"]) .dictee,
