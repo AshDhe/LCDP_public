@@ -23,8 +23,8 @@
       outline-offset: 2px;
     }
 
-.lcdp-workflow-abonnement-box .lcdp-box-calendrier-an__month[aria-pressed="true"],
-.lcdp-workflow-abonnement-box .lcdp-box-calendrier-mois-abonnement__day[aria-pressed="true"] {
+.lcdp-workflow-commande-box .lcdp-box-calendrier-an__month[aria-pressed="true"],
+.lcdp-workflow-commande-box .lcdp-box-calendrier-mois-abonnement__day[aria-pressed="true"] {
   border-color: var(--lcdp-color-orange);
   background: var(--lcdp-color-orange);
   color: var(--lcdp-color-text);
@@ -45,8 +45,8 @@
   border-color:var(--lcdp-color-logo-green);background:var(--lcdp-color-planifier-selection-surface);
 }
 
-.lcdp-workflow-abonnement-box .lcdp-box-calendrier-an__month--passe,
-.lcdp-workflow-abonnement-box .lcdp-box-calendrier-mois-abonnement__day--passe {
+.lcdp-workflow-commande-box .lcdp-box-calendrier-an__month--passe,
+.lcdp-workflow-commande-box .lcdp-box-calendrier-mois-abonnement__day--passe {
   border-color: #edf1eb;
   background: #fbfcfa;
   color: #a9b0a7;
@@ -55,8 +55,8 @@
   box-shadow: none;
 }
 
-.lcdp-workflow-abonnement-box .lcdp-box-calendrier-an__month--occupe,
-.lcdp-workflow-abonnement-box .lcdp-box-calendrier-mois-abonnement__day--occupe {
+.lcdp-workflow-commande-box .lcdp-box-calendrier-an__month--occupe,
+.lcdp-workflow-commande-box .lcdp-box-calendrier-mois-abonnement__day--occupe {
   border-color: #536f43;
   background: #9fb28e;
   color: #1f2a1c;
@@ -65,7 +65,7 @@
   cursor: pointer;
 }
 
-.lcdp-workflow-abonnement-box .lcdp-box-calendrier-an__month--incompatible {
+.lcdp-workflow-commande-box .lcdp-box-calendrier-an__month--incompatible {
   border-color: #c99f5b;
   background: #f3e7d4;
   color: #5e4729;
@@ -74,21 +74,21 @@
   cursor: pointer;
 }
 
-.lcdp-workflow-abonnement-box .lcdp-box-calendrier-an__month[aria-disabled="true"]:not(:disabled),
-.lcdp-workflow-abonnement-box .lcdp-box-calendrier-mois-abonnement__day[aria-disabled="true"]:not(:disabled) {
+.lcdp-workflow-commande-box .lcdp-box-calendrier-an__month[aria-disabled="true"]:not(:disabled),
+.lcdp-workflow-commande-box .lcdp-box-calendrier-mois-abonnement__day[aria-disabled="true"]:not(:disabled) {
   pointer-events: auto;
 }
 
-.lcdp-workflow-abonnement-box .lcdp-box-calendrier-an__month--occupe:hover,
-.lcdp-workflow-abonnement-box .lcdp-box-calendrier-mois-abonnement__day--occupe:hover,
-.lcdp-workflow-abonnement-box .lcdp-box-calendrier-an__month--occupe:focus-visible,
-.lcdp-workflow-abonnement-box .lcdp-box-calendrier-mois-abonnement__day--occupe:focus-visible {
+.lcdp-workflow-commande-box .lcdp-box-calendrier-an__month--occupe:hover,
+.lcdp-workflow-commande-box .lcdp-box-calendrier-mois-abonnement__day--occupe:hover,
+.lcdp-workflow-commande-box .lcdp-box-calendrier-an__month--occupe:focus-visible,
+.lcdp-workflow-commande-box .lcdp-box-calendrier-mois-abonnement__day--occupe:focus-visible {
   border-color: #3f5732;
   background: #8fa27e;
 }
 
-.lcdp-workflow-abonnement-box .lcdp-box-calendrier-an__month--incompatible:hover,
-.lcdp-workflow-abonnement-box .lcdp-box-calendrier-an__month--incompatible:focus-visible {
+.lcdp-workflow-commande-box .lcdp-box-calendrier-an__month--incompatible:hover,
+.lcdp-workflow-commande-box .lcdp-box-calendrier-an__month--incompatible:focus-visible {
   border-color: #b58335;
   background: #ead6b7;
 }
@@ -1486,8 +1486,8 @@ body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :i
   overflow: visible;
 }
 
-.lcdp-box-workflow-abonnement__content > .lcdp-box-calendrier-an,
-.lcdp-box-workflow-abonnement__content > .lcdp-box-calendrier-mois {
+.lcdp-box-workflow-commande__content > .lcdp-box-calendrier-an,
+.lcdp-box-workflow-commande__content > .lcdp-box-calendrier-mois {
   position: static;
   inset: auto;
   z-index: auto;
@@ -1499,8 +1499,8 @@ body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :i
   display: block;
 }
 
-.lcdp-box-workflow-abonnement__content .lcdp-box-calendrier-an__card,
-.lcdp-box-workflow-abonnement__content .lcdp-box-calendrier-mois__card {
+.lcdp-box-workflow-commande__content .lcdp-box-calendrier-an__card,
+.lcdp-box-workflow-commande__content .lcdp-box-calendrier-mois__card {
   width: 100%;
   max-width: none;
   max-height: none;
@@ -1563,7 +1563,7 @@ body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :i
   margin:0 0 14px;padding-right:24px;
 }
 
-.lcdp-box-workflow-abonnement--aboreza-continu .lcdp-box-workflow-abonnement__content > .lcdp-box-calendrier-jour {
+.lcdp-box-workflow-commande--aboreza-continu .lcdp-box-workflow-commande__content > .lcdp-box-calendrier-jour {
   position: static;
   inset: auto;
   display: block;
@@ -1574,7 +1574,7 @@ body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :i
   -webkit-backdrop-filter: none;
 }
 
-.lcdp-box-workflow-abonnement--aboreza-continu .lcdp-aboreza-choix-horaire .lcdp-box-calendrier-jour__card {
+.lcdp-box-workflow-commande--aboreza-continu .lcdp-aboreza-choix-horaire .lcdp-box-calendrier-jour__card {
   position: static;
   width: 100%;
   max-width: none;
@@ -1588,7 +1588,7 @@ body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :i
   box-shadow: none;
 }
 
-.lcdp-box-workflow-abonnement--aboreza-continu .lcdp-aboreza-choix-horaire .lcdp-box-calendrier-jour__grid {
+.lcdp-box-workflow-commande--aboreza-continu .lcdp-aboreza-choix-horaire .lcdp-box-calendrier-jour__grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 8px;
@@ -1598,7 +1598,7 @@ body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :i
 }
 
 @media (max-width: 767px) {
-.lcdp-box-workflow-abonnement--aboreza-continu .lcdp-aboreza-choix-horaire .lcdp-box-calendrier-jour__grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.lcdp-box-workflow-commande--aboreza-continu .lcdp-aboreza-choix-horaire .lcdp-box-calendrier-jour__grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
 
 }
 
@@ -1625,8 +1625,6 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage .lcd
   align-items: stretch !important;
   gap: 0 !important;
   padding: 0 0 18px !important;
-  border: 1px solid #e7e9e5 !important;
-  border-radius: 20px !important;
   overflow: hidden !important;
 }
 
@@ -1675,8 +1673,8 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage__moi
 
 /* Origine : lcdp-commande.css — sélecteurs transférés, conditions responsives conservées. */
 
-.lcdp-workflow-abonnement-box .lcdp-box-calendrier-an__actions,
-.lcdp-workflow-abonnement-box .lcdp-box-calendrier-mois-abonnement__actions {
+.lcdp-workflow-commande-box .lcdp-box-calendrier-an__actions,
+.lcdp-workflow-commande-box .lcdp-box-calendrier-mois-abonnement__actions {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   max-width: 520px;
   margin-inline: auto;
@@ -1731,8 +1729,6 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-workflow-inter
   max-height: none !important;
   margin: 0 !important;
   overflow: visible !important;
-  background: #fff !important;
-  box-shadow: none !important;
 }
 
 body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage .lcdp-box-calendrier-an__actions {

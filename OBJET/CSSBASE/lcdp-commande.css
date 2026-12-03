@@ -2,7 +2,7 @@
 
 
 /* TUNNEL DE COMMANDE — coque et transitions du parcours abonnement. */
-.lcdp-box-workflow-abonnement {
+.lcdp-box-workflow-commande {
   position: fixed;
   inset: 0;
   z-index: 5000;
@@ -15,7 +15,7 @@
   justify-content: center;
 }
 
-.lcdp-box-workflow-abonnement__card {
+.lcdp-box-workflow-commande__card {
   position: relative;
   width: min(100%, 560px);
   max-height: calc(100vh - (var(--lcdp-space-3) * 2));
@@ -28,52 +28,52 @@
   transition: none;
 }
 
-.lcdp-box-workflow-abonnement--emails-famille .lcdp-box-workflow-abonnement__card {
+.lcdp-box-workflow-commande--emails-famille .lcdp-box-workflow-commande__card {
   width: min(100%, 860px);
 }
 
-.lcdp-box-workflow-abonnement--calendrier-mois .lcdp-box-workflow-abonnement__card {
+.lcdp-box-workflow-commande--calendrier-mois .lcdp-box-workflow-commande__card {
   width: min(100%, 760px);
 }
 
-.lcdp-box-workflow-abonnement--calendrier-an .lcdp-box-workflow-abonnement__card {
+.lcdp-box-workflow-commande--calendrier-an .lcdp-box-workflow-commande__card {
   width: min(100%, 820px);
 }
 
-.lcdp-box-workflow-abonnement--recapitulatif .lcdp-box-workflow-abonnement__card,
-.lcdp-box-workflow-abonnement--paiement .lcdp-box-workflow-abonnement__card {
+.lcdp-box-workflow-commande--recapitulatif .lcdp-box-workflow-commande__card,
+.lcdp-box-workflow-commande--paiement .lcdp-box-workflow-commande__card {
   width: min(100%, 760px);
 }
 
-.lcdp-box-workflow-abonnement__content {
+.lcdp-box-workflow-commande__content {
   width: 100%;
   opacity: 1;
   transition: opacity 70ms ease-out;
 }
 
-.lcdp-box-workflow-abonnement__content--transition {
+.lcdp-box-workflow-commande__content--transition {
   opacity: 0;
 }
 
 
 /* LOT 4 — règles aspirées du CSS central ; ordre historique avant PLANIFIER et paiement. */
 
-.lcdp-workflow-abonnement-box {
-  animation: lcdp-workflow-abonnement-enter 90ms ease-out both;
+.lcdp-workflow-commande-box {
+  animation: lcdp-workflow-commande-enter 90ms ease-out both;
   will-change: opacity;
 }
 
-.lcdp-workflow-abonnement-box--sortie {
-  animation: lcdp-workflow-abonnement-exit 70ms ease-in both;
+.lcdp-workflow-commande-box--sortie {
+  animation: lcdp-workflow-commande-exit 70ms ease-in both;
 }
 
 
 @media (min-width: 768px) {
-.lcdp-box-workflow-abonnement {
+.lcdp-box-workflow-commande {
     padding: var(--lcdp-space-4);
   }
 
-.lcdp-box-workflow-abonnement__card {
+.lcdp-box-workflow-commande__card {
     max-height: calc(100vh - (var(--lcdp-space-4) * 2));
     padding: var(--lcdp-space-5);
   }
@@ -81,20 +81,20 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-.lcdp-box-workflow-abonnement__card,
-  .lcdp-workflow-abonnement-box,
-  .lcdp-workflow-abonnement-box--sortie {
+.lcdp-box-workflow-commande__card,
+  .lcdp-workflow-commande-box,
+  .lcdp-workflow-commande-box--sortie {
     transition: none;
     animation: none;
   }
 
 }
 
-.lcdp-box-workflow-abonnement--aboreza-continu {
+.lcdp-box-workflow-commande--aboreza-continu {
   z-index: 5100;
 }
 
-.lcdp-box-workflow-abonnement--aboreza-continu .lcdp-box-workflow-abonnement__card {
+.lcdp-box-workflow-commande--aboreza-continu .lcdp-box-workflow-commande__card {
   width: min(100%, 680px);
   height: min(540px, calc(100dvh - 36px));
   min-height: 0;
@@ -104,7 +104,7 @@
   overflow: hidden;
 }
 
-.lcdp-box-workflow-abonnement--aboreza-continu .lcdp-box-workflow-abonnement__content {
+.lcdp-box-workflow-commande--aboreza-continu .lcdp-box-workflow-commande__content {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
@@ -112,7 +112,7 @@
   scrollbar-gutter: stable;
 }
 
-.lcdp-box-workflow-abonnement--aboreza-continu .lcdp-workflow-abonnement-box {
+.lcdp-box-workflow-commande--aboreza-continu .lcdp-workflow-commande-box {
   animation: lcdp-aboreza-etape-entree 120ms ease-out both;
   will-change: auto;
 }
@@ -124,7 +124,7 @@
 }
 
 @media (min-width: 768px) {
-.lcdp-box-workflow-abonnement--aboreza-continu .lcdp-box-workflow-abonnement__card {
+.lcdp-box-workflow-commande--aboreza-continu .lcdp-box-workflow-commande__card {
     height: min(540px, calc(100dvh - 48px));
     max-height: calc(100dvh - 48px);
   }
@@ -132,39 +132,39 @@
 }
 
 @media (max-width: 767px) {
-.lcdp-box-workflow-abonnement--aboreza-continu {
+.lcdp-box-workflow-commande--aboreza-continu {
     padding: var(--lcdp-space-2);
   }
 
-.lcdp-box-workflow-abonnement--aboreza-continu .lcdp-box-workflow-abonnement__card {
+.lcdp-box-workflow-commande--aboreza-continu .lcdp-box-workflow-commande__card {
     width: 100%;
     height: calc(100dvh - (var(--lcdp-space-2) * 2));
     max-height: calc(100dvh - (var(--lcdp-space-2) * 2));
     padding: var(--lcdp-space-3);
   }
 
-.lcdp-box-workflow-abonnement--aboreza-continu .lcdp-box-workflow-abonnement__content {
+.lcdp-box-workflow-commande--aboreza-continu .lcdp-box-workflow-commande__content {
     scrollbar-gutter: auto;
   }
 
 }
 
 @media (prefers-reduced-motion: reduce) {
-.lcdp-box-workflow-abonnement--aboreza-continu .lcdp-workflow-abonnement-box {
+.lcdp-box-workflow-commande--aboreza-continu .lcdp-workflow-commande-box {
     animation: none;
   }
 
 }
 
 
-.lcdp-box-workflow-abonnement--aboreza-continu:has(.lcdp-aboreza-deuxieme-etape) .lcdp-box-workflow-abonnement__card,
-.lcdp-box-workflow-abonnement--aboreza-continu:has(.lcdp-aboreza-recap-final) .lcdp-box-workflow-abonnement__card {
+.lcdp-box-workflow-commande--aboreza-continu:has(.lcdp-aboreza-deuxieme-etape) .lcdp-box-workflow-commande__card,
+.lcdp-box-workflow-commande--aboreza-continu:has(.lcdp-aboreza-recap-final) .lcdp-box-workflow-commande__card {
   width: min(700px, 100%);
   height: min(670px, calc(100dvh - 32px));
   max-height: calc(100dvh - 32px);
 }
 
-.lcdp-box-workflow-abonnement--aboreza-continu:has(.lcdp-aboreza-modal-compact) .lcdp-box-workflow-abonnement__card {
+.lcdp-box-workflow-commande--aboreza-continu:has(.lcdp-aboreza-modal-compact) .lcdp-box-workflow-commande__card {
   width: min(560px, 100%);
   height: auto;
   min-height: 210px;
@@ -172,7 +172,7 @@
 }
 
 
-.lcdp-box-workflow-abonnement--aboreza-continu.lcdp-box-workflow-abonnement--choix-horaire .lcdp-box-workflow-abonnement__card {
+.lcdp-box-workflow-commande--aboreza-continu.lcdp-box-workflow-commande--choix-horaire .lcdp-box-workflow-commande__card {
   width: min(720px, 100%);
   height: auto;
   max-height: calc(100dvh - 32px);
@@ -180,10 +180,10 @@
 
 
 @media (max-width: 767px) {
-.lcdp-box-workflow-abonnement--aboreza-continu:has(.lcdp-aboreza-modal-compact) .lcdp-box-workflow-abonnement__card,
-  .lcdp-box-workflow-abonnement--aboreza-continu.lcdp-box-workflow-abonnement--choix-horaire .lcdp-box-workflow-abonnement__card { height: auto; max-height: calc(100dvh - 18px); }
+.lcdp-box-workflow-commande--aboreza-continu:has(.lcdp-aboreza-modal-compact) .lcdp-box-workflow-commande__card,
+  .lcdp-box-workflow-commande--aboreza-continu.lcdp-box-workflow-commande--choix-horaire .lcdp-box-workflow-commande__card { height: auto; max-height: calc(100dvh - 18px); }
 
-.lcdp-box-workflow-abonnement--aboreza-continu:has(.lcdp-aboreza-deuxieme-etape) .lcdp-box-workflow-abonnement__card { height: calc(100dvh - 18px); }
+.lcdp-box-workflow-commande--aboreza-continu:has(.lcdp-aboreza-deuxieme-etape) .lcdp-box-workflow-commande__card { height: calc(100dvh - 18px); }
 
 
 }
@@ -192,7 +192,7 @@
 
 /* ABO-RÉZA — 05-11-2026 : étapes 1/2 compactes et bouton Planifier permanent.
    Réservé au workflow d'abonnement ; ne modifie aucun autre dialogue. */
-.lcdp-box-workflow-abonnement:has(select):not(.lcdp-aboreza-etape2) > .lcdp-box-workflow-abonnement__card {
+.lcdp-box-workflow-commande:has(select):not(.lcdp-aboreza-etape2) > .lcdp-box-workflow-commande__card {
   box-sizing: border-box;
   width: min(100%, 440px) !important;
   min-height: 0 !important;
@@ -206,11 +206,11 @@
 /* Étape 2 : la coque et la box intérieure se répartissent la hauteur.
    Les informations et les CGV défilent ; l'action conserve sa vraie place
    hors de cette zone, avec son gestionnaire de clic d'origine. */
-.lcdp-box-workflow-abonnement.lcdp-aboreza-etape2 {
+.lcdp-box-workflow-commande.lcdp-aboreza-etape2 {
   box-sizing: border-box;
   padding: 12px !important;
 }
-.lcdp-box-workflow-abonnement.lcdp-aboreza-etape2 > .lcdp-box-workflow-abonnement__card {
+.lcdp-box-workflow-commande.lcdp-aboreza-etape2 > .lcdp-box-workflow-commande__card {
   display: flex !important;
   flex-direction: column !important;
   box-sizing: border-box;
@@ -221,7 +221,7 @@
   padding: 19px 19px 14px !important;
   overflow: hidden !important;
 }
-.lcdp-box-workflow-abonnement.lcdp-aboreza-etape2 .lcdp-box-workflow-abonnement__content {
+.lcdp-box-workflow-commande.lcdp-aboreza-etape2 .lcdp-box-workflow-commande__content {
   box-sizing: border-box;
   display: flex !important;
   flex: 1 1 auto;
@@ -232,7 +232,7 @@
 }
 
 
-.lcdp-box-workflow-abonnement.lcdp-aboreza-etape2 .lcdp-aboreza-etape2-informations {
+.lcdp-box-workflow-commande.lcdp-aboreza-etape2 .lcdp-aboreza-etape2-informations {
   box-sizing: border-box;
   flex: 1 1 auto;
   min-height: 0;
@@ -246,7 +246,7 @@
 }
 
 @media (max-width: 480px) {
-  .lcdp-box-workflow-abonnement.lcdp-aboreza-etape2 > .lcdp-box-workflow-abonnement__card {
+  .lcdp-box-workflow-commande.lcdp-aboreza-etape2 > .lcdp-box-workflow-commande__card {
     max-height: calc(100dvh - 24px) !important;
     padding: 15px 12px 12px !important;
   }
@@ -289,7 +289,7 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-workflow-inter
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-workflow-interne > .lcdp-box-workflow-abonnement__card {
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-workflow-interne > .lcdp-box-workflow-commande__card {
   box-sizing: border-box;
   width: 100% !important;
   max-width: 100% !important;
@@ -299,11 +299,8 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-workflow-inter
   margin: 0 !important;
   padding: 0 !important;
   overflow: visible !important;
-  border-radius: 18px !important;
-  background: #fff !important;
-  box-shadow: 0 2px 14px rgba(30, 50, 35, .08) !important;
 }
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-box-workflow-abonnement__content {
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-box-workflow-commande__content {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
@@ -312,24 +309,21 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-box-workflow-abonnemen
 
 
 /* Autres étapes ABO-RÉZA : composants d'origine dans le même wrapper, sans fond. */
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-workflow-interne:not(.lcdp-aboreza-catalogue) > .lcdp-box-workflow-abonnement__card {
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-workflow-interne:not(.lcdp-aboreza-catalogue) > .lcdp-box-workflow-commande__card {
   padding: 18px 14px !important;
 }
 
 
 /* ABO-RÉZA — écran de préparation : présentation uniquement, sans effet sur le tunnel. */
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-preparation > .lcdp-box-workflow-abonnement__card {
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-preparation > .lcdp-box-workflow-commande__card {
   max-width: 560px !important;
   margin-inline: auto !important;
-  border: 1px solid #e7e9e5 !important;
-  border-radius: 28px !important;
-  box-shadow: 0 18px 38px rgba(25, 38, 25, .1) !important;
 }
 
 
 /* PAIEMENT — récapitulatif client ABO-RÉZA 2026-11-11.
    Habillage local de la carte : aucune modification des données ni du tunnel Stripe. */
-body.lcdp-page-reserver .lcdp-box-workflow-abonnement--recapitulatif .lcdp-box-workflow-abonnement__card {
+body.lcdp-page-reserver .lcdp-box-workflow-commande--recapitulatif .lcdp-box-workflow-commande__card {
   box-sizing: border-box;
   width: min(100%, 720px);
   max-height: calc(100dvh - 24px);
@@ -341,7 +335,7 @@ body.lcdp-page-reserver .lcdp-box-workflow-abonnement--recapitulatif .lcdp-box-w
 
 
 @media (max-width: 560px) {
-  body.lcdp-page-reserver .lcdp-box-workflow-abonnement--recapitulatif .lcdp-box-workflow-abonnement__card {
+  body.lcdp-page-reserver .lcdp-box-workflow-commande--recapitulatif .lcdp-box-workflow-commande__card {
     max-height: calc(100dvh - 12px);
     border-radius: 22px;
   }
@@ -362,7 +356,7 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-recapitulatif 
       background: transparent !important;
     }
 
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-recapitulatif > .lcdp-box-workflow-abonnement__card {
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-recapitulatif > .lcdp-box-workflow-commande__card {
       display: block !important;
       box-sizing: border-box;
       width: min(100%, 720px) !important;
@@ -372,10 +366,9 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-recapitulatif 
       margin: 0 auto !important;
       padding: 0 !important;
       overflow: visible !important;
-      border-radius: 20px !important;
     }
 
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-recapitulatif .lcdp-box-workflow-abonnement__content {
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-recapitulatif .lcdp-box-workflow-commande__content {
       display: block !important;
       height: auto !important;
       min-height: 0 !important;
@@ -384,11 +377,7 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-recapitulatif 
     }
 
 
-@media (max-width: 560px) {
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-recapitulatif > .lcdp-box-workflow-abonnement__card {
-        border-radius: 15px !important;
-      }
-}
+
 
 
 /* Parcours de commande bienfaiteur : espacement entre les objets de chaque étape. */
@@ -399,11 +388,11 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-recapitulatif 
 
 
 /* Mise en page des actions du tunnel abonnement et transitions. */
-.lcdp-workflow-abonnement__dialogue-actions {
+.lcdp-workflow-commande__dialogue-actions {
   width: 100%;
 }
 
-.lcdp-workflow-abonnement__choice-zone {
+.lcdp-workflow-commande__choice-zone {
   width: 100%;
   display: grid;
   grid-template-columns: 1fr;
@@ -412,7 +401,7 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-recapitulatif 
 }
 
 
-.lcdp-workflow-abonnement__actions-row {
+.lcdp-workflow-commande__actions-row {
   width: 100%;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -422,14 +411,14 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-recapitulatif 
 }
 
 
-.lcdp-workflow-abonnement__actions-full {
+.lcdp-workflow-commande__actions-full {
   width: 100%;
   display: flex;
   justify-content: center;
 }
 
 
-.lcdp-workflow-abonnement__emails-actions {
+.lcdp-workflow-commande__emails-actions {
   width: 100%;
   display: grid;
   grid-template-columns: 1fr;
@@ -438,16 +427,16 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-recapitulatif 
   margin-top: var(--lcdp-space-3);
 }
 
-.lcdp-workflow-abonnement__emails-actions .lcdp-workflow-abonnement__actions-full {
+.lcdp-workflow-commande__emails-actions .lcdp-workflow-commande__actions-full {
   width: min(100%, 320px);
 }
 
-.lcdp-workflow-abonnement__emails-actions .lcdp-workflow-abonnement__actions-row {
+.lcdp-workflow-commande__emails-actions .lcdp-workflow-commande__actions-row {
   width: min(100%, 520px);
 }
 
 
-@keyframes lcdp-workflow-abonnement-enter {
+@keyframes lcdp-workflow-commande-enter {
   from {
     opacity: 0;
   }
@@ -457,7 +446,7 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-recapitulatif 
   }
 }
 
-@keyframes lcdp-workflow-abonnement-exit {
+@keyframes lcdp-workflow-commande-exit {
   from {
     opacity: 1;
   }

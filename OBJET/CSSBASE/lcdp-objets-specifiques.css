@@ -4244,8 +4244,8 @@ body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :i
 
 /* Audit transversal — lot 6 bis : règles par objet cible. */
 /* Origine : lcdp-central-mobile-first.css, ligne 529 */
-.lcdp-box-workflow-abonnement__content > .lcdp-box-card-listemails,
-.lcdp-box-workflow-abonnement__content > .lcdp-box-card-recaporder {
+.lcdp-box-workflow-commande__content > .lcdp-box-card-listemails,
+.lcdp-box-workflow-commande__content > .lcdp-box-card-recaporder {
   position: static;
   inset: auto;
   z-index: auto;
@@ -4258,8 +4258,8 @@ body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :i
 }
 
 /* Origine : lcdp-central-mobile-first.css, ligne 546 */
-.lcdp-box-workflow-abonnement__content .lcdp-box-card-listemails__card,
-.lcdp-box-workflow-abonnement__content .lcdp-box-card-recaporder__card {
+.lcdp-box-workflow-commande__content .lcdp-box-card-listemails__card,
+.lcdp-box-workflow-commande__content .lcdp-box-card-recaporder__card {
   width: 100%;
   max-width: none;
   max-height: none;
@@ -4273,8 +4273,8 @@ body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :i
 }
 
 /* Origine : lcdp-central-mobile-first.css, ligne 633 */
-.lcdp-workflow-abonnement-box .lcdp-box-card-listemails__title,
-.lcdp-workflow-abonnement-box .lcdp-box-card-recaporder__title {
+.lcdp-workflow-commande-box .lcdp-box-card-listemails__title,
+.lcdp-workflow-commande-box .lcdp-box-card-recaporder__title {
   font-size: clamp(1.28rem, 4vw, 1.68rem);
   line-height: 1.14;
   font-weight: 700;
@@ -4898,14 +4898,14 @@ table.lcdp-tabloabo__grille{width:100%;table-layout:fixed;border-collapse:collap
 
 }
 
-.lcdp-workflow-abonnement-box--emails-famille .lcdp-box-card-listemails__title {
+.lcdp-workflow-commande-box--emails-famille .lcdp-box-card-listemails__title {
   font-size: clamp(1.28rem, 4vw, 1.68rem);
   line-height: 1.14;
   font-weight: 700;
   margin-bottom: var(--lcdp-space-3);
 }
 
-.lcdp-workflow-abonnement-box--emails-famille .lcdp-box-card-listemails__message {
+.lcdp-workflow-commande-box--emails-famille .lcdp-box-card-listemails__message {
   display: none;
 }
 
@@ -5532,7 +5532,7 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__acce
       margin-left: 3px;
     }
 
-.lcdp-box-workflow-abonnement.lcdp-aboreza-etape2 .lcdp-aboreza-etape2-informations .lcdp-box-card-abonnement {
+.lcdp-box-workflow-commande.lcdp-aboreza-etape2 .lcdp-aboreza-etape2-informations .lcdp-box-card-abonnement {
   margin: 0 auto 10px;
   max-width: 440px;
 }
@@ -5593,18 +5593,13 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-preparation__r
   }
 }
 
-body.lcdp-page-reserver .lcdp-paiement-refonte,
-body.lcdp-page-reserver .lcdp-paiement-refonte .lcdp-box-card-recaporder__card {
+body.lcdp-page-reserver .lcdp-paiement-refonte {
   box-sizing: border-box;
   width: 100% !important;
   min-width: 0;
   max-width: none !important;
   padding: 0 !important;
   margin: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: #fff !important;
-  box-shadow: none !important;
   color: #292524;
   font-family: var(--lcdp-font-main);
 }

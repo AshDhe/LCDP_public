@@ -180,17 +180,24 @@ body.lcdp-app-page {
   scrollbar-width: thin;
 }
 
-/* WRAPPER — surface unique pour le bon de commande bienfaiteur intégré.
-   Le wrapper porte le fond ; la coque interne ne porte aucun cadre graphique.
-   Périmètre existant conservé, sans modifier la surface standard des autres pages. */
-body.lcdp-page-reserver .lcdp-planifier-wrapper:has(#lcdp-aboreza-workflow-slot:not([hidden]) .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte--bienfaiteur),
-body.lcdp-page-reserver .lcdp-planifier-wrapper:has(#lcdp-aboreza-workflow-slot:not([hidden]) .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte--bienfaiteur) > .lcdp-site-main {
+/* Les workflows intégrés partagent la surface du wrapper.
+   Les dialogues autonomes et les cartes de contenu gardent leur style. */
+.lcdp-app-wrapper > .lcdp-site-main:has(:is(.lcdp-box-workflow-commande[role="region"], .lcdp-box-workflow-reservation--planning-page)) {
   background: #fff;
 }
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-recapitulatif > .lcdp-box-workflow-abonnement__card:has(.lcdp-paiement-refonte--bienfaiteur) {
-  border-color: transparent !important;
+.lcdp-app-wrapper :is(.lcdp-box-workflow-commande[role="region"], .lcdp-box-workflow-reservation--planning-page),
+.lcdp-app-wrapper :is(.lcdp-box-workflow-commande[role="region"], .lcdp-box-workflow-reservation--planning-page) > :is(.lcdp-box-workflow-commande__card, .lcdp-box-workflow-reservation__card) {
+  border: 0 !important;
   border-radius: 0 !important;
-  background: #fff !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.lcdp-app-wrapper :is(.lcdp-box-workflow-commande[role="region"], .lcdp-box-workflow-reservation--planning-page) :is(.lcdp-box-workflow-commande__content, .lcdp-box-workflow-reservation__content) > :is(.lcdp-box-dialogue-bouton, .lcdp-box-dialogue-champ-inviter, .lcdp-box-calendrier-an, .lcdp-box-calendrier-mois, .lcdp-box-calendrier-jour, .lcdp-box-card-listemails) > :is(.lcdp-box-dialogue-bouton__card, .lcdp-box-dialogue-champ-inviter__card, .lcdp-box-calendrier-an__card, .lcdp-box-calendrier-mois__card, .lcdp-box-calendrier-jour__card, .lcdp-box-card-listemails__card) {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
   box-shadow: none !important;
 }
 
