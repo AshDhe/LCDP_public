@@ -30,7 +30,7 @@
     if (type === "impaye") return {profil:"abonnement-impaye",titre:"Abonnement impayé",message:null,libelleAction:"Payer",valeurAction:"payer"};
     if (type === "compte-ferme") return {profil:"compte-ferme",titre:"Compte en cours de fermeture",message:null,libelleAction:"Réouvrir",valeurAction:"rouvrir"};
     return {profil:"information",titre:type === "compte-suspendu" ? "Compte suspendu" : "Information",
-      message:type === "compte-suspendu" ? "Votre compte est actuellement suspendu. Cette fonctionnalité de commande n’est pas disponible." : "Impossible de vérifier que votre compte permet de poursuivre cette commande.",
+      message:type === "compte-suspendu" ? "Votre compte est actuellement suspendu. Cette fonctionnalité n’est pas disponible." : "Impossible de vérifier que votre compte permet d’accéder à cette fonctionnalité.",
       libelleAction:"Fermer",valeurAction:"fermer"};
   }
   // Adaptateur des pages de commande ne disposant pas du moteur de dialogue PLANIFIER.
@@ -81,5 +81,20 @@
       titre.tabIndex=-1;titre.focus({preventScroll:true});
     });
   }
-  window.LCDP_controleCommande = Object.freeze({situation,lireIndex,presentation,afficherInformation});
+  // Garde d'ouverture pour les autres tunnels authentifiés. Les exceptions
+  // (inscription et paiements) ne l'appellent pas : aucun blocage global.
+  async function verifierOuverture({onAffiche,origine="mon-compte"} = {}) {
+    const type = situation(await lireIndex());
+    if (type === "actif") return "autorise";
+    const choix = await afficherInformation(type,onAffiche);
+    if (choix !== "payer" && choix !== "rouvrir") return "bloque";
+    const cfg = window.SITE_CONFIG || {};
+    const chemin = choix === "rouvrir"
+      ? "/ESPACE-MEMBRE/mes-informations.html?mode=rouvrir"
+      : "/ESPACE-MEMBRE/paiements-en-attente.html?origine=" + encodeURIComponent(origine);
+    const url = typeof window.LCDP_urlMembre === "function" ? window.LCDP_urlMembre(chemin) : cfg.membreUrl(chemin);
+    window.location.replace(url);
+    return "navigation_sortie";
+  }
+  window.LCDP_controleCommande = Object.freeze({situation,lireIndex,presentation,afficherInformation,verifierOuverture});
 })();
