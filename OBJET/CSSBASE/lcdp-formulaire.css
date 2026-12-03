@@ -1691,14 +1691,6 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   min-width: 0;
   overflow-wrap: anywhere;
 }
-/* Densité de consultation : même champ propriétaire, sans surépaisseur. */
-.lcdp-box-formulaire--lecture-dense .lcdp-box-formulaire__fields {
-  --lcdp-form-gap: 4px;
-}
-.lcdp-box-formulaire--lecture-dense .lcdp-box-champ-formulaire[data-lcdp-box-champ-formulaire] {
-  min-height: 0;
-  padding: 4px 10px;
-}
 .lcdp-box-formulaire__contenu-repliable[hidden] {
   display: none !important;
 }
@@ -3069,10 +3061,3 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%
 }
 
-/* Variantes des objets utilisées dans le parcours abonnement. */
-/* Mention légale des étapes de confirmation : avant le séparateur du pied. */
-body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur .lcdp-paiement-refonte__mention-cgv {
-  display: block;
-  padding: 0 var(--lcdp-space-3) var(--lcdp-space-2);
-  color: var(--lcdp-color-text-muted, #475569);
-}
