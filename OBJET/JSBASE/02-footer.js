@@ -142,7 +142,7 @@
   async function assurerCssDialogueReference() {
     if (cssDialogueReference) return cssDialogueReference;
     cssDialogueReference = (async () => {
-      for (const nom of ['lcdp-bouton-lien-picto.css', 'lcdp-boite-dialogue.css']) {
+      for (const nom of ['lcdp-bouton-lien-picto.css', 'lcdp-boite-dialogue.css', 'lcdp-formulaire.css']) {
         const href = urlObjet('/CSSBASE/' + nom + '?v=20261201-css-proprietaires-v3');
         if ([...document.querySelectorAll('link[rel="stylesheet"][href]')].some(lien => { const actuel = new URL(lien.href, document.baseURI); const cible = new URL(href, document.baseURI); return actuel.origin === cible.origin && (actuel.pathname === cible.pathname || actuel.pathname.endsWith('/lcdp-central-mobile-first.css')); })) continue;
         await new Promise((resolve, reject) => {
@@ -174,7 +174,7 @@
         ? '[data-lcdp-dialogue-action="compris"]'
         : '[data-lcdp-dialogue-action="fermer"]');
       if (!racine || !titre || !texte || !ok) throw new Error('Structure du dialogue de référence incomplète.');
-      titre.textContent = information ? 'Vérification envoyée' : 'Erreur de vérification';
+      titre.textContent = information ? 'Information' : 'Erreur de vérification';
       texte.textContent = message;
       ok.textContent = 'OK';
       document.body.append(fragment);
@@ -218,19 +218,36 @@
 
     titre.textContent = 'Vérification';
     envoyer.textContent = 'Envoyer';
-    const groupe = document.createElement('div');
-    groupe.className = 'lcdp-box-dialogue-champ__field';
-    const etiquette = document.createElement('label');
-    etiquette.className = 'lcdp-box-dialogue-champ__label';
-    etiquette.htmlFor = 'lcdp-verification-email';
-    etiquette.textContent = 'Votre adresse e-mail';
-    const email = document.createElement('input');
-    email.id = 'lcdp-verification-email'; email.type = 'email'; email.required = true; email.maxLength = 254;
-    email.autocomplete = 'email'; email.className = 'lcdp-box-dialogue-champ__input';
-    groupe.append(etiquette,email);
+    function champEmail(id,libelle) {
+      const groupe=document.createElement('div');groupe.className='lcdp-box-dialogue-champ__field';
+      const label=document.createElement('label');label.className='lcdp-box-dialogue-champ__label';label.htmlFor=id;label.textContent=libelle;
+      const champ=document.createElement('input');champ.id=id;champ.type='email';champ.required=true;champ.maxLength=254;champ.autocomplete='off';champ.className='lcdp-box-dialogue-champ__input';
+      groupe.append(label,champ);return {groupe,champ};
+    }
+    const historique=champEmail('lcdp-verification-historique','Adresse e-mail historique');
+    const nouveau=champEmail('lcdp-verification-nouveau','Nouvelle adresse e-mail');
+    const email=historique.champ;
+    const groupe=document.createElement('div');groupe.className='lcdp-box-dialogue-champ__field';
+    const label=document.createElement('p');label.className='lcdp-box-dialogue-champ__label';label.textContent='Code R';
+    const cases=document.createElement('div');cases.className='lcdp-box-champ-formulaire__code-cases';
+    const mots=[];
+    for(let i=0;i<4;i++){
+      const c=document.createElement('input');c.type='password';c.required=true;c.maxLength=4;c.minLength=4;c.pattern='[A-Z]{4}';c.inputMode='text';c.autocomplete='new-password';c.autocapitalize='characters';c.spellcheck=false;c.setAttribute('aria-label','Code R, groupe '+(i+1));
+      c.addEventListener('input',()=>{c.value=c.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);if(c.value.length===4)mots[i+1]?.focus();});
+      mots.push(c);cases.append(c);
+    }
+    const note=document.createElement('p');note.textContent='Un seul essai toutes les 30 minutes.';
+    groupe.append(label,cases,note);
+    const cleNavigateur='lcdp_verification_navigateur';
+    let navigateur='';
+    try{navigateur=localStorage.getItem(cleNavigateur)||'';}catch{}
+    if(!/^[a-f0-9]{64}$/.test(navigateur)){
+      navigateur=Array.from(crypto.getRandomValues(new Uint8Array(32)),v=>v.toString(16).padStart(2,'0')).join('');
+      try{localStorage.setItem(cleNavigateur,navigateur);}catch{}
+    }
     const challenge = document.createElement('div');
     challenge.setAttribute('aria-label','Protection antirobot');
-    contenu.append(groupe,challenge);
+    contenu.append(historique.groupe,nouveau.groupe,groupe,challenge);
     document.body.append(fragment);
 
     const etat = {boite,form,email,envoyer,fermer,annuler,erreur,challenge,
@@ -268,20 +285,22 @@
       boite.hidden = true;
       const attente = window.LCDP_chargement.afficher();
       let succes = false;
-      let message = '';
+      let message = ''; let limite = false;
       try {
         const reponse = await fetch(API_VERIFICATION,{
           method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',
-          body:JSON.stringify({email:email.value.trim(),token}),signal:AbortSignal.timeout(40000)
+          body:JSON.stringify({historique:email.value.trim(),nouveau:nouveau.champ.value.trim(),mots:mots.map(c=>c.value),navigateur,token}),signal:AbortSignal.timeout(40000)
         });
         let data = null;
         try {data = await reponse.json();} catch { /* Une réponse HTML est possible. */ }
         succes = reponse.ok && data?.ok === true;
+        limite = [403,429].includes(reponse.status) && Number.isFinite(Date.parse(data?.retryAt));
         message = succes ? (typeof data?.message === 'string' && data.message ? data.message : 'Votre demande de vérification est enregistrée.') :
           reponse.status === 429 ? (typeof data?.message === 'string' && data.message ? data.message : 'Nombre de demandes limité. Réessayez plus tard.') :
           (typeof data?.message === 'string' && data.message ? data.message : 'Envoi impossible. Réessayez plus tard.');
+        if(limite){const reprise=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}).format(new Date(data.retryAt));message=(reponse.status===403?'Votre saisie est incorrecte. ':'')+'Nouvel essai pour cette demande à partir du '+reprise+'.';}
       } catch {message = 'Envoi non confirmé. Réessayez plus tard.';}
-      finally {window.LCDP_chargement.masquer(attente);}
+      finally {mots.forEach(c=>c.value='');window.LCDP_chargement.masquer(attente);}
       if (succes) {
         etat.phase = 'formulaire';
         etat.fermerBoite();
@@ -294,7 +313,7 @@
           window.turnstile.reset(etat.widget);
           etat.surveillerProtection();
         }
-        await afficherAlerte(message,'erreur',email);
+        await afficherAlerte(message,limite?'information':'erreur',email);
       }
     });
     email.focus();
