@@ -96,9 +96,9 @@ body.lcdp-connexion-membre #lcdp-bandeau-slot .lcdp-box-bandeau-nav__logo-link {
   display: flex;
   align-items: center;
   width: 100%;
-  min-height: 40px;
+  min-height: 44px;
   margin: 0;
-  padding: 7px 10px;
+  padding: 8px 10px;
   border: 0;
   border-radius: 12px;
   background: transparent;
@@ -112,16 +112,6 @@ body.lcdp-connexion-membre #lcdp-bandeau-slot .lcdp-box-bandeau-nav__logo-link {
   text-decoration: none;
   cursor: pointer;
   transition: background-color 200ms ease, color 200ms ease;
-}
-
-/* Menu membre : compacter les lignes des groupes, sans toucher au compte, à la boutique ni aux séparations. */
-.lcdp-box-menu-burger--membre .lcdp-box-menu-burger__list > :is([data-lcdp-menu-role="standard"], [data-lcdp-menu-role="faq"]):not(.lcdp-box-menu-burger__link--boutique) {
-  min-height: 32px;
-  padding-bottom: 6px;
-}
-
-.lcdp-box-menu-burger--membre .lcdp-box-menu-burger__list > [data-lcdp-menu-role="standard"]:not(.lcdp-box-menu-burger__link--boutique) {
-  padding-top: 6px;
 }
 
 /* Origine : lcdp-menu-burger.css, ligne 98 */
@@ -180,10 +170,6 @@ body.lcdp-connexion-membre #lcdp-bandeau-slot .lcdp-box-bandeau-nav__logo-link {
   font-weight: 500;
 }
 
-.lcdp-box-menu-burger--membre .lcdp-box-menu-burger__list > [data-lcdp-menu-role="faq"] {
-  margin-top: 12px;
-}
-
 /* Origine : lcdp-menu-burger.css, ligne 161 */
 .lcdp-box-menu-burger__button[aria-expanded="true"] span:nth-child(1),
 .lcdp-box-menu-burger__button[aria-expanded="true"] span:nth-child(3) {
@@ -203,7 +189,7 @@ body.lcdp-connexion-membre #lcdp-bandeau-slot .lcdp-box-bandeau-nav__logo-link {
   align-items: center;
   gap: 9px;
   margin: 2px 0;
-  padding: 10px 13px;
+  padding: 12px 13px;
   border: 1px solid rgba(78, 104, 56, .12);
   border-radius: 12px;
   background: rgba(78, 104, 56, .065);
@@ -213,12 +199,6 @@ body.lcdp-connexion-membre #lcdp-bandeau-slot .lcdp-box-bandeau-nav__logo-link {
   color: #334155;
   font-weight: 700;
   transition: background-color 180ms ease, border-color 180ms ease;
-}
-
-.lcdp-box-menu-burger--membre .lcdp-box-menu-burger__list > .lcdp-box-menu-burger__link--boutique {
-  min-height: 30px;
-  margin-block: 6px;
-  padding-block: 6px;
 }
 
 /* Origine : lcdp-menu-burger.css, ligne 193 */
@@ -264,6 +244,39 @@ body.lcdp-connexion-membre #lcdp-bandeau-slot .lcdp-box-bandeau-nav__logo-link {
 .lcdp-box-menu-burger .lcdp-box-menu-burger__link--boutique {
     transition: none;
   }
+}
+
+/* Menu membre : réduire uniquement les intervalles intérieurs aux groupes.
+   Chaque paire ordinaire perd 3 px de part et d'autre ; la boutique 1 px. */
+.lcdp-box-menu-burger--membre .lcdp-box-menu-burger__list > :is([data-lcdp-menu-role="standard"]:not(.lcdp-box-menu-burger__link--boutique), [data-lcdp-menu-role="faq"]) {
+  --lcdp-burger-retrait-haut: 0px;
+  --lcdp-burger-retrait-bas: 0px;
+  min-height: calc(44px - var(--lcdp-burger-retrait-haut) - var(--lcdp-burger-retrait-bas));
+  padding-bottom: calc(8px - var(--lcdp-burger-retrait-bas));
+}
+
+.lcdp-box-menu-burger--membre .lcdp-box-menu-burger__list > [data-lcdp-menu-role="standard"]:not(.lcdp-box-menu-burger__link--boutique) {
+  padding-top: calc(8px - var(--lcdp-burger-retrait-haut));
+}
+
+.lcdp-box-menu-burger--membre .lcdp-box-menu-burger__list > :is([data-lcdp-menu-role="standard"]:not(.lcdp-box-menu-burger__link--boutique), [data-lcdp-menu-role="faq"]) + [data-lcdp-menu-role="standard"]:not(.lcdp-box-menu-burger__link--boutique) {
+  --lcdp-burger-retrait-haut: 3px;
+}
+
+.lcdp-box-menu-burger--membre .lcdp-box-menu-burger__list > :is([data-lcdp-menu-role="standard"]:not(.lcdp-box-menu-burger__link--boutique), [data-lcdp-menu-role="faq"]):has(+ [data-lcdp-menu-role="standard"]:not(.lcdp-box-menu-burger__link--boutique)) {
+  --lcdp-burger-retrait-bas: 3px;
+}
+
+.lcdp-box-menu-burger--membre .lcdp-box-menu-burger__list > [data-lcdp-menu-role="standard"]:not(.lcdp-box-menu-burger__link--boutique):has(+ .lcdp-box-menu-burger__link--boutique) {
+  --lcdp-burger-retrait-bas: 1px;
+}
+
+.lcdp-box-menu-burger--membre .lcdp-box-menu-burger__list > .lcdp-box-menu-burger__link--boutique + [data-lcdp-menu-role="standard"] {
+  --lcdp-burger-retrait-haut: 1px;
+}
+
+.lcdp-box-menu-burger--membre .lcdp-box-menu-burger__list > .lcdp-box-menu-burger__link--boutique {
+  margin-block: 1px;
 }
 
 /* Origine : lcdp-footer.css, ligne 30 */
