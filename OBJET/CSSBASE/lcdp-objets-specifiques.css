@@ -418,12 +418,6 @@
 
 
 /* Variante : liste d’accès, gabarit commun et état vide. */
-#lcdp-planning-calendrier-slot .lcdp-box-liste-card__tools:not([hidden]) {
-        display: block;
-        border: 0;
-        background: transparent;
-      }
-
 #lcdp-planning-calendrier-slot .lcdp-box-workflow-reservation--planning-page,
       #lcdp-planning-calendrier-slot .lcdp-box-workflow-reservation__card,
       #lcdp-planning-calendrier-slot .lcdp-box-workflow-reservation__content,
@@ -433,6 +427,9 @@
       }
 
 #lcdp-planning-calendrier-slot .lcdp-box-liste-card__tools:not([hidden]) {
+        display: block;
+        border: 0;
+        background: transparent;
         box-sizing:border-box;padding:0 !important;margin:0 !important;
         width:100% !important;max-width:100% !important;
       }
@@ -949,8 +946,6 @@ body.lcdp-page-reserver .lcdp-planifier-wrapper .lcdp-page-header
         margin: 0;
       }
 
-.lcdp-planning-carte-visite .lcdp-box-card-parc-diaporama__scene { aspect-ratio: 4 / 3; }
-
 .lcdp-planning-carte-visite .lcdp-box-card-parc-diaporama__ouvrir {
         display: flex; flex-direction: column; width: 100%; height: 100%;
       }
@@ -981,6 +976,7 @@ body.lcdp-page-reserver .lcdp-planifier-wrapper .lcdp-page-header
       }
 
 .lcdp-planning-carte-visite .lcdp-box-card-parc-diaporama__scene {
+        aspect-ratio: 4 / 3;
         box-sizing:border-box;max-width:100%;
       }
 
@@ -1127,22 +1123,6 @@ body.lcdp-page-reserver .lcdp-planifier-wrapper .lcdp-page-header
 /* MES ACCÈS — règles Tailwind de vue en calque ; cible uniquement cette page. */
 
 
-body.lcdp-mes-acces-page > .lcdp-app-wrapper > .lcdp-site-main > #lcdp-mes-acces-fiche-slot {
-  /* Le main du wrapper défile déjà. Ce calque n'a AUCUN scroll propre. */
-  position: relative;
-  z-index: 30;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  min-height: 100%;
-  height: auto;
-  overflow: visible;
-  padding: 14px 12px 24px;
-  background: var(--lcdp-color-background, #f7f9fb);
-}
-body.lcdp-mes-acces-page > .lcdp-app-wrapper > .lcdp-site-main > #lcdp-mes-acces-fiche-slot[hidden] {
-  display: none !important;
-}
 body.lcdp-mes-acces-page #lcdp-mes-acces-fiche-slot .lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"] .lcdp-box-fiche-parc__actions-barre {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;

@@ -902,9 +902,7 @@ html[data-lcdp-css~="c085"] body.public-home .public-home__editorial-links {
   overflow: visible !important;
 }
 
-body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)[hidden] {
-  display: none !important;
-}
+
 
 body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page).lcdp-planifier-vue-fiche-active .lcdp-planifier-wrapper .lcdp-page-header,
 body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page).lcdp-planifier-vue-fiche-active #lcdp-planifier-calendrier-slot,
@@ -1874,4 +1872,23 @@ body.lcdp-page-accueil-membre > .public-home__app.lcdp-app-wrapper {
 /* MES ACCÈS — visibilité des zones du wrapper. */
 #mention-statut-membre[hidden] { display:none !important; }
 
-#lcdp-planning-calendrier-slot[hidden], #lcdp-mes-acces-fiche-slot[hidden] { display:none !important; }
+body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)[hidden],
+body.lcdp-mes-acces-page > .lcdp-app-wrapper > .lcdp-site-main > #lcdp-mes-acces-fiche-slot[hidden],
+#lcdp-planning-calendrier-slot[hidden],
+#lcdp-mes-acces-fiche-slot[hidden] {
+  display: none !important;
+}
+
+body.lcdp-mes-acces-page > .lcdp-app-wrapper > .lcdp-site-main > #lcdp-mes-acces-fiche-slot {
+  /* Le main du wrapper défile déjà. Ce calque n'a AUCUN scroll propre. */
+  position: relative;
+  z-index: 30;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100%;
+  height: auto;
+  overflow: visible;
+  padding: 14px 12px 24px;
+  background: var(--lcdp-color-background, #f7f9fb);
+}
