@@ -175,7 +175,7 @@
   const valeurFacture=v=>{
     const t=nettoyer(v);
     return !t||/^(?:—|-|non attribu[eé]e?|non renseign[eé]e?|non disponible|n\/a|à venir|à compléter|pas encore prépar[eé]e?)$/i.test(t)
-      ||/DEMO|À COMPLÉTER|A-COMPLETER/i.test(t)? "—":t;
+      ||/\bDEMO\b|\bDÉMO\b|À COMPLÉTER|A-COMPLETER/i.test(t)? "—":t;
   };
   function lireFacture(html){
     const base=lireArchive(html,"facture");
@@ -186,7 +186,8 @@
     const reference=ref("reference facture");
     const numero=ref("numero de facture","n° facture","n° de facture");
     const commande=ref("bon de commande","commande","numero de commande");
-    const date=ref("date facture","date de facture","date commande","date de commande");
+    const dateBrute=ref("date facture","date de facture","date commande","date de commande");
+    const date=dateBrute.match(/^\d{2}\/\d{2}\/\d{4}/)?.[0]||dateBrute;
     // La référence commerciale et le numéro comptable, lorsqu'il existe, restent distincts.
     const numeroVisible=reference==="—"?numero:numero!=="—"&&numero!==reference?reference+" ("+numero+")":reference;
     const prestation=section("prestations");
