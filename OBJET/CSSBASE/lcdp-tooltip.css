@@ -1,0 +1,73 @@
+/* La Clé du Parc — Infobulles communes.
+   Utiliser .lcdp-tooltip, un déclencheur avec aria-describedby et
+   .lcdp-tooltip__bubble[role="tooltip"] avec un identifiant unique.
+   Ne pas conserver le title natif en doublon. */
+.lcdp-tooltip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+.lcdp-tooltip__bubble {
+  position: absolute;
+  z-index: 20;
+  inset-block-end: 100%;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -8px);
+  box-sizing: border-box;
+  inline-size: max-content;
+  max-inline-size: min(240px, calc(100vw - 32px));
+  padding: var(--lcdp-space-1, 8px) var(--lcdp-space-2, 12px);
+  background: var(--lcdp-color-surface, #fff);
+  color: var(--lcdp-color-text, #1f2a24);
+  border: 1px solid var(--lcdp-color-border, #d8d8d8);
+  border-radius: var(--lcdp-radius-small, 10px);
+  box-shadow: 0 4px 16px var(--lcdp-color-shadow, rgba(31, 42, 36, .14));
+  font-family: var(--lcdp-font-main, inherit);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .15s ease, visibility .15s ease;
+}
+
+/* Zone de survol continue entre le déclencheur et l'infobulle. */
+.lcdp-tooltip__bubble::before {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 9px;
+}
+
+.lcdp-tooltip:focus-within .lcdp-tooltip__bubble {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (hover: hover) {
+  .lcdp-tooltip:hover .lcdp-tooltip__bubble {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* Variante sous le déclencheur. */
+.lcdp-tooltip--below .lcdp-tooltip__bubble {
+  inset-block: 100% auto;
+  transform: translate(-50%, 8px);
+}
+
+.lcdp-tooltip--below .lcdp-tooltip__bubble::before {
+  inset: auto 0 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lcdp-tooltip__bubble {
+    transition: none;
+  }
+}
