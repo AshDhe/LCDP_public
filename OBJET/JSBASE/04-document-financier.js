@@ -205,7 +205,7 @@
   function cardAssoFacture(modele,lignes){
     const a=modele.querySelector("[data-lcdp-card-asso]").cloneNode(true);
     const [nom,...reste]=lignes;
-    champ(a,"[data-lcdp-card-asso-nom]",valeurFacture(nom));
+    champ(a,"[data-lcdp-card-asso-nom]","Association La Clé du Parc");
     const siret=reste.find(l=>/^SIRET\s*:/i.test(l));
     const tva=reste.find(l=>/^TVA\s*:/i.test(l));
     const valeur=l=>valeurFacture(l?.replace(/^[^:]+:\s*/,""));
@@ -272,10 +272,11 @@
   }
   function remplirFacture(box,html,cards){
     const d=lireFacture(html);
-    champ(box,"[data-lcdp-financier-numero]","");
     const inserer=(cle,noeud)=>box.querySelector("[data-lcdp-financier-"+cle+"]").replaceChildren(noeud);
     inserer("references",champLecture(cards.champ,[
-      {label:"N° facture",valeur:d.numeroVisible},{label:"N° commande",valeur:d.commande},{label:"Date de facture",valeur:d.date}
+      {label:"N° facture",valeur:d.numeroVisible},
+      {label:"N° commande",valeur:d.commande},
+      {label:"Date de facture",valeur:d.date}
     ]));
     inserer("prix",prixTotalFacture(cards.prix,d));
     inserer("emetteur",cardAssoFacture(cards.asso,d.emetteur));
