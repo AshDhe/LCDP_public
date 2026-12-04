@@ -7039,19 +7039,24 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   gap: var(--lcdp-space-1);
   min-width: 0;
 }
-.lcdp-box-card-produit__nom {
-  font-weight: 700;
+/* Typographie commune des cards de consultation : référentiel MON COMPTE. */
+.lcdp-box-card-produit__nom,
+.lcdp-box-card-produit__label,
+.lcdp-box-card-paiement__titre,
+.lcdp-box-card-prix__row dt,
+.lcdp-formulaire-unifie .lcdp-box-formulaire--lecture-compacte .lcdp-box-champ-formulaire__label {
+  font: var(--lcdp-form-label-font, 500 .76rem/1.3 var(--lcdp-font-main));
+  color: var(--lcdp-form-label-color, #68756c);
+  letter-spacing: var(--lcdp-form-label-tracking, .035em);
+  text-transform: uppercase;
   min-width: 0;
   overflow-wrap: anywhere;
 }
-.lcdp-box-card-produit__label {
-  font-size: .76rem;
-  font-weight: 500;
-  letter-spacing: .035em;
-  text-transform: uppercase;
-}
-.lcdp-box-card-produit__valeur {
-  font-weight: 500;
+.lcdp-box-card-produit__valeur,
+.lcdp-box-card-paiement__echeance,
+.lcdp-box-card-prix__row dd {
+  font: var(--lcdp-form-field-font, 500 13px/1.5 var(--lcdp-font-main));
+  color: var(--lcdp-form-field-color, #475569);
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -7105,9 +7110,6 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
 }
 .lcdp-box-card-paiement__titre {
   margin: 0;
-  font-size: inherit;
-  line-height: inherit;
-  font-weight: 700;
 }
 .lcdp-box-card-paiement__echeances {
   display: flex;
@@ -7161,7 +7163,9 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
-.lcdp-box-card-prix__row:first-child :is(dt,dd) {
-  color: #292524;
+.lcdp-box-card-prix__row dt strong {
+  font-weight: inherit;
+}
+.lcdp-box-card-prix__row dd strong {
   font-weight: 700;
 }
