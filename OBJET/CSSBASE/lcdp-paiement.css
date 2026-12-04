@@ -47,3 +47,20 @@ body.lcdp-stripe-page [data-lcdp-tunnel][aria-busy="true"] {
 body.lcdp-stripe-page [data-lcdp-tunnel][hidden] {
   display: none !important;
 }
+
+/* Retour bancaire autonome : aucun masque sombre sur un écran sans contenu sous-jacent. */
+body.lcdp-stripe-page #paiement-tunnel > [data-lcdp-retour-paiement] {
+  position: static;
+  inset: auto;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 100%;
+  background: #fff;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+body.lcdp-stripe-page #paiement-tunnel[data-lcdp-paiement-retour] {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
