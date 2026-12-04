@@ -1,6 +1,7 @@
 /* Composition du tunnel de paiement autonome. Les objets (cards, bandeau, boutons) conservent leurs CSS propriétaires. */
 body.lcdp-stripe-page #paiement-titre.lcdp-etiquette-statut-membre {
-  margin: 0 0 8px;
+  display: flex;
+  margin: 0 auto 8px 0;
   align-self: flex-start;
   justify-content: flex-start;
   text-align: left;
@@ -32,4 +33,13 @@ body.lcdp-stripe-page #bienfaiteur-cartes {
 }
 body.lcdp-stripe-page[data-lcdp-paiement-bienfaiteur] #bienfaiteur-cartes .lcdp-box-card-produit__nom {
   color: var(--lcdp-color-orange, #f2a23a);
+}
+
+/* Préparation hors de la vue du membre : le formulaire conserve ses dimensions
+   pour que Stripe puisse se monter et signaler qu’il est prêt. */
+body.lcdp-stripe-page [data-lcdp-tunnel][aria-busy="true"] {
+  visibility: hidden;
+}
+body.lcdp-stripe-page [data-lcdp-tunnel][hidden] {
+  display: none !important;
 }
