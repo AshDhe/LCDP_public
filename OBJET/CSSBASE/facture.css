@@ -1,0 +1,39 @@
+/* Facture : composition du document uniquement.
+   Typographie, couleurs, bordures et CARD : CSS génériques LCDP. */
+[data-lcdp-document-type="facture"] .lcdp-box-facture-a4__header {
+  align-items: start;
+}
+[data-lcdp-document-type="facture"] .lcdp-box-facture-a4__header > * {
+  min-width: 0;
+}
+[data-lcdp-document-type="facture"] .lcdp-box-facture-a4__date {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+[data-lcdp-document-type="facture"] .lcdp-box-facture-a4__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--lcdp-space-1);
+  margin-bottom: var(--lcdp-space-2);
+}
+[data-lcdp-document-type="facture"] .lcdp-box-facture-a4__coordonnees > div {
+  min-width: 0;
+}
+[data-lcdp-document-type="facture"] .lcdp-box-card-coordonnees-facture__lines {
+  overflow-wrap: anywhere;
+}
+@media screen and (max-width: 720px) {
+  [data-lcdp-document-type="facture"] {
+    padding: var(--lcdp-space-2);
+    min-height: 0;
+  }
+  [data-lcdp-document-type="facture"] .lcdp-box-facture-a4__header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@page { size: A4 portrait; margin: 8mm; }
+@media print {
+  [data-lcdp-document-type="facture"] .lcdp-no-print {
+    display: none !important;
+  }
+}
