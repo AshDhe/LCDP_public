@@ -264,6 +264,7 @@
   }
   function paiementFacture(modele,d){
     const a=modele.querySelector("[data-lcdp-box-card-paiement]").cloneNode(true);
+    a.querySelector(".lcdp-box-card-paiement__titre")?.remove();
     const liste=a.querySelector("[data-lcdp-card-paiement-echeances]");
     const l=liste.querySelector("[data-lcdp-card-paiement-echeance]");
     const textes=d.echeances.length?d.echeances.map(([nom,date,montant])=>nom+" : "+date+" – "+montant):["—"];
