@@ -7071,9 +7071,9 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   overflow-wrap: anywhere;
 }
 .lcdp-box-formulaire--lecture-compacte .lcdp-box-card-consultation__titre-rubrique {
-  color: var(--lcdp-form-title-color, #64748b);
-  font: var(--lcdp-form-title-font, 600 14px/1.4 var(--lcdp-font-main));
-  letter-spacing: var(--lcdp-form-title-tracking, .045em);
+  color: #64748b;
+  font: 500 13px/1.35 var(--lcdp-font-main);
+  letter-spacing: .065em;
   text-align: left;
   text-transform: uppercase;
   padding-bottom: 6px;
@@ -7188,3 +7188,67 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
 .lcdp-box-card-prix__row dd strong {
   font-weight: inherit;
 }
+
+/* CARD MEMBRE — variante identité seule ; CARD MAIL — valeur seule.
+   Même surface et même typographie de lecture que MON COMPTE. */
+.lcdp-box-card-membre.lcdp-box-card-membre--identite,
+.lcdp-box-card-mail {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid #edf0f2;
+  border-radius: 12px;
+  background: #fcfcfd;
+  display: flex;
+  align-items: center;
+  font: 500 13px/1.5 var(--lcdp-font-main);
+  color: #475569;
+  overflow-wrap: anywhere;
+}
+.lcdp-box-card-membre.lcdp-box-card-membre--identite > .lcdp-box-card-membre__identite {
+  display: flex;
+  flex: 1;
+  flex-direction: row;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 5px;
+  min-width: 0;
+}
+.lcdp-box-card-membre--identite .lcdp-box-card-membre__nom {
+  font: inherit;
+  color: inherit;
+  text-transform: uppercase;
+}
+.lcdp-box-card-membre--identite .lcdp-box-card-membre__prenom,
+.lcdp-box-card-mail__valeur {
+  font: inherit;
+  color: inherit;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Les champs d'adresse sans libellé sont centrés verticalement, picto compris. */
+.lcdp-box-formulaire--lecture-compacte .lcdp-box-card-adresse[data-lcdp-box-champ-formulaire] {
+  align-content: center;
+  align-items: center;
+}
+.lcdp-box-formulaire--lecture-compacte .lcdp-box-card-adresse > .lcdp-box-champ-formulaire__control {
+  align-self: center;
+  align-items: center;
+}
+.lcdp-box-formulaire--lecture-compacte .lcdp-box-card-adresse .lcdp-box-champ-formulaire__lecture {
+  align-self: center;
+}
+
+/* Hiérarchie des cards produits : premier niveau plus lisible, sans noir. */
+.lcdp-box-card-produit__nom,
+.lcdp-box-card-prix__row:first-child :is(dt,dd) {
+  font: 600 13px/1.5 var(--lcdp-font-main);
+  color: #475569;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
