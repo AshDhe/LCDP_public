@@ -392,8 +392,11 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-paiement-refonte--bien
 }
 
 /* COMMANDE — intégration des cartes de consultation et de ventilation. */
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-paiement-refonte--bienfaiteur {
+  --lcdp-card-produit-nom-color: var(--lcdp-color-orange, #f2a23a);
+}
 body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-paiement-refonte--bienfaiteur :is(.lcdp-box-card-abo-souscrit,.lcdp-box-card-dfa--produit) .lcdp-box-card-produit__nom {
-  color: var(--lcdp-color-orange);
+  color: var(--lcdp-card-produit-nom-color);
 }
 body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur .lcdp-box-card-dfa--produit {
   padding: 7px 10px;
@@ -434,6 +437,9 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-commande-confirmation-
 body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-commande-confirmation-cgv {
   margin: 2px 0 0;
   text-align: center;
+}
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-commande-confirmations > .lcdp-commande-confirmation-cgv {
+  margin-block: 12px 12px;
 }
 body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-commande-confirmation-rubrique .lcdp-box-champ-formulaire__checkbox-line {
   margin: 2px 0 0;
