@@ -5674,11 +5674,7 @@ body.lcdp-page-reserver .lcdp-box-calendrier-mois__card > .lcdp-aboreza-suivi {
   }
 }
 
-@media (min-width: 768px) {
-.lcdp-box-card-reservation-membre__body {
-    justify-content: center;
-  }
-}
+
 
 @media (min-width: 768px) {
 .lcdp-box-card-reservation-membre__date,
@@ -5720,8 +5716,9 @@ body.lcdp-page-reserver .lcdp-box-calendrier-mois__card > .lcdp-aboreza-suivi {
 
 @media (min-width: 768px) {
 .lcdp-box-card-reservation-membre__body {
-    padding: var(--lcdp-space-4);
-  }
+  justify-content: center;
+  padding: var(--lcdp-space-4);
+}
 }
 
 
@@ -5973,16 +5970,7 @@ body.lcdp-page-reserver .lcdp-box-calendrier-mois__card > .lcdp-aboreza-suivi {
   aspect-ratio: auto;
 }
 
-@media (max-width: 767px) {
-.lcdp-planifier-parcs-diaporama .lcdp-card-recto-verso__face--verso .lcdp-card-actions--reserver {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    align-items: stretch !important;
-    width: 100%;
-    min-width: 0;
-  }
 
-}
 .lcdp-planifier-parcs-diaporama .lcdp-box-liste-card-diaporama__list {
   gap: 10px !important;
 }
@@ -6045,8 +6033,13 @@ body.lcdp-page-reserver .lcdp-box-calendrier-mois__card > .lcdp-aboreza-suivi {
 
 @media (max-width: 767px) {
 .lcdp-planifier-parcs-diaporama .lcdp-card-recto-verso__face--verso .lcdp-card-actions--reserver {
-    gap: 5px !important;
-  }
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  width: 100%;
+  min-width: 0;
+  gap: 5px !important;
+}
 
 }
 body.lcdp-page-reserver .lcdp-planifier-carte-cartouche.lcdp-planifier-parcs-diaporama
