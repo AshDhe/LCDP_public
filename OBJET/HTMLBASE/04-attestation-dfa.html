@@ -1,32 +1,26 @@
-<div class="lcdp-box-facture" role="dialog" aria-modal="true" aria-labelledby="lcdp-attestation-dfa-title" data-lcdp-attestation-dfa>
-  <section class="lcdp-box-facture__card">
-    <button class="lcdp-box-facture__close" type="button" aria-label="Fermer l’attestation" data-lcdp-attestation-close>×</button>
-    <div class="lcdp-box-facture__print-zone">
-      <header class="lcdp-box-facture__header">
-        <div class="lcdp-box-bandeau-nav__logo-link">
-          <img class="lcdp-box-bandeau-nav__logo" data-site-src="/IMAG/LOGO/logo-bandeau-96.webp" alt="" width="96" height="96">
-          <span class="lcdp-bandeau-restreint-title">La Clé du Parc</span>
-        </div>
-        <h2 class="lcdp-box-card-facture__section-title" id="lcdp-attestation-dfa-title">Attestation de versement DFA</h2>
-        <p class="lcdp-box-facture__date" data-lcdp-attestation-subtitle></p>
-        <p class="lcdp-box-facture__date" data-lcdp-attestation-numero></p>
-        <p class="lcdp-box-facture__date" role="status" data-lcdp-attestation-test hidden></p>
-        <div class="lcdp-box-formulaire__options lcdp-no-print">
-          <button type="button" class="lcdp-button lcdp-button-secondary lcdp-button-mini" data-lcdp-attestation-print title="Télécharger le PDF">
-            <svg class="lcdp-picto--16" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6zM17 12h1"/></svg>
-            Imprimer / PDF
-          </button>
-        </div>
-      </header>
-      <div class="lcdp-box-facture__coordonnees">
-        <article class="lcdp-box-card-coordonnees-facture"><h3 class="lcdp-box-card-coordonnees-facture__title">Donateur</h3><div class="lcdp-box-card-coordonnees-facture__lines" data-lcdp-attestation-donateur></div></article>
-        <div data-lcdp-attestation-beneficiaire></div>
-      </div>
-      <div class="lcdp-box-facture__coordonnees">
-        <article class="lcdp-box-card-coordonnees-facture"><section class="lcdp-box-card-produit-in-facture"><h3 class="lcdp-box-card-facture__section-title">Produit / Versement</h3><div class="lcdp-box-card-coordonnees-facture__lines" data-lcdp-attestation-produit></div></section></article>
-        <article class="lcdp-box-card-coordonnees-facture"><section class="lcdp-box-card-prix-in-facture"><h3 class="lcdp-box-card-facture__section-title">Prix / Montant du versement</h3><div class="lcdp-box-card-coordonnees-facture__lines" data-lcdp-attestation-prix></div></section></article>
-      </div>
-      <aside class="lcdp-box-card-mentions-facture"><h3 class="lcdp-box-card-facture__section-title">Mentions et certification du reçu</h3><div class="lcdp-box-card-coordonnees-facture__lines" data-lcdp-attestation-certification></div></aside>
-    </div>
-  </section>
+<div class="lcdp-page-content lcdp-stack-large" data-lcdp-attestation-dfa role="region" aria-labelledby="lcdp-attestation-dfa-title">
+  <header class="lcdp-page-header">
+    <h2 class="lcdp-title-page-center" id="lcdp-attestation-dfa-title">Attestation de versement DFA</h2>
+  </header>
+  <div class="lcdp-stack-small">
+    <p class="lcdp-box-facture__date" data-lcdp-attestation-subtitle></p>
+    <p class="lcdp-box-facture__date" data-lcdp-attestation-numero></p>
+    <p class="lcdp-box-facture__date" role="status" data-lcdp-attestation-test hidden></p>
+  </div>
+  <div class="lcdp-box-formulaire__options lcdp-no-print">
+    <button type="button" class="lcdp-button lcdp-button-secondary lcdp-button-mini" data-lcdp-attestation-print title="Télécharger le PDF">
+      <svg class="lcdp-picto--16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6zM17 12h1"/></svg>
+      Télécharger le PDF
+    </button>
+  </div>
+  <div class="lcdp-stack-small">
+    <div data-lcdp-attestation-donateur></div>
+    <div data-lcdp-attestation-beneficiaire></div>
+    <div data-lcdp-attestation-produit></div>
+    <div data-lcdp-attestation-prix></div>
+    <div data-lcdp-attestation-certification></div>
+  </div>
+  <div class="lcdp-box-formulaire__actions lcdp-no-print">
+    <button type="button" class="lcdp-button lcdp-button-secondary" data-lcdp-attestation-close>Fermer</button>
+  </div>
 </div>
