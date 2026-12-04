@@ -28,144 +28,108 @@
   }
 
   function lireRecu(html, dfa) {
-    const lignes = lireLignes(html);
-    const titre = lignes.find(x => /^Reçu des dons et versements/i.test(x));
-    const ordre = lignes.find(x => /^Numéro d[’']ordre\s*:/i.test(x));
-    const b = lignes.findIndex(x => /^Organisme bénéficiaire$/i.test(x));
-    const d = lignes.findIndex(x => /^Donateur$/i.test(x));
-    const m = lignes.findIndex(x => /^Le bénéficiaire reconnaît avoir reçu/i.test(x));
-    if (!titre || !ordre || b < 0 || d <= b || m <= d) {
-      throw new Error("Le reçu archivé ne présente pas la structure attendue.");
+    const lignes=lireLignes(html);
+    const titre=lignes.find(x=>/^Reçu des dons et versements/i.test(x));
+    const ordre=lignes.find(x=>/^Numéro d[’']ordre\s*:/i.test(x));
+    const b=lignes.findIndex(x=>/^Organisme bénéficiaire$/i.test(x));
+    const d=lignes.findIndex(x=>/^Donateur$/i.test(x));
+    const m=lignes.findIndex(x=>/^Le bénéficiaire reconnaît avoir reçu/i.test(x));
+    if(!titre||!ordre||b<0||d<=b||m<=d)throw Error("Le reçu archivé ne présente pas la structure attendue.");
+    const valeur=l=>String(l||"").replace(/^[^:]+:\s*/,"").trim();
+    const disponible=l=>!!l&&!/^(?:non renseign[ée]e?|—|-|n\/a|à compléter)$/i.test(valeur(l))&&!/:\s*$/.test(l);
+    const numero=valeur(ordre);
+    if(!numero)throw Error("Numéro d’attestation absent du reçu.");
+    const infos=lignes.slice(b+1,d);
+    const nomAsso=disponible(infos[0])?infos[0]:"";
+    const autres=infos.slice(1).filter(disponible);
+    const mentionsAsso=autres.filter(x=>/^(?:SIREN|SIRET|RNA|Objet\s*:|Catégorie\s*:)/i.test(x));
+    const adresseAsso=autres.filter(x=>!mentionsAsso.includes(x)&&!/^Association$/i.test(x)&&!/(?:ADRESSE À COMPLÉTER|VILLE À COMPLÉTER)/i.test(x));
+    const donateur=lignes.slice(d+1,m).filter(disponible);
+    const produit=["Produit : DFA personnelle","Référence du versement : "+String(dfa.iddfa)];
+    const prix=[lignes[m]];
+    const certification=[...mentionsAsso];
+    for(const ligne of lignes.slice(m+1).filter(disponible)){
+      if(/^Date du versement\s*:|^Forme du don\s*:|^Nature\s*:/i.test(ligne))produit.push(ligne);
+      else if(/^Mode de versement\s*:/i.test(ligne))prix.push(ligne);
+      else if(!/^Signature\s*:|^Qualité\s*:/i.test(ligne))certification.push(ligne);
     }
-    const numero = ordre.replace(/^Numéro d[’']ordre\s*:\s*/i,"").trim();
-    if (!numero) throw new Error("Numéro d’attestation absent du reçu.");
-    const infosBeneficiaire = lignes.slice(b+1,d);
-    const nomAsso = infosBeneficiaire[0] || "";
-    const mentionsAsso = infosBeneficiaire.slice(1).filter(x => /^(?:SIREN|SIRET|RNA|Objet\s*:|Catégorie\s*:)/i.test(x));
-    const adresseAsso = infosBeneficiaire.slice(1).filter(x => !mentionsAsso.includes(x) && !/^Association$/i.test(x));
-    const beneficiaire = [nomAsso, ...adresseAsso];
-    const donateur = lignes.slice(d+1,m);
-    const produit = ["Produit : DFA personnelle", "Référence du versement : "+String(dfa.iddfa)];
-    const prix = [lignes[m]];
-    // La card asso courte ne contient que le nom et le siège. Les autres mentions archivées restent lisibles.
-    const certification = [...mentionsAsso];
-    for (const ligne of lignes.slice(m+1)) {
-      if (/^Date du versement\s*:|^Forme du don\s*:|^Nature\s*:/i.test(ligne)) produit.push(ligne);
-      else if (/^Mode de versement\s*:/i.test(ligne)) prix.push(ligne);
-      else certification.push(ligne);
-    }
-    if (!beneficiaire.length || !donateur.length || !produit.some(x => /^Date du versement\s*:/i.test(x))) {
-      throw new Error("Coordonnées ou date manquantes dans le reçu archivé.");
-    }
-    const test = dfa.modeTest === true || /^TEST(?:[-_ ]|$)/i.test(numero);
-    const avertissement = test ? "DOCUMENT DE TEST — non valable comme justificatif fiscal." : "";
-    // Toute mention additionnelle du reçu est conservée.
-    for (const ligne of lignes.slice(0,b)) {
-      if (ligne !== titre && ligne !== ordre) certification.unshift(ligne);
-    }
-    return {titre,numero,avertissement,nomAsso,adresseAsso,sections:[
+    const signature=lignes.slice(m+1).find(l=>/^Signature\s*:/i.test(l)&&disponible(l));
+    certification.push("Représentant légal : "+(signature?valeur(signature):"—"),"Qualité : Président");
+    for(const l of lignes.slice(0,b).filter(disponible)){if(l!==titre&&l!==ordre)certification.unshift(l);}
+    return {titre,numero,nomAsso,adresseAsso,sections:[
       ["Donateur",donateur,"donateur"],
-      ["Bénéficiaire",beneficiaire,"beneficiaire"],
-      ["Produit / Versement",produit,"produit"],
-      ["Prix / Montant du versement",prix,"prix"],
-      ["Mentions et certification du reçu",certification,"certification"]
+      ["Bénéficiaire",[nomAsso,...adresseAsso].filter(Boolean),"beneficiaire"],
+      ["Versement",produit,"produit"],
+      ["Montant du versement",prix,"prix"],
+      ["Certification",certification,"certification"]
     ]};
   }
 
-  function remplir(box, donnees, dfa, cards) {
-    const champ = (racine, selecteur, valeur) => {
-      const n = racine.querySelector(selecteur);
-      if (!n) throw Error("Objet incomplet : "+selecteur);
-      n.textContent = valeur;
+  function remplir(box,donnees,dfa,cards) {
+    const champ=(racine,selecteur,valeur)=>{
+      const n=racine.querySelector(selecteur);
+      if(!n)throw Error("Objet incomplet : "+selecteur);
+      n.textContent=valeur;
       return n;
     };
-    const inserer = (cle, noeud) => {
-      if(!noeud) throw Error("Card indisponible : "+cle);
+    const inserer=(cle,noeud)=>{
+      if(!noeud)throw Error("Card indisponible : "+cle);
       box.querySelector("[data-lcdp-attestation-"+cle+"]").replaceChildren(noeud);
     };
-    const lignesDans = (noeud,lignes) => {
-      noeud.replaceChildren(...lignes.map(l=>{const span=document.createElement("span");span.textContent=l;return span;}));
+    const valeur=l=>String(l||"").replace(/^[^:]+:\s*/,"").trim();
+    const lignesDans=(noeud,lignes)=>{
+      noeud.replaceChildren();
+      for(const [i,l] of lignes.entries()){if(i)noeud.append(document.createElement("br"));noeud.append(document.createTextNode(l));}
     };
-    champ(box,"[data-lcdp-attestation-numero]","N° d’attestation : "+donnees.numero);
-    const test=champ(box,"[data-lcdp-attestation-test]",donnees.avertissement);
-    test.hidden=!donnees.avertissement;
+    champ(box,"[data-lcdp-attestation-numero]","N° "+donnees.numero);
     const sections=Object.fromEntries(donnees.sections.map(([,lignes,cle])=>[cle,lignes]));
 
-    // Identité : CARD MEMBRE propriétaire, même variante que les consultations.
-    const donateur=cards.donateur.querySelector("[data-lcdp-card-membre]");
-    donateur.classList.add("lcdp-box-card-membre--identite");
+    const donateur=cards.donateur.querySelector("[data-lcdp-card-donateur]");
     const nom=sections.donateur.find(l=>/^Nom\s*:/i.test(l));
     const prenom=sections.donateur.find(l=>/^Prénoms?\s*:/i.test(l));
-    champ(donateur,"[data-lcdp-card-membre-nom]",nom?.replace(/^[^:]+:\s*/,"")||"Non renseigné");
-    champ(donateur,"[data-lcdp-card-membre-prenom]",prenom?.replace(/^[^:]+:\s*/,"")||"");
+    champ(donateur,"[data-lcdp-card-donateur-identite]",[valeur(nom).toLocaleUpperCase("fr-FR"),valeur(prenom)].filter(Boolean).join(" ")||"—");
+    const adresse=sections.donateur.filter(l=>l!==nom&&l!==prenom).map(l=>l.replace(/^Adresse\s*:\s*/i,"")).filter(Boolean);
+    donateur.querySelector("[data-lcdp-card-donateur-adresse-ligne]").hidden=!adresse.length;
+    lignesDans(donateur.querySelector("[data-lcdp-card-donateur-adresse]"),adresse);
     inserer("donateur",donateur);
 
-    // Les coordonnées et mentions reprennent le champ formulaire en lecture, sans style historique.
-    function champLecture(titre,lignes) {
-      const field=cards.champ.querySelector("[data-lcdp-box-champ-formulaire]").cloneNode(true);
-      const label=document.createElement("span");
-      label.className="lcdp-box-champ-formulaire__label";
-      label.textContent=titre;
-      field.querySelector("[data-lcdp-champ-label-zone]").append(label);
-      const valeur=document.createElement("div");
-      valeur.className="lcdp-box-champ-formulaire__lecture";
-      for(const [i,l] of lignes.entries()){
-        if(i)valeur.append(document.createElement("br"));
-        valeur.append(document.createTextNode(l));
-      }
-      field.querySelector("[data-lcdp-champ-control]").append(valeur);
-      return field;
-    }
-    const adresse=sections.donateur.filter(l=>l!==nom&&l!==prenom);
-    if(adresse.length){
-      const slot=box.querySelector("[data-lcdp-attestation-donateur]");
-      slot.after(champLecture("Adresse du donateur",adresse));
-    }
-
     const asso=cards.asso.querySelector("[data-lcdp-card-asso]");
-    champ(asso,"[data-lcdp-card-asso-titre]","Bénéficiaire");
-    champ(asso,"[data-lcdp-card-asso-nom]",donnees.nomAsso);
-    lignesDans(asso.querySelector("[data-lcdp-card-asso-siege]"),donnees.adresseAsso.map((l,i)=>i===0&&!/^Siège social\s*:/i.test(l)?"Siège social : "+l:l));
+    champ(asso,"[data-lcdp-card-asso-nom]",donnees.nomAsso||"—");
+    asso.querySelector("[data-lcdp-card-asso-siege-ligne]").hidden=!donnees.adresseAsso.length;
+    lignesDans(asso.querySelector("[data-lcdp-card-asso-siege]"),donnees.adresseAsso.map(l=>l.replace(/^Siège social\s*:\s*/i,"")));
     inserer("beneficiaire",asso);
 
-    // CARD DFA : modèle produit officiel déjà employé dans MON COMPTE.
     const modele=cards.dfa.querySelector("template[data-lcdp-card-dfa-produit]");
     const produit=modele?.content.firstElementChild?.cloneNode(true);
     if(!produit)throw Error("Card DFA indisponible.");
+    const montant=new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR"}).format(dfa.montantCentimes/100);
+    champ(produit,"[data-lcdp-card-dfa-montant]",montant);
     const attribution=produit.querySelector("[data-lcdp-card-dfa-attribution]");
     const ligneModele=attribution.closest(".lcdp-box-card-produit__ligne");
-    const date=sections.produit.find(l=>/^Date du versement\s*:/i.test(l));
     ligneModele.querySelector(".lcdp-box-card-produit__label").textContent="Versement";
-    attribution.textContent=date?.replace(/^[^:]+:\s*/,"")||"Non renseigné";
-    for(const l of sections.produit.filter(x=>x!==date&&!/^Produit\s*:/i.test(x))){
-      const ligne=ligneModele.cloneNode(true);
-      const idx=l.indexOf(":");
-      ligne.querySelector(".lcdp-box-card-produit__label").textContent=l.slice(0,idx);
-      const v=ligne.querySelector(".lcdp-box-card-produit__valeur");
-      v.removeAttribute("data-lcdp-card-dfa-attribution");
-      v.textContent=l.slice(idx+1).trim();
-      produit.append(ligne);
-    }
+    attribution.textContent=valeur(sections.produit.find(l=>/^Date du versement\s*:/i.test(l)))||"—";
     inserer("produit",produit);
 
-    // CARD PRIX : variante sans ventilation HT/TVA, non applicable à ce don.
     const prix=cards.prix.querySelector("[data-lcdp-box-card-prix]");
     prix.setAttribute("aria-label","Montant du versement");
     champ(prix,"[data-lcdp-card-prix-ttc-label]","Montant versé");
-    champ(prix,"[data-lcdp-card-prix-ttc]",new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR"}).format(dfa.montantCentimes/100));
-    prix.querySelector("[data-lcdp-card-prix-tva]").closest(".lcdp-box-card-prix__row").remove();
-    prix.querySelector("[data-lcdp-card-prix-ht]").closest(".lcdp-box-card-prix__row").remove();
+    champ(prix,"[data-lcdp-card-prix-ttc]",montant);
     const mode=sections.prix.find(l=>/^Mode de versement\s*:/i.test(l));
     if(mode){
-      const ligne=prix.querySelector(".lcdp-box-card-prix__row").cloneNode(true);
-      ligne.querySelector("dt").replaceChildren("Mode de versement");
-      const dd=ligne.querySelector("dd");dd.removeAttribute("data-lcdp-card-prix-ttc");dd.textContent=mode.replace(/^[^:]+:\s*/,"").replace(/\.$/,"");
-      prix.querySelector("dl").append(ligne);
-    }
+      champ(prix,"[data-lcdp-card-prix-tva-label]","Mode de versement");
+      champ(prix,"[data-lcdp-card-prix-tva]",valeur(mode).replace(/\.$/,""));
+    }else prix.querySelector("[data-lcdp-card-prix-tva]").closest(".lcdp-box-card-prix__row").remove();
+    prix.querySelector("[data-lcdp-card-prix-ht]").closest(".lcdp-box-card-prix__row").remove();
     inserer("prix",prix);
 
-    const contenu=[...sections.prix.filter(l=>l!==mode),...sections.certification];
-    inserer("certification",champLecture("Mentions et certification",contenu));
+    const field=cards.champ.querySelector("[data-lcdp-box-champ-formulaire]").cloneNode(true);
+    field.querySelector("[data-lcdp-champ-label-zone]").remove();
+    const contenu=document.createElement("div");
+    contenu.className="lcdp-box-champ-formulaire__lecture";
+    const mentions=[...sections.produit.filter(l=>/^Forme du don\s*:|^Nature\s*:/i.test(l)),...sections.prix.filter(l=>l!==mode),...sections.certification];
+    lignesDans(contenu,mentions);
+    field.querySelector("[data-lcdp-champ-control]").append(contenu);
+    inserer("certification",field);
   }
 
   // PDF A4 autonome, généré localement à partir des mêmes données.
@@ -209,7 +173,6 @@
       police(15,true);texte(["Attestation de versement DFA"],M,M+28,20,"#1f2c24");
       police(10);y=texte(lignesTexte(donnees.titre,W-2*M),M,M+52,14,"#334155");
       y=texte(lignesTexte("N° d’attestation : "+donnees.numero,W-2*M),M,y+3,14,"#334155");
-      if(donnees.avertissement){police(10,true);y=texte(lignesTexte(donnees.avertissement,W-2*M),M,y+4,14,"#9f1239");}
       y+=10;ctx.strokeStyle="#cbd5c0";ctx.beginPath();ctx.moveTo(M,y);ctx.lineTo(W-M,y);ctx.stroke();y+=13;
     }
     page();
@@ -267,7 +230,7 @@
     const url=URL.createObjectURL(pdf);
     const a=document.createElement("a");
     a.href=url;
-    a.download="Attestation-DFA-"+donnees.numero.replace(/[^a-zA-Z0-9_-]/g,"_")+".pdf";
+    a.download="Attestation DFA La Clé du Parc.pdf";
     document.body.append(a);a.click();a.remove();
     window.setTimeout(()=>URL.revokeObjectURL(url),60000);
   }
@@ -282,30 +245,27 @@
     const bandeau=document.getElementById("lcdp-bandeau-slot");
     const original=bandeau?.querySelector(".lcdp-box-bandeau-nav");
     if(!original)throw Error("Bandeau standard indisponible.");
-    // Même bandeau et même wrapper ; version non cliquable uniquement durant la consultation.
-    const lecture=cards.bandeau.querySelector("[data-lcdp-box-bandeau-nav]");
-    if(!lecture)throw Error("Objet bandeau commun indisponible.");
-    lecture.querySelectorAll("[data-site-src]").forEach(img=>{
-      img.src=urlObjet(img.dataset.siteSrc.replace(/^\/?OBJET\/?/,"/"));
-    });
-    const lien=lecture.querySelector(".lcdp-box-bandeau-nav__logo-link");
+    // Le bandeau membre déjà initialisé possède les bonnes ressources et la bonne typographie.
+    const lien=original.querySelector(".lcdp-box-bandeau-nav__logo-link");
+    if(!lien)throw Error("Identité du bandeau membre indisponible.");
     const fixe=document.createElement("div");
     fixe.className=lien.className;
     fixe.append(...lien.childNodes);
     lien.replaceWith(fixe);
-    lecture.querySelector(".lcdp-box-bandeau-nav__burger-slot")?.remove();
-    const label=lecture.querySelector("[data-lcdp-bandeau-nav-label]");
-    if(label)label.textContent="La Clé du Parc";
+    const menu=original.querySelector(".lcdp-box-bandeau-nav__burger-slot");
+    const menuHidden=menu?.hidden;
+    if(menu){menu.hidden=true;menu.setAttribute("inert","");}
     const pied=document.getElementById("lcdp-footer-slot");
     const etatPied=pied?.hidden;
-    original.replaceWith(lecture);
     if(pied)pied.hidden=true;
     let ferme=false;
     const clore=()=>{
       if(ferme)return;
       ferme=true;
       document.removeEventListener("keydown",clavier);
-      lecture.replaceWith(original);
+      lien.append(...fixe.childNodes);
+      fixe.replaceWith(lien);
+      if(menu){menu.hidden=menuHidden;menu.removeAttribute("inert");}
       if(pied)pied.hidden=etatPied;
       parcours.fermer();
     };
