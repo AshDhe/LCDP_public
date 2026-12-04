@@ -166,3 +166,11 @@ body.lcdp-document-impression:has([data-lcdp-document-type="facture"][data-lcdp-
   text-align: left;
   overflow-wrap: anywhere;
 }
+
+/* Accents et espacement propres à la facture. */
+[data-lcdp-document-type="facture"] .lcdp-box-card-consultation__titre-rubrique:has(+ :is([data-lcdp-financier-emetteur],[data-lcdp-financier-destinataire])) {
+  color: var(--lcdp-color-orange);
+}
+[data-lcdp-document-type="facture"] .lcdp-commande-confirmation-cgv {
+  margin-top: var(--lcdp-space-2);
+}
