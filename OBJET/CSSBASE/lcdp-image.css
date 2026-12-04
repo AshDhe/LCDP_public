@@ -1052,7 +1052,6 @@ img.lcdp-box-galerie__image {
   .lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"] .lcdp-box-fiche-parc__galerie .lcdp-box-galerie__list {
     max-width: 680px;
     margin-inline: auto !important;
-    gap: 15px !important;
   }
 
 }
@@ -1495,4 +1494,32 @@ body.lcdp-mes-acces-page .lcdp-mes-acces-entree__photo {
 
 .lcdp-carte-acces-visuel .lcdp-box-card-parc-diaporama__ouvrir:hover .lcdp-carte-acces-visuel__image {
   transform: scale(1.035);
+}
+
+/* CARD PARC DIAPORAMA — cadrage et conteneur des photographies. */
+.lcdp-box-card-parc-diaporama__ouvrir > .lcdp-box-card-parc__media {
+  width: 100%; max-width: none; min-width: 0; height: 100%; display: block;
+}
+
+.lcdp-box-card-parc-diaporama .lcdp-box-card-parc-diaporama__ouvrir > .lcdp-box-card-parc__media {
+  display: block !important; width: 100% !important; height: 100% !important;
+}
+
+.lcdp-box-card-parc-diaporama__ouvrir > .lcdp-box-card-parc__media > .lcdp-box-card-parc__image {
+  border-radius: inherit;
+}
+
+
+:where(html[data-lcdp-css~="c058"]) .lcdp-box-card-parc-diaporama__ouvrir > .lcdp-box-card-parc__media {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  overflow: visible;
+  background: transparent;
+}
+
+:where(html[data-lcdp-css~="c058"]) .lcdp-box-card-parc-diaporama__ouvrir > .lcdp-box-card-parc__media > .lcdp-box-card-parc__image {
+  grid-row: 1;
+  transition: transform 260ms ease;
 }
