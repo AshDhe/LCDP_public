@@ -4438,14 +4438,14 @@ body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :i
 }
 
 /* FACTURE ET AVOIR — coordonnées, mentions, titres, libellés, montants et messages. */
-:is(.lcdp-box-card-coordonnees-facture,.lcdp-box-card-asso) {
+.lcdp-box-card-coordonnees-facture {
   border: 1px solid rgba(31, 44, 36, 0.16);
   border-radius: 0.85rem;
   background: #fff;
   padding: 0.85rem;
 }
 
-:is(.lcdp-box-card-coordonnees-facture__title,.lcdp-box-card-asso__title),
+.lcdp-box-card-coordonnees-facture__title,
 .lcdp-box-card-facture__section-title,
 .lcdp-box-card-paiement-in-facture__title,
 .lcdp-box-card-prix-in-facture__title,
@@ -4457,13 +4457,13 @@ body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :i
   color: #567a41;
 }
 
-:is(.lcdp-box-card-coordonnees-facture__name,.lcdp-box-card-asso__name) {
+.lcdp-box-card-coordonnees-facture__name {
   margin: 0 0 0.32rem;
   font-weight: 500;
   line-height: 1.24;
 }
 
-:is(.lcdp-box-card-coordonnees-facture__lines,.lcdp-box-card-asso__lines) {
+.lcdp-box-card-coordonnees-facture__lines {
   display: grid;
   gap: 0.1rem;
   margin: 0;
@@ -4473,7 +4473,7 @@ body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :i
 }
 
 @media print {
-  :is(.lcdp-box-card-coordonnees-facture,.lcdp-box-card-asso) {
+  .lcdp-box-card-coordonnees-facture {
     padding: 3mm !important;
     border-radius: 3mm !important;
     border-width: 0.35pt !important;
@@ -4481,21 +4481,21 @@ body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :i
     break-inside: avoid !important;
   }
 
-  :is(.lcdp-box-card-coordonnees-facture__title,.lcdp-box-card-asso__title) {
+  .lcdp-box-card-coordonnees-facture__title {
     margin-bottom: 1.2mm !important;
     font-size: 9pt !important;
     font-weight: 650 !important;
     line-height: 1.15 !important;
   }
 
-  :is(.lcdp-box-card-coordonnees-facture__name,.lcdp-box-card-asso__name) {
+  .lcdp-box-card-coordonnees-facture__name {
     margin-bottom: 0.9mm !important;
     font-size: 9pt !important;
     font-weight: 500 !important;
     line-height: 1.18 !important;
   }
 
-  :is(.lcdp-box-card-coordonnees-facture__lines,.lcdp-box-card-asso__lines) {
+  .lcdp-box-card-coordonnees-facture__lines {
     gap: 0.35mm !important;
     font-size: 8.3pt !important;
     line-height: 1.18 !important;
@@ -7305,6 +7305,8 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
 }
 
 /* CARD ABONNEMENT SOUSCRIT / CARD DFA — identité d'un produit et informations associées. */
+.lcdp-box-card-donateur,
+.lcdp-box-card-asso,
 .lcdp-box-card-abo-souscrit,
 .lcdp-box-card-dfa--produit,
 .lcdp-box-card-paiement {
@@ -7423,7 +7425,9 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   gap: 2px 8px;
 }
 
-/* CARD CONDITIONS DE PAIEMENT — objet autonome, même présentation que les cards produits et prix. */
+/* CARD DONATEUR / CARD ASSO / CARD CONDITIONS DE PAIEMENT — surface commune de consultation. */
+.lcdp-box-card-donateur,
+.lcdp-box-card-asso,
 .lcdp-box-card-paiement {
   padding: 7px 10px;
   gap: 4px;
