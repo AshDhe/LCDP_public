@@ -20,6 +20,13 @@
   font-weight: 400;
 }
 
+/* Facture consultée : le bandeau conserve uniquement son identité, sans navigation.
+   Les éléments masqués par le parcours restent masqués malgré leur display propriétaire. */
+.lcdp-app-wrapper:has([data-lcdp-document-type="facture"][data-lcdp-document-financier]) > #lcdp-footer-slot,
+.lcdp-app-wrapper:has([data-lcdp-document-type="facture"][data-lcdp-document-financier]) #lcdp-bandeau-slot .lcdp-box-bandeau-nav__burger-slot {
+  display: none !important;
+}
+
 /* Facture — support d’impression autonome A4. */
 body:has([data-lcdp-document-type="facture"][data-lcdp-document-financier]) > .lcdp-document-impression-frame {
   position: fixed;
