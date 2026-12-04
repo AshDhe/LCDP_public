@@ -823,13 +823,16 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__ferm
   color: var(--lcdp-color-text);
 }
 
-.lcdp-button-accueil-green {
+:is(.lcdp-button-accueil-green,.lcdp-button--foret,.lcdp-dialogue-ref__bouton--principal) {
   background: var(--lcdp-color-espace-accent, var(--lcdp-color-logo-green));
-  border-color: var(--lcdp-color-espace-accent, var(--lcdp-color-logo-green));
+  border: 1px solid var(--lcdp-color-espace-accent, var(--lcdp-color-logo-green));
   color: #ffffff;
+  text-shadow: none;
+  appearance: none;
+  -webkit-appearance: none;
 }
 
-.lcdp-button-accueil-green:hover {
+:is(.lcdp-button-accueil-green,.lcdp-button--foret,.lcdp-dialogue-ref__bouton--principal):hover {
   background: var(--lcdp-color-espace-accent-hover, var(--lcdp-color-primary));
   border-color: var(--lcdp-color-espace-accent-hover, var(--lcdp-color-primary));
   color: #ffffff;
@@ -1144,7 +1147,8 @@ html .lcdp-button:is(.lcdp-button-orange,.lcdp-button-accueil-orange) {
   --lcdp-button-texture-shadow: rgb(245 158 11 / 10%);
 }
 
-html .lcdp-button:is(.lcdp-button-primary,.lcdp-button-accueil-green) {
+html .lcdp-button:is(.lcdp-button-primary,.lcdp-button-accueil-green),
+html :is(.lcdp-button--compact,.lcdp-dialogue-ref__bouton):is(.lcdp-button-accueil-green,.lcdp-button--foret,.lcdp-dialogue-ref__bouton--principal) {
   --lcdp-button-texture: linear-gradient(to bottom right, var(--lcdp-color-espace-accent, #4e6838), var(--lcdp-color-espace-accent-hover, #3d522c));
   --lcdp-button-texture-shadow: var(--lcdp-espace-ombre-bouton, rgb(16 185 129 / 10%));
 }
@@ -1171,17 +1175,17 @@ html .lcdp-fiche-parc__commande-detail .lcdp-button.lcdp-button-primary {
 }
 
 html .lcdp-button:is(.lcdp-button-orange,.lcdp-button-primary,.lcdp-button-accueil-blue,.lcdp-button-compte--parc,.lcdp-button-compte--coach,.lcdp-button-compte--membre,.lcdp-button-accueil-orange,.lcdp-button-accueil-green,.lcdp-button-accueil-coach):not(.is-disabled,[aria-disabled="true"]):is(:not(:disabled),[aria-busy="true"]):not(:has(> .lcdp-button-compte__icone)),
-html :is(.lcdp-button--compact,.lcdp-dialogue-ref__bouton).lcdp-button-accueil-blue:not(.is-disabled,[aria-disabled="true"]):is(:not(:disabled),[aria-busy="true"]):not(:has(> .lcdp-button-compte__icone)) {
+html :is(.lcdp-button--compact,.lcdp-dialogue-ref__bouton):is(.lcdp-button-accueil-blue,.lcdp-button-accueil-green,.lcdp-button--foret,.lcdp-dialogue-ref__bouton--principal):not(.is-disabled,[aria-disabled="true"]):is(:not(:disabled),[aria-busy="true"]):not(:has(> .lcdp-button-compte__icone)) {
   background-image: var(--lcdp-button-texture) !important;
 }
 
 html .lcdp-button:is(.lcdp-button-orange,.lcdp-button-primary,.lcdp-button-accueil-blue,.lcdp-button-compte--parc,.lcdp-button-compte--coach,.lcdp-button-compte--membre,.lcdp-button-accueil-orange,.lcdp-button-accueil-green,.lcdp-button-accueil-coach):not(.is-disabled):is(:not(:disabled),[aria-busy="true"]):not(:has(> .lcdp-button-compte__icone)),
-html :is(.lcdp-button--compact,.lcdp-dialogue-ref__bouton).lcdp-button-accueil-blue:not(.is-disabled,[aria-disabled="true"]):is(:not(:disabled),[aria-busy="true"]):not(:has(> .lcdp-button-compte__icone)) {
+html :is(.lcdp-button--compact,.lcdp-dialogue-ref__bouton):is(.lcdp-button-accueil-blue,.lcdp-button-accueil-green,.lcdp-button--foret,.lcdp-dialogue-ref__bouton--principal):not(.is-disabled,[aria-disabled="true"]):is(:not(:disabled),[aria-busy="true"]):not(:has(> .lcdp-button-compte__icone)) {
   box-shadow: 0 10px 15px -3px var(--lcdp-button-texture-shadow), 0 4px 6px -4px var(--lcdp-button-texture-shadow) !important;
 }
 
 html .lcdp-button:is(.lcdp-button-orange,.lcdp-button-primary,.lcdp-button-accueil-blue,.lcdp-button-compte--parc,.lcdp-button-compte--coach,.lcdp-button-compte--membre,.lcdp-button-accueil-orange,.lcdp-button-accueil-green,.lcdp-button-accueil-coach):not(:disabled,.is-disabled):hover:not(:has(> .lcdp-button-compte__icone)),
-html :is(.lcdp-button--compact,.lcdp-dialogue-ref__bouton).lcdp-button-accueil-blue:not(:disabled,.is-disabled,[aria-disabled="true"]):hover:not(:has(> .lcdp-button-compte__icone)) {
+html :is(.lcdp-button--compact,.lcdp-dialogue-ref__bouton):is(.lcdp-button-accueil-blue,.lcdp-button-accueil-green,.lcdp-button--foret,.lcdp-dialogue-ref__bouton--principal):not(:disabled,.is-disabled,[aria-disabled="true"]):hover:not(:has(> .lcdp-button-compte__icone)) {
   box-shadow: 0 20px 25px -5px var(--lcdp-button-texture-shadow), 0 8px 10px -6px var(--lcdp-button-texture-shadow) !important;
 }
 
@@ -4092,8 +4096,8 @@ body.lcdp-formulaire-unifie .lcdp-box-formulaire__actions .lcdp-button-primary:w
   margin-inline: auto;
 }
 
-/* La variante bleue compacte reprend le poids typographique du bouton standard. */
-:is(.lcdp-button--compact,.lcdp-dialogue-ref__bouton).lcdp-button-accueil-blue {
+/* Les boutons d’action compacts reprennent la typographie standard. */
+:is(.lcdp-button--compact,.lcdp-dialogue-ref__bouton):is(.lcdp-button-accueil-blue,.lcdp-button-accueil-green,.lcdp-button--foret,.lcdp-dialogue-ref__bouton--principal) {
   font-weight: 600;
 }
 
@@ -4105,15 +4109,6 @@ body.lcdp-formulaire-unifie .lcdp-box-formulaire__actions .lcdp-button-primary:w
 }
 
 :is(.lcdp-button--neutre,.lcdp-dialogue-ref__bouton--secondaire):hover { background: #fafaf9; color: #1c1917; }
-
-:is(.lcdp-button--foret,.lcdp-dialogue-ref__bouton--principal) {
-  background: var(--lcdp-button-foret,#4b6333);
-  border: 1px solid var(--lcdp-button-foret,#4b6333);
-  color: #fff;
-  box-shadow: 0 1px 2px rgba(0,0,0,.05);
-}
-
-:is(.lcdp-button--foret,.lcdp-dialogue-ref__bouton--principal):hover { background: var(--lcdp-button-foret-hover,#3d5129); border-color: var(--lcdp-button-foret-hover,#3d5129); }
 
 :is(.lcdp-button--destructif,.lcdp-dialogue-ref__bouton--suppression) {
   background: var(--lcdp-button-destructif,#e90046);
