@@ -890,21 +890,22 @@ img.lcdp-box-galerie__image {
 }
 
 
-/* Photo de la carte d’accès. */
-.lcdp-carte-acces-visuel__image {
-  transition: transform .5s ease;
+/* Photo de la carte d’accès : cadrage partagé, variantes conservées. */
+.lcdp-carte-acces-visuel__image,
+.lcdp-planning-carte-visite__image {
   width: 100%;
   height: 100%;
   display: block;
   object-fit: cover;
 }
 
+.lcdp-carte-acces-visuel__image {
+  transition: transform .5s ease;
+}
 
-/* PHOTO DE LA CARTE DE VISITE */
 .lcdp-planning-carte-visite__image {
-        width: 100%; height: 100%; object-fit: cover; display: block;
-        border-radius: 11px;
-      }
+  border-radius: 11px;
+}
 
 /* QR CODE — dimensions et centrage de l’image. */
 .lcdp-qr-code__image,
@@ -1481,4 +1482,17 @@ body.lcdp-mes-acces-page .lcdp-mes-acces-entree__photo {
   border-radius: var(--lcdp-radius-small);
   background: var(--lcdp-color-text);
   transform: scaleX(-1);
+}
+
+/* MES ACCÈS — image du recto et absence de photographie. */
+.lcdp-planning-carte-visite .lcdp-box-card-reservation-membre__media { display: none !important; }
+
+.lcdp-planning-carte-visite__sans-image {
+        display: flex; align-items: center; justify-content: center;
+        flex: 1; background: #e9eee6; color: #526c3f;
+        font-weight: 750; font-size: 1.1rem;
+      }
+
+.lcdp-carte-acces-visuel .lcdp-box-card-parc-diaporama__ouvrir:hover .lcdp-carte-acces-visuel__image {
+  transform: scale(1.035);
 }
