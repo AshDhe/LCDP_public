@@ -1,3 +1,71 @@
+/* SHIFT DÉTAIL — boutons de fermeture et commandes. */
+:where(html:not(:has(> body.lcdp-fiche-parc-publique))) .lcdp-box-shift-detail-parc__close {
+  position: sticky;
+  top: var(--lcdp-space-2);
+  float: right;
+  z-index: 4;
+  width: 40px;
+  height: 40px;
+  margin: 0 0 var(--lcdp-space-2) var(--lcdp-space-2);
+  border: 0;
+  border-radius: 999px;
+  background: var(--lcdp-color-surface-soft);
+  color: var(--lcdp-color-text);
+  font: inherit;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+:where(html:not(:has(> body.lcdp-fiche-parc-publique))) .lcdp-box-shift-detail-parc__close:hover {
+  background: var(--lcdp-color-surface-soft);
+}
+
+.lcdp-box-shift-detail-parc__alerte-close {
+  position: absolute;
+  top: var(--lcdp-space-2);
+  right: var(--lcdp-space-2);
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--lcdp-color-surface-soft);
+  color: var(--lcdp-color-text);
+  font: inherit;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lcdp-box-shift-detail-parc__alerte-ok {
+  min-width: 130px;
+}
+
+:where(html:not(:has(> body.lcdp-fiche-parc-publique))) .lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"]
+  .lcdp-box-shift-detail-parc__close {
+  position: absolute;
+  top: var(--lcdp-space-4);
+  right: var(--lcdp-space-4);
+  float: none;
+  margin: 0;
+}
+
+.lcdp-box-shift-detail-parc
+  .lcdp-box-calendrier-mois--shift-detail
+  .lcdp-fiche-parc__commande-detail {
+  margin-top: 12px !important;
+}
+
+@media (min-width: 768px) {
+
+:where(html:not(:has(> body.lcdp-fiche-parc-publique))) .lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"]
+    .lcdp-box-shift-detail-parc__close {
+    top: var(--lcdp-space-5);
+    right: var(--lcdp-space-5);
+  }
+
+}
+
 /* Lot 8 bis — conteneur générique de boutons, extrait de lcdp-menu-burger.css. */
 :where(html) .lcdp-box-menu-bouton__list {
   width: 100%;
@@ -5147,13 +5215,7 @@ button.lcdp-dactif-portrait:disabled { cursor: default; }
   margin: 0 0 5px 5px;
 }
 
-:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) .lcdp-box-fiche-parc__actions {
-  margin-top: 8px;
-}
 
-:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) .lcdp-box-fiche-parc__actions-barre {
-  gap: 6px;
-}
 
 :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-mes-acces-fiche-slot) .lcdp-box-fiche-parc__actions-barre .lcdp-card-action {
   min-width: 0;

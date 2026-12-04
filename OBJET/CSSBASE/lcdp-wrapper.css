@@ -1,3 +1,91 @@
+/* SHIFT DÉTAIL — enveloppe commune des vues Fiche, Carte et Planning. */
+@media (max-width: 767px) {
+
+.lcdp-box-shift-detail-parc__card:has(.lcdp-carte-dynamique--fiche-parc),
+  .lcdp-box-fiche-parc__card:has(.lcdp-carte-dynamique--fiche-parc) {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+  }
+
+}
+
+.lcdp-box-shift-detail-parc {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  padding: var(--lcdp-space-2);
+  background: rgba(31, 42, 36, 0.46);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.lcdp-box-shift-detail-parc[hidden] {
+  display: none !important;
+}
+
+.lcdp-box-shift-detail-parc__card {
+  position: relative;
+  width: 100%;
+  max-width: 1060px;
+  max-height: calc(100vh - (var(--lcdp-space-2) * 2));
+  max-height: calc(100dvh - (var(--lcdp-space-2) * 2));
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  overflow: auto;
+  padding: var(--lcdp-space-4);
+  border: 1px solid var(--lcdp-color-border);
+  border-radius: var(--lcdp-radius-large);
+  background: var(--lcdp-color-surface);
+  box-shadow: 0 18px 50px rgba(31, 42, 36, 0.18);
+  box-sizing: border-box;
+}
+
+.lcdp-box-shift-detail-parc__content {
+  width: 100%;
+  transition: opacity 150ms ease-out, transform 150ms ease-out;
+}
+
+.lcdp-box-shift-detail-parc__content--transition {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.lcdp-box-shift-detail-parc--planning-jour
+  .lcdp-box-shift-detail-parc__card {
+  overflow: hidden;
+}
+
+.lcdp-box-shift-detail-parc--planning-jour
+  .lcdp-box-shift-detail-parc__content {
+  min-height: 0 !important;
+}
+
+@media (min-width: 768px) {
+
+.lcdp-box-shift-detail-parc {
+    padding: var(--lcdp-space-2);
+  }
+
+.lcdp-box-shift-detail-parc__card {
+    max-height: calc(100vh - (var(--lcdp-space-2) * 2));
+    max-height: calc(100dvh - (var(--lcdp-space-2) * 2));
+    padding: var(--lcdp-space-5);
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+.lcdp-box-shift-detail-parc__content {
+    transition: none;
+  }
+
+}
+
+#lcdp-planifier-fiche-overlay-slot > [data-lcdp-box-shift-detail-parc] { z-index: 5500; }
+
 /* LCDP — WRAPPER MOBILE-FIRST. Feuille propriétaire du conteneur applicatif. */
 
 /* Audit transversal — lot 5, origine : cssbase.css */
