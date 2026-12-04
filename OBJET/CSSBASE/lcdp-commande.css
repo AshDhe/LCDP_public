@@ -377,7 +377,7 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-paiement-refonte--bien
   position: relative;
   width: 100% !important;
   margin-inline: 0 !important;
-  padding-block: 10px 12px;
+  padding-block: 5px 12px;
   padding-inline: 40px !important;
   border-top: 0 !important;
 }
@@ -402,24 +402,27 @@ body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur .lcdp-box-card-dfa--
   padding: 14px;
 }
 
-/* COMMANDE — respiration des étapes de confirmation 1 à 3.
-   Le titre de rubrique h3 est présent uniquement dans ces étapes.
-   Le récapitulatif (étape 4) et le bon restent en consultation dense.
-   Seul le corps est ajusté : le bandeau et la progression ne bougent pas. */
-body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte--bienfaiteur div.lcdp-paiement-refonte__contenu:has(> h3.lcdp-text-strong-left) {
-  gap: 12px !important;
-  padding-bottom: 12px !important;
+/* COMMANDE — les trois confirmations appartiennent à un seul écran. */
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-commande-confirmations > .lcdp-commande-confirmation-rubrique {
+  padding: 0 0 6px;
+  margin: 0 0 6px;
+  border-bottom: 1px solid #f0efed;
 }
-body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur div.lcdp-paiement-refonte__contenu:has(> h3.lcdp-text-strong-left) > .lcdp-box-formulaire__fields {
-  --lcdp-form-gap: 8px;
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-commande-confirmations > .lcdp-commande-confirmation-rubrique:last-child {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: 0;
 }
-body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur div.lcdp-paiement-refonte__contenu:has(> h3.lcdp-text-strong-left) .lcdp-box-champ-formulaire[data-lcdp-box-champ-formulaire] {
-  padding: 8px 10px;
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-commande-confirmation-cgv {
+  margin: 2px 0 0;
+  text-align: left;
 }
-body.lcdp-page-reserver .lcdp-paiement-refonte--bienfaiteur div.lcdp-paiement-refonte__contenu:has(> h3.lcdp-text-strong-left) > .lcdp-box-card-dfa--produit {
-  gap: 8px;
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-commande-confirmation-rubrique .lcdp-box-champ-formulaire__checkbox-line {
+  margin: 2px 0 0;
 }
-
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-commande-total-titre {
+  color: #1f2937;
+}
 /* Récapitulatif bienfaiteur : espaces entre rubriques, sans écarter les cards d'une rubrique. */
 body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-commande-recap-final > .lcdp-paiement-refonte__section + .lcdp-paiement-refonte__section,
 body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-commande-recap-final > .lcdp-box-card-paiement {
