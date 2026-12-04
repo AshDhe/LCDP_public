@@ -39,11 +39,16 @@
     }
     const numero = ordre.replace(/^Numéro d[’']ordre\s*:\s*/i,"").trim();
     if (!numero) throw new Error("Numéro d’attestation absent du reçu.");
-    const beneficiaire = lignes.slice(b+1,d);
+    const infosBeneficiaire = lignes.slice(b+1,d);
+    const nomAsso = infosBeneficiaire[0] || "";
+    const mentionsAsso = infosBeneficiaire.slice(1).filter(x => /^(?:SIREN|SIRET|RNA|Objet\s*:|Catégorie\s*:)/i.test(x));
+    const adresseAsso = infosBeneficiaire.slice(1).filter(x => !mentionsAsso.includes(x) && !/^Association$/i.test(x));
+    const beneficiaire = [nomAsso, ...adresseAsso];
     const donateur = lignes.slice(d+1,m);
     const produit = ["Produit : DFA personnelle", "Référence du versement : "+String(dfa.iddfa)];
     const prix = [lignes[m]];
-    const certification = [];
+    // La card asso courte ne contient que le nom et le siège. Les autres mentions archivées restent lisibles.
+    const certification = [...mentionsAsso];
     for (const ligne of lignes.slice(m+1)) {
       if (/^Date du versement\s*:|^Forme du don\s*:|^Nature\s*:/i.test(ligne)) produit.push(ligne);
       else if (/^Mode de versement\s*:/i.test(ligne)) prix.push(ligne);
@@ -58,12 +63,12 @@
     for (const ligne of lignes.slice(0,b)) {
       if (ligne !== titre && ligne !== ordre) certification.unshift(ligne);
     }
-    return {titre,numero,avertissement,sections:[
+    return {titre,numero,avertissement,nomAsso,adresseAsso,sections:[
       ["Donateur",donateur,"donateur"],
       ["Bénéficiaire",beneficiaire,"beneficiaire"],
       ["Produit / Versement",produit,"produit"],
       ["Prix / Montant du versement",prix,"prix"],
-      ["Certification de La Clé du Parc",certification,"certification"]
+      ["Mentions et certification du reçu",certification,"certification"]
     ]};
   }
 
@@ -75,6 +80,17 @@
     test.textContent = donnees.avertissement;
     for (const [,lignes,cle] of donnees.sections) {
       const slot = box.querySelector("[data-lcdp-attestation-"+cle+"]");
+      if(cle === "beneficiaire") {
+        slot.querySelector("[data-lcdp-card-asso-titre]").textContent="Bénéficiaire";
+        slot.querySelector("[data-lcdp-card-asso-nom]").textContent=donnees.nomAsso;
+        const siege=slot.querySelector("[data-lcdp-card-asso-siege]");
+        for(const [i,ligne] of donnees.adresseAsso.entries()) {
+          const span=document.createElement("span");
+          span.textContent=i===0 && !/^Siège social\s*:/i.test(ligne) ? "Siège social : "+ligne : ligne;
+          siege.append(span);
+        }
+        continue;
+      }
       for (const ligne of lignes) {
         const span = document.createElement("span");
         span.textContent = ligne;
@@ -187,10 +203,13 @@
     window.setTimeout(()=>URL.revokeObjectURL(url),60000);
   }
 
-  async function ouvrir({html,dfa,fragment,slot,urlObjet,afficherErreur}) {
+  async function ouvrir({html,dfa,fragment,cardAsso,slot,urlObjet,afficherErreur}) {
     const donnees=lireRecu(html,dfa);
     const box=fragment.querySelector("[data-lcdp-attestation-dfa]");
     if(!box||!slot)throw new Error("Conteneur attestation indisponible.");
+    const asso=cardAsso.querySelector("[data-lcdp-card-asso]");
+    if(!asso)throw new Error("Card asso indisponible.");
+    box.querySelector("[data-lcdp-attestation-beneficiaire]").replaceChildren(asso);
     remplir(box,donnees);
     const logo=box.querySelector("[data-site-src]");
     logo.src=urlObjet(logo.dataset.siteSrc);
@@ -220,9 +239,10 @@
     imprimer.addEventListener("click",async()=>{
       if(imprimer.disabled)return;
       imprimer.disabled=true;
+      imprimer.setAttribute("aria-busy","true");
       try{await telecharger(donnees);}
       catch(e){console.error("PDF DFA :",e);if(!ferme){clore();afficherErreur("Impossible de générer le PDF de cette attestation.");}}
-      finally{imprimer.disabled=false;}
+      finally{imprimer.disabled=false;imprimer.removeAttribute("aria-busy");}
     });
     slot.replaceChildren(box);
     zones.forEach(n=>n.inert=true);
