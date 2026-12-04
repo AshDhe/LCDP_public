@@ -9511,3 +9511,29 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-ligne-
 #lcdp-lightbox-slot .lcdp-recherche-express-dialogue .lcdp-express-dates button[aria-pressed="true"] {
   background:var(--lcdp-color-planifier-date-active);color:#fff;border-color:var(--lcdp-color-planifier-date-active)
 }
+
+/* FICHE PARC — commandes de fermeture transférées de la feuille des objets spécifiques. */
+:where(html:not(:has(> body.lcdp-fiche-parc-publique))) .lcdp-box-fiche-parc__close {
+  position: sticky;
+  top: var(--lcdp-space-2);
+  float: right;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  margin: 0 0 var(--lcdp-space-2) var(--lcdp-space-2);
+  border: 0;
+  border-radius: 999px;
+  background: var(--lcdp-color-surface-soft);
+  color: var(--lcdp-color-text);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+:where(html:not(:has(> body.lcdp-fiche-parc-publique))) .lcdp-box-fiche-parc__close:hover {
+  background: var(--lcdp-color-surface-soft);
+}
+
+.lcdp-box-shift-detail-parc .lcdp-box-fiche-parc__close {
+  display: none;
+}

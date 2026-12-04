@@ -1,0 +1,367 @@
+/* LCDP — FICHE PARC : enveloppe, composition des sections et variantes d’intégration.
+   Images : lcdp-image.css ; textes : lcdp-box-texte.css ; boutons : lcdp-bouton-lien-picto.css.
+   Card Parc et carte géographique : objets spécifiques ; calendriers : lcdp-planning.css. */
+
+.lcdp-box-fiche-parc .lcdp-box-fiche-parc__card--organisee {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 14px;
+      background: #f7f8f5;
+      box-sizing: border-box;
+    }
+
+.lcdp-box-fiche-parc .lcdp-box-fiche-parc__card--organisee > .lcdp-box-fiche-parc__header {
+      order: 0;
+      flex: 0 0 auto;
+      padding: 14px 46px 16px 16px;
+      margin: 0;
+      background: #ffffff;
+      border: 1px solid #e1e6dd;
+      border-radius: 15px;
+      min-width: 0;
+    }
+
+.lcdp-box-fiche-parc .lcdp-box-fiche-parc__card--organisee > .lcdp-box-fiche-parc__section {
+      order: initial;
+      width: 100%;
+      min-width: 0;
+      margin: 0;
+      padding: 17px;
+      flex: 0 0 auto;
+      border: 1px solid #e1e6dd;
+      border-radius: 15px;
+      background: #ffffff;
+      box-shadow: 0 3px 12px rgba(26, 45, 33, 0.035);
+      box-sizing: border-box;
+    }
+
+@media (max-width: 767px) {
+
+.lcdp-box-fiche-parc .lcdp-box-fiche-parc__card--organisee {
+        gap: 12px !important;
+      }
+
+.lcdp-box-fiche-parc .lcdp-box-fiche-parc__card--organisee > .lcdp-box-fiche-parc__section {
+        padding: 14px;
+      }
+
+}
+
+body.lcdp-mes-acces-page #lcdp-mes-acces-fiche-slot .lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"] .lcdp-box-fiche-parc__actions-barre {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  width: 100% !important;
+  gap: 8px !important;
+}
+
+.lcdp-box-fiche-parc {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  padding: var(--lcdp-space-3);
+  background: rgba(31, 42, 36, 0.46);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lcdp-box-fiche-parc__card {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  max-height: calc(100vh - (var(--lcdp-space-3) * 2));
+  overflow: auto;
+  padding: var(--lcdp-space-4);
+  border: 1px solid var(--lcdp-color-border);
+  border-radius: var(--lcdp-radius-large);
+  background: var(--lcdp-color-surface);
+  box-shadow: 0 18px 50px rgba(31, 42, 36, 0.18);
+}
+
+.lcdp-box-fiche-parc__header {
+  padding-right: 44px;
+  padding-bottom: var(--lcdp-space-3);
+  border-bottom: 1px solid var(--lcdp-color-border);
+}
+
+.lcdp-box-fiche-parc__section {
+  width: 100%;
+  padding: var(--lcdp-space-3) 0;
+  border-bottom: 1px solid var(--lcdp-color-border);
+}
+
+.lcdp-box-fiche-parc__section:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.lcdp-box-fiche-parc__actions {
+  width: 100%;
+  margin-top: var(--lcdp-space-3);
+}
+
+@media (min-width: 768px) {
+
+.lcdp-box-fiche-parc {
+    padding: var(--lcdp-space-4);
+  }
+
+.lcdp-box-fiche-parc__card {
+    max-height: calc(100vh - (var(--lcdp-space-4) * 2));
+    padding: var(--lcdp-space-5);
+  }
+
+.lcdp-box-fiche-parc__section {
+    padding: var(--lcdp-space-4) 0;
+  }
+
+.lcdp-box-fiche-parc__actions-list {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    
+  }
+
+}
+
+.lcdp-box-fiche-parc__actions-list {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: var(--lcdp-space-2);
+}
+
+.lcdp-box-fiche-parc__actions-style {
+  width: 100%;
+}
+
+.lcdp-box-fiche-parc__actions-style
+  .lcdp-box-fiche-parc__actions-grid {
+  width: 100%;
+  max-width: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.lcdp-box-fiche-parc__actions-style
+  .lcdp-box-fiche-parc__actions-grid
+  > .lcdp-box-card-parc__action:last-child {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 768px) {
+
+.lcdp-box-fiche-parc__actions-style
+    .lcdp-box-fiche-parc__actions-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 720px;
+  }
+
+.lcdp-box-fiche-parc__actions-style
+    .lcdp-box-fiche-parc__actions-grid
+    > .lcdp-box-card-parc__action:last-child {
+    grid-column: auto;
+  }
+
+}
+
+.lcdp-box-fiche-parc__actions-style
+  .lcdp-box-fiche-parc__actions-grid,
+.lcdp-box-fiche-parc__actions-list {
+  gap: 6px !important;
+}
+
+@media (min-width: 768px) {
+
+.lcdp-box-fiche-parc__actions-style
+    .lcdp-box-fiche-parc__actions-grid,
+.lcdp-box-fiche-parc__actions-list {
+    width: auto !important;
+    max-width: none !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    flex-wrap: wrap !important;
+    gap: 7px !important;
+  }
+
+.lcdp-box-fiche-parc__actions-style
+    .lcdp-box-fiche-parc__actions-grid
+    > :last-child {
+    grid-column: auto !important;
+  }
+
+}
+
+.lcdp-box-fiche-parc__actions-barre {
+  width: 100%;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  flex-wrap: wrap !important;
+  gap: var(--lcdp-space-2) !important;
+}
+
+.lcdp-fiche-parc__commande-detail
+  .lcdp-box-fiche-parc__actions-barre {
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  flex-wrap: wrap !important;
+  gap: var(--lcdp-space-2) !important;
+}
+
+@media (max-width: 767px) {
+
+.lcdp-box-fiche-parc__actions-barre {
+    display: grid !important;
+    grid-template-columns: repeat(2, max-content) !important;
+    align-items: center !important;
+    justify-content: start !important;
+    gap: var(--lcdp-space-2) !important;
+  }
+
+.lcdp-box-fiche-parc__card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+
+.lcdp-box-fiche-parc__header { order: 0; min-width: 0; }
+
+.lcdp-box-fiche-parc__section[aria-label="Présentation du parc"] { order: 2; }
+
+.lcdp-box-fiche-parc__section--map { order: 4; }
+
+.lcdp-box-fiche-parc__section[aria-label="Ouverture du parc"] { order: 6; }
+
+.lcdp-box-fiche-parc__section[aria-label="Extérieur"] { order: 7; }
+
+.lcdp-box-fiche-parc__section[aria-label="Accès Ma Clé"] { order: 9; }
+
+.lcdp-box-fiche-parc__section[aria-label="Espace réservé"] { order: 10; }
+
+}
+
+.lcdp-box-fiche-parc__section[aria-label="Accès Ma Clé"] {
+  margin-top: var(--lcdp-space-3);
+}
+
+@media (max-width: 767px) {
+
+.lcdp-box-fiche-parc__section--galerie-suite {
+    order: 11;
+    min-width: 0;
+  }
+
+}
+
+.lcdp-box-shift-detail-parc .lcdp-box-fiche-parc {
+  position: static;
+  inset: auto;
+  z-index: auto;
+  width: 100%;
+  padding: 0;
+  background: transparent;
+  display: block;
+  align-items: initial;
+  justify-content: initial;
+}
+
+.lcdp-box-shift-detail-parc .lcdp-box-fiche-parc__card {
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.lcdp-box-shift-detail-parc .lcdp-box-fiche-parc__header {
+  padding-right: 44px;
+}
+
+:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) .lcdp-box-fiche-parc__card {
+  display: block !important;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) .lcdp-box-fiche-parc__header {
+  padding: 1px 0 9px;
+}
+
+:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) .lcdp-box-fiche-parc__section {
+  box-sizing: border-box;
+  padding: 10px 0 !important;
+  min-width: 0;
+}
+
+:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
+.lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"] .lcdp-box-fiche-parc__card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  
+  min-width: 0;
+  width: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: #f5f7f3 !important;
+}
+
+:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
+.lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"] .lcdp-box-fiche-parc__card > .lcdp-box-fiche-parc__header,
+:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
+.lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"] .lcdp-box-fiche-parc__card > .lcdp-box-fiche-parc__section {
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+  margin: 0 !important;
+  
+  order: initial !important;
+  border: 1px solid #e2e8df !important;
+  
+  background: #fff !important;
+  box-shadow: 0 3px 12px rgba(30, 54, 35, .035) !important;
+}
+
+:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
+.lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"] .lcdp-box-fiche-parc__card {
+  gap: 9px !important;
+}
+
+:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
+.lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"] .lcdp-box-fiche-parc__card > .lcdp-box-fiche-parc__header,
+:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
+.lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"] .lcdp-box-fiche-parc__card > .lcdp-box-fiche-parc__section {
+  padding: 11px !important;
+  border-radius: 11px !important;
+}
+
+body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) .lcdp-box-fiche-parc__card {
+  box-sizing: border-box;
+  width: 100% !important;
+  min-width: 0;
+  max-width: 100% !important;
+  height: auto;
+  max-height: none !important;
+  overflow: visible;
+}
+
+body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
+[data-lcdp-box-shift-detail-parc][data-lcdp-shift-vue="fiche"]
+.lcdp-box-fiche-parc__card > .lcdp-box-fiche-parc__header {
+  padding-right: 59px !important;
+}

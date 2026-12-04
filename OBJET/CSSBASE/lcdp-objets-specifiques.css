@@ -1,48 +1,15 @@
-/* Fiche Parc : composant partagé, styles de base. */
-.lcdp-box-fiche-parc .lcdp-box-fiche-parc__card--organisee {
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 14px;
-      background: #f7f8f5;
-      box-sizing: border-box;
-    }
+@import url("./parc.css?v=20261204-fiche-parc-v1");
 
-.lcdp-box-fiche-parc .lcdp-box-fiche-parc__card--organisee > .lcdp-box-fiche-parc__header {
-      order: 0;
-      flex: 0 0 auto;
-      padding: 14px 46px 16px 16px;
-      margin: 0;
-      background: #ffffff;
-      border: 1px solid #e1e6dd;
-      border-radius: 15px;
-      min-width: 0;
-    }
+/* Structure de Fiche Parc : source unique parc.css. */
 
-.lcdp-box-fiche-parc .lcdp-box-fiche-parc__card--organisee .lcdp-box-fiche-parc__title {
-      font-size: clamp(1.45rem, 4vw, 2rem);
-      line-height: 1.18;
-      letter-spacing: -0.02em;
-      color: #23372a;
-      overflow-wrap: anywhere;
-    }
 
-.lcdp-box-fiche-parc .lcdp-box-fiche-parc__card--organisee .lcdp-box-fiche-parc__departement {
-      color: #667367;
-    }
 
-.lcdp-box-fiche-parc .lcdp-box-fiche-parc__card--organisee > .lcdp-box-fiche-parc__section {
-      order: initial;
-      width: 100%;
-      min-width: 0;
-      margin: 0;
-      padding: 17px;
-      flex: 0 0 auto;
-      border: 1px solid #e1e6dd;
-      border-radius: 15px;
-      background: #ffffff;
-      box-shadow: 0 3px 12px rgba(26, 45, 33, 0.035);
-      box-sizing: border-box;
-    }
+
+
+
+
+
+
 
 .lcdp-box-fiche-parc .lcdp-box-fiche-parc__card--organisee > .lcdp-box-fiche-parc__section--map .lcdp-box-fiche-parc__map {
       width: 100%;
@@ -51,16 +18,7 @@
       border-radius: 12px;
     }
 
-@media (max-width: 767px) {
-.lcdp-box-fiche-parc .lcdp-box-fiche-parc__card--organisee {
-        gap: 12px !important;
-      }
 
-.lcdp-box-fiche-parc .lcdp-box-fiche-parc__card--organisee > .lcdp-box-fiche-parc__section {
-        padding: 14px;
-      }
-
-}
 
 /* OBJETS SPÉCIFIQUES — sections par objet ; commandes, dialogues et formulaires dans leurs propriétaires. */
 
@@ -1123,12 +1081,7 @@ body.lcdp-page-reserver .lcdp-planifier-wrapper .lcdp-page-header
 /* MES ACCÈS — règles Tailwind de vue en calque ; cible uniquement cette page. */
 
 
-body.lcdp-mes-acces-page #lcdp-mes-acces-fiche-slot .lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"] .lcdp-box-fiche-parc__actions-barre {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  width: 100% !important;
-  gap: 8px !important;
-}
+
 #lcdp-mes-acces-fiche-slot [data-lcdp-shift-vue="carte"] [data-lcdp-fiche-parc-actions] {
   display: none !important;
 }
@@ -2516,98 +2469,27 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 
 
 
-.lcdp-box-fiche-parc {
-  position: fixed;
-  inset: 0;
-  z-index: 5000;
-  padding: var(--lcdp-space-3);
-  background: rgba(31, 42, 36, 0.46);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
 
-.lcdp-box-fiche-parc__card {
-  position: relative;
-  width: 100%;
-  max-width: 900px;
-  max-height: calc(100vh - (var(--lcdp-space-3) * 2));
-  overflow: auto;
-  padding: var(--lcdp-space-4);
-  border: 1px solid var(--lcdp-color-border);
-  border-radius: var(--lcdp-radius-large);
-  background: var(--lcdp-color-surface);
-  box-shadow: 0 18px 50px rgba(31, 42, 36, 0.18);
-}
 
-:where(html:not(:has(> body.lcdp-fiche-parc-publique))) .lcdp-box-fiche-parc__close {
-  position: sticky;
-  top: var(--lcdp-space-2);
-  float: right;
-  z-index: 2;
-  width: 40px;
-  height: 40px;
-  margin: 0 0 var(--lcdp-space-2) var(--lcdp-space-2);
-  border: 0;
-  border-radius: 999px;
-  background: var(--lcdp-color-surface-soft);
-  color: var(--lcdp-color-text);
-  font-size: 1.8rem;
-  line-height: 1;
-  cursor: pointer;
-}
 
-:where(html:not(:has(> body.lcdp-fiche-parc-publique))) .lcdp-box-fiche-parc__close:hover {
-  background: var(--lcdp-color-surface-soft);
-}
 
-.lcdp-box-fiche-parc__header {
-  padding-right: 44px;
-  padding-bottom: var(--lcdp-space-3);
-  border-bottom: 1px solid var(--lcdp-color-border);
-}
 
-.lcdp-box-fiche-parc__title {
-  margin: 0;
-  font-size: clamp(1.7rem, 7vw, 2.6rem);
-  line-height: 1.08;
-  font-weight: 700;
-  color: var(--lcdp-color-text);
-}
 
-.lcdp-box-fiche-parc__section {
-  width: 100%;
-  padding: var(--lcdp-space-3) 0;
-  border-bottom: 1px solid var(--lcdp-color-border);
-}
 
-.lcdp-box-fiche-parc__section:last-child {
-  border-bottom: 0;
-  padding-bottom: 0;
-}
 
-.lcdp-box-fiche-parc__section h3 {
-  margin: 0 0 var(--lcdp-space-2);
-  font-size: 1.35rem;
-  line-height: 1.2;
-  color: var(--lcdp-color-text);
-}
 
-.lcdp-box-fiche-parc__box-text {
-  width: 100%;
-  padding: var(--lcdp-space-3);
-  border: 1px solid var(--lcdp-color-border);
-  border-radius: var(--lcdp-radius-medium);
-  background: var(--lcdp-color-surface);
-  color: var(--lcdp-color-text-muted);
-  font-size: 1rem;
-  
-  box-sizing: border-box;
-}
 
-.lcdp-box-fiche-parc__box-text p {
-  margin: 0;
-}
+
+
+
+
+
+
+
+
+
+
+
 
 
 .lcdp-box-fiche-parc__map {
@@ -2622,37 +2504,14 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 
 
 
-.lcdp-box-fiche-parc__actions {
-  width: 100%;
-  margin-top: var(--lcdp-space-3);
-}
 
 
 
-@media (min-width: 768px) {
-.lcdp-box-fiche-parc {
-    padding: var(--lcdp-space-4);
-  }
 
-.lcdp-box-fiche-parc__card {
-    max-height: calc(100vh - (var(--lcdp-space-4) * 2));
-    padding: var(--lcdp-space-5);
-  }
 
-.lcdp-box-fiche-parc__section {
-    padding: var(--lcdp-space-4) 0;
-  }
 
-.lcdp-box-fiche-parc__section h3 {
-    font-size: 1.755rem;
-  }
 
-.lcdp-box-fiche-parc__box-text,
-  .lcdp-box-fiche-parc__section p {
-    font-size: 1.125rem;
-  }
 
-}
 
 
 
@@ -2660,20 +2519,11 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 
 
 
-@media (min-width: 768px) {
-.lcdp-box-fiche-parc__actions-list {
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
-    flex-wrap: wrap;
-    
-  }
 
 
 
 
 
-}
 
 
 
@@ -2692,10 +2542,6 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 
 
 
-.lcdp-box-fiche-parc__box-text p.lcdp-box-fiche-parc__actualisation {
-  font-size: 0.88em;
-  font-style: italic;
-}
 
 
 
@@ -2722,113 +2568,35 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 
 
 
-.lcdp-box-fiche-parc__actions-list {
-  width: 100%;
-  display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  justify-content: flex-start;
-  flex-wrap: wrap;
-  gap: var(--lcdp-space-2);
-}
 
 
 
 
 
 
-.lcdp-box-fiche-parc__actions-style {
-  width: 100%;
-}
 
-.lcdp-box-fiche-parc__actions-style
-  .lcdp-box-fiche-parc__actions-grid {
-  width: 100%;
-  max-width: none;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
 
-.lcdp-box-fiche-parc__actions-style
-  .lcdp-box-fiche-parc__actions-grid
-  > .lcdp-box-card-parc__action:last-child {
-  grid-column: 1 / -1;
-}
 
-@media (min-width: 768px) {
-.lcdp-box-fiche-parc__actions-style
-    .lcdp-box-fiche-parc__actions-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    max-width: 720px;
-  }
 
-.lcdp-box-fiche-parc__actions-style
-    .lcdp-box-fiche-parc__actions-grid
-    > .lcdp-box-card-parc__action:last-child {
-    grid-column: auto;
-  }
 
-}
 
-.lcdp-box-fiche-parc__actions-style
-  .lcdp-box-fiche-parc__actions-grid,
-.lcdp-box-fiche-parc__actions-list {
-  gap: 6px !important;
-}
 
 
 
 
 
-@media (min-width: 768px) {
-.lcdp-box-fiche-parc__actions-style
-    .lcdp-box-fiche-parc__actions-grid,
-.lcdp-box-fiche-parc__actions-list {
-    width: auto !important;
-    max-width: none !important;
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    flex-wrap: wrap !important;
-    gap: 7px !important;
-  }
 
-.lcdp-box-fiche-parc__actions-style
-    .lcdp-box-fiche-parc__actions-grid
-    > :last-child {
-    grid-column: auto !important;
-  }
 
 
 
 
 
-}
 
 
 
-.lcdp-box-fiche-parc__actions-barre {
-  width: 100%;
-  display: flex !important;
-  flex-direction: row !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
-  flex-wrap: wrap !important;
-  gap: var(--lcdp-space-2) !important;
-}
 
 
 
-.lcdp-fiche-parc__commande-detail
-  .lcdp-box-fiche-parc__actions-barre {
-  width: 100% !important;
-  display: flex !important;
-  flex-direction: row !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
-  flex-wrap: wrap !important;
-  gap: var(--lcdp-space-2) !important;
-}
 
 
 
@@ -2839,21 +2607,8 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 
 
 
-@media (max-width: 767px) {
-.lcdp-box-fiche-parc__actions-barre {
-    display: grid !important;
-    grid-template-columns: repeat(2, max-content) !important;
-    align-items: center !important;
-    justify-content: start !important;
-    gap: var(--lcdp-space-2) !important;
-  }
 
-}
 
-.lcdp-box-fiche-parc--planifier-tunnel .lcdp-box-fiche-parc__departement {
-  margin: 5px 0 2px; font-size: .82rem; line-height: 1.3; font-weight: 400;
-  color: var(--lcdp-color-text-muted, #606b60);
-}
 
 
 
@@ -2866,21 +2621,10 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 
 
 
-.lcdp-box-fiche-parc__departement {
-  margin:5px 0 2px; font-size:.82rem; line-height:1.3;
-  font-weight:400; color:var(--lcdp-color-text-muted,#606b60);
-}
 
 
 
-@media (max-width: 767px) {
-.lcdp-box-fiche-parc__card {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-content: start;
-  }
 
-.lcdp-box-fiche-parc__header { order: 0; min-width: 0; }
 
 
 
@@ -2892,55 +2636,8 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 
 
 
-.lcdp-box-fiche-parc__section[aria-label="Présentation du parc"] { order: 2; }
 
 
-
-.lcdp-box-fiche-parc__section--map { order: 4; }
-
-
-
-.lcdp-box-fiche-parc__section[aria-label="Ouverture du parc"] { order: 6; }
-
-.lcdp-box-fiche-parc__section[aria-label="Extérieur"] { order: 7; }
-
-
-
-.lcdp-box-fiche-parc__section[aria-label="Accès Ma Clé"] { order: 9; }
-
-.lcdp-box-fiche-parc__section[aria-label="Espace réservé"] { order: 10; }
-
-}
-
-
-
-.lcdp-box-fiche-parc__section[aria-label="Accès Ma Clé"] {
-  margin-top: var(--lcdp-space-3);
-}
-
-.lcdp-box-fiche-parc__box-text {
-  line-height: 1.55;
-}
-
-.lcdp-box-fiche-parc__box-text p + p {
-  margin-top: var(--lcdp-space-3);
-}
-
-
-
-
-
-
-
-@media (max-width: 767px) {
-.lcdp-box-fiche-parc__section--galerie-suite {
-    order: 11;
-    min-width: 0;
-  }
-
-
-
-}
 
 .lcdp-box-shift-detail-parc {
   position: fixed;
@@ -3007,37 +2704,13 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
   transform: translateY(8px);
 }
 
-.lcdp-box-shift-detail-parc .lcdp-box-fiche-parc {
-  position: static;
-  inset: auto;
-  z-index: auto;
-  width: 100%;
-  padding: 0;
-  background: transparent;
-  display: block;
-  align-items: initial;
-  justify-content: initial;
-}
 
-.lcdp-box-shift-detail-parc .lcdp-box-fiche-parc__card {
-  width: 100%;
-  max-width: none;
-  max-height: none;
-  overflow: visible;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
 
-.lcdp-box-shift-detail-parc .lcdp-box-fiche-parc__close {
-  display: none;
-}
 
-.lcdp-box-shift-detail-parc .lcdp-box-fiche-parc__header {
-  padding-right: 44px;
-}
+
+
+
+
 
 .lcdp-box-shift-detail-parc--planning-jour
   .lcdp-box-shift-detail-parc__card {
@@ -4089,108 +3762,32 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 
 
 
-/* Fiche Parc intégrée : variantes partagées, anciennes feuilles dédiées. */
-:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) .lcdp-box-fiche-parc__card {
-  display: block !important;
-  box-sizing: border-box;
-  min-width: 0;
-}
+/* Structure de Fiche Parc intégrée : voir parc.css. */
 
-:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) .lcdp-box-fiche-parc__header {
-  padding: 1px 0 9px;
-}
 
-:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) .lcdp-box-fiche-parc__title {
-  font-size: clamp(1.2rem, 4.5vw, 1.48rem) !important;
-  line-height: 1.14;
-}
 
-:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) .lcdp-box-fiche-parc__departement {
-  font-size: .76rem;
-  line-height: 1.3;
-  margin: 3px 0 1px;
-}
 
-:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) .lcdp-box-fiche-parc__section {
-  box-sizing: border-box;
-  padding: 10px 0 !important;
-  min-width: 0;
-}
 
-:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
-.lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"] .lcdp-box-fiche-parc__card {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: stretch !important;
-  
-  min-width: 0;
-  width: 100%;
-  margin: 0 !important;
-  padding: 0 !important;
-  background: #f5f7f3 !important;
-}
 
-:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
-.lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"] .lcdp-box-fiche-parc__card > .lcdp-box-fiche-parc__header,
-:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
-.lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"] .lcdp-box-fiche-parc__card > .lcdp-box-fiche-parc__section {
-  box-sizing: border-box;
-  flex: 0 0 auto;
-  width: 100%;
-  min-width: 0;
-  margin: 0 !important;
-  
-  order: initial !important;
-  border: 1px solid #e2e8df !important;
-  
-  background: #fff !important;
-  box-shadow: 0 3px 12px rgba(30, 54, 35, .035) !important;
-}
 
-:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
-.lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"] .lcdp-box-fiche-parc__title {
-  font-size: clamp(1.18rem, 4vw, 1.55rem) !important;
-  line-height: 1.16 !important;
-  letter-spacing: -.02em;
-  overflow-wrap: anywhere;
-}
 
-@media (min-width: 768px) {
-:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
-  .lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"] .lcdp-box-fiche-parc__title {
-    font-size: 1.6rem !important;
-  }
 
-}
 
-:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
-.lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"] .lcdp-box-fiche-parc__card {
-  gap: 9px !important;
-}
 
-:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
-.lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"] .lcdp-box-fiche-parc__card > .lcdp-box-fiche-parc__header,
-:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
-.lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"] .lcdp-box-fiche-parc__card > .lcdp-box-fiche-parc__section {
-  padding: 11px !important;
-  border-radius: 11px !important;
-}
 
-body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) .lcdp-box-fiche-parc__card {
-  box-sizing: border-box;
-  width: 100% !important;
-  min-width: 0;
-  max-width: 100% !important;
-  height: auto;
-  max-height: none !important;
-  overflow: visible;
-}
 
-body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
-[data-lcdp-box-shift-detail-parc][data-lcdp-shift-vue="fiche"]
-.lcdp-box-fiche-parc__card > .lcdp-box-fiche-parc__header {
-  padding-right: 59px !important;
-}
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
