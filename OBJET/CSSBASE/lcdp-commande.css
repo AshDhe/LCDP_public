@@ -408,10 +408,25 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-commande-confirmations
   margin: 0 0 10px;
   border-bottom: 1px solid #f0efed;
 }
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-commande-confirmations > .lcdp-commande-confirmation-rubrique:last-child {
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-commande-confirmations > .lcdp-commande-confirmation-rubrique:last-of-type {
   padding-bottom: 0;
   margin-bottom: 0;
   border-bottom: 0;
+}
+/* Pictos de modification dans les titres, hors des cards de lecture. */
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-commande-confirmation-rubrique > .lcdp-box-card-consultation__titre-rubrique {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-commande-confirmation-rubrique > .lcdp-box-card-consultation__titre-rubrique > .lcdp-box-champ-formulaire__action-edit {
+  --lcdp-champ-modifiable-action-size: 24px;
+  --lcdp-champ-modifiable-icon-size: 12px;
+  --lcdp-champ-action-position: static;
+  --lcdp-champ-action-transform: none;
+  flex: 0 0 24px;
+  align-self: center;
+  margin: 0;
 }
 body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-commande-confirmation-cgv {
   margin: 2px 0 0;
