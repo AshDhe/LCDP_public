@@ -1,19 +1,20 @@
 /* Attestation DFA — composition propre au document, à l’écran et sur papier.
    Les objets génériques conservent leurs styles et leurs dimensions. */
 [data-lcdp-attestation-dfa] > .lcdp-box-formulaire {
-  --lcdp-form-gap: 12px;
+  --lcdp-form-gap: 16px;
+  gap: 16px !important;
 }
-[data-lcdp-attestation-dfa] .lcdp-box-formulaire__fields {
-  gap: 8px;
+[data-lcdp-attestation-dfa] > .lcdp-box-formulaire > .lcdp-box-formulaire__fields {
+  gap: 6px !important;
 }
 [data-lcdp-attestation-dfa] .lcdp-box-formulaire__fields > .lcdp-box-card-consultation__titre-rubrique {
-  margin: 12px 0 0;
+  margin: 18px 0 2px !important;
 }
 [data-lcdp-attestation-dfa] .lcdp-box-formulaire__fields > .lcdp-box-card-consultation__titre-rubrique:first-child {
-  margin-top: 0;
+  margin-top: 0 !important;
 }
 [data-lcdp-attestation-dfa] .lcdp-box-formulaire__actions {
-  margin-top: 12px;
+  margin-top: 4px !important;
 }
 [data-lcdp-attestation-dfa] .lcdp-box-champ-formulaire__texte-courant {
   font-weight: 400;
@@ -127,11 +128,12 @@ body.lcdp-document-impression { page: lcdp-document-a4; }
 }
 
 .lcdp-document-impression [data-lcdp-attestation-dfa] > .lcdp-box-formulaire {
-  --lcdp-form-gap: 16px;
+  --lcdp-form-gap: 20px;
+  gap: 20px !important;
 }
-.lcdp-document-impression [data-lcdp-attestation-dfa] .lcdp-box-formulaire__fields {
-  gap: 12px;
+.lcdp-document-impression [data-lcdp-attestation-dfa] > .lcdp-box-formulaire > .lcdp-box-formulaire__fields {
+  gap: 8px !important;
 }
 .lcdp-document-impression [data-lcdp-attestation-dfa] .lcdp-box-formulaire__fields > .lcdp-box-card-consultation__titre-rubrique:not(:first-child) {
-  margin-top: 16px;
+  margin-top: 22px !important;
 }
