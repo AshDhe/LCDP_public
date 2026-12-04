@@ -86,21 +86,41 @@
     const lignesDans = (noeud,lignes) => {
       noeud.replaceChildren(...lignes.map(l=>{const span=document.createElement("span");span.textContent=l;return span;}));
     };
-    champ(box,"[data-lcdp-attestation-subtitle]",donnees.titre);
     champ(box,"[data-lcdp-attestation-numero]","N° d’attestation : "+donnees.numero);
     const test=champ(box,"[data-lcdp-attestation-test]",donnees.avertissement);
     test.hidden=!donnees.avertissement;
     const sections=Object.fromEntries(donnees.sections.map(([,lignes,cle])=>[cle,lignes]));
 
-    // CARD COORDONNÉES : véritable fragment propriétaire, sans recopie de structure.
-    const donateur=cards.donateur.querySelector("[data-lcdp-card-coordonnees-facture]");
-    champ(donateur,"[data-lcdp-coordonnees-facture-title]","Donateur");
+    // Identité : CARD MEMBRE propriétaire, même variante que les consultations.
+    const donateur=cards.donateur.querySelector("[data-lcdp-card-membre]");
+    donateur.classList.add("lcdp-box-card-membre--identite");
     const nom=sections.donateur.find(l=>/^Nom\s*:/i.test(l));
     const prenom=sections.donateur.find(l=>/^Prénoms?\s*:/i.test(l));
-    const identite=[nom,prenom].filter(Boolean).map(l=>l.replace(/^[^:]+:\s*/,"")).join(" ");
-    champ(donateur,"[data-lcdp-coordonnees-facture-nom]",identite||"Non renseigné");
-    lignesDans(donateur.querySelector("[data-lcdp-coordonnees-facture-lignes]"),sections.donateur.filter(l=>l!==nom&&l!==prenom));
+    champ(donateur,"[data-lcdp-card-membre-nom]",nom?.replace(/^[^:]+:\s*/,"")||"Non renseigné");
+    champ(donateur,"[data-lcdp-card-membre-prenom]",prenom?.replace(/^[^:]+:\s*/,"")||"");
     inserer("donateur",donateur);
+
+    // Les coordonnées et mentions reprennent le champ formulaire en lecture, sans style historique.
+    function champLecture(titre,lignes) {
+      const field=cards.champ.querySelector("[data-lcdp-box-champ-formulaire]").cloneNode(true);
+      const label=document.createElement("span");
+      label.className="lcdp-box-champ-formulaire__label";
+      label.textContent=titre;
+      field.querySelector("[data-lcdp-champ-label-zone]").append(label);
+      const valeur=document.createElement("div");
+      valeur.className="lcdp-box-champ-formulaire__lecture";
+      for(const [i,l] of lignes.entries()){
+        if(i)valeur.append(document.createElement("br"));
+        valeur.append(document.createTextNode(l));
+      }
+      field.querySelector("[data-lcdp-champ-control]").append(valeur);
+      return field;
+    }
+    const adresse=sections.donateur.filter(l=>l!==nom&&l!==prenom);
+    if(adresse.length){
+      const slot=box.querySelector("[data-lcdp-attestation-donateur]");
+      slot.after(champLecture("Adresse du donateur",adresse));
+    }
 
     const asso=cards.asso.querySelector("[data-lcdp-card-asso]");
     champ(asso,"[data-lcdp-card-asso-titre]","Bénéficiaire");
@@ -144,12 +164,8 @@
     }
     inserer("prix",prix);
 
-    const mentions=cards.mentions.querySelector("[data-lcdp-card-mentions-facture]");
-    const p=mentions.querySelector("[data-lcdp-facture-mentions]");
     const contenu=[...sections.prix.filter(l=>l!==mode),...sections.certification];
-    p.replaceChildren();
-    for(const [i,l] of contenu.entries()){if(i)p.append(document.createElement("br"));p.append(document.createTextNode(l));}
-    inserer("certification",mentions);
+    inserer("certification",champLecture("Mentions et certification",contenu));
   }
 
   // PDF A4 autonome, généré localement à partir des mêmes données.
@@ -256,7 +272,7 @@
     window.setTimeout(()=>URL.revokeObjectURL(url),60000);
   }
 
-  async function ouvrir({html,dfa,fragment,cards,parcours,afficherErreur}) {
+  async function ouvrir({html,dfa,fragment,cards,parcours,urlObjet,afficherErreur}) {
     const donnees=lireRecu(html,dfa);
     const box=fragment.querySelector("[data-lcdp-attestation-dfa]");
     if(!box||!parcours?.contenu)throw Error("Conteneur attestation indisponible.");
@@ -267,7 +283,11 @@
     const original=bandeau?.querySelector(".lcdp-box-bandeau-nav");
     if(!original)throw Error("Bandeau standard indisponible.");
     // Même bandeau et même wrapper ; version non cliquable uniquement durant la consultation.
-    const lecture=original.cloneNode(true);
+    const lecture=cards.bandeau.querySelector("[data-lcdp-box-bandeau-nav]");
+    if(!lecture)throw Error("Objet bandeau commun indisponible.");
+    lecture.querySelectorAll("[data-site-src]").forEach(img=>{
+      img.src=urlObjet(img.dataset.siteSrc.replace(/^\/?OBJET\/?/,"/"));
+    });
     const lien=lecture.querySelector(".lcdp-box-bandeau-nav__logo-link");
     const fixe=document.createElement("div");
     fixe.className=lien.className;
