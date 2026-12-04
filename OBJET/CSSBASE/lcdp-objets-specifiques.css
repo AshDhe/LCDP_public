@@ -7217,10 +7217,17 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   gap: 0 5px;
   min-width: 0;
 }
+.lcdp-box-card-membre__liste-identite {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.lcdp-box-card-membre__identite:has(> .lcdp-box-card-membre__prenom) > .lcdp-box-card-membre__nom {
+  text-transform: uppercase;
+}
 .lcdp-box-card-membre--identite .lcdp-box-card-membre__nom {
   font: inherit;
   color: inherit;
-  text-transform: uppercase;
 }
 .lcdp-box-card-membre--identite .lcdp-box-card-membre__prenom,
 .lcdp-box-card-mail__valeur {
@@ -7232,6 +7239,7 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
 
 /* Les champs d'adresse sans libellé sont centrés verticalement, picto compris. */
 .lcdp-box-formulaire--lecture-compacte .lcdp-box-card-adresse[data-lcdp-box-champ-formulaire] {
+  --lcdp-lecture-control-align: center;
   align-content: center;
   align-items: center;
 }
