@@ -669,22 +669,19 @@ body.lcdp-security-tunnel .lcdp-site-main { padding: 10px !important; align-item
 }
 /* Gabarit des formulaires PUBLIC et de la consultation MON COMPTE.
    Les parcours de saisie sécurisés conservent leur propre largeur compacte. */
-body.lcdp-formulaire-public-unifie .lcdp-site-main .lcdp-page-section,
-body.lcdp-page-mon-compte.lcdp-formulaire-unifie .lcdp-site-main > .lcdp-page-section {
+body.lcdp-formulaire-public-unifie .lcdp-site-main .lcdp-page-section {
   padding-top: var(--lcdp-space-3);
   padding-bottom: var(--lcdp-space-5);
 }
 
-body.lcdp-formulaire-public-unifie .lcdp-site-main .lcdp-page-container,
-body.lcdp-page-mon-compte.lcdp-formulaire-unifie .lcdp-site-main > .lcdp-page-section > .lcdp-page-container {
+body.lcdp-formulaire-public-unifie .lcdp-site-main .lcdp-page-container {
   width: 100%;
   max-width: 680px;
   margin-inline: auto;
 }
 
 @media (min-width: 768px) {
-  body.lcdp-formulaire-public-unifie .lcdp-site-main .lcdp-page-section,
-  body.lcdp-page-mon-compte.lcdp-formulaire-unifie .lcdp-site-main > .lcdp-page-section {
+  body.lcdp-formulaire-public-unifie .lcdp-site-main .lcdp-page-section {
     padding-top: var(--lcdp-space-4);
   }
 }
@@ -790,94 +787,29 @@ html[data-lcdp-css~="c085"] body.public-home .public-home__editorial-links {
 
 
 /* Lecture compacte et composants associés — règles de référence. */
-body.lcdp-page-mon-compte {
-
-  --compte-fond-carte: #ffffff;
-  --compte-fond-ligne: #f8fafc;
-  --compte-texte: #0f172a;
-  --compte-texte-secondaire: #64748b;
 
 
-  --compte-bordure: #f1f5f9;
-  --compte-accent: var(--lcdp-color-espace-accent, #4e6838);
-  --compte-orange: #e59834;
-  --compte-rayon-carte: 16px;
-  --compte-rayon-ligne: 12px;
-  --compte-espacement: 20px;
-  --compte-ombre: 0 1px 3px rgba(15,23,42,.07), 0 1px 2px rgba(15,23,42,.04);
-  color: var(--compte-texte);
-}
 
-body.lcdp-page-mon-compte .lcdp-site-main {
-  background: var(--lcdp-color-surface);
-}
 
-body.lcdp-page-mon-compte .lcdp-site-main > .lcdp-page-section > .lcdp-page-container {
-  padding-inline: 0;
-}
 
-body.lcdp-page-mon-compte .lcdp-site-main .lcdp-page-content.lcdp-stack-large {
-  width: 100%;
-  max-width: 448px;
-  margin-inline: auto;
-  display: flex;
-  flex-direction: column;
-  gap: var(--lcdp-space-2);
-}
 
-body.lcdp-page-mon-compte .lcdp-page-header {
-  max-width: 100%;
-  padding-top: 8px;
-  gap: 6px;
-  text-align: center;
-}
 
-body.lcdp-page-mon-compte #lcdp-mes-informations-slot {
-  width: 100%;
-  min-width: 0;
-  margin: 0;
-}
 
-body.lcdp-page-mon-compte .lcdp-site-main > [data-lcdp-compte-parcours] {
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-width: 0;
-  min-height: 100%;
-  margin: 0;
-  padding: 16px;
-}
 
-body.lcdp-page-mon-compte .lcdp-site-main > .lcdp-page-section[hidden] {
-  display: none !important;
-}
 
-body.lcdp-page-mon-compte .lcdp-site-main > [data-lcdp-compte-parcours] > :is(.lcdp-page-container,[data-lcdp-compte-parcours-contenu]) {
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  max-width: 460px;
-  margin: 0 auto;
-  padding: 0;
-}
 
-body.lcdp-page-mon-compte [data-lcdp-compte-parcours-contenu] {
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-}
 
-body.lcdp-page-mon-compte [data-lcdp-compte-parcours-contenu] [hidden] {
-  display: none !important;
-}
 
-body.lcdp-page-mon-compte .lcdp-app-wrapper {
-  position: relative;
-}
+
+
+
+
+
+
+
+
+
+
 
 /* Gabarit du formulaire de liste d'attente — extraction du CSS central, sélecteurs historiques conservés. */
 :where(html[data-lcdp-css~="c027"]) .lcdp-page-formulaire-liste-attente .lcdp-formulaire-liste-attente-main {
@@ -1939,7 +1871,4 @@ body.lcdp-page-accueil-membre > .public-home__app.lcdp-app-wrapper {
   isolation:isolate;
 }
 
-body.lcdp-page-mon-compte > .lcdp-app-wrapper {
-  position:relative;
-  isolation:isolate;
-}
+
