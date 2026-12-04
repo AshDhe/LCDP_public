@@ -46,7 +46,9 @@
     const donateur=lignes.slice(d+1,m).filter(disponible);
     const suite=lignes.slice(m+1);
     const date=valeur(suite.find(x=>/^Date du versement\s*:/i.test(x)))||"—";
-    const emission=valeur(suite.find(x=>/^Date\s*:|^Date d[’']émission/i.test(x)))||"—";
+    const emission=Number.isFinite(Date.parse(dfa.dateConfirmation))
+      ? new Intl.DateTimeFormat("fr-FR",{timeZone:"Europe/Paris",day:"2-digit",month:"2-digit",year:"numeric"}).format(new Date(dfa.dateConfirmation))
+      : "—";
     const simulation=dfa.modeTest===true||/^TEST-DFA-/i.test(numero)||lignes.some(x=>/sans valeur justificative|aucun versement réel/i.test(x));
     const certification=simulation
       ? ["Aucun versement réel. Cette attestation ne constitue pas un reçu fiscal."]
