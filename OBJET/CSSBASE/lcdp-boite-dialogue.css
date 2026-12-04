@@ -15,7 +15,6 @@
     }
 
 .lcdp-aboreza-privileges-information .lcdp-dialogue-ref__message {
-      white-space: pre-line;
       text-align: left;
       line-height: 1.7;
       max-width: 100%;
@@ -269,6 +268,9 @@ body.lcdp-page-mon-compte
   display: flex;
   align-items: center;
   justify-content: center;
+  background: var(--lcdp-ui-overlay, rgba(31, 42, 36, 0.42));
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
 }
 
 .lcdp-box-dialogue-bouton__card {
@@ -281,6 +283,11 @@ body.lcdp-page-mon-compte
   align-items: center;
   gap: var(--lcdp-space-3);
   text-align: center;
+  border: 1px solid var(--lcdp-ui-dialog-border, rgba(31, 42, 36, 0.14));
+  border-radius: var(--lcdp-ui-dialog-radius, 16px);
+  box-shadow: var(--lcdp-ui-dialog-shadow, 0 20px 25px -5px rgba(31, 42, 36, 0.12), 0 8px 10px -6px rgba(31, 42, 36, 0.10));
+  max-height: calc(100svh - 36px);
+  overflow-y: auto;
 }
 
 .lcdp-box-dialogue-bouton__title {
@@ -309,6 +316,8 @@ body.lcdp-page-mon-compte
   line-height: 1.45;
   font-weight: 400;
   text-align: center;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
 }
 
 .lcdp-box-dialogue-bouton__actions {
@@ -502,29 +511,6 @@ body.lcdp-page-mon-compte
   }
 
 }
-.lcdp-box-dialogue-bouton {
-  background: var(--lcdp-ui-overlay, rgba(31, 42, 36, 0.42));
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
-}
-
-.lcdp-box-dialogue-bouton[hidden] {
-  display: none !important;
-}
-
-.lcdp-box-dialogue-bouton__card {
-  border: 1px solid var(--lcdp-ui-dialog-border, rgba(31, 42, 36, 0.14));
-  border-radius: var(--lcdp-ui-dialog-radius, 16px);
-  box-shadow: var(--lcdp-ui-dialog-shadow, 0 20px 25px -5px rgba(31, 42, 36, 0.12), 0 8px 10px -6px rgba(31, 42, 36, 0.10));
-  max-height: calc(100svh - 36px);
-  overflow-y: auto;
-}
-
-.lcdp-box-dialogue-bouton__text {
-  overflow-wrap: anywhere;
-  white-space: pre-line;
-}
-
 .lcdp-box-dialogue-bouton[data-lcdp-connexion] {
   box-sizing: border-box;
   padding: 16px;
