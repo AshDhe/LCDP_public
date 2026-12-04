@@ -9400,3 +9400,18 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-ligne-
   height: 15px;
   flex: 0 0 15px;
 }
+
+/* Règles propriétaires transférées de cssbase.css. */
+:where(html:not([data-lcdp-css~="c085"])) :is(.lcdp-page-accueil-public, .lcdp-page-accueil-membre)
+  :is(button, a, [role="button"]) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(html:not([data-lcdp-css~="c085"])) :is(.lcdp-page-accueil-public, .lcdp-page-accueil-membre)
+  :is(button, a, [role="button"]):focus:not(:focus-visible) {
+  outline: none;
+}
+
+:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-coach :is(button, a, [role="button"]) { -webkit-tap-highlight-color: transparent; }
+
+:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-coach :is(button, a, [role="button"]):focus:not(:focus-visible) { outline: none; }
