@@ -91,7 +91,7 @@ body.lcdp-page-reserver #lcdp-planifier-dialogues-slot > :is(
   margin: 0;
   padding: 0;
   border: 0;
-  background: var(--lcdp-attente-fond, #fff);
+  background: var(--lcdp-attente-fond);
   overflow: hidden;
 }
 
@@ -146,20 +146,20 @@ button.lcdp-action-attente[aria-busy="true"]::before {content:"";width:20px;heig
 }
 
 /* Voile d'attente de l'envoi d'un formulaire. */
-.lcdp-attente-envoi {position:fixed;inset:0;z-index:2147483000;background:var(--lcdp-attente-fond, #fff);display:flex;align-items:center;justify-content:center;}
+.lcdp-attente-envoi {position:fixed;inset:0;z-index:2147483000;background:var(--lcdp-attente-fond);display:flex;align-items:center;justify-content:center;}
 .lcdp-attente-envoi[hidden] {display:none!important;}
 
 /* Voile initial des pages : les contrôleurs ne pilotent que hidden. */
-:is(#lcdp-attente-arrivee,#lcdp-attente-page-membre,#lcdp-mon-compte-attente-initiale,#lcdp-compte-attente-accessoires):not([hidden]) { position:fixed;inset:0;z-index:2147483646;display:flex;align-items:center;justify-content:center;background:var(--lcdp-attente-fond, #fff); }
+:is(#lcdp-attente-arrivee,#lcdp-attente-page-membre,#lcdp-mon-compte-attente-initiale,#lcdp-compte-attente-accessoires):not([hidden]) { position:fixed;inset:0;z-index:2147483646;display:flex;align-items:center;justify-content:center;background:var(--lcdp-attente-fond); }
 :is(#lcdp-attente-arrivee,#lcdp-attente-page-membre,#lcdp-mon-compte-attente-initiale,#lcdp-compte-attente-accessoires)[hidden] {display:none!important;}
 :is(#lcdp-attente-arrivee,#lcdp-attente-page-membre,#lcdp-mon-compte-attente-initiale,#lcdp-compte-attente-accessoires).lcdp-attente-arrivee--masque-page {font-family:var(--lcdp-font-main);}
 :is(#lcdp-attente-arrivee,#lcdp-attente-page-membre,#lcdp-mon-compte-attente-initiale,#lcdp-compte-attente-accessoires).lcdp-attente-arrivee--masque-page:not([hidden]) ~ .lcdp-app-wrapper {visibility:hidden;}
-:is(#lcdp-attente-arrivee,#lcdp-attente-page-membre,#lcdp-mon-compte-attente-initiale,#lcdp-compte-attente-accessoires).lcdp-attente-arrivee--surface-claire:not([hidden]) {z-index:10000;background:var(--lcdp-attente-fond, #fff);}
+:is(#lcdp-attente-arrivee,#lcdp-attente-page-membre,#lcdp-mon-compte-attente-initiale,#lcdp-compte-attente-accessoires).lcdp-attente-arrivee--surface-claire:not([hidden]) {z-index:10000;}
 
 #lcdp-attente-page-membre:not([hidden]) {box-sizing:border-box;width:100%;height:100vh;height:100dvh;}
 
 /* Accessoires d'accès : couverture initiale avant chargement du socle. */
-html[data-lcdp-accessoires-acces]:not(.lcdp-accessoires-prets) {background:var(--lcdp-attente-fond, #fff);}
+html[data-lcdp-accessoires-acces]:not(.lcdp-accessoires-prets) {background:var(--lcdp-attente-fond);}
 html[data-lcdp-accessoires-acces]:not(.lcdp-accessoires-prets) .lcdp-site-page {visibility:hidden;}
 html[data-lcdp-accessoires-acces] #lcdp-attente-arrivee:not([hidden]) {flex-direction:column;gap:16px;padding:24px;box-sizing:border-box;text-align:center;}
 html[data-lcdp-accessoires-acces] #lcdp-attente-arrivee [hidden] {display:none;}
@@ -168,7 +168,7 @@ html[data-lcdp-accessoires-acces] #lcdp-attente-arrivee [hidden] {display:none;}
 #lcdp-planning-attente {
       position: fixed; inset: 0; z-index: 2147483000;
       display: flex; justify-content: center; align-items: center;
-      background: var(--lcdp-attente-fond, #fff);
+      background: var(--lcdp-attente-fond);
     }
 
 html.lcdp-planning-membre-ready #lcdp-planning-attente { display: none; }
@@ -219,7 +219,7 @@ body.lcdp-page-hello #lcdp-lightbox-slot > [data-lcdp-legal-lightbox]:has(.lcdp-
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--lcdp-attente-fond, #fff);
+  background: var(--lcdp-attente-fond);
 }
 
 /* Spinner des autres boxes du wrapper MES ACCÈS. */
@@ -230,7 +230,7 @@ body.lcdp-mes-acces-page .lcdp-site-main > .lcdp-planning-vue-secondaire > .lcdp
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--lcdp-attente-fond, #fff);
+  background: var(--lcdp-attente-fond);
 }
 
 /* ATTENTE : préparation de l’accès */
@@ -241,7 +241,7 @@ html[data-lcdp-geo-loading] .lcdp-app-wrapper {visibility:hidden!important;}
 .lcdp-setup-loading:not([hidden]) {
   position: fixed; inset: 0; z-index: 99999;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 18px; background: var(--lcdp-attente-fond, #fff);
+  gap: 18px; background: var(--lcdp-attente-fond);
   color: #334155; font: 600 15px/1.35 var(--lcdp-font-main);
 }
 
@@ -266,7 +266,7 @@ html[data-lcdp-geo-loading] .lcdp-app-wrapper {visibility:hidden!important;}
   position: fixed;
   inset: 0;
   z-index: 2147483000;
-  background: var(--lcdp-attente-fond, #fff);
+  background: var(--lcdp-attente-fond);
   display: none;
   align-items: center;
   justify-content: center;
@@ -339,7 +339,7 @@ html[data-lcdp-geo-loading] .lcdp-app-wrapper {visibility:hidden!important;}
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--lcdp-attente-fond, #fff);
+  background: var(--lcdp-attente-fond);
 }
 
 .lcdp-attente-plein-ecran .public-home__loading-inner {
@@ -366,7 +366,7 @@ html[data-lcdp-geo-loading] .lcdp-app-wrapper {visibility:hidden!important;}
   justify-content: center;
   box-sizing: border-box;
   padding: 1rem;
-  background: var(--lcdp-attente-fond, #fff);
+  background: var(--lcdp-attente-fond);
   font-family: var(--lcdp-font-main);
 }
 
@@ -419,7 +419,7 @@ html[data-lcdp-geo-loading] .lcdp-app-wrapper {visibility:hidden!important;}
        et donnent un indicateur dès le premier rendu du document. */
 /* Avant initialisation : voile et motif commun pour compte et accessoires. */
 :is(html[data-lcdp-attente-compte]:not(.lcdp-compte-pret),html[data-lcdp-accessoires-acces]:not(.lcdp-accessoires-prets))::before {
-  content:"";position:fixed;inset:0;z-index:2147483644;background:var(--lcdp-attente-fond, #fff);pointer-events:none;
+  content:"";position:fixed;inset:0;z-index:2147483644;background:var(--lcdp-attente-fond);pointer-events:none;
 }
 :is(html[data-lcdp-attente-compte]:not(.lcdp-compte-pret),html[data-lcdp-accessoires-acces]:not(.lcdp-accessoires-prets))::after {
   content:"";position:fixed;top:50%;left:50%;z-index:2147483645;width:64px;height:64px;margin:-32px 0 0 -32px;
@@ -467,7 +467,7 @@ body.lcdp-page-mon-compte:not(.lcdp-compte-pret) > .lcdp-site-page {visibility:h
   position:fixed; inset:0; z-index:10000; box-sizing:border-box;
   width:100%; height:100vh; height:100dvh; margin:0; padding:0;
   display:flex; align-items:center; justify-content:center;
-  background:var(--lcdp-attente-fond, #fff);
+  background:var(--lcdp-attente-fond);
 }
 :is(.lcdp-page-accueil-parc,.lcdp-page-accueil-coach) #lcdp-navigation-attente[hidden] {display:none!important;}
 
@@ -506,7 +506,7 @@ body.lcdp-page-mon-compte:not(.lcdp-compte-pret) > .lcdp-site-page {visibility:h
   justify-content: center;
   width: 100%;
   height: 100%;
-  background: var(--lcdp-attente-fond, #fff);
+  background: var(--lcdp-attente-fond);
   border-radius: 0;
   overflow: hidden;
 }
@@ -518,7 +518,7 @@ body.lcdp-page-mon-compte:not(.lcdp-compte-pret) > .lcdp-site-page {visibility:h
 }
 html:not(.lcdp-planifier-pret) #lcdp-planifier-attente-initiale { visibility: visible !important; }
 .lcdp-planifier-parcs-chargement {    min-height:110px; }
-.lcdp-planifier-partage-attente { position:fixed; inset:0; z-index:9500; display:flex; align-items:center; justify-content:center; background:var(--lcdp-attente-fond, #fff); }
+.lcdp-planifier-partage-attente { position:fixed; inset:0; z-index:9500; display:flex; align-items:center; justify-content:center; background:var(--lcdp-attente-fond); }
 .lcdp-planifier-carte-attente { position:relative; aspect-ratio:1; min-height:0; }
 .lcdp-page-reserver .lcdp-fiche-parc__chargement-plein { min-height:min(68dvh,660px); display:flex; flex-direction:column; align-items:stretch; gap:12px; }
 #lcdp-retour-accueil-attente {
@@ -527,7 +527,7 @@ html:not(.lcdp-planifier-pret) #lcdp-planifier-attente-initiale { visibility: vi
   width: 100vw !important;
   height: 100vh !important;
   z-index: 2147483647 !important;
-  background: var(--lcdp-attente-fond, #fff) !important;
+  background: var(--lcdp-attente-fond) !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -541,7 +541,7 @@ html:not(.lcdp-planifier-pret) #lcdp-planifier-attente-initiale { visibility: vi
   display: flex;
   justify-content: center;
   align-items: center;
-  background: var(--lcdp-attente-fond, #fff);
+  background: var(--lcdp-attente-fond);
 }
 :where(html[data-lcdp-css~="c020"]) #lcdp-accueil-attente[hidden] {
   display: none !important;
@@ -572,14 +572,14 @@ html[data-lcdp-css~="c077"]:not(.lcdp-planifier-pret) #lcdp-planifier-attente-in
 :where(html[data-lcdp-css~="p06912beca6de"],html[data-lcdp-css~="pd802b67dbe10"],html[data-lcdp-css~="p590d24011e87"]) #lcdp-accueil-attente {
   position:fixed!important;inset:0!important;z-index:10000;box-sizing:border-box;
   width:100%;height:100vh;height:100dvh;margin:0!important;padding:0!important;
-  align-items:center;justify-content:center;background:var(--lcdp-attente-fond, #fff);
+  align-items:center;justify-content:center;background:var(--lcdp-attente-fond);
 }
 :where(html[data-lcdp-css~="p06912beca6de"],html[data-lcdp-css~="pd802b67dbe10"],html[data-lcdp-css~="p590d24011e87"]) #lcdp-accueil-attente > img {
   display:block;flex:0 0 64px;width:64px;height:64px;margin:0;
 }
 :where(html[data-lcdp-css~="p06912beca6de"],html[data-lcdp-css~="pd802b67dbe10"],html[data-lcdp-css~="p590d24011e87"]) #lcdp-navigation-attente:not([hidden]) {
   position:fixed;inset:0;z-index:10000;width:100%;min-height:100vh;min-height:100dvh;
-  padding:16px;box-sizing:border-box;background:var(--lcdp-attente-fond, #fff);
+  padding:16px;box-sizing:border-box;background:var(--lcdp-attente-fond);
   display:flex;flex-direction:column;align-items:center;justify-content:center;
 }
 #lcdp-navigation-attente[hidden] {display:none!important;}
@@ -595,7 +595,7 @@ html[data-lcdp-css~="c077"]:not(.lcdp-planifier-pret) #lcdp-planifier-attente-in
   flex-direction: column !important;
   align-items: center !important;
   justify-content: center !important;
-  background: var(--lcdp-attente-fond, #fff) !important;
+  background: var(--lcdp-attente-fond) !important;
   padding: 16px !important;
 }
 .lcdp-planifier-parcs-chargement {
@@ -606,7 +606,7 @@ html[data-lcdp-css~="c077"]:not(.lcdp-planifier-pret) #lcdp-planifier-attente-in
   justify-content: center;
   min-height: 0;
   z-index: 10000;
-  background: var(--lcdp-attente-fond, #fff);
+  background: var(--lcdp-attente-fond);
 }
 .lcdp-retour-accueil-masque {
   position: fixed;
@@ -619,7 +619,7 @@ html[data-lcdp-css~="c077"]:not(.lcdp-planifier-pret) #lcdp-planifier-attente-in
   justify-content: center;
   margin: 0;
   padding: 0;
-  background: var(--lcdp-attente-fond, #fff);
+  background: var(--lcdp-attente-fond);
 }
 :where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-planifier-attente-mois {
   position: absolute;
@@ -633,9 +633,6 @@ html[data-lcdp-css~="c077"]:not(.lcdp-planifier-pret) #lcdp-planifier-attente-in
   pointer-events: auto;
   min-height: 160px;
 }
-body > .lcdp-attente-plein-ecran.lcdp-planifier-partage-attente:not([hidden]) {
-  background: var(--lcdp-attente-fond, #fff);
-}
 
 /* Lot 9.2 — règles d'attente transférées depuis lcdp-planifier.css. */
 #lcdp-planifier-attente-initiale {
@@ -645,7 +642,7 @@ body > .lcdp-attente-plein-ecran.lcdp-planifier-partage-attente:not([hidden]) {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--lcdp-attente-fond, #fff);
+  background: var(--lcdp-attente-fond);
 }
 /* Les enveloppes PLANIFIER ne définissent plus le dessin du spinner. */
 .lcdp-planifier-spinner {display:flex;align-items:center;justify-content:center;}
@@ -656,7 +653,7 @@ body > .lcdp-planifier-partage-attente:has(> .lcdp-loading-spinner) {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--lcdp-attente-fond, #fff);
+  background: var(--lcdp-attente-fond);
 }
 :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-planifier-attente-mois {
   position: absolute;
@@ -706,7 +703,7 @@ body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-carte-attente 
   justify-content: center;
   width: 100%;
   min-height: 100svh;
-  background: var(--lcdp-attente-fond, #fff);
+  background: var(--lcdp-attente-fond);
   pointer-events: auto;
 }
 
@@ -714,17 +711,17 @@ body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-carte-attente 
 :where(body.lcdp-page-accueil-membre.public-home) #lcdp-accueil-attente,
 :where(body.lcdp-page-accueil-membre.public-home) #lcdp-navigation-attente:not([hidden]) {
   position:fixed; inset:0; box-sizing:border-box; width:100%; height:100vh; height:100dvh;
-  display:flex; align-items:center; justify-content:center; margin:0; padding:0; background:var(--lcdp-attente-fond, #fff);
+  display:flex; align-items:center; justify-content:center; margin:0; padding:0; background:var(--lcdp-attente-fond);
 }
 :where(body.lcdp-page-accueil-membre.public-home) #lcdp-accueil-attente {z-index:10000;}
-:where(body.lcdp-page-accueil-membre.public-home) #lcdp-navigation-attente:not([hidden]) {z-index:2147483647;background:var(--lcdp-attente-fond, #fff);}
+:where(body.lcdp-page-accueil-membre.public-home) #lcdp-navigation-attente:not([hidden]) {z-index:2147483647;}
 :where(body.lcdp-page-accueil-membre.public-home) #lcdp-navigation-attente[hidden] {display:none!important;}
 :where(body.lcdp-page-accueil-membre.public-home) :is(#lcdp-accueil-attente,#lcdp-navigation-attente) .public-home__loading-inner {display:flex;align-items:center;justify-content:center;margin:0;padding:0;gap:0;}
 
 /* Lot 9.2 — initialisation de la demande DA et du formulaire DFA. */
 #lcdp-attente-da-public {display:none;}
 html[data-lcdp-da-initialisation] body > .lcdp-site-page {visibility:hidden!important;}
-html[data-lcdp-da-initialisation] #lcdp-attente-da-public {position:fixed;inset:0;z-index:2147483646;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;background:var(--lcdp-attente-fond, #fff);}
+html[data-lcdp-da-initialisation] #lcdp-attente-da-public {position:fixed;inset:0;z-index:2147483646;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;background:var(--lcdp-attente-fond);}
 #lcdp-attente-da-public [hidden] {display:none!important;}
 #lcdp-attente-page-membre[data-lcdp-attente-masque-wrapper]:not([hidden]) ~ .lcdp-app-wrapper {visibility:hidden;}
 
@@ -771,7 +768,7 @@ html[data-lcdp-da-initialisation] #lcdp-attente-da-public {position:fixed;inset:
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--lcdp-attente-fond, #fff);
+  background: var(--lcdp-attente-fond);
 }
 
 /* Accueils — variantes des composants existants, sans feuille de page. */
@@ -787,4 +784,12 @@ html[data-lcdp-da-initialisation] #lcdp-attente-da-public {position:fixed;inset:
 :where(html[data-lcdp-css~="p590d24011e87"]) #lcdp-accueil-contenu[hidden],
 :where(html[data-lcdp-css~="p590d24011e87"]) #lcdp-accueil-erreur[hidden] {
   display: none !important;
+}
+
+/* Attente d’enregistrement à l’intérieur du dialogue de commande. */
+.lcdp-dialogue-champ-attente {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-block: 8px;
 }
