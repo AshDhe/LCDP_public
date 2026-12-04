@@ -37,9 +37,7 @@ html .lcdp-button:is(.lcdp-button-primary,.lcdp-button-orange,.lcdp-button-accue
   --lcdp-button-spinner-color: #fff;
   --lcdp-button-spinner-track: rgba(255, 255, 255, .30);
 }
-html .lcdp-button[aria-busy="true"] > * {
-  opacity: 0 !important;
-}
+html .lcdp-button[aria-busy="true"] > *,
 html .lcdp-button[aria-busy="true"]::before {
   opacity: 0 !important;
 }
@@ -771,10 +769,7 @@ html[data-lcdp-da-initialisation] #lcdp-attente-da-public {position:fixed;inset:
 
 /* Accueils — variantes des composants existants, sans feuille de page. */
 :where(html[data-lcdp-css~="c020"]) #lcdp-accueil-contenu[hidden],
-:where(html[data-lcdp-css~="c020"]) #lcdp-accueil-erreur[hidden] {
-  display: none !important;
-}
-
+:where(html[data-lcdp-css~="c020"]) #lcdp-accueil-erreur[hidden],
 :where(html[data-lcdp-css~="p06912beca6de"]) #lcdp-accueil-contenu[hidden],
 :where(html[data-lcdp-css~="p06912beca6de"]) #lcdp-accueil-erreur[hidden],
 :where(html[data-lcdp-css~="pd802b67dbe10"]) #lcdp-accueil-contenu[hidden],
