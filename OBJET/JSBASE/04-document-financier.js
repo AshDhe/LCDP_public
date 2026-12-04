@@ -393,5 +393,13 @@
     document.addEventListener("keydown",clavier);
     imprimer.focus({preventScroll:true});
   }
-  window.LCDP_DOCUMENT_FINANCIER=Object.freeze({ouvrir});
+  // Lecture de la référence archivée sans montage ni injection de HTML.
+  function lireReferenceArchive(html, type) {
+    const { references } = lireArchive(html, type);
+    const prefixe = type === "avoir" ? /^A[-\w]/i : /^F[-\w]/i;
+    const reference = references.find(x => normaliser(x.label).startsWith("reference " + type))?.valeur;
+    const numero = references.find(x => /^(?:n°|numero) (?:de )?(?:facture|avoir)$/.test(normaliser(x.label)))?.valeur;
+    return [reference, numero].map(nettoyer).find(v => prefixe.test(v)) || "";
+  }
+  window.LCDP_DOCUMENT_FINANCIER=Object.freeze({ouvrir,lireReferenceArchive});
 })();
