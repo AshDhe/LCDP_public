@@ -162,7 +162,7 @@ body.lcdp-app-page {
   border: 1px solid #f1f5f9;
   border-radius: 24px;
   background: #fff;
-  box-shadow: 0 20px 25px -5px rgb(226 232 240 / 50%), 0 8px 10px -6px rgb(226 232 240 / 50%);
+  box-shadow: none;
   overflow: hidden;
 }
 .lcdp-app-wrapper > .lcdp-site-main {
@@ -279,15 +279,15 @@ body.lcdp-app-page {
 
 /* Documents juridiques : adaptation du même wrapper. */
 :where(html[data-lcdp-css~="c083"]) body.lcdp-app-page.lcdp-page-document-legal {
-  background: var(--lcdp-color-surface-soft);
+  background: var(--lcdp-color-surface);
   color: var(--lcdp-color-text);
 }
 :where(html[data-lcdp-css~="c083"]) body.lcdp-page-document-legal .lcdp-app-wrapper {
   border-color: var(--lcdp-color-border);
-  box-shadow: 0 12px 32px rgba(31, 42, 36, 0.12);
+  box-shadow: none;
 }
 :where(html[data-lcdp-css~="c083"]) body.lcdp-page-document-legal .lcdp-app-wrapper > .lcdp-site-main {
-  background: var(--lcdp-color-surface-soft);
+  background: var(--lcdp-color-surface);
 }
 :where(html[data-lcdp-css~="c083"]) body.lcdp-page-document-legal .lcdp-app-wrapper > .lcdp-site-main > .lcdp-page-section {
   padding-top: clamp(1.25rem, 4vw, 2.5rem);
@@ -387,7 +387,7 @@ body.lcdp-app-page {
 
 /* Factures et avoirs : largeur A4 à l'écran, défilement dans le wrapper commun. */
 body.lcdp-app-page.lcdp-page-facture-a4 {
-  background: #e6e9e4;
+  background: var(--lcdp-color-surface);
   color: #1f2c24;
   font-family: var(--lcdp-font-main);
 }
@@ -397,7 +397,7 @@ body.lcdp-app-page.lcdp-page-facture-a4 {
 .lcdp-app-wrapper--a4 > .lcdp-site-main {
   display: block;
   padding: 1rem;
-  background: #e6e9e4;
+  background: var(--lcdp-color-surface);
 }
 @media (max-width: 480px) {
   .lcdp-app-wrapper--a4 > .lcdp-site-main { padding: 0; }
@@ -422,14 +422,14 @@ body.lcdp-app-page.lcdp-page-facture-a4 {
   }
 }
 
-/* Écrans de sécurité autonomes : même géométrie, état sombre conservé. */
+/* Écrans de sécurité autonomes : même surface blanche que le wrapper commun. */
 body.lcdp-app-page.lcdp-app-page--securite {
-  background: #151718;
-  color: #fff;
+  background: var(--lcdp-color-surface);
+  color: var(--lcdp-color-text);
 }
 .lcdp-app-wrapper.lcdp-app-wrapper--securite {
-  background: #17191a;
-  border-color: #363a3c;
+  background: var(--lcdp-color-surface);
+  border-color: var(--lcdp-color-border);
   box-shadow: none;
 }
 .lcdp-app-wrapper--securite > .lcdp-site-main {
@@ -484,7 +484,7 @@ html body :is(.lcdp-app-wrapper,.lcdp-site-page) > :is(main,.lcdp-site-main,#lcd
 
 /* WRAPPER : variante de sécurisation sans navigation */
 body.lcdp-security-tunnel {
-  background: #f8fafc;
+  background: var(--lcdp-color-surface);
   color: #334155;
   font-family: var(--lcdp-font-main);
 }
@@ -492,7 +492,7 @@ body.lcdp-security-tunnel {
 body.lcdp-security-tunnel .lcdp-site-page,
 body.lcdp-security-tunnel .lcdp-app-wrapper {
   min-height: 100dvh;
-  background: #f8fafc;
+  background: var(--lcdp-color-surface);
 }
 
 body.lcdp-security-tunnel .lcdp-site-main {
@@ -791,7 +791,7 @@ html[data-lcdp-css~="c085"] body.public-home .public-home__editorial-links {
 
 /* Lecture compacte et composants associés — règles de référence. */
 body.lcdp-page-mon-compte {
-  --compte-fond-page: #f8fafc;
+
   --compte-fond-carte: #ffffff;
   --compte-fond-ligne: #f8fafc;
   --compte-texte: #0f172a;
@@ -809,7 +809,7 @@ body.lcdp-page-mon-compte {
 }
 
 body.lcdp-page-mon-compte .lcdp-site-main {
-  background: var(--compte-fond-page);
+  background: var(--lcdp-color-surface);
 }
 
 body.lcdp-page-mon-compte .lcdp-site-main > .lcdp-page-section > .lcdp-page-container {
@@ -1329,14 +1329,6 @@ body.lcdp-page-reserver.lcdp-reserver-actions-footer-active .lcdp-site-main {
 }
 
 
-/* Audit transversal — lot 6 bis : règles par objet cible. */
-/* Origine : lcdp-central-mobile-first.css, ligne 14677 */
-:where(html[data-lcdp-css~="c021"]) .lcdp-page-cle-du-parc.is-cle-active.is-cle-overstay,
-:where(html[data-lcdp-css~="c021"]) .lcdp-page-cle-du-parc.is-cle-active.is-cle-overstay .lcdp-site-page,
-:where(html[data-lcdp-css~="c021"]) .lcdp-page-cle-du-parc.is-cle-active.is-cle-overstay .lcdp-site-main {
-  background: var(--lcdp-color-orange);
-}
-
 
 /* Audit transversal — lot 8 : navigation, menus et footer. */
 /* Origine : lcdp-central-mobile-first.css, ligne 6010 */
@@ -1569,27 +1561,14 @@ body.lcdp-stripe-page .lcdp-app-wrapper > main.lcdp-stripe .lcdp-stripe__corps {
   display: none !important;
 }
 
-:where(html[data-lcdp-css~="c021"]) .lcdp-page-cle-du-parc.is-cle-active,:where(html[data-lcdp-css~="c021"]) .lcdp-page-cle-du-parc.is-cle-active .lcdp-site-page,:where(html[data-lcdp-css~="c021"]) .lcdp-page-cle-du-parc.is-cle-active .lcdp-site-main {
-  background: var(--lcdp-color-logo-green);
-}
 
 :where(html[data-lcdp-css~="c021"], html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-cle-box {
   width: min(100%, 520px);
   margin: 0 auto;
 }
 
-/* MA CLÉ : le bleu de saisie appartient à la surface, comme le vert et l'orange. */
-body.lcdp-page-cle-du-parc:not(.is-cle-active) .lcdp-ma-cle-wrapper > .lcdp-site-main:has([data-lcdp-cle-workflow]:not([hidden]) [data-lcdp-cle-screen="checkin"]:not([hidden])) {
-  background: var(--lcdp-color-blue);
-}
 
-:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) body.lcdp-page-cle-du-parc.is-cle-active .lcdp-ma-cle-wrapper > .lcdp-site-main {
-  background: var(--lcdp-color-logo-green);
-}
 
-:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) body.lcdp-page-cle-du-parc.is-cle-active.is-cle-overstay .lcdp-ma-cle-wrapper > .lcdp-site-main {
-  background: var(--lcdp-color-orange);
-}
 
 :where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) body.lcdp-page-cle-du-parc .lcdp-ma-cle-wrapper > .lcdp-ma-cle-navigation-slot {
   box-sizing: border-box;
