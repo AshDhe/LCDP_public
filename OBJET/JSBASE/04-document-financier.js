@@ -170,6 +170,121 @@
     }
     return {prix,reste:lignes.filter(l=>![ttc,ht,tva].includes(l))};
   }
+
+  // Facture : les données proviennent exclusivement de la pièce archivée.
+  const valeurFacture=v=>{
+    const t=nettoyer(v);
+    return !t||/^(?:—|-|non attribu[eé]e?|non renseign[eé]e?|non disponible|n\/a|à venir|à compléter|pas encore prépar[eé]e?)$/i.test(t)
+      ||/DEMO|À COMPLÉTER|A-COMPLETER/i.test(t)? "—":t;
+  };
+  function lireFacture(html){
+    const base=lireArchive(html,"facture");
+    const doc=new DOMParser().parseFromString(html,"text/html");
+    const sections=[...doc.querySelectorAll("section")];
+    const section=nom=>sections.find(n=>normaliser(n.querySelector("h2")?.textContent)===nom);
+    const ref=(...labels)=>valeurFacture(base.references.find(r=>labels.includes(normaliser(r.label)))?.valeur);
+    const reference=ref("reference facture");
+    const numero=ref("numero de facture","n° facture","n° de facture");
+    const commande=ref("bon de commande","commande","numero de commande");
+    const date=ref("date facture","date de facture","date commande","date de commande");
+    // La référence commerciale et le numéro comptable, lorsqu'il existe, restent distincts.
+    const numeroVisible=reference==="—"?numero:numero!=="—"&&numero!==reference?reference+" ("+numero+")":reference;
+    const prestation=section("prestations");
+    const periode=valeurFacture(prestation?.querySelector("p")?.textContent);
+    const produits=[...(prestation?.querySelectorAll("tbody tr")||[])].map(tr=>[...tr.cells].map(td=>valeurFacture(td.textContent))).filter(x=>x.length>=2);
+    const montants=section("montants")||section("totaux");
+    const lignes=lireSection(montants||doc.createElement("div"));
+    const montant=(...labels)=>valeurFacture(lignes.find(r=>labels.includes(normaliser(r.label)))?.valeur);
+    const ventilation=[...(montants?.querySelectorAll("table tbody tr")||[])].map(tr=>[...tr.cells].map(td=>valeurFacture(td.textContent))).filter(x=>x.length===3&&/%$/.test(x[0]));
+    const paiement=section("conditions de reglement");
+    const echeances=[...(paiement?.querySelectorAll("tbody tr")||[])].map(tr=>[...tr.cells].map(td=>valeurFacture(td.textContent))).filter(x=>x.length>=3);
+    return {...base,numeroVisible,commande,date,periode,produits,ventilation,echeances,
+      ttc:montant("total ttc"),ht:montant("total ht","base ht"),tva:montant("tva totale","tva")};
+  }
+  function cardAssoFacture(modele,lignes){
+    const a=modele.querySelector("[data-lcdp-card-asso]").cloneNode(true);
+    const [nom,...reste]=lignes;
+    champ(a,"[data-lcdp-card-asso-nom]",valeurFacture(nom));
+    const siret=reste.find(l=>/^SIRET\s*:/i.test(l));
+    const tva=reste.find(l=>/^TVA\s*:/i.test(l));
+    const valeur=l=>valeurFacture(l?.replace(/^[^:]+:\s*/,""));
+    champ(a,"[data-lcdp-card-asso-siret]",valeur(siret));
+    const adresse=reste.filter(l=>!/^(?:SIRET|TVA|RNA|SIREN|Contact)\s*:/i.test(l)&&!/@/.test(l)&&!/^https?:/i.test(l));
+    const adresseNet=adresse.map(valeurFacture).filter(l=>l!=="—");
+    lignesDans(a.querySelector("[data-lcdp-card-asso-siege]"),adresseNet.length?adresseNet:["—"]);
+    const ligne=a.querySelector("[data-lcdp-card-asso-siret]").parentElement.cloneNode(true);
+    ligne.querySelector(".lcdp-box-card-produit__label").textContent="N° TVA :";
+    const v=ligne.querySelector(".lcdp-box-card-produit__valeur");v.removeAttribute("data-lcdp-card-asso-siret");v.textContent=valeur(tva);
+    a.append(ligne);return a;
+  }
+  function cardDestinataireFacture(modele,lignes){
+    const a=modele.querySelector("[data-lcdp-card-donateur]").cloneNode(true);
+    const [nom,...reste]=lignes;
+    champ(a,"[data-lcdp-card-donateur-identite]",valeurFacture(nom));
+    const adresse=reste.filter(l=>!/@/.test(l)).map(valeurFacture).filter(l=>l!=="—");
+    lignesDans(a.querySelector("[data-lcdp-card-donateur-adresse]"),adresse.length?adresse:["—"]);
+    return a;
+  }
+  function prixTotalFacture(modele,d){
+    const a=modele.querySelector("[data-lcdp-box-card-prix]").cloneNode(true);
+    a.classList.add("lcdp-box-card-prix--total");
+    const total=champ(a,"[data-lcdp-card-prix-ttc]",d.ttc);
+    const fort=document.createElement("strong");fort.textContent=d.ttc;total.replaceChildren(fort);
+    champ(a,"[data-lcdp-card-prix-ttc-label]","Montant TTC");
+    champ(a,"[data-lcdp-card-prix-ht-label]","Montant HT");
+    champ(a,"[data-lcdp-card-prix-ht]",d.ht);
+    champ(a,"[data-lcdp-card-prix-tva-label]",d.ventilation.length===1?"TVA "+d.ventilation[0][0]:"TVA");
+    champ(a,"[data-lcdp-card-prix-tva]",d.tva);
+    if(d.ventilation.length>1){
+      const modeleLigne=a.querySelector("[data-lcdp-card-prix-tva]").closest(".lcdp-box-card-prix__row");
+      const ht=a.querySelector("[data-lcdp-card-prix-ht]").closest(".lcdp-box-card-prix__row");
+      for(const [taux,base,tva] of d.ventilation){
+        const l=modeleLigne.cloneNode(true);
+        const dt=l.querySelector("dt"),dd=l.querySelector("dd");
+        dt.removeAttribute("data-lcdp-card-prix-tva-label");dd.removeAttribute("data-lcdp-card-prix-tva");
+        dt.textContent="TVA "+taux+" (HT "+base+")";dd.textContent=tva;ht.before(l);
+      }
+    }
+    return a;
+  }
+  function prestationsFacture(modele,d){
+    const f=document.createDocumentFragment();
+    for(const [index,p] of d.produits.entries()){
+      const a=modele.querySelector("[data-lcdp-box-card-abo-souscrit]").cloneNode(true);
+      champ(a,"[data-lcdp-card-abonnement-type]",p[0]);
+      a.querySelector("[data-lcdp-card-abonnement-detail]").remove();
+      const l=a.querySelector("[data-lcdp-card-abonnement-periode]");
+      if(index===0&&/^abonnement\b/i.test(p[0]))l.textContent=d.periode;
+      else{l.parentElement.querySelector(".lcdp-box-card-produit__label").textContent="Quantité";l.textContent=p[1];}
+      f.append(a);
+    }
+    if(!d.produits.length){const p=document.createElement("p");p.textContent="—";f.append(p);}
+    return f;
+  }
+  function paiementFacture(modele,d){
+    const a=modele.querySelector("[data-lcdp-box-card-paiement]").cloneNode(true);
+    const liste=a.querySelector("[data-lcdp-card-paiement-echeances]");
+    const l=liste.querySelector("[data-lcdp-card-paiement-echeance]");
+    const textes=d.echeances.length?d.echeances.map(([nom,date,montant])=>nom+" : "+date+" – "+montant):["—"];
+    liste.replaceChildren(...textes.map(texte=>{const n=l.cloneNode(true);n.textContent=texte;return n;}));
+    return a;
+  }
+  function remplirFacture(box,html,cards){
+    const d=lireFacture(html);
+    champ(box,"[data-lcdp-financier-numero]","");
+    const inserer=(cle,noeud)=>box.querySelector("[data-lcdp-financier-"+cle+"]").replaceChildren(noeud);
+    inserer("references",champLecture(cards.champ,[
+      {label:"N° facture",valeur:d.numeroVisible},{label:"N° commande",valeur:d.commande},{label:"Date de facture",valeur:d.date}
+    ]));
+    inserer("prix",prixTotalFacture(cards.prix,d));
+    inserer("emetteur",cardAssoFacture(cards.asso,d.emetteur));
+    inserer("destinataire",cardDestinataireFacture(cards.destinataire,d.destinataire));
+    inserer("prestations",prestationsFacture(cards.prestations,d));
+    inserer("paiement",paiementFacture(cards.paiement,d));
+    const cgv=box.querySelector("[data-lcdp-financier-cgv]");
+    if(typeof window.LCDP_urlMembre==="function")cgv.href=window.LCDP_urlMembre("/ESPACE-MEMBRE/cgv-lcdp.html");
+  }
+
   function remplir(box,donnees,cards){
     champ(box,"[data-lcdp-financier-numero]",donnees.ref);
     const inserer=(cle,noeud)=>box.querySelector("[data-lcdp-financier-"+cle+"]").replaceChildren(noeud);
@@ -243,7 +358,8 @@
     if(!["facture","avoir"].includes(type))throw Error("Type de document inconnu.");
     const box=fragment.querySelector("[data-lcdp-document-financier]");
     if(!box||!parcours?.contenu)throw Error("Conteneur du document indisponible.");
-    remplir(box,lireArchive(html,type),cards);
+    if(type==="facture")remplirFacture(box,html,cards);
+    else remplir(box,lireArchive(html,type),cards);
     const original=document.getElementById("lcdp-bandeau-slot")?.querySelector(".lcdp-box-bandeau-nav");
     const lien=original?.querySelector(".lcdp-box-bandeau-nav__logo-link");
     if(!lien)throw Error("Bandeau standard indisponible.");
