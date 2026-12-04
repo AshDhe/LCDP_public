@@ -40,27 +40,24 @@
     const numero=valeur(ordre);
     if(!numero)throw Error("Numéro d’attestation absent du reçu.");
     const infos=lignes.slice(b+1,d);
-    const nomAsso=disponible(infos[0])?infos[0]:"";
     const autres=infos.slice(1).filter(disponible);
-    const mentionsAsso=autres.filter(x=>/^(?:SIREN|SIRET|RNA|Objet\s*:|Catégorie\s*:)/i.test(x));
-    const adresseAsso=autres.filter(x=>!mentionsAsso.includes(x)&&!/^Association$/i.test(x)&&!/(?:ADRESSE À COMPLÉTER|VILLE À COMPLÉTER)/i.test(x));
+    const siret=valeur(autres.find(x=>/^SIRET\s*:/i.test(x)))||"—";
+    const adresseAsso=autres.filter(x=>!/^(?:SIREN|SIRET|RNA|Objet\s*:|Catégorie\s*:)/i.test(x)&&!/^Association$/i.test(x)&&!/(?:ADRESSE À COMPLÉTER|VILLE À COMPLÉTER)/i.test(x)).map(x=>x.replace(/^Siège social\s*:\s*/i,"")).filter(Boolean);
     const donateur=lignes.slice(d+1,m).filter(disponible);
-    const produit=["Produit : DFA personnelle","Référence du versement : "+String(dfa.iddfa)];
-    const prix=[lignes[m]];
-    const certification=[...mentionsAsso];
-    for(const ligne of lignes.slice(m+1).filter(disponible)){
-      if(/^Date du versement\s*:|^Forme du don\s*:|^Nature\s*:/i.test(ligne))produit.push(ligne);
-      else if(/^Mode de versement\s*:/i.test(ligne))prix.push(ligne);
-      else if(!/^Signature\s*:|^Qualité\s*:/i.test(ligne))certification.push(ligne);
-    }
-    const signature=lignes.slice(m+1).find(l=>/^Signature\s*:/i.test(l)&&disponible(l));
-    certification.push("Représentant légal : "+(signature?valeur(signature):"—"),"Qualité : Président");
-    for(const l of lignes.slice(0,b).filter(disponible)){if(l!==titre&&l!==ordre)certification.unshift(l);}
-    return {titre,numero,nomAsso,adresseAsso,sections:[
+    const suite=lignes.slice(m+1);
+    const date=valeur(suite.find(x=>/^Date du versement\s*:/i.test(x)))||"—";
+    const emission=valeur(suite.find(x=>/^Date\s*:|^Date d[’']émission/i.test(x)))||"—";
+    const simulation=dfa.modeTest===true||/^TEST-DFA-/i.test(numero)||lignes.some(x=>/sans valeur justificative|aucun versement réel/i.test(x));
+    const certification=simulation
+      ? ["Aucun versement réel. Cette attestation ne constitue pas un reçu fiscal."]
+      : ["Ce don ouvre potentiellement droit à une réduction d’impôt conformément à l’article 200 du CGI, sous réserve de l’éligibilité de l’association et des conditions légales."];
+    certification.push("Attestation à conserver.","Date d’émission de l’attestation : "+emission,"Signataire : Président de l’association");
+    const montant=Number.isSafeInteger(dfa.montantCentimes)?new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR"}).format(dfa.montantCentimes/100):"—";
+    return {titre:"Attestation DFA",numero,nomAsso:"Association La Clé du Parc",adresseAsso,siret,date,montant,sections:[
       ["Donateur",donateur,"donateur"],
-      ["Bénéficiaire",[nomAsso,...adresseAsso].filter(Boolean),"beneficiaire"],
-      ["Versement",produit,"produit"],
-      ["Montant du versement",prix,"prix"],
+      ["Bénéficiaire",["Association La Clé du Parc","Siège social : "+(adresseAsso.join(", ")||"—"),"SIRET : "+siret],"beneficiaire"],
+      ["Versement",["DFA personnelle","Date : "+date,"Forme du don : versement par carte bancaire en ligne"],"produit"],
+      ["Montant du versement",[montant],"prix"],
       ["Certification",certification,"certification"]
     ]};
   }
@@ -94,31 +91,28 @@
     inserer("donateur",donateur);
 
     const asso=cards.asso.querySelector("[data-lcdp-card-asso]");
-    champ(asso,"[data-lcdp-card-asso-nom]",donnees.nomAsso||"—");
-    asso.querySelector("[data-lcdp-card-asso-siege-ligne]").hidden=!donnees.adresseAsso.length;
-    lignesDans(asso.querySelector("[data-lcdp-card-asso-siege]"),donnees.adresseAsso.map(l=>l.replace(/^Siège social\s*:\s*/i,"")));
+    champ(asso,"[data-lcdp-card-asso-nom]",donnees.nomAsso);
+    lignesDans(asso.querySelector("[data-lcdp-card-asso-siege]"),donnees.adresseAsso.length?donnees.adresseAsso:["—"]);
+    champ(asso,"[data-lcdp-card-asso-siret]",donnees.siret);
     inserer("beneficiaire",asso);
 
     const modele=cards.dfa.querySelector("template[data-lcdp-card-dfa-produit]");
     const produit=modele?.content.firstElementChild?.cloneNode(true);
     if(!produit)throw Error("Card DFA indisponible.");
-    const montant=new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR"}).format(dfa.montantCentimes/100);
-    champ(produit,"[data-lcdp-card-dfa-montant]",montant);
+    const montant=donnees.montant;
+    champ(produit,"[data-lcdp-card-dfa-montant]","");
     const attribution=produit.querySelector("[data-lcdp-card-dfa-attribution]");
     const ligneModele=attribution.closest(".lcdp-box-card-produit__ligne");
-    ligneModele.querySelector(".lcdp-box-card-produit__label").textContent="Versement";
-    attribution.textContent=valeur(sections.produit.find(l=>/^Date du versement\s*:/i.test(l)))||"—";
+    ligneModele.querySelector(".lcdp-box-card-produit__label").textContent="Date";
+    attribution.textContent=donnees.date;
     inserer("produit",produit);
 
     const prix=cards.prix.querySelector("[data-lcdp-box-card-prix]");
     prix.setAttribute("aria-label","Montant du versement");
     champ(prix,"[data-lcdp-card-prix-ttc-label]","Montant versé");
     champ(prix,"[data-lcdp-card-prix-ttc]",montant);
-    const mode=sections.prix.find(l=>/^Mode de versement\s*:/i.test(l));
-    if(mode){
-      champ(prix,"[data-lcdp-card-prix-tva-label]","Mode de versement");
-      champ(prix,"[data-lcdp-card-prix-tva]",valeur(mode).replace(/\.$/,""));
-    }else prix.querySelector("[data-lcdp-card-prix-tva]").closest(".lcdp-box-card-prix__row").remove();
+    champ(prix,"[data-lcdp-card-prix-tva-label]","Forme du don");
+    champ(prix,"[data-lcdp-card-prix-tva]","Versement par carte bancaire en ligne");
     prix.querySelector("[data-lcdp-card-prix-ht]").closest(".lcdp-box-card-prix__row").remove();
     inserer("prix",prix);
 
@@ -126,7 +120,7 @@
     field.querySelector("[data-lcdp-champ-label-zone]").remove();
     const contenu=document.createElement("div");
     contenu.className="lcdp-box-champ-formulaire__lecture";
-    const mentions=[...sections.produit.filter(l=>/^Forme du don\s*:|^Nature\s*:/i.test(l)),...sections.prix.filter(l=>l!==mode),...sections.certification];
+    const mentions=sections.certification;
     lignesDans(contenu,mentions);
     field.querySelector("[data-lcdp-champ-control]").append(contenu);
     inserer("certification",field);
