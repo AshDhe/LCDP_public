@@ -122,6 +122,17 @@ body.lcdp-document-impression:has([data-lcdp-document-type="facture"][data-lcdp-
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
+
+  /* FACTURE A4 : montants à la suite des libellés, comme les autres valeurs. */
+  .lcdp-document-impression [data-lcdp-document-type="facture"] [data-lcdp-financier-prix] .lcdp-box-card-prix__row {
+    justify-content: flex-start;
+  }
+  .lcdp-document-impression [data-lcdp-document-type="facture"] [data-lcdp-financier-prix] .lcdp-box-card-prix__row dt {
+    flex: 0 1 auto;
+  }
+  .lcdp-document-impression [data-lcdp-document-type="facture"] [data-lcdp-financier-prix] .lcdp-box-card-prix__row dd {
+    text-align: left;
+  }
 }
 
 .lcdp-document-impression [data-lcdp-document-type="facture"][data-lcdp-document-financier] > .lcdp-box-formulaire {
