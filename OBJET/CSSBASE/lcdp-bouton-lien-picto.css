@@ -3585,7 +3585,6 @@ body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot
 .lcdp-box-dialogue-bouton :is(button, a):focus-visible,
 :where(html[data-lcdp-css~="c054"]) .lcdp-box-card-listinvites-oui-non :is(button, a):focus-visible,
 .lcdp-box-dialogue-champ-inviter :is(button, a):focus-visible,
-.lcdp-box-dialogue-champ :is(button, a):focus-visible,
 .lcdp-box-dialogue-upload-img :is(button, a):focus-visible {
   outline: 3px solid #b98c31;
   outline-offset: 3px;
@@ -3903,8 +3902,7 @@ body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot
 
 /* Même métrique pour les commandes de formulaire et de saisie en dialogue. */
 body.lcdp-formulaire-public-unifie .lcdp-box-formulaire__actions .lcdp-button:where(:not(.lcdp-button--haut-etroit)),
-body.lcdp-formulaire-unifie .lcdp-box-formulaire__actions .lcdp-button:is(.lcdp-button-primary,.lcdp-button-secondary):where(:not(.lcdp-button--haut-etroit)),
-:is(body.lcdp-formulaire-public-unifie, body.lcdp-formulaire-unifie) .lcdp-box-dialogue-champ__actions .lcdp-button:is(.lcdp-button-primary,.lcdp-button-secondary) {
+body.lcdp-formulaire-unifie .lcdp-box-formulaire__actions .lcdp-button:is(.lcdp-button-primary,.lcdp-button-secondary):where(:not(.lcdp-button--haut-etroit)) {
   min-height: var(--lcdp-form-action-height, 46px);
   padding: var(--lcdp-form-action-padding, 14px 16px);
   font-size: var(--lcdp-form-action-font-size, 12px);
@@ -3912,15 +3910,13 @@ body.lcdp-formulaire-unifie .lcdp-box-formulaire__actions .lcdp-button:is(.lcdp-
   border-radius: var(--lcdp-form-action-radius, 12px);
 }
 body.lcdp-formulaire-public-unifie .lcdp-box-formulaire__actions .lcdp-button:where(:not(.lcdp-button--haut-etroit)),
-body.lcdp-formulaire-unifie .lcdp-box-formulaire__actions .lcdp-button-primary:where(:not(.lcdp-button--haut-etroit)),
-:is(body.lcdp-formulaire-public-unifie, body.lcdp-formulaire-unifie) .lcdp-box-dialogue-champ__actions .lcdp-button-primary {
+body.lcdp-formulaire-unifie .lcdp-box-formulaire__actions .lcdp-button-primary:where(:not(.lcdp-button--haut-etroit)) {
   background: var(--lcdp-form-action-background, #4e6838);
   border-color: var(--lcdp-form-action-background, #4e6838);
   color: #fff;
 }
 body.lcdp-formulaire-public-unifie .lcdp-box-formulaire__actions .lcdp-button:where(:not(.lcdp-button--haut-etroit)):hover,
-body.lcdp-formulaire-unifie .lcdp-box-formulaire__actions .lcdp-button-primary:where(:not(.lcdp-button--haut-etroit)):not(:disabled):hover,
-:is(body.lcdp-formulaire-public-unifie, body.lcdp-formulaire-unifie) .lcdp-box-dialogue-champ__actions .lcdp-button-primary:not(:disabled):hover {
+body.lcdp-formulaire-unifie .lcdp-box-formulaire__actions .lcdp-button-primary:where(:not(.lcdp-button--haut-etroit)):not(:disabled):hover {
   background: var(--lcdp-form-action-hover, #3d522c);
   border-color: var(--lcdp-form-action-hover, #3d522c);
   color: #fff;
@@ -4176,15 +4172,15 @@ body.lcdp-formulaire-unifie .lcdp-box-formulaire__actions .lcdp-button-primary:w
 
 
 /* Picto de fermeture générique : le conteneur fixe son emplacement. */
-:is(.lcdp-picto-fermer,.lcdp-box-alerte__close,.lcdp-box-dialogue-bouton__close,.lcdp-box-dialogue-champ__close,.lcdp-box-dialogue-champ-inviter__close,.lcdp-box-dialogue-upload-img__close) {
+:is(.lcdp-picto-fermer,.lcdp-box-alerte__close,.lcdp-box-dialogue-bouton__close,.lcdp-box-dialogue-champ-inviter__close,.lcdp-box-dialogue-upload-img__close) {
   box-sizing:border-box; width:34px; height:34px; min-width:34px; min-height:34px; margin:0; padding:0;
   display:inline-flex; align-items:center; justify-content:center; border:0; border-radius:50%;
   background:var(--lcdp-color-surface-soft,#f7f7f4); color:var(--lcdp-color-text,#1f2a24);
   font:inherit; font-size:1.45rem; line-height:1; cursor:pointer;
 }
-:is(.lcdp-picto-fermer,.lcdp-box-alerte__close,.lcdp-box-dialogue-bouton__close,.lcdp-box-dialogue-champ__close,.lcdp-box-dialogue-champ-inviter__close,.lcdp-box-dialogue-upload-img__close):hover { background:#e7e5e4; }
-:is(.lcdp-picto-fermer,.lcdp-box-alerte__close,.lcdp-box-dialogue-bouton__close,.lcdp-box-dialogue-champ__close,.lcdp-box-dialogue-champ-inviter__close,.lcdp-box-dialogue-upload-img__close):focus-visible { outline:2px solid var(--lcdp-color-focus,#b98c31); outline-offset:2px; }
-:is(.lcdp-picto-fermer,.lcdp-box-alerte__close,.lcdp-box-dialogue-bouton__close,.lcdp-box-dialogue-champ__close,.lcdp-box-dialogue-champ-inviter__close,.lcdp-box-dialogue-upload-img__close)[hidden], :is(.lcdp-button,.lcdp-button--compact,.lcdp-dialogue-ref__bouton)[hidden] {display:none!important;}
+:is(.lcdp-picto-fermer,.lcdp-box-alerte__close,.lcdp-box-dialogue-bouton__close,.lcdp-box-dialogue-champ-inviter__close,.lcdp-box-dialogue-upload-img__close):hover { background:#e7e5e4; }
+:is(.lcdp-picto-fermer,.lcdp-box-alerte__close,.lcdp-box-dialogue-bouton__close,.lcdp-box-dialogue-champ-inviter__close,.lcdp-box-dialogue-upload-img__close):focus-visible { outline:2px solid var(--lcdp-color-focus,#b98c31); outline-offset:2px; }
+:is(.lcdp-picto-fermer,.lcdp-box-alerte__close,.lcdp-box-dialogue-bouton__close,.lcdp-box-dialogue-champ-inviter__close,.lcdp-box-dialogue-upload-img__close)[hidden], :is(.lcdp-button,.lcdp-button--compact,.lcdp-dialogue-ref__bouton)[hidden] {display:none!important;}
 
 .lcdp-box-dialogue-bouton[data-lcdp-connexion] .lcdp-button-compte--membre {
   --lcdp-compte-color: var(--lcdp-color-membre, #57754c);
