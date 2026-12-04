@@ -185,11 +185,11 @@ body.lcdp-app-page {
 /* La navigation et le verrou de sortie partagent le même wrapper.
    Le marqueur existant sans navigation couvre aussi les tunnels autonomes. */
 .lcdp-app-wrapper.lcdp-app-wriper--sans:not(.lcdp-app-wrapper--securite, .lcdp-ma-cle-wrapper) > :is(.lcdp-site-main, .public-home__main),
-.lcdp-app-wrapper > :is(.lcdp-site-main, .public-home__main):has(:is(.lcdp-box-workflow-commande[role="region"], .lcdp-box-workflow-reservation--planning-page, [data-lcdp-compte-parcours]:not([hidden]))) {
+.lcdp-app-wrapper > :is(.lcdp-site-main, .public-home__main):has(:is(.lcdp-box-workflow-commande[role="region"], .lcdp-box-workflow-reservation--mes-acces, [data-lcdp-compte-parcours]:not([hidden]))) {
   background: #fff;
 }
-.lcdp-app-wrapper :is(.lcdp-box-workflow-commande[role="region"], .lcdp-box-workflow-reservation--planning-page),
-.lcdp-app-wrapper :is(.lcdp-box-workflow-commande[role="region"], .lcdp-box-workflow-reservation--planning-page) > :is(.lcdp-box-workflow-commande__card, .lcdp-box-workflow-reservation__card) {
+.lcdp-app-wrapper :is(.lcdp-box-workflow-commande[role="region"], .lcdp-box-workflow-reservation--mes-acces),
+.lcdp-app-wrapper :is(.lcdp-box-workflow-commande[role="region"], .lcdp-box-workflow-reservation--mes-acces) > :is(.lcdp-box-workflow-commande__card, .lcdp-box-workflow-reservation__card) {
   border: 0 !important;
   border-radius: 0 !important;
   background: transparent !important;
@@ -197,7 +197,7 @@ body.lcdp-app-page {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
-.lcdp-app-wrapper :is(.lcdp-box-workflow-commande[role="region"], .lcdp-box-workflow-reservation--planning-page) :is(.lcdp-box-workflow-commande__content, .lcdp-box-workflow-reservation__content) > :is(.lcdp-box-dialogue-bouton, .lcdp-box-dialogue-champ-inviter, .lcdp-box-calendrier-an, .lcdp-box-calendrier-mois, .lcdp-box-calendrier-jour, .lcdp-box-card-listemails) > :is(.lcdp-box-dialogue-bouton__card, .lcdp-box-dialogue-champ-inviter__card, .lcdp-box-calendrier-an__card, .lcdp-box-calendrier-mois__card, .lcdp-box-calendrier-jour__card, .lcdp-box-card-listemails__card) {
+.lcdp-app-wrapper :is(.lcdp-box-workflow-commande[role="region"], .lcdp-box-workflow-reservation--mes-acces) :is(.lcdp-box-workflow-commande__content, .lcdp-box-workflow-reservation__content) > :is(.lcdp-box-dialogue-bouton, .lcdp-box-dialogue-champ-inviter, .lcdp-box-calendrier-an, .lcdp-box-calendrier-mois, .lcdp-box-calendrier-jour, .lcdp-box-card-listemails) > :is(.lcdp-box-dialogue-bouton__card, .lcdp-box-dialogue-champ-inviter__card, .lcdp-box-calendrier-an__card, .lcdp-box-calendrier-mois__card, .lcdp-box-calendrier-jour__card, .lcdp-box-card-listemails__card) {
   border: 0 !important;
   border-radius: 0 !important;
   background: transparent !important;
@@ -209,7 +209,7 @@ body.lcdp-app-page {
 .lcdp-app-wrapper.lcdp-app-wriper--sans > :is(.lcdp-site-main, .public-home__main) .lcdp-box-formulaire-page:not(.lcdp-dialogue-ref *, .lcdp-box-dialogue-bouton *) > .lcdp-box-formulaire-page__inner,
 .lcdp-app-wrapper.lcdp-app-wriper--sans > :is(.lcdp-site-main, .public-home__main) .lcdp-box-formulaire-page:not(.lcdp-dialogue-ref *, .lcdp-box-dialogue-bouton *) > .lcdp-box-formulaire-page__inner > .lcdp-box-formulaire,
 .lcdp-app-wrapper [data-lcdp-compte-parcours-contenu] > .lcdp-dialogue-ref[role="region"] > .lcdp-dialogue-ref__card,
-.lcdp-app-wrapper .lcdp-box-workflow-reservation--planning-page .lcdp-box-workflow-reservation__content > .lcdp-box-liste-card--planning-membre,
+.lcdp-app-wrapper .lcdp-box-workflow-reservation--mes-acces .lcdp-box-workflow-reservation__content > .lcdp-box-liste-card--mes-acces,
 .lcdp-app-wrapper.lcdp-app-wriper--sans #lcdp-planifier-jour-overlay-slot:not([hidden]) > .lcdp-box-calendrier-jour > .lcdp-box-calendrier-jour__card {
   border: 0 !important;
   border-radius: 0 !important;
@@ -335,7 +335,7 @@ body.lcdp-app-page {
   padding: 0 !important;
   margin: 0;
 }
-.lcdp-app-wrapper :is(.lcdp-box-workflow-commande[role="region"], .lcdp-box-workflow-reservation--planning-page, [data-lcdp-compte-parcours]:not([hidden]), [data-lcdp-cle-workflow]:not([hidden]), #lcdp-aboreza-workflow-slot:not([hidden]), #lcdp-planifier-jour-overlay-slot:not([hidden])) {
+.lcdp-app-wrapper :is(.lcdp-box-workflow-commande[role="region"], .lcdp-box-workflow-reservation--mes-acces, [data-lcdp-compte-parcours]:not([hidden]), [data-lcdp-cle-workflow]:not([hidden]), #lcdp-aboreza-workflow-slot:not([hidden]), #lcdp-planifier-jour-overlay-slot:not([hidden])) {
   box-sizing: border-box;
   width: 100%;
   max-width: none !important;
@@ -343,7 +343,7 @@ body.lcdp-app-page {
   margin: 0 !important;
 }
 .lcdp-app-wrapper .lcdp-box-workflow-commande[role="region"] > .lcdp-box-workflow-commande__card,
-.lcdp-app-wrapper .lcdp-box-workflow-reservation--planning-page > .lcdp-box-workflow-reservation__card {
+.lcdp-app-wrapper .lcdp-box-workflow-reservation--mes-acces > .lcdp-box-workflow-reservation__card {
   width: 100% !important;
   max-width: none !important;
 }
@@ -1874,7 +1874,7 @@ body.lcdp-page-accueil-membre > .public-home__app.lcdp-app-wrapper {
 
 body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)[hidden],
 body.lcdp-mes-acces-page > .lcdp-app-wrapper > .lcdp-site-main > #lcdp-mes-acces-fiche-slot[hidden],
-#lcdp-planning-calendrier-slot[hidden],
+#lcdp-mes-acces-slot[hidden],
 #lcdp-mes-acces-fiche-slot[hidden] {
   display: none !important;
 }

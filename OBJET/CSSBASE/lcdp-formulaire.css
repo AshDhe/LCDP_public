@@ -2232,7 +2232,7 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__option-prix--echeances {
 }
 
 /* FILTRE — composants propres à FORMULAIRE. */
-:is(#lcdp-planning-calendrier-slot,#lcdp-alerte-planifier-slot,#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue) .lcdp-planning-filtres__select {
+:is(#lcdp-mes-acces-slot,#lcdp-alerte-planifier-slot,#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue) .lcdp-filtres-acces__select {
         display:block;
         appearance:none;
         width:100%;
@@ -2250,13 +2250,13 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__option-prix--echeances {
         cursor:pointer;
       }
 
-:is(#lcdp-planning-calendrier-slot,#lcdp-alerte-planifier-slot,#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue) .lcdp-planning-filtres__select:focus-visible {
+:is(#lcdp-mes-acces-slot,#lcdp-alerte-planifier-slot,#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue) .lcdp-filtres-acces__select:focus-visible {
         outline:2px solid var(--lcdp-color-focus);
         outline-offset:2px;
         border-color:var(--lcdp-color-logo-green);
       }
 
-:is(#lcdp-planning-calendrier-slot,#lcdp-alerte-planifier-slot,#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue) .lcdp-planning-filtres__option {
+:is(#lcdp-mes-acces-slot,#lcdp-alerte-planifier-slot,#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue) .lcdp-filtres-acces__option {
         display:flex;
         justify-content:center;
         align-items:center;
@@ -2274,11 +2274,11 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__option-prix--echeances {
         cursor:pointer;
       }
 
-:is(#lcdp-planning-calendrier-slot,#lcdp-alerte-planifier-slot,#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue) .lcdp-planning-filtres__option:hover {
+:is(#lcdp-mes-acces-slot,#lcdp-alerte-planifier-slot,#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue) .lcdp-filtres-acces__option:hover {
         background:var(--lcdp-color-planifier-selection-surface);
       }
 
-:is(#lcdp-planning-calendrier-slot,#lcdp-alerte-planifier-slot,#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue) .lcdp-planning-filtres__option input[type="checkbox"] {
+:is(#lcdp-mes-acces-slot,#lcdp-alerte-planifier-slot,#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue) .lcdp-filtres-acces__option input[type="checkbox"] {
         flex:0 0 16px;
         width:16px;
         height:16px;
@@ -2289,20 +2289,20 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__option-prix--echeances {
       }
 
 @media (min-width:768px) {
-:is(#lcdp-planning-calendrier-slot,#lcdp-alerte-planifier-slot,#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue) .lcdp-planning-filtres__select {
+:is(#lcdp-mes-acces-slot,#lcdp-alerte-planifier-slot,#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue) .lcdp-filtres-acces__select {
     height:41px;
     padding-top:8px;
     padding-bottom:8px;
   }
 
-:is(#lcdp-planning-calendrier-slot,#lcdp-alerte-planifier-slot,#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue) .lcdp-planning-filtres__option {
+:is(#lcdp-mes-acces-slot,#lcdp-alerte-planifier-slot,#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue) .lcdp-filtres-acces__option {
     min-height:41px;
     padding-top:8px;
     padding-bottom:8px;
   }
 
 }
-body.lcdp-mes-acces-page .lcdp-box-liste-card--planning-membre .lcdp-mes-acces-filtres-coach .lcdp-planifier-filtre-categorie__input {
+body.lcdp-mes-acces-page .lcdp-box-liste-card--mes-acces .lcdp-mes-acces-filtres-coach .lcdp-planifier-filtre-categorie__input {
   display:inline-grid!important;
   appearance:none!important;
   -webkit-appearance:none!important;
@@ -2326,7 +2326,7 @@ body.lcdp-mes-acces-page .lcdp-box-liste-card--planning-membre .lcdp-mes-acces-f
   pointer-events:none!important;
 }
 
-body.lcdp-mes-acces-page .lcdp-box-liste-card--planning-membre .lcdp-mes-acces-filtres-coach .lcdp-planifier-filtre-categorie__input:checked::after {
+body.lcdp-mes-acces-page .lcdp-box-liste-card--mes-acces .lcdp-mes-acces-filtres-coach .lcdp-planifier-filtre-categorie__input:checked::after {
   content:"";
   width:4px;
   height:7px;
@@ -2336,7 +2336,7 @@ body.lcdp-mes-acces-page .lcdp-box-liste-card--planning-membre .lcdp-mes-acces-f
 }
 
 @media(max-width:360px) {
-body.lcdp-mes-acces-page .lcdp-box-liste-card--planning-membre .lcdp-mes-acces-filtres-coach .lcdp-planifier-filtre-categorie__input {
+body.lcdp-mes-acces-page .lcdp-box-liste-card--mes-acces .lcdp-mes-acces-filtres-coach .lcdp-planifier-filtre-categorie__input {
     width:14px!important;min-width:14px!important;max-width:14px!important;height:14px!important;min-height:14px!important;
   }
 
@@ -2513,13 +2513,13 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete
   pointer-events: auto !important;
 }
 
-#lcdp-alerte-planifier-slot input.lcdp-planning-filtres__select {
+#lcdp-alerte-planifier-slot input.lcdp-filtres-acces__select {
   appearance:auto;
   background-image:none;
   padding-right:12px;
 }
 
-#lcdp-alerte-planifier-slot input.lcdp-planning-filtres__select:focus-visible {
+#lcdp-alerte-planifier-slot input.lcdp-filtres-acces__select:focus-visible {
   border-color:var(--lcdp-color-logo-green);
 }
 

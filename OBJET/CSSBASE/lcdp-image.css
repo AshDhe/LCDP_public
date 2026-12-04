@@ -363,7 +363,7 @@ figure.lcdp-editorial-inline-figure[hidden] {display:none!important;}
 
 
 /* Origine : lcdp-objets-specifiques.css, ligne 1398 */
-:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) .lcdp-carte-dynamique--vue-fiche .lcdp-box-card-parc-diaporama--recto-seul .lcdp-box-card-parc__media, :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) .lcdp-carte-dynamique--vue-fiche .lcdp-box-card-parc-diaporama--recto-seul .lcdp-box-card-parc__image {
+:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) .lcdp-carte-dynamique--vue-fiche .lcdp-card-recto-verso--recto-seul .lcdp-box-card-parc__media, :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) .lcdp-carte-dynamique--vue-fiche .lcdp-card-recto-verso--recto-seul .lcdp-box-card-parc__image {
   height: 100% !important;
   width: 100%;
   object-fit: cover;
@@ -678,8 +678,8 @@ figure.lcdp-editorial-inline-figure[hidden] {display:none!important;}
 }
 
 /* Diaporama : le cadre pilote la taille de l'image. */
-.lcdp-box-card-parc-diaporama__image,
-.lcdp-box-card-parc-diaporama__ouvrir > .lcdp-box-card-parc__media > .lcdp-box-card-parc__image {
+.lcdp-card-recto-verso__image,
+.lcdp-card-recto-verso__ouvrir > .lcdp-box-card-parc__media > .lcdp-box-card-parc__image {
   display: block;
   width: 100%;
   height: 100%;
@@ -884,7 +884,7 @@ img.lcdp-box-galerie__image {
 
 /* Photo de la carte d’accès : cadrage partagé, variantes conservées. */
 .lcdp-carte-acces-visuel__image,
-.lcdp-planning-carte-visite__image {
+.lcdp-card-acces-planifie__image {
   width: 100%;
   height: 100%;
   display: block;
@@ -895,7 +895,7 @@ img.lcdp-box-galerie__image {
   transition: transform .5s ease;
 }
 
-.lcdp-planning-carte-visite__image {
+.lcdp-card-acces-planifie__image {
   border-radius: 11px;
 }
 
@@ -1473,33 +1473,33 @@ body.lcdp-mes-acces-page .lcdp-mes-acces-entree__photo {
 }
 
 /* MES ACCÈS — image du recto et absence de photographie. */
-.lcdp-planning-carte-visite .lcdp-box-card-reservation-membre__media { display: none !important; }
+.lcdp-card-acces-planifie .lcdp-box-card-reservation-membre__media { display: none !important; }
 
-.lcdp-planning-carte-visite__sans-image {
+.lcdp-card-acces-planifie__sans-image {
         display: flex; align-items: center; justify-content: center;
         flex: 1; background: #e9eee6; color: #526c3f;
         font-weight: 750; font-size: 1.1rem;
       }
 
-.lcdp-carte-acces-visuel .lcdp-box-card-parc-diaporama__ouvrir:hover .lcdp-carte-acces-visuel__image {
+.lcdp-carte-acces-visuel .lcdp-card-recto-verso__ouvrir:hover .lcdp-carte-acces-visuel__image {
   transform: scale(1.035);
 }
 
 /* CARD PARC DIAPORAMA — cadrage et conteneur des photographies. */
-.lcdp-box-card-parc-diaporama__ouvrir > .lcdp-box-card-parc__media {
+.lcdp-card-recto-verso__ouvrir > .lcdp-box-card-parc__media {
   width: 100%; max-width: none; min-width: 0; height: 100%; display: block;
 }
 
-.lcdp-box-card-parc-diaporama .lcdp-box-card-parc-diaporama__ouvrir > .lcdp-box-card-parc__media {
+.lcdp-card-recto-verso .lcdp-card-recto-verso__ouvrir > .lcdp-box-card-parc__media {
   display: block !important; width: 100% !important; height: 100% !important;
 }
 
-.lcdp-box-card-parc-diaporama__ouvrir > .lcdp-box-card-parc__media > .lcdp-box-card-parc__image {
+.lcdp-card-recto-verso__ouvrir > .lcdp-box-card-parc__media > .lcdp-box-card-parc__image {
   border-radius: inherit;
 }
 
 
-:where(html[data-lcdp-css~="c058"]) .lcdp-box-card-parc-diaporama__ouvrir > .lcdp-box-card-parc__media {
+:where(html[data-lcdp-css~="c058"]) .lcdp-card-recto-verso__ouvrir > .lcdp-box-card-parc__media {
   position: relative;
   box-sizing: border-box;
   display: grid;
@@ -1508,7 +1508,7 @@ body.lcdp-mes-acces-page .lcdp-mes-acces-entree__photo {
   background: transparent;
 }
 
-:where(html[data-lcdp-css~="c058"]) .lcdp-box-card-parc-diaporama__ouvrir > .lcdp-box-card-parc__media > .lcdp-box-card-parc__image {
+:where(html[data-lcdp-css~="c058"]) .lcdp-card-recto-verso__ouvrir > .lcdp-box-card-parc__media > .lcdp-box-card-parc__image {
   grid-row: 1;
   transition: transform 260ms ease;
 }
