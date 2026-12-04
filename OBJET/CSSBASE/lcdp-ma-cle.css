@@ -107,3 +107,14 @@
   min-height: max(340px, calc(100dvh - 250px));
   padding: 22px 14px 24px;
 }
+
+/* Couleurs fonctionnelles de Ma Clé, limitées aux écrans métier : le wrapper reste blanc. */
+body.lcdp-page-cle-du-parc:not(.is-cle-active) .lcdp-cle-ecran--saisie {
+  background: var(--lcdp-color-blue);
+}
+body.lcdp-page-cle-du-parc.is-cle-active .lcdp-cle-ecran--active {
+  background: var(--lcdp-color-logo-green);
+}
+body.lcdp-page-cle-du-parc.is-cle-active.is-cle-overstay .lcdp-cle-ecran--active {
+  background: var(--lcdp-color-orange);
+}
