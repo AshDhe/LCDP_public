@@ -3566,3 +3566,171 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete
   outline: 2px solid var(--lcdp-color-primary);
   outline-offset: 1px;
 }
+
+/* Règles des composants transférées de Central Mobile First. */
+:where(html[data-lcdp-css~="pb7e3b489417d"]) .cells {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 9px;
+  margin: 24px 0;
+}
+
+:where(html[data-lcdp-css~="pb7e3b489417d"]) .cells input {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  text-align: center;
+  padding: 14px 2px;
+  font-size: 1.15rem;
+  border: 1px solid #9c9c9c;
+  border-radius: 8px;
+}
+
+:where(html[data-lcdp-css~="pb7e3b489417d"]) label {
+  display: block;
+  text-align: left;
+}
+
+:where(html[data-lcdp-css~="pb7e3b489417d"]) form {
+  margin-top: 20px;
+}
+
+[data-lcdp-external-style="s60a7c04587b9"] {
+  border: 0;
+  padding: 0;
+  margin: 24px 0 0;
+  min-width: 0;
+}
+
+[data-lcdp-external-style="scb075b8dd609"] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  cursor: pointer;
+}
+
+#zone-selfie .lcdp-selfie-control {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 46px;
+  width: 100%;
+  padding: 10px 58px 10px 14px;
+  border: 1px solid #bdc5d0;
+  border-radius: 16px;
+  background: #f0f2f4;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.04);
+}
+
+#zone-selfie .lcdp-selfie-contenu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+#zone-selfie .lcdp-selfie-texte {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#form-mes-informations-membre [data-lcdp-box-champ-formulaire] + .lcdp-box-formulaire__actions, #form-mes-informations-membre .lcdp-box-formulaire__actions {
+  margin-top: 0.55rem;
+  margin-bottom: 0.55rem;
+  padding-top: 0;
+}
+
+#form-mes-informations-membre .lcdp-box-formulaire__actions + [data-lcdp-box-champ-formulaire], #form-mes-informations-membre .lcdp-box-formulaire__actions + .lcdp-title-section {
+  margin-top: 0.55rem;
+}
+
+#form-mes-informations-membre .lcdp-compte-actions-adresse {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--lcdp-space-2);
+}
+
+@media (max-width: 767px) {
+
+#form-mes-informations-membre {
+    margin-top: 0;
+  }
+
+#form-mes-informations-membre [data-lcdp-box-champ-formulaire] + .lcdp-box-formulaire__actions, #form-mes-informations-membre .lcdp-box-formulaire__actions {
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+}
+
+.lcdp-admin-config-textarea {
+  width: 100%;
+}
+
+.lcdp-compte-rdv-da {
+  min-width: 0;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.lcdp-compte-rdv-da__label {
+  display: block;
+  margin: 0 0 5px;
+  color: var(--lcdp-color-text,#243d30);
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+.lcdp-compte-rdv-da__control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 46px;
+  padding: 5px 7px 5px 13px;
+  border: 1px solid var(--lcdp-color-border,#d7ded2);
+  border-radius: 12px;
+  background: var(--lcdp-color-surface,#fff);
+}
+
+.lcdp-compte-rdv-da__value {
+  min-width: 0;
+  flex: 1 1 auto;
+  color: var(--lcdp-color-text,#243d30);
+  font-size: .95rem;
+  line-height: 1.3;
+}
+
+#lcdp-rdv-da-dialogue form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#lcdp-rdv-da-dialogue label {
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+#lcdp-rdv-da-dialogue textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 110px;
+  max-height: 230px;
+  padding: 10px;
+  resize: vertical;
+  border: 1px solid #bac8b4;
+  border-radius: 9px;
+  font: inherit;
+}
+
+#lcdp-rdv-da-dialogue textarea:focus-visible {
+  outline: 2px solid #4e6838;
+  outline-offset: 2px;
+}
