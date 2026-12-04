@@ -7656,3 +7656,38 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   font-size: 11px;
   line-height: 1.4;
 }
+
+/* MES ACCÈS — composition de la liste et du verso des cartes d’accès. */
+#lcdp-planning-calendrier-slot .lcdp-planning-carte-visite.is-retourne .lcdp-planning-verso-actions {margin-top:3px !important;}
+
+#lcdp-planning-calendrier-slot .lcdp-planning-carte-visite .lcdp-planning-verso-actions {margin-top:8px !important;
+
+      display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;
+      align-items:stretch!important;width:100%!important;min-width:0!important;
+      gap:7px!important;
+    }
+
+#lcdp-planning-calendrier-slot .lcdp-planning-carte-visite :is(
+      .lcdp-planning-verso-ligne-acces,.lcdp-planning-verso-ligne-invites
+    ) {
+      display:flex!important;align-items:center!important;gap:7px!important;
+      width:100%!important;min-width:0!important;flex-wrap:nowrap!important;
+    }
+
+.lcdp-box-liste-card--planning-membre
+  [data-lcdp-commande-bar-actions] {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--lcdp-space-2);
+}
+
+@media (min-width: 768px) {
+.lcdp-box-liste-card--planning-membre
+    [data-lcdp-commande-bar-actions] {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(180px, 0.72fr);
+    align-items: stretch;
+  }
+
+}

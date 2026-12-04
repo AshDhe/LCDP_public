@@ -566,10 +566,6 @@ html[data-lcdp-css~="c077"]:not(.lcdp-planifier-pret) .lcdp-site-page {
 html[data-lcdp-css~="c077"]:not(.lcdp-planifier-pret) #lcdp-planifier-attente-initiale {
   visibility: visible !important;
 }
-:where(html[data-lcdp-css~="c046"]) .lcdp-box-calendrier-mois__grid--loading {
-  opacity: 0.72;
-  pointer-events: none;
-}
 /* Les anciens identifiants de pages partagent les mêmes règles. */
 :where(html[data-lcdp-css~="p06912beca6de"],html[data-lcdp-css~="pd802b67dbe10"],html[data-lcdp-css~="p590d24011e87"]) #lcdp-accueil-attente {
   position:fixed!important;inset:0!important;z-index:10000;box-sizing:border-box;
@@ -796,3 +792,8 @@ html[data-lcdp-da-initialisation] #lcdp-attente-da-public {position:fixed;inset:
   align-items: center;
   padding-block: 8px;
 }
+
+/* MES ACCÈS — attente initiale du wrapper. */
+html:not(.lcdp-planning-membre-ready) body.lcdp-mes-acces-page > .lcdp-app-wrapper {
+      visibility: hidden !important;
+    }

@@ -4108,32 +4108,16 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-ligne-
 /* PLANIFIER — profil visuel local pour les dialogues d'état déjà planifié/invité.
    Réutilise le composant c036 et ses boutons ; aucune modification globale. */
 
-/* OBJET : PLANNING — MES ACCÈS */
-#lcdp-planning-calendrier-slot .lcdp-planning-carte-visite.is-retourne .lcdp-planning-verso-actions {margin-top:3px !important;}
+/* OBJET : PLANNING — légendes du calendrier */
 
-#lcdp-planning-calendrier-slot .lcdp-planning-carte-visite .lcdp-planning-verso-actions {margin-top:8px !important;
 
-      display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;
-      align-items:stretch!important;width:100%!important;min-width:0!important;
-      gap:7px!important;
-    }
 
-#mention-statut-membre[hidden] { display:none !important; }
 
-#lcdp-planning-calendrier-slot[hidden], #lcdp-mes-acces-fiche-slot[hidden] { display:none !important; }
 
-html:not(.lcdp-planning-membre-ready) body.lcdp-mes-acces-page > .lcdp-app-wrapper {
-      visibility: hidden !important;
-    }
 
-#lcdp-planning-calendrier-slot .lcdp-planning-carte-visite :is(
-      .lcdp-planning-verso-ligne-acces,.lcdp-planning-verso-ligne-invites
-    ) {
-      display:flex!important;align-items:center!important;gap:7px!important;
-      width:100%!important;min-width:0!important;flex-wrap:nowrap!important;
-    }
 
-/* États de visibilité des filtres et disposition du verso des accès. */
+
+/* États de visibilité des légendes du calendrier. */
 .lcdp-planifier-legende-planning .lcdp-box-legende__item[hidden],
 .lcdp-planifier-legende-horaires .lcdp-box-legende__item[hidden] {display:none!important;}
 
@@ -4152,23 +4136,7 @@ html:not(.lcdp-planning-membre-ready) body.lcdp-mes-acces-page > .lcdp-app-wrapp
 /* PLANNING — seconde récupération CENTRAL : parcours, panier, tableaux parc/admin,
    légendes et variantes de réservation. Regroupement avant ventilation. */
 
-.lcdp-box-liste-card--planning-membre
-  [data-lcdp-commande-bar-actions] {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--lcdp-space-2);
-}
 
-@media (min-width: 768px) {
-.lcdp-box-liste-card--planning-membre
-    [data-lcdp-commande-bar-actions] {
-    grid-template-columns:
-      minmax(0, 1fr)
-      minmax(180px, 0.72fr);
-    align-items: stretch;
-  }
-
-}
 .lcdp-actions-footer-reserver[hidden] {
   display: none !important;
 }
