@@ -255,7 +255,7 @@
       champ(a,"[data-lcdp-card-abonnement-type]",p[0]);
       a.querySelector("[data-lcdp-card-abonnement-detail]").remove();
       const l=a.querySelector("[data-lcdp-card-abonnement-periode]");
-      if(index===0&&/^abonnement\b/i.test(p[0]))l.textContent=d.periode;
+      if(index===0)l.textContent=d.periode;
       else{l.parentElement.querySelector(".lcdp-box-card-produit__label").textContent="Quantité";l.textContent=p[1];}
       f.append(a);
     }
