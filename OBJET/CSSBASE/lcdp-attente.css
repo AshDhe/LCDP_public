@@ -79,6 +79,8 @@ body.lcdp-page-reserver #lcdp-planifier-dialogues-slot > :is(
   pointer-events: auto;
 }
 
+.lcdp-planifier-attente-svg { background: var(--lcdp-attente-fond); }
+
 /* Audit transversal — lot 8 : navigation, menus et footer. */
 /* Origine : lcdp-footer.css, ligne 293 */
 .lcdp-footer-attente-calque {
@@ -494,7 +496,7 @@ body.lcdp-page-mon-compte:not(.lcdp-compte-pret) > .lcdp-site-page {visibility:h
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.94);
+  background: var(--lcdp-attente-fond);
   pointer-events: auto;
 }
 .lcdp-planifier-fiche-attente {
@@ -629,7 +631,7 @@ html[data-lcdp-css~="c077"]:not(.lcdp-planifier-pret) #lcdp-planifier-attente-in
   align-items: center;
   justify-content: center;
   border-radius: inherit;
-  background: rgba(255, 255, 255, .94);
+  background: var(--lcdp-attente-fond);
   pointer-events: auto;
   min-height: 160px;
 }
@@ -663,7 +665,7 @@ body > .lcdp-planifier-partage-attente:has(> .lcdp-loading-spinner) {
   align-items: center;
   justify-content: center;
   border-radius: inherit;
-  background: rgba(255,255,255,.93);
+  background: var(--lcdp-attente-fond);
   pointer-events: auto;
 }
 body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-parcs-chargement {
@@ -672,7 +674,7 @@ body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-parcs-chargeme
   justify-content: center;
   min-height: 200px;
   width: 100%;
-  background: transparent;
+  background: var(--lcdp-attente-fond);
 }
 body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-parcs-carte .lcdp-planifier-carte-attente {
   position: absolute;
@@ -744,7 +746,7 @@ html[data-lcdp-da-initialisation] #lcdp-attente-da-public {position:fixed;inset:
   padding: var(--lcdp-space-4);
   border: 1px solid var(--lcdp-color-border);
   border-radius: var(--lcdp-radius-medium);
-  background: var(--lcdp-color-surface-soft);
+  background: var(--lcdp-attente-fond);
 }
 
 :where(html[data-lcdp-css~="c021"]) .lcdp-cle-wait {
@@ -788,6 +790,7 @@ html[data-lcdp-da-initialisation] #lcdp-attente-da-public {position:fixed;inset:
 
 /* Attente d’enregistrement à l’intérieur du dialogue de commande. */
 .lcdp-dialogue-champ-attente {
+  background: var(--lcdp-attente-fond);
   display: flex;
   justify-content: center;
   align-items: center;
