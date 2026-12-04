@@ -401,5 +401,10 @@
     const numero = references.find(x => /^(?:n°|numero) (?:de )?(?:facture|avoir)$/.test(normaliser(x.label)))?.valeur;
     return [reference, numero].map(nettoyer).find(v => prefixe.test(v)) || "";
   }
-  window.LCDP_DOCUMENT_FINANCIER=Object.freeze({ouvrir,lireReferenceArchive});
+  // Le résumé de la pièce reprend exactement les données lues par sa consultation.
+  function lireResumeFacture(html) {
+    const d=lireFacture(html);
+    return {libelle: d.produits[0]?.[0] || "", periode: d.periode === "—" ? "" : d.periode};
+  }
+  window.LCDP_DOCUMENT_FINANCIER=Object.freeze({ouvrir,lireReferenceArchive,lireResumeFacture});
 })();
