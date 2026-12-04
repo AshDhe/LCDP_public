@@ -146,23 +146,19 @@
   // Aucun gabarit PDF indépendant ni recomposition des mentions.
   async function imprimerDocument(box,bandeau) {
     await document.fonts.ready;
-    const sources=[bandeau,box];
-    const rects=sources.map(n=>n.getBoundingClientRect());
-    const gauche=Math.min(...rects.map(r=>r.left));
-    const haut=rects[0].top;
-    const largeur=Math.ceil(Math.max(...rects.map(r=>r.right))-gauche);
     const iframe=document.createElement("iframe");
     iframe.title="Attestation DFA";
-    Object.assign(iframe.style,{position:"fixed",left:"-100000px",top:"0",width:largeur+"px",height:"100vh",border:"0"});
+    Object.assign(iframe.style,{position:"fixed",left:"-100000px",top:"0",width:"194mm",height:"281mm",border:"0"});
     document.body.append(iframe);
     const doc=iframe.contentDocument;
     const fenetre=iframe.contentWindow;
     if(!doc||!fenetre){iframe.remove();throw Error("Impression indisponible.");}
     try {
-      doc.documentElement.lang=document.documentElement.lang||"fr";
+      doc.open();doc.write("<!doctype html><html><head><meta charset='utf-8'></head><body></body></html>");doc.close();
+      for(const attr of document.documentElement.attributes)doc.documentElement.setAttribute(attr.name,attr.value);
+      doc.body.className=document.body.className;
       doc.title="Attestation DFA La Clé du Parc";
-      const base=doc.createElement("base");
-      base.href=document.baseURI;doc.head.append(base);
+      const base=doc.createElement("base");base.href=document.baseURI;doc.head.append(base);
       const chargements=[];
       for(const source of document.querySelectorAll('link[rel="stylesheet"],style')){
         const copie=doc.importNode(source,true);
@@ -173,34 +169,50 @@
         doc.head.append(copie);
       }
       const style=doc.createElement("style");
-      style.textContent="@page{size:A4 portrait;margin:8mm}html,body{margin:0!important;padding:0!important;background:white!important;overflow:visible!important;height:auto!important;min-height:0!important;max-height:none!important}*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}";
+      style.textContent=`
+        @page {size:A4 portrait;margin:8mm}
+        html,body {width:auto!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;overflow:visible!important;background:#fff!important;display:block!important}
+        * {-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+        #dfa-papier {box-sizing:border-box!important;width:194mm!important;max-width:100%!important;min-height:280mm!important;height:auto!important;display:flex!important;flex-direction:column!important;justify-content:center!important;margin:0 auto!important;overflow:visible!important;gap:12px}
+        #dfa-papier > #lcdp-bandeau-slot, #dfa-papier > [data-lcdp-attestation-dfa] {width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;min-height:0!important;flex:0 0 auto!important;margin:0!important;overflow:visible!important}
+        #dfa-papier .lcdp-box-bandeau-nav {position:relative!important;inset:auto!important;width:100%!important;max-width:none!important;height:auto!important;min-height:68px!important;overflow:visible!important}
+        #dfa-papier .lcdp-box-bandeau-nav__inner {width:100%!important;max-width:none!important;height:auto!important;min-height:68px!important;margin:0!important;display:flex!important;align-items:center!important}
+        #dfa-papier .lcdp-box-bandeau-nav__logo-link {display:flex!important;align-items:center!important;gap:12px!important;width:auto!important;max-width:none!important}
+        #dfa-papier .lcdp-bandeau-restreint-title,#dfa-papier .lcdp-bandeau-restreint-subtitle {white-space:nowrap!important;width:auto!important;max-width:none!important}
+        #dfa-papier .lcdp-box-formulaire,#dfa-papier .lcdp-box-formulaire__fields {width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;overflow:visible!important}
+        #dfa-papier .lcdp-box-formulaire {padding:20px!important}
+        #dfa-papier .lcdp-box-formulaire__fields {gap:8px!important}
+        #dfa-papier .lcdp-box-formulaire__fields > div,#dfa-papier .lcdp-box-formulaire__fields article,#dfa-papier .lcdp-box-champ-formulaire,#dfa-papier .lcdp-box-champ-formulaire__control,#dfa-papier .lcdp-box-champ-formulaire__lecture {height:auto!important;max-height:none!important;overflow:visible!important;min-width:0!important}
+        #dfa-papier .lcdp-box-card-dfa--produit {grid-template-rows:auto auto!important}
+        #dfa-papier .lcdp-box-formulaire__fields article,#dfa-papier .lcdp-box-champ-formulaire {break-inside:avoid}
+        #dfa-papier .lcdp-no-print,#dfa-papier .lcdp-box-bandeau-nav__burger-slot {display:none!important}
+      `;
       doc.head.append(style);
-      const support=doc.createElement("div");
-      Object.assign(support.style,{width:largeur+"px",margin:"0 auto",display:"block"});
+      const support=doc.createElement("div");support.id="dfa-papier";
       doc.body.append(support);
+      // Conserver les couleurs et la typographie du bandeau et du document,
+      // mais laisser le navigateur recalculer la géométrie à la largeur A4.
       function reproduire(source) {
         const copie=doc.importNode(source,true);
         const originaux=[source,...source.querySelectorAll("*")];
         const copies=[copie,...copie.querySelectorAll("*")];
+        const visuels=["font-family","font-size","font-weight","font-style","line-height","letter-spacing","text-transform","text-align","color","background-color","background-image","border-top-color","border-right-color","border-bottom-color","border-left-color","border-radius","box-shadow"];
         originaux.forEach((n,i)=>{
           const c=copies[i];
           if(!c.style)return;
           const calc=getComputedStyle(n);
-          for(const propriete of calc){
-            if(propriete.startsWith("--"))continue;
-            c.style.setProperty(propriete,calc.getPropertyValue(propriete),"important");
+          for(const propriete of visuels)c.style.setProperty(propriete,calc.getPropertyValue(propriete),"important");
+          if(n.tagName==="IMG"){
+            if(n.currentSrc)c.setAttribute("src",n.currentSrc);
+            c.removeAttribute("srcset");
+            c.style.setProperty("width",calc.width,"important");
+            c.style.setProperty("height",calc.height,"important");
           }
-          if(n.matches(".lcdp-no-print"))c.style.setProperty("visibility","hidden","important");
-          if(n.tagName==="IMG"&&n.currentSrc)c.setAttribute("src",n.currentSrc);
         });
         return copie;
       }
-      sources.forEach((source,i)=>{
-        const copie=reproduire(source),r=rects[i];
-        const position=rects[0].top<=rects[1].top&&i===1?Math.max(0,r.top-rects[0].bottom):0;
-        for(const [propriete,valeur] of Object.entries({position:"relative",inset:"auto",width:r.width+"px","box-sizing":"border-box","margin-left":(r.left-gauche)+"px","margin-right":"0","margin-top":position+"px","margin-bottom":"0","max-width":"none","overflow":"visible"}))copie.style.setProperty(propriete,valeur,"important");
-        support.append(copie);
-      });
+      const slot=doc.createElement("div");slot.id="lcdp-bandeau-slot";
+      slot.append(reproduire(bandeau));support.append(slot,reproduire(box));
       await Promise.all(chargements);
       await Promise.all([...doc.images].map(img=>img.decode()));
       await doc.fonts.ready;
