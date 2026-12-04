@@ -33,7 +33,7 @@
     const ordre=lignes.find(x=>/^Numéro d[’']ordre\s*:/i.test(x));
     const b=lignes.findIndex(x=>/^Organisme bénéficiaire$/i.test(x));
     const d=lignes.findIndex(x=>/^Donateur$/i.test(x));
-    const m=lignes.findIndex(x=>/^Le bénéficiaire reconnaît avoir reçu/i.test(x));
+    const m=lignes.findIndex(x=>/^(?:Le bénéficiaire reconnaît avoir reçu|Montant du versement simulé\s*:)/i.test(x));
     if(!titre||!ordre||b<0||d<=b||m<=d)throw Error("Le reçu archivé ne présente pas la structure attendue.");
     const valeur=l=>String(l||"").replace(/^[^:]+:\s*/,"").trim();
     const disponible=l=>!!l&&!/^(?:non renseign[ée]e?|—|-|n\/a|à compléter)$/i.test(valeur(l))&&!/:\s*$/.test(l);
