@@ -134,3 +134,33 @@ body.lcdp-document-impression:has([data-lcdp-document-type="facture"][data-lcdp-
 .lcdp-document-impression [data-lcdp-document-type="facture"][data-lcdp-document-financier] .lcdp-box-formulaire__fields > .lcdp-box-card-consultation__titre-rubrique:not(:first-child) {
   margin-top: 22px !important;
 }
+
+/* Disposition locale de l'en-tête et des références, sans modifier les objets. */
+[data-lcdp-document-type="facture"] .lcdp-facture-entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lcdp-space-1);
+}
+[data-lcdp-document-type="facture"] .lcdp-facture-entete > h2 {
+  margin: 0;
+  min-width: 0;
+}
+[data-lcdp-document-type="facture"] .lcdp-facture-entete > button {
+  flex: 0 0 auto;
+}
+[data-lcdp-document-type="facture"] [data-lcdp-financier-references] .lcdp-box-champ-formulaire__lecture {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  width: 100%;
+  gap: 4px;
+  text-align: left;
+}
+[data-lcdp-document-type="facture"] [data-lcdp-financier-references] .lcdp-box-champ-formulaire__lecture > div {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
