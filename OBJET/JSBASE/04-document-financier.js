@@ -1,0 +1,278 @@
+(() => {
+  "use strict";
+  // Comme pour DFA : l'archive est l'unique source de données.
+  // Aucun HTML ni CSS de l'archive n'est injecté dans la page.
+  const blocs=new Set(["H1","H2","H3","P","DIV","SECTION","ARTICLE","HEADER","FOOTER","MAIN","ASIDE","LI","DT","DD","ADDRESS"]);
+  const nettoyer=x=>String(x??"").replace(/\s+/g," ").trim();
+  const normaliser=x=>nettoyer(x).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  function lireLignes(racine) {
+    const lignes=[];let courant="";
+    const finir=()=>{const t=nettoyer(courant);if(t)lignes.push(t);courant="";};
+    function visiter(n){
+      if(n.nodeType===3){courant+=n.nodeValue;return;}
+      if(n.nodeType!==1&&n.nodeType!==11)return;
+      if(n.tagName==="BR"){finir();return;}
+      const bloc=blocs.has(n.tagName);
+      if(bloc)finir();
+      for(const enfant of n.childNodes)visiter(enfant);
+      if(bloc)finir();
+    }
+    visiter(racine);finir();return lignes;
+  }
+  function apresTitre(titre){
+    const contenu=document.createDocumentFragment();
+    for(let n=titre.nextSibling;n;n=n.nextSibling){
+      if(n.nodeType===1&&/^H[1-6]$/.test(n.tagName))break;
+      contenu.append(n.cloneNode(true));
+    }
+    return lireLignes(contenu);
+  }
+  function ligneTexte(texte){
+    const m=nettoyer(texte).match(/^([^:]{1,90}):\s*(.+)$/);
+    return m?{label:m[1],valeur:m[2]}:{texte:nettoyer(texte)};
+  }
+  function lireSection(racine){
+    const lignes=[];
+    function ajouter(t){if(nettoyer(t))lignes.push(ligneTexte(t));}
+    function parcourir(n){
+      if(n.nodeType===3){ajouter(n.nodeValue);return;}
+      if(n.nodeType!==1)return;
+      if(/^H[1-6]$/.test(n.tagName))return;
+      if(n.matches(".ligne")&&n.children.length===2){
+        lignes.push({label:nettoyer(n.children[0].textContent),valeur:nettoyer(n.children[1].textContent)});return;
+      }
+      if(n.tagName==="TABLE"){
+        const enTetes=[...n.querySelectorAll("thead tr:last-child th")].map(x=>nettoyer(x.textContent));
+        for(const row of n.querySelectorAll("tr")){
+          if(row.closest("thead"))continue;
+          const c=[...row.cells].map(x=>nettoyer(x.textContent));
+          if(c.length<2){c.forEach(ajouter);continue;}
+          const valeur=c.slice(1).map((v,i)=>c.length>2&&enTetes[i+1]?enTetes[i+1]+" : "+v:v).join(" · ");
+          lignes.push({label:c[0],valeur});
+        }
+        return;
+      }
+      if(["P","LI","ADDRESS"].includes(n.tagName)){lireLignes(n).forEach(ajouter);return;}
+      for(const e of n.childNodes)parcourir(e);
+    }
+    parcourir(racine);return lignes.filter(x=>x.texte||x.label);
+  }
+  function lireArchive(html,type){
+    const doc=new DOMParser().parseFromString(html,"text/html");
+    doc.querySelectorAll("script,style,template,noscript,iframe,object,embed,svg,link,meta,form").forEach(n=>n.remove());
+    const titre=doc.querySelector("h1");
+    if(!titre||!normaliser(titre.textContent).includes(type))throw Error("Archive du document incohérente.");
+    const headings=[...doc.querySelectorAll("h2")];
+    const emetteur=headings.find(h=>normaliser(h.textContent)==="emetteur");
+    const destinataire=headings.find(h=>normaliser(h.textContent)==="destinataire");
+    if(!emetteur||!destinataire)throw Error("Coordonnées archivées indisponibles.");
+    const meta=doc.querySelector(".meta");
+    let references=meta?[...meta.children].map(d=>{
+      const c=[...d.children];return c.length>=2?{label:nettoyer(c[0].textContent),valeur:nettoyer(c[1].textContent)}:ligneTexte(d.textContent);
+    }):[];
+    if(!meta){
+      const p=titre.nextElementSibling;
+      if(p?.tagName==="P")references=lireLignes(p).map(ligneTexte);
+    }
+    const warnings=[...doc.querySelectorAll(".warn")].map(n=>nettoyer(n.textContent));
+    if(/test|non emis/i.test(normaliser(titre.textContent)))warnings.unshift(nettoyer(titre.textContent));
+    const ref=references.find(x=>normaliser(x.label).startsWith("reference "+type))?.valeur||
+      references.find(x=>/^(?:n°|numero) (?:de )?(?:facture|avoir)$/.test(normaliser(x.label)))?.valeur||"";
+    const sections=[];
+    const root=doc.querySelector("main")||doc.body;
+    for(const n of root.children){
+      if(n.tagName==="SECTION"){
+        const h=n.querySelector("h2");
+        if(!h||n.contains(emetteur)||n.contains(destinataire))continue;
+        sections.push({titre:nettoyer(h.textContent),lignes:lireSection(n)});
+      }else if(n.tagName==="FOOTER"){
+        sections.push({titre:"Mentions",lignes:lireSection(n)});
+      }else if(n.tagName==="TABLE"){
+        sections.push({titre:"Montants",lignes:lireSection(n)});
+      }else if(n.tagName==="P"&&n!==titre.nextElementSibling&&!n.matches(".warn")){
+        const lignes=lireSection(n);if(lignes.length)sections.push({titre:"Informations",lignes});
+      }
+    }
+    if(!sections.length)throw Error("Détail du document archivé indisponible.");
+    return {ref,references,warnings:[...new Set(warnings)],emetteur:apresTitre(emetteur),destinataire:apresTitre(destinataire),sections};
+  }
+  const champ=(racine,selecteur,valeur)=>{
+    const n=racine.querySelector(selecteur);
+    if(!n)throw Error("Objet incomplet : "+selecteur);
+    n.textContent=valeur;return n;
+  };
+  function lignesDans(n,lignes){
+    n.replaceChildren();
+    lignes.forEach((l,i)=>{if(i)n.append(document.createElement("br"));n.append(document.createTextNode(l));});
+  }
+  function champLecture(modele,lignes){
+    const field=modele.querySelector("[data-lcdp-box-champ-formulaire]").cloneNode(true);
+    field.querySelector("[data-lcdp-champ-label-zone]").remove();
+    const contenu=document.createElement("div");
+    contenu.className="lcdp-box-champ-formulaire__lecture";
+    for(const l of lignes){
+      const ligne=document.createElement("div");
+      if(l.label){
+        const libelle=document.createElement("strong");libelle.textContent=l.label+" : ";
+        ligne.append(libelle);
+      }
+      const texte=document.createElement("span");
+      texte.className="lcdp-box-champ-formulaire__texte-courant";
+      texte.textContent=l.label?l.valeur:l.texte;
+      ligne.append(texte);contenu.append(ligne);
+    }
+    field.querySelector("[data-lcdp-champ-control]").append(contenu);
+    return field;
+  }
+  function titreRubrique(titre){
+    const h=document.createElement("h3");
+    h.className="lcdp-box-card-consultation__titre-rubrique";h.textContent=titre;return h;
+  }
+  function identite(lignes){
+    const [premiere="",...reste]=lignes;
+    const parties=premiere.split(" — ");
+    return {nom:parties.shift()||"—",lignes:[...parties,...reste].filter(Boolean)};
+  }
+  function cardAsso(modele,lignes){
+    const a=modele.querySelector("[data-lcdp-card-asso]").cloneNode(true);
+    const i=identite(lignes);
+    champ(a,"[data-lcdp-card-asso-nom]",i.nom);
+    const siret=i.lignes.find(l=>/^SIRET\s*:/i.test(l));
+    champ(a,"[data-lcdp-card-asso-siret]",siret?siret.replace(/^SIRET\s*:\s*/i,""):"—");
+    const extras=i.lignes.filter(l=>l!==siret&&/^(?:TVA|RNA|SIREN|Contact)\s*:/i.test(l));
+    lignesDans(a.querySelector("[data-lcdp-card-asso-siege]"),i.lignes.filter(l=>l!==siret&&!extras.includes(l)));
+    for(const l of extras){
+      const {label,valeur}=ligneTexte(l);
+      const ligne=a.querySelector("[data-lcdp-card-asso-siret]").parentElement.cloneNode(true);
+      ligne.querySelector(".lcdp-box-card-produit__label").textContent=label+" :";
+      const v=ligne.querySelector(".lcdp-box-card-produit__valeur");v.removeAttribute("data-lcdp-card-asso-siret");v.textContent=valeur;
+      a.append(ligne);
+    }
+    return a;
+  }
+  function cardDestinataire(modele,lignes){
+    const a=modele.querySelector("[data-lcdp-card-donateur]").cloneNode(true);
+    const i=identite(lignes);
+    champ(a,"[data-lcdp-card-donateur-identite]",i.nom);
+    a.querySelector("[data-lcdp-card-donateur-adresse-ligne]").hidden=!i.lignes.length;
+    lignesDans(a.querySelector("[data-lcdp-card-donateur-adresse]"),i.lignes);
+    return a;
+  }
+  function cardMontants(modele,lignes){
+    const ttc=lignes.find(l=>/^(?:total(?: avoir)?|montant) ttc$/.test(normaliser(l.label)));
+    const ht=lignes.find(l=>/^(?:total|montant|base) ht$/.test(normaliser(l.label)));
+    const tva=lignes.find(l=>/^tva(?: totale| \(.+\))?$/.test(normaliser(l.label)));
+    if(!ttc||!ht||!tva)return null;
+    const prix=modele.querySelector("[data-lcdp-box-card-prix]").cloneNode(true);
+    for(const [cle,l] of [["ttc",ttc],["ht",ht],["tva",tva]]){
+      champ(prix,"[data-lcdp-card-prix-"+cle+"-label]",l.label);
+      champ(prix,"[data-lcdp-card-prix-"+cle+"]",l.valeur);
+    }
+    return {prix,reste:lignes.filter(l=>![ttc,ht,tva].includes(l))};
+  }
+  function remplir(box,donnees,cards){
+    champ(box,"[data-lcdp-financier-numero]",donnees.ref);
+    const inserer=(cle,noeud)=>box.querySelector("[data-lcdp-financier-"+cle+"]").replaceChildren(noeud);
+    inserer("references",champLecture(cards.champ,[...donnees.warnings.map(texte=>({texte})),...donnees.references]));
+    inserer("emetteur",cardAsso(cards.asso,donnees.emetteur));
+    inserer("destinataire",cardDestinataire(cards.destinataire,donnees.destinataire));
+    const noeuds=[];
+    for(const s of donnees.sections){
+      if(!s.lignes.length)continue;
+      noeuds.push(titreRubrique(s.titre));
+      const m=cardMontants(cards.prix,s.lignes);
+      if(m){
+        if(m.reste.length)noeuds.push(champLecture(cards.champ,m.reste));
+        noeuds.push(m.prix);
+      }else noeuds.push(champLecture(cards.champ,s.lignes));
+    }
+    box.querySelector("[data-lcdp-financier-sections]").replaceWith(...noeuds);
+  }
+  async function imprimerDocument(box,bandeau) {
+    await document.fonts.ready;
+    const iframe=document.createElement("iframe");
+    iframe.title=box.dataset.lcdpDocumentType==="avoir"?"Avoir":"Facture";
+    iframe.className="lcdp-document-impression-frame";
+    document.body.append(iframe);
+    const doc=iframe.contentDocument;
+    const fenetre=iframe.contentWindow;
+    if(!doc||!fenetre){iframe.remove();throw Error("Impression indisponible.");}
+    try {
+      doc.open();doc.write("<!doctype html><html><head><meta charset='utf-8'></head><body></body></html>");doc.close();
+      for(const attr of document.documentElement.attributes)doc.documentElement.setAttribute(attr.name,attr.value);
+      doc.body.className=document.body.className;
+      doc.body.classList.add("lcdp-document-impression");
+      doc.title=iframe.title+" La Clé du Parc";
+      const base=doc.createElement("base");base.href=document.baseURI;doc.head.append(base);
+      const chargements=[];
+      for(const source of document.querySelectorAll('link[rel="stylesheet"]')){
+        const copie=doc.importNode(source,true);
+        copie.href=source.href;
+        chargements.push(new Promise((resolve,reject)=>{
+          copie.addEventListener("load",resolve,{once:true});
+          copie.addEventListener("error",()=>reject(Error("Styles d’impression indisponibles.")),{once:true});
+        }));
+        doc.head.append(copie);
+      }
+      const support=doc.createElement("div");
+      support.className="lcdp-document-impression__support lcdp-app-wrapper lcdp-app-wrapper--a4";
+      doc.body.append(support);
+      function reproduire(source) {
+        const copie=doc.importNode(source,true);
+        for(const n of [copie,...copie.querySelectorAll("[style]")])n.removeAttribute("style");
+        const originaux=source.querySelectorAll("img");
+        copie.querySelectorAll("img").forEach((img,i)=>{
+          if(originaux[i].currentSrc)img.src=originaux[i].currentSrc;
+          img.removeAttribute("srcset");
+        });
+        return copie;
+      }
+      const slot=doc.createElement("div");slot.id="lcdp-bandeau-slot";
+      slot.append(reproduire(bandeau));support.append(slot,reproduire(box));
+      await Promise.all(chargements);
+      await Promise.all([...doc.images].map(img=>img.decode()));
+      await doc.fonts.ready;
+      await new Promise(resolve=>fenetre.requestAnimationFrame(()=>fenetre.requestAnimationFrame(resolve)));
+      fenetre.addEventListener("afterprint",()=>iframe.remove(),{once:true});
+      fenetre.focus();
+      fenetre.print();
+    } catch(e) {iframe.remove();throw e;}
+  }
+
+  async function ouvrir({html,type,fragment,cards,parcours,afficherErreur}){
+    if(!["facture","avoir"].includes(type))throw Error("Type de document inconnu.");
+    const box=fragment.querySelector("[data-lcdp-document-financier]");
+    if(!box||!parcours?.contenu)throw Error("Conteneur du document indisponible.");
+    remplir(box,lireArchive(html,type),cards);
+    const original=document.getElementById("lcdp-bandeau-slot")?.querySelector(".lcdp-box-bandeau-nav");
+    const lien=original?.querySelector(".lcdp-box-bandeau-nav__logo-link");
+    if(!lien)throw Error("Bandeau standard indisponible.");
+    const fixe=document.createElement("div");fixe.className=lien.className;fixe.append(...lien.childNodes);lien.replaceWith(fixe);
+    const menu=original.querySelector(".lcdp-box-bandeau-nav__burger-slot");
+    const menuHidden=menu?.hidden;const menuInert=menu?.hasAttribute("inert");
+    if(menu){menu.hidden=true;menu.setAttribute("inert","");}
+    const pied=document.getElementById("lcdp-footer-slot");const etatPied=pied?.hidden;if(pied)pied.hidden=true;
+    let ferme=false;
+    const clore=()=>{
+      if(ferme)return;ferme=true;document.removeEventListener("keydown",clavier);
+      lien.append(...fixe.childNodes);fixe.replaceWith(lien);
+      if(menu){menu.hidden=menuHidden;if(!menuInert)menu.removeAttribute("inert");}
+      if(pied)pied.hidden=etatPied;parcours.fermer();
+    };
+    const clavier=e=>{if(e.key==="Escape"){e.preventDefault();clore();}};
+    const fermer=box.querySelector("[data-lcdp-financier-close]");
+    const imprimer=box.querySelector("[data-lcdp-financier-print]");
+    fermer.addEventListener("click",clore);
+    imprimer.addEventListener("click",async()=>{
+      if(imprimer.disabled)return;
+      imprimer.disabled=true;imprimer.setAttribute("aria-busy","true");
+      try{await imprimerDocument(box,original);}
+      catch(e){console.error("PDF document financier :",e);if(!ferme)afficherErreur("Impossible de générer le PDF.");}
+      finally{imprimer.disabled=false;imprimer.removeAttribute("aria-busy");}
+    });
+    parcours.contenu.replaceChildren(box);
+    document.addEventListener("keydown",clavier);
+    imprimer.focus({preventScroll:true});
+  }
+  window.LCDP_DOCUMENT_FINANCIER=Object.freeze({ouvrir});
+})();
