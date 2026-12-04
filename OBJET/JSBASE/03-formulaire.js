@@ -490,6 +490,26 @@
     return form;
   }
 
+  // Accordéon générique : le contenu s’ouvre sous sa commande.
+  // Une interaction ne déplace pas la position de lecture du wrapper.
+  function actualiserRepli(bouton, contenu, ouvert, libelle, conserverPosition = false) {
+    const main = conserverPosition ? bouton.closest(".lcdp-app-wrapper > .lcdp-site-main") : null;
+    const position = main ? main.scrollTop : 0;
+    contenu.hidden = !ouvert;
+    contenu.inert = !ouvert;
+    bouton.setAttribute("aria-expanded", String(ouvert));
+    bouton.setAttribute("aria-label", (ouvert ? "Replier " : "Déplier ") + libelle);
+    bouton.textContent = ouvert ? "−" : "+";
+    if (main) {
+      // Recalculer le flux avant de restaurer le défilement, y compris si
+      // le navigateur ajuste automatiquement son ancre pendant le repli.
+      void main.scrollHeight;
+      main.scrollTop = position;
+    }
+  }
+
+  window.LCDP_actualiserRepli = actualiserRepli;
+
   // Objet de consultation indépendant : conserve les champs et leurs écouteurs.
   function rendreRubriqueRepliable(rubrique, { deployee = false } = {}) {
     if (!rubrique || rubrique.hasAttribute("data-lcdp-rubrique-repliable")) return;
@@ -510,11 +530,8 @@
     rubrique.setAttribute("aria-labelledby", libelle.id);
     titre.append(libelle, bouton);
 
-    function actualiserEtat(ouvert) {
-      contenu.hidden = !ouvert;
-      bouton.setAttribute("aria-expanded", String(ouvert));
-      bouton.setAttribute("aria-label", (ouvert ? "Replier " : "Déplier ") + libelle.textContent.trim());
-      bouton.textContent = ouvert ? "−" : "+";
+    function actualiserEtat(ouvert, conserverPosition = false) {
+      actualiserRepli(bouton, contenu, ouvert, libelle.textContent.trim(), conserverPosition);
     }
     actualiserEtat(deployee === true);
     for (const element of Array.from(rubrique.childNodes)) {
@@ -522,7 +539,7 @@
     }
     rubrique.appendChild(contenu);
     rubrique.setAttribute("data-lcdp-rubrique-repliable", "");
-    bouton.addEventListener("click", () => actualiserEtat(contenu.hidden));
+    bouton.addEventListener("click", () => actualiserEtat(contenu.hidden, true));
     return bouton;
   }
 
