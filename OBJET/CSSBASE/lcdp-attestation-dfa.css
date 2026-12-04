@@ -21,6 +21,12 @@
   font-weight: 400;
 }
 
+/* Attestation consultée : le bandeau conserve uniquement son identité, sans navigation. */
+.lcdp-app-wrapper:has([data-lcdp-attestation-dfa]) > #lcdp-footer-slot,
+.lcdp-app-wrapper:has([data-lcdp-attestation-dfa]) #lcdp-bandeau-slot .lcdp-box-bandeau-nav__burger-slot {
+  display: none !important;
+}
+
 /* Attestation DFA — support d’impression autonome A4. */
 .lcdp-document-impression-frame {
   position: fixed;
