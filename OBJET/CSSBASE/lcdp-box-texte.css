@@ -1397,14 +1397,16 @@ body.lcdp-security-tunnel #preparation-contenu { text-align: left; }
 
 
 /* Titres des rubriques de consultation : typographie du formulaire, alignée à gauche. */
-:is(body.lcdp-formulaire-public-unifie, body.lcdp-formulaire-unifie) .lcdp-box-formulaire--lecture .lcdp-box-formulaire > .lcdp-boxtext__title {
+:is(body.lcdp-formulaire-public-unifie, body.lcdp-formulaire-unifie) .lcdp-box-formulaire--lecture .lcdp-box-formulaire > .lcdp-boxtext__title,
+.lcdp-formulaire-unifie .lcdp-box-formulaire--lecture-compacte > .lcdp-boxtext__title {
   margin: 0;
   color: var(--lcdp-form-title-color, #0f172a);
   font: var(--lcdp-form-title-font, 900 20px/1.4 var(--lcdp-font-main));
   letter-spacing: var(--lcdp-form-title-tracking, -.025em);
   text-align: left;
 }
-.lcdp-box-formulaire--lecture-compacte .lcdp-box-formulaire > .lcdp-boxtext__title {
+.lcdp-box-formulaire--lecture-compacte .lcdp-box-formulaire > .lcdp-boxtext__title,
+.lcdp-formulaire-unifie .lcdp-box-formulaire--lecture-compacte > .lcdp-boxtext__title {
   padding-bottom: 6px;
   border-bottom: 1px solid #f1f5f9;
   text-transform: uppercase;
