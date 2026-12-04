@@ -1,38 +1,16 @@
-<div class="lcdp-box-dialogue-champ lcdp-boite-dialogue" role="dialog" aria-modal="true" data-lcdp-box-dialogue-champ>
-  <div class="lcdp-box-dialogue-champ__card">
-    <button
-      class="lcdp-box-dialogue-champ__close lcdp-picto-fermer"
-      type="button"
-      aria-label="Fermer"
-      data-lcdp-dialogue-champ-close
-    >
+<div class="lcdp-dialogue-ref lcdp-boite-dialogue" role="dialog" aria-modal="true" aria-labelledby="lcdp-dialogue-champ-titre" data-lcdp-box-dialogue-champ>
+  <form class="lcdp-dialogue-ref__card lcdp-box-formulaire" data-lcdp-dialogue-champ-form novalidate>
+    <button class="lcdp-picto-fermer" type="button" aria-label="Fermer" data-lcdp-dialogue-champ-close hidden>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
-
-    <h2 class="lcdp-box-dialogue-champ__title" data-lcdp-dialogue-champ-title></h2>
-
-    <form class="lcdp-box-dialogue-champ__form" data-lcdp-dialogue-champ-form novalidate>
-      <div class="lcdp-box-dialogue-champ__content" data-lcdp-dialogue-champ-content></div>
-
-      <p class="lcdp-box-dialogue-champ__error" data-lcdp-dialogue-champ-error hidden></p>
-
-      <div class="lcdp-box-dialogue-champ__actions">
-        <button
-          class="lcdp-dialogue-ref__bouton lcdp-dialogue-ref__bouton--principal lcdp-button--compact lcdp-button--foret"
-          type="submit"
-          data-lcdp-dialogue-champ-submit
-        >
-          Valider
-        </button>
-
-        <button
-          class="lcdp-dialogue-ref__bouton lcdp-dialogue-ref__bouton--secondaire lcdp-button--compact lcdp-button--neutre"
-          type="button"
-          data-lcdp-dialogue-champ-cancel
-        >
-          Annuler
-        </button>
-      </div>
-    </form>
-  </div>
+    <header class="lcdp-box-formulaire__header">
+      <h2 class="lcdp-box-formulaire__title" id="lcdp-dialogue-champ-titre" data-lcdp-dialogue-champ-title></h2>
+    </header>
+    <div class="lcdp-box-formulaire__fields" data-lcdp-dialogue-champ-content></div>
+    <p class="lcdp-box-formulaire__note lcdp-legal-lightbox__status--error" role="status" data-lcdp-dialogue-champ-error hidden></p>
+    <div class="lcdp-box-formulaire__actions" data-lcdp-dialogue-champ-actions>
+      <button class="lcdp-button--compact lcdp-button-accueil-blue" type="submit" data-lcdp-dialogue-champ-submit>Valider</button>
+      <button class="lcdp-button--compact lcdp-button--neutre" type="button" data-lcdp-dialogue-champ-cancel>Annuler</button>
+    </div>
+  </form>
 </div>
