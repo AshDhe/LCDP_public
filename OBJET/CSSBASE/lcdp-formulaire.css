@@ -129,7 +129,6 @@ body.lcdp-security-tunnel .lcdp-setup-flow__phone-check .lcdp-setup-flow__toggle
 :where(body.lcdp-app-page) :is(
   .lcdp-box-alerte,
   .lcdp-box-dialogue-bouton,
-  .lcdp-dialogue-ref,
   .lcdp-box-dialogue-champ-inviter,
   .lcdp-box-dialogue-upload-img
 ) :is(input,select,textarea):focus-visible {
@@ -878,8 +877,8 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
 }
 
 .lcdp-box-champ-formulaire input:focus-visible, .lcdp-box-champ-formulaire select:focus-visible, .lcdp-box-champ-formulaire textarea:focus-visible {
-  outline: 2px solid #4e6838;
-  outline-offset: 2px;
+  outline: none;
+  border-color: #64748b;
 }
 
 .lcdp-box-champ-formulaire:has(input[type="checkbox"]) > .lcdp-box-champ-formulaire__label-zone {
@@ -1253,8 +1252,8 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
 }
 
 .lcdp-formulaire-encadre input:focus-visible {
-  outline: 2px solid #4e6838;
-  outline-offset: 2px;
+  outline: none;
+  border-color: #64748b;
 }
 
 @media (max-width:380px) {
