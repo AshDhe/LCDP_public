@@ -2960,3 +2960,16 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete
 .lcdp-ancre-formulaire {
   scroll-margin-top: 88px;
 }
+
+/* Règles propriétaires transférées de Central Mobile First. */
+:where(html[data-lcdp-css~="c085"]) .lcdp-page-content--avec-entete > .lcdp-page-header + * .lcdp-box-formulaire-page,:where(html[data-lcdp-css~="c085"]) .lcdp-page-content--avec-entete > .lcdp-page-header + .lcdp-box-formulaire-page {
+  padding-top: var(--lcdp-space-1);
+}
+
+@media (min-width: 768px) {
+
+:where(html[data-lcdp-css~="c085"]) .lcdp-page-content--avec-entete > .lcdp-page-header + * .lcdp-box-formulaire-page,:where(html[data-lcdp-css~="c085"]) .lcdp-page-content--avec-entete > .lcdp-page-header + .lcdp-box-formulaire-page {
+    padding-top: var(--lcdp-space-2);
+  }
+
+}

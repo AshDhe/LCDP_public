@@ -2309,3 +2309,90 @@ html:where(html:not([data-lcdp-css~="c085"])).lcdp-compte-bloque body > *:not(#l
 :where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-coach .lcdp-accueil-intro { min-height: 93px; gap: 12px; }
 
 }
+
+/* Règles propriétaires transférées de Central Mobile First. */
+.lcdp-page-carte-parc .lcdp-page-container {
+  max-width: 1044px;
+}
+
+.lcdp-page-carte-parc .lcdp-admin-page-content {
+  width: 100%;
+  max-width: 980px;
+  min-width: 0;
+  margin-inline: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+:where(html[data-lcdp-css~="c085"]) #mention-suspension-abonnement-membre,:where(html[data-lcdp-css~="c085"]) .lcdp-mention-suspension-abonnement {
+  width: 100%;
+  max-width: var(--lcdp-text-width);
+  margin: calc(var(--lcdp-space-2) * -1) auto 0;
+  color: var(--lcdp-color-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.25;
+  font-weight: 400;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--lcdp-space-1);
+}
+
+:where(html[data-lcdp-css~="c085"]) #mention-suspension-abonnement-membre.lcdp-mention-connexion + * {
+  margin-top: 0;
+}
+
+@media (min-width: 768px) {
+
+:where(html[data-lcdp-css~="c085"]) #mention-suspension-abonnement-membre,:where(html[data-lcdp-css~="c085"]) .lcdp-mention-suspension-abonnement {
+    flex-direction: row;
+    gap: var(--lcdp-space-2);
+  }
+
+}
+
+:where(html[data-lcdp-css~="c085"]) html.lcdp-compte-bloque,:where(html[data-lcdp-css~="c085"]) html.lcdp-compte-bloque body {
+  
+  color: #fff !important;
+}
+
+:where(html[data-lcdp-css~="c085"]) html.lcdp-compte-bloque body > *:not(#lcdp-compte-bloque) {
+  display: none !important;
+}
+
+html.lcdp-compte-bloque {
+  background: #000 !important;
+}
+
+html.lcdp-compte-bloque body {
+  background: #000 !important;
+  color: #fff !important;
+}
+
+html.lcdp-compte-bloque body>*:not(#lcdp-compte-bloque) {
+  display: none !important;
+}
+
+#lcdp-compte-bloque {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  overflow: auto;
+  background: #000;
+  color: #fff;
+  padding: 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+#lcdp-compte-bloque .lcdp-compte-bloque-actions {
+  margin-top: auto;
+  padding-top: 24px;
+  padding-bottom: env(safe-area-inset-bottom);
+}

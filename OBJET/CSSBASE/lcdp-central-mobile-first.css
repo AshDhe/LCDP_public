@@ -34,12 +34,8 @@
 
 /* Variantes génériques des lightbox d'accueil. Tous les styles sont ici. */
 
-.lcdp-alerte-droits--action-jaune [data-lcdp-alerte-ok] {
-  background: var(--lcdp-color-orange); border-color: var(--lcdp-color-orange); color: var(--lcdp-color-text);
-}
-.lcdp-alerte-droits--action-jaune [data-lcdp-alerte-ok]:hover {
-  background: var(--lcdp-color-orange-hover); border-color: var(--lcdp-color-orange-hover); color: var(--lcdp-color-text);
-}
+
+
 
 
   
@@ -245,21 +241,9 @@
 /* Objet : 04-carte-dynamique */
 
 /* La page CarteParc utilise l'objet comme unique box visible. */
-.lcdp-page-carte-parc .lcdp-page-container {
-  max-width: 1044px;
-}
 
-.lcdp-page-carte-parc .lcdp-admin-page-content {
-  width: 100%;
-  max-width: 980px;
-  min-width: 0;
-  margin-inline: auto;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
+
+
 
 
   
@@ -984,17 +968,9 @@
 
 
 /* Accès parc : confinement strict des photos d'entrée dans la card, mobile/tablette/desktop. */
-.lcdp-box-card-acces-parc,
-.lcdp-box-card-acces-parc * {
-  box-sizing: border-box;
-}
 
-.lcdp-box-card-acces-parc__card {
-  width: 100% !important;
-  max-width: 100% !important;
-  min-width: 0 !important;
-  overflow-x: hidden !important;
-}
+
+
 
 
 
@@ -2715,16 +2691,8 @@
 
 
 
-:where(html[data-lcdp-css~="c033"]) .lcdp-alerte-droits--action-jaune [data-lcdp-alerte-ok] {
-  background: var(--lcdp-color-orange);
-  border-color: var(--lcdp-color-orange);
-  color: var(--lcdp-color-text);
-}
-:where(html[data-lcdp-css~="c033"]) .lcdp-alerte-droits--action-jaune [data-lcdp-alerte-ok]:hover {
-  background: var(--lcdp-color-orange-hover);
-  border-color: var(--lcdp-color-orange-hover);
-  color: var(--lcdp-color-text);
-}
+
+
 
 
   
@@ -2910,9 +2878,7 @@
 }
 
 
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-content--avec-entete > .lcdp-page-header + * .lcdp-box-formulaire-page,:where(html[data-lcdp-css~="c085"]) .lcdp-page-content--avec-entete > .lcdp-page-header + .lcdp-box-formulaire-page {
-  padding-top: var(--lcdp-space-1);
-}
+
 
 
 
@@ -2924,65 +2890,20 @@
    La classe est réutilisable ; le sélecteur avec ID neutralise seulement
    les anciens styles historiques appliqués à #mention-statut-membre. */
 
-:where(html[data-lcdp-css~="c085"]) #mention-suspension-abonnement-membre,:where(html[data-lcdp-css~="c085"]) .lcdp-mention-suspension-abonnement {
-  width: 100%;
-  max-width: var(--lcdp-text-width);
-  margin: calc(var(--lcdp-space-2) * -1) auto 0;
-  color: var(--lcdp-color-text-muted);
-  font-size: 0.95rem;
-  line-height: 1.25;
-  font-weight: 400;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--lcdp-space-1);
-}
-
-:where(html[data-lcdp-css~="c085"]) #mention-suspension-abonnement-membre.lcdp-mention-connexion + * {
-  margin-top: 0;
-}
-
-
-@media (min-width: 768px) {
-  
-  
-  :where(html[data-lcdp-css~="c085"]) .lcdp-page-content--avec-entete > .lcdp-page-header + * .lcdp-box-formulaire-page,:where(html[data-lcdp-css~="c085"]) .lcdp-page-content--avec-entete > .lcdp-page-header + .lcdp-box-formulaire-page {
-    padding-top: var(--lcdp-space-2);
-  }
-}
-@media (min-width: 768px) {
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-      
-  :where(html[data-lcdp-css~="c085"]) #mention-suspension-abonnement-membre,:where(html[data-lcdp-css~="c085"]) .lcdp-mention-suspension-abonnement {
-    flex-direction: row;
-    gap: var(--lcdp-space-2);
-  }
-}
 
 
 
-:where(html[data-lcdp-css~="c085"]) html.lcdp-compte-bloque,:where(html[data-lcdp-css~="c085"]) html.lcdp-compte-bloque body {
-  
-  color: #fff !important;
-}
-:where(html[data-lcdp-css~="c085"]) html.lcdp-compte-bloque body > *:not(#lcdp-compte-bloque) {
-  display: none !important;
-}
 
-:where(html[data-lcdp-css~="c085"]) #lcdp-compte-bloque p {
-  color: #fff;
-}
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -3355,39 +3276,13 @@ html:where([data-lcdp-css~="pb7e3b489417d"] ) {
 [data-lcdp-external-style="sfb5ec070f2bf"] {
   text-align: center;
 }
-html.lcdp-controle-cle-en-cours body {
-  visibility: hidden !important;
-}
-html.lcdp-compte-bloque {
-  background: #000 !important;
-}
-html.lcdp-compte-bloque body {
-  background: #000 !important;
-  color: #fff !important;
-}
-html.lcdp-compte-bloque body>*:not(#lcdp-compte-bloque) {
-  display: none !important;
-}
-#lcdp-compte-bloque {
-  position: fixed;
-  inset: 0;
-  z-index: 2147483647;
-  overflow: auto;
-  background: #000;
-  color: #fff;
-  padding: 24px;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-}
-#lcdp-compte-bloque p {
-  color: #fff !important;
-}
-#lcdp-compte-bloque .lcdp-compte-bloque-actions {
-  margin-top: auto;
-  padding-top: 24px;
-  padding-bottom: env(safe-area-inset-bottom);
-}
+
+
+
+
+
+
+
 
 
 #zone-selfie .lcdp-selfie-control {

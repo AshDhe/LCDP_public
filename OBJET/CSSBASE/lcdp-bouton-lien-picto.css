@@ -9415,3 +9415,24 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-ligne-
 :where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-coach :is(button, a, [role="button"]) { -webkit-tap-highlight-color: transparent; }
 
 :where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-coach :is(button, a, [role="button"]):focus:not(:focus-visible) { outline: none; }
+
+/* Règles propriétaires transférées de Central Mobile First. */
+.lcdp-alerte-droits--action-jaune [data-lcdp-alerte-ok] {
+  background: var(--lcdp-color-orange); border-color: var(--lcdp-color-orange); color: var(--lcdp-color-text);
+}
+
+.lcdp-alerte-droits--action-jaune [data-lcdp-alerte-ok]:hover {
+  background: var(--lcdp-color-orange-hover); border-color: var(--lcdp-color-orange-hover); color: var(--lcdp-color-text);
+}
+
+:where(html[data-lcdp-css~="c033"]) .lcdp-alerte-droits--action-jaune [data-lcdp-alerte-ok] {
+  background: var(--lcdp-color-orange);
+  border-color: var(--lcdp-color-orange);
+  color: var(--lcdp-color-text);
+}
+
+:where(html[data-lcdp-css~="c033"]) .lcdp-alerte-droits--action-jaune [data-lcdp-alerte-ok]:hover {
+  background: var(--lcdp-color-orange-hover);
+  border-color: var(--lcdp-color-orange-hover);
+  color: var(--lcdp-color-text);
+}
