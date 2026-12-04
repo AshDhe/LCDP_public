@@ -541,6 +541,7 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__ferm
 }
 
 .lcdp-box-champ-formulaire__action-edit {
+  box-sizing: border-box;
   width: var(--lcdp-champ-modifiable-action-size);
   height: var(--lcdp-champ-modifiable-action-size);
   min-width: 0;
@@ -574,8 +575,8 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__ferm
 }
 
 .lcdp-box-champ-formulaire__action-edit-icon {
-  width: var(--lcdp-champ-modifiable-icon-size);
-  height: var(--lcdp-champ-modifiable-icon-size);
+  width: var(--lcdp-champ-modifiable-icon-size, var(--lcdp-action-ligne-picto, 14px));
+  height: var(--lcdp-champ-modifiable-icon-size, var(--lcdp-action-ligne-picto, 14px));
   display: block;
   fill: currentColor;
   pointer-events: none;
@@ -583,10 +584,11 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__ferm
 
 .lcdp-link-secondary {
   color: var(--lcdp-color-espace-accent, var(--lcdp-color-logo-green));
-  font-weight: 600;
+  font-weight: 400;
+  font-size: var(--lcdp-lien-secondaire-taille, inherit);
   text-decoration: underline;
-  text-underline-offset: 4px;
-  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
 }
 
 .lcdp-link-secondary:hover {
@@ -4716,7 +4718,7 @@ html[data-lcdp-css~="c085"] .lcdp-boutique-services > .public-home__action {
   background: #ecfdf5;
   color: var(--lcdp-burger-accent, var(--lcdp-color-primary, #4e6838));
   font-size: 10px;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.1;
   letter-spacing: normal;
   text-transform: none;
@@ -6357,25 +6359,25 @@ html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-hom
   justify-content: center;
   flex: none;
   width: auto;
-  min-width: 24px;
+  min-width: var(--lcdp-action-ligne-taille, 24px);
   max-width: 100%;
-  min-height: 24px;
+  min-height: var(--lcdp-action-ligne-taille, 24px);
   margin: 0;
-  padding: 3px 7px;
+  padding: var(--lcdp-compteur-padding, 3px 7px);
   border: 1px solid #cbd5e1;
-  border-radius: 8px;
+  border-radius: var(--lcdp-action-ligne-rayon, 8px);
   background: #e2e8f0;
   color: #334155;
   box-shadow: none;
-  font: 600 11px/1.2 var(--lcdp-font-main);
+  font: 400 var(--lcdp-compteur-texte, 11px)/1.2 var(--lcdp-font-main);
 }
 /* Variante de lecture compacte, sans modifier les compteurs interactifs. */
 .lcdp-app-wrapper .lcdp-pastille-compteur.lcdp-pastille-compteur--compacte {
-  min-width:19px;
-  min-height:19px;
-  padding:1px 4px;
+  min-width:var(--lcdp-compteur-compact-taille,19px);
+  min-height:var(--lcdp-compteur-compact-taille,19px);
+  padding:var(--lcdp-compteur-compact-padding,1px 4px);
   border-radius:5px;
-  font-size:10px;
+  font-size:var(--lcdp-compteur-compact-texte,10px);
   line-height:1;
 }
 .lcdp-app-wrapper :is(.lcdp-button--compteur,.lcdp-button--repli) { cursor: pointer; }
@@ -6393,10 +6395,10 @@ html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-hom
   outline-offset: 2px;
 }
 .lcdp-app-wrapper .lcdp-button--repli {
-  width: 24px;
+  width: var(--lcdp-action-ligne-taille, 24px);
   padding: 0;
   border-radius: var(--lcdp-radius-button);
-  font-size: 14px;
+  font-size: var(--lcdp-action-ligne-picto, 14px);
   line-height: 1;
 }
 /* Les boutons d'action d'une liste de lecture ne sont pas les CTA de saisie. */
@@ -6420,10 +6422,32 @@ html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-hom
   border-color: #cbd5e1;
   color: #334155;
 }
+/* Bouton d’action de ligne à pictogramme seul ; distinct d’un bouton texte. */
+.lcdp-app-wrapper .lcdp-button-mini.lcdp-button-mini--picto,
+.lcdp-box-formulaire--lecture-compacte :is(.lcdp-box-formulaire__options--lecture,.lcdp-box-formulaire__liste-depliee) .lcdp-button-mini.lcdp-button-mini--picto {
+  box-sizing: border-box;
+  width: var(--lcdp-action-ligne-taille, 24px);
+  min-width: var(--lcdp-action-ligne-taille, 24px);
+  min-height: var(--lcdp-action-ligne-taille, 24px);
+  height: var(--lcdp-action-ligne-taille, 24px);
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  border-radius: var(--lcdp-action-ligne-rayon, 8px);
+  box-shadow: none;
+}
+.lcdp-button-mini--picto > svg {
+  width: var(--lcdp-action-ligne-picto, 14px);
+  height: var(--lcdp-action-ligne-picto, 14px);
+  flex: none;
+}
 .lcdp-box-formulaire--lecture-compacte .lcdp-ui-badge--action {
-  min-height: var(--lcdp-lecture-action-height, 28px);
-  padding: var(--lcdp-lecture-action-padding, 5px 9px);
-  font-size: 11px;
+  min-height: var(--lcdp-lien-action-hauteur, var(--lcdp-lecture-action-height, 28px));
+  padding: var(--lcdp-lien-action-padding, var(--lcdp-lecture-action-padding, 5px 9px));
+  font-size: var(--lcdp-lien-action-texte, 11px);
+  font-weight: 400;
 }
 .lcdp-box-formulaire--lecture-compacte .lcdp-box-formulaire__options--lecture > a.lcdp-ui-badge--action {
   color: var(--lcdp-color-primary,#4e6838);
