@@ -1557,7 +1557,7 @@
         }
       }),
       options.carteFicheVueDediee
-        ? chargerFragmentObjetFiche(options, "/HTMLBASE/04-card-parc-diaporama.html")
+        ? chargerFragmentObjetFiche(options, "/HTMLBASE/04-card-parc.html")
         : Promise.resolve(null)
     ]);
 
@@ -2155,6 +2155,7 @@
           throw new Error("Recto officiel de la Card Parc introuvable.");
         }
         recto.classList.add("lcdp-box-card-parc-diaporama--recto-seul");
+        recto.querySelector("[data-lcdp-diaporama-dos-contenu]")?.replaceChildren();
         // Dans la vue Carte, la photo reste purement informative.
         // Remplacer le bouton du recto par un élément non interactif :
         // aucun clic, retour Fiche ou focus clavier sur l'image.
