@@ -625,7 +625,7 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__ferm
   box-shadow: var(--lcdp-ui-button-shadow-hover, 0 4px 6px -2px rgba(31, 42, 36, 0.10));
 }
 
-.lcdp-button:disabled:where(:not([aria-busy="true"],.lcdp-button--compact.lcdp-button--deux-niveaux)) {
+.lcdp-button:disabled:where(:not([aria-busy="true"])) {
   background: var(--lcdp-color-surface-soft, #f1f3f0) !important;
   color: var(--lcdp-color-text-muted, #5f6861) !important;
   cursor: not-allowed;
@@ -1188,11 +1188,11 @@ html :is(.lcdp-button--compact,.lcdp-dialogue-ref__bouton):is(.lcdp-button-accue
   box-shadow: 0 20px 25px -5px var(--lcdp-button-texture-shadow), 0 8px 10px -6px var(--lcdp-button-texture-shadow) !important;
 }
 
-html .lcdp-app-wrapper .lcdp-button:is(.lcdp-button--deux-niveaux,[data-lcdp-boutique-liste],#lcdp-boutique-bienfaiteur):has(> span > br) {
+html .lcdp-app-wrapper :is(.lcdp-button,.lcdp-dialogue-ref__bouton):is(.lcdp-button--deux-niveaux,[data-lcdp-boutique-liste],#lcdp-boutique-bienfaiteur):has(> span > br) {
   --lcdp-button-fleche-color: #ffebca;
 }
 
-html .lcdp-app-wrapper .lcdp-button:is(.lcdp-button--deux-niveaux,[data-lcdp-boutique-liste],#lcdp-boutique-bienfaiteur):has(> span > br) > span {
+html .lcdp-app-wrapper :is(.lcdp-button,.lcdp-dialogue-ref__bouton):is(.lcdp-button--deux-niveaux,[data-lcdp-boutique-liste],#lcdp-boutique-bienfaiteur):has(> span > br) > span {
   display: block;
   min-width: 0;
   max-width: 100%;
@@ -1206,7 +1206,7 @@ html .lcdp-app-wrapper .lcdp-button:is(.lcdp-button--deux-niveaux,[data-lcdp-bou
   overflow-wrap: normal;
 }
 
-html .lcdp-app-wrapper .lcdp-button:is(.lcdp-button--deux-niveaux,[data-lcdp-boutique-liste],#lcdp-boutique-bienfaiteur):has(> span > br):not(:has(> span > strong)) > span::first-line {
+html .lcdp-app-wrapper :is(.lcdp-button,.lcdp-dialogue-ref__bouton):is(.lcdp-button--deux-niveaux,[data-lcdp-boutique-liste],#lcdp-boutique-bienfaiteur):has(> span > br):not(:has(> span > strong)) > span::first-line {
   font-size: .625rem;
   line-height: 1.6;
   font-weight: 700;
@@ -1215,7 +1215,7 @@ html .lcdp-app-wrapper .lcdp-button:is(.lcdp-button--deux-niveaux,[data-lcdp-bou
   -webkit-text-fill-color: var(--lcdp-button-fleche-color);
 }
 
-html .lcdp-app-wrapper .lcdp-button:is(.lcdp-button--deux-niveaux,[data-lcdp-boutique-liste],#lcdp-boutique-bienfaiteur):has(> span > br):has(> span > strong) > span {
+html .lcdp-app-wrapper :is(.lcdp-button,.lcdp-dialogue-ref__bouton):is(.lcdp-button--deux-niveaux,[data-lcdp-boutique-liste],#lcdp-boutique-bienfaiteur):has(> span > br):has(> span > strong) > span {
   font-size: .625rem;
   line-height: 1.6;
   font-weight: 700;
@@ -1224,7 +1224,7 @@ html .lcdp-app-wrapper .lcdp-button:is(.lcdp-button--deux-niveaux,[data-lcdp-bou
   -webkit-text-fill-color: var(--lcdp-button-fleche-color);
 }
 
-html .lcdp-app-wrapper .lcdp-button:is(.lcdp-button--deux-niveaux,[data-lcdp-boutique-liste],#lcdp-boutique-bienfaiteur):has(> span > br) > span > strong {
+html .lcdp-app-wrapper :is(.lcdp-button,.lcdp-dialogue-ref__bouton):is(.lcdp-button--deux-niveaux,[data-lcdp-boutique-liste],#lcdp-boutique-bienfaiteur):has(> span > br) > span > strong {
   font-size: .8125rem;
   line-height: 1.28;
   font-weight: 900;
@@ -1233,7 +1233,7 @@ html .lcdp-app-wrapper .lcdp-button:is(.lcdp-button--deux-niveaux,[data-lcdp-bou
   -webkit-text-fill-color: #fff;
 }
 
-html .lcdp-app-wrapper .lcdp-button:is(.lcdp-button--deux-niveaux,[data-lcdp-boutique-liste],#lcdp-boutique-bienfaiteur):has(> span > br) > span::after {
+html .lcdp-app-wrapper :is(.lcdp-button,.lcdp-dialogue-ref__bouton):is(.lcdp-button--deux-niveaux,[data-lcdp-boutique-liste],#lcdp-boutique-bienfaiteur):has(> span > br) > span::after {
   content: "";
   display: inline-block;
   width: 10px;
@@ -1245,11 +1245,11 @@ html .lcdp-app-wrapper .lcdp-button:is(.lcdp-button--deux-niveaux,[data-lcdp-bou
   vertical-align: .02em;
 }
 
-html .lcdp-app-wrapper .lcdp-button:is(.lcdp-button--deux-niveaux,[data-lcdp-boutique-liste],#lcdp-boutique-bienfaiteur):has(> span > br).lcdp-button-accueil-blue {
+html .lcdp-app-wrapper :is(.lcdp-button,.lcdp-dialogue-ref__bouton):is(.lcdp-button--deux-niveaux,[data-lcdp-boutique-liste],#lcdp-boutique-bienfaiteur):has(> span > br).lcdp-button-accueil-blue {
   --lcdp-button-fleche-color: #c9def6;
 }
 
-html .lcdp-app-wrapper .lcdp-button:is(.lcdp-button--deux-niveaux,[data-lcdp-boutique-liste],#lcdp-boutique-bienfaiteur):has(> span > br).lcdp-button-primary {
+html .lcdp-app-wrapper :is(.lcdp-button,.lcdp-dialogue-ref__bouton):is(.lcdp-button--deux-niveaux,[data-lcdp-boutique-liste],#lcdp-boutique-bienfaiteur):has(> span > br).lcdp-button-primary {
   --lcdp-button-fleche-color: #e0ebcf;
 }
 
