@@ -7604,3 +7604,42 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   color: var(--lcdp-card-produit-nom-color, #475569);
 }
 
+/* OBJETS : CARD FACTURE (liste), CARD AVOIR, CARD CASH IN et CARD CASH OUT.
+   Structure commune mobile-first, distincte de la facture A4. */
+.lcdp-box-card-facture--liste,
+.lcdp-box-card-avoir,
+.lcdp-box-card-cash-in,
+.lcdp-box-card-cash-out {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  background: #fcfcfd;
+  border: 1px solid #edf0f2;
+  border-radius: 12px;
+  text-align: left;
+}
+.lcdp-box-card-document-financier__ligne {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2px 8px;
+  min-width: 0;
+}
+.lcdp-box-card-document-financier__ligne > :first-child {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.lcdp-box-card-document-financier__montant {
+  flex: 0 0 auto;
+  font: 700 13px/1.5 var(--lcdp-font-main);
+  color: var(--lcdp-color-text);
+  font-variant-numeric: tabular-nums;
+}
+.lcdp-box-card-document-financier__ligne > .lcdp-ui-badge--action {
+  flex: 0 0 auto;
+}
