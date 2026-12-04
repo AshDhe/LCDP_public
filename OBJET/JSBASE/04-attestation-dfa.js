@@ -72,31 +72,84 @@
     ]};
   }
 
-  function remplir(box, donnees) {
-    box.querySelector("[data-lcdp-attestation-subtitle]").textContent = donnees.titre;
-    box.querySelector("[data-lcdp-attestation-numero]").textContent = "N° d’attestation : "+donnees.numero;
-    const test = box.querySelector("[data-lcdp-attestation-test]");
-    test.hidden = !donnees.avertissement;
-    test.textContent = donnees.avertissement;
-    for (const [,lignes,cle] of donnees.sections) {
-      const slot = box.querySelector("[data-lcdp-attestation-"+cle+"]");
-      if(cle === "beneficiaire") {
-        slot.querySelector("[data-lcdp-card-asso-titre]").textContent="Bénéficiaire";
-        slot.querySelector("[data-lcdp-card-asso-nom]").textContent=donnees.nomAsso;
-        const siege=slot.querySelector("[data-lcdp-card-asso-siege]");
-        for(const [i,ligne] of donnees.adresseAsso.entries()) {
-          const span=document.createElement("span");
-          span.textContent=i===0 && !/^Siège social\s*:/i.test(ligne) ? "Siège social : "+ligne : ligne;
-          siege.append(span);
-        }
-        continue;
-      }
-      for (const ligne of lignes) {
-        const span = document.createElement("span");
-        span.textContent = ligne;
-        slot.append(span);
-      }
+  function remplir(box, donnees, dfa, cards) {
+    const champ = (racine, selecteur, valeur) => {
+      const n = racine.querySelector(selecteur);
+      if (!n) throw Error("Objet incomplet : "+selecteur);
+      n.textContent = valeur;
+      return n;
+    };
+    const inserer = (cle, noeud) => {
+      if(!noeud) throw Error("Card indisponible : "+cle);
+      box.querySelector("[data-lcdp-attestation-"+cle+"]").replaceChildren(noeud);
+    };
+    const lignesDans = (noeud,lignes) => {
+      noeud.replaceChildren(...lignes.map(l=>{const span=document.createElement("span");span.textContent=l;return span;}));
+    };
+    champ(box,"[data-lcdp-attestation-subtitle]",donnees.titre);
+    champ(box,"[data-lcdp-attestation-numero]","N° d’attestation : "+donnees.numero);
+    const test=champ(box,"[data-lcdp-attestation-test]",donnees.avertissement);
+    test.hidden=!donnees.avertissement;
+    const sections=Object.fromEntries(donnees.sections.map(([,lignes,cle])=>[cle,lignes]));
+
+    // CARD COORDONNÉES : véritable fragment propriétaire, sans recopie de structure.
+    const donateur=cards.donateur.querySelector("[data-lcdp-card-coordonnees-facture]");
+    champ(donateur,"[data-lcdp-coordonnees-facture-title]","Donateur");
+    const nom=sections.donateur.find(l=>/^Nom\s*:/i.test(l));
+    const prenom=sections.donateur.find(l=>/^Prénoms?\s*:/i.test(l));
+    const identite=[nom,prenom].filter(Boolean).map(l=>l.replace(/^[^:]+:\s*/,"")).join(" ");
+    champ(donateur,"[data-lcdp-coordonnees-facture-nom]",identite||"Non renseigné");
+    lignesDans(donateur.querySelector("[data-lcdp-coordonnees-facture-lignes]"),sections.donateur.filter(l=>l!==nom&&l!==prenom));
+    inserer("donateur",donateur);
+
+    const asso=cards.asso.querySelector("[data-lcdp-card-asso]");
+    champ(asso,"[data-lcdp-card-asso-titre]","Bénéficiaire");
+    champ(asso,"[data-lcdp-card-asso-nom]",donnees.nomAsso);
+    lignesDans(asso.querySelector("[data-lcdp-card-asso-siege]"),donnees.adresseAsso.map((l,i)=>i===0&&!/^Siège social\s*:/i.test(l)?"Siège social : "+l:l));
+    inserer("beneficiaire",asso);
+
+    // CARD DFA : modèle produit officiel déjà employé dans MON COMPTE.
+    const modele=cards.dfa.querySelector("template[data-lcdp-card-dfa-produit]");
+    const produit=modele?.content.firstElementChild?.cloneNode(true);
+    if(!produit)throw Error("Card DFA indisponible.");
+    const attribution=produit.querySelector("[data-lcdp-card-dfa-attribution]");
+    const ligneModele=attribution.closest(".lcdp-box-card-produit__ligne");
+    const date=sections.produit.find(l=>/^Date du versement\s*:/i.test(l));
+    ligneModele.querySelector(".lcdp-box-card-produit__label").textContent="Versement";
+    attribution.textContent=date?.replace(/^[^:]+:\s*/,"")||"Non renseigné";
+    for(const l of sections.produit.filter(x=>x!==date&&!/^Produit\s*:/i.test(x))){
+      const ligne=ligneModele.cloneNode(true);
+      const idx=l.indexOf(":");
+      ligne.querySelector(".lcdp-box-card-produit__label").textContent=l.slice(0,idx);
+      const v=ligne.querySelector(".lcdp-box-card-produit__valeur");
+      v.removeAttribute("data-lcdp-card-dfa-attribution");
+      v.textContent=l.slice(idx+1).trim();
+      produit.append(ligne);
     }
+    inserer("produit",produit);
+
+    // CARD PRIX : variante sans ventilation HT/TVA, non applicable à ce don.
+    const prix=cards.prix.querySelector("[data-lcdp-box-card-prix]");
+    prix.setAttribute("aria-label","Montant du versement");
+    champ(prix,"[data-lcdp-card-prix-ttc-label]","Montant versé");
+    champ(prix,"[data-lcdp-card-prix-ttc]",new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR"}).format(dfa.montantCentimes/100));
+    prix.querySelector("[data-lcdp-card-prix-tva]").closest(".lcdp-box-card-prix__row").remove();
+    prix.querySelector("[data-lcdp-card-prix-ht]").closest(".lcdp-box-card-prix__row").remove();
+    const mode=sections.prix.find(l=>/^Mode de versement\s*:/i.test(l));
+    if(mode){
+      const ligne=prix.querySelector(".lcdp-box-card-prix__row").cloneNode(true);
+      ligne.querySelector("dt").replaceChildren("Mode de versement");
+      const dd=ligne.querySelector("dd");dd.removeAttribute("data-lcdp-card-prix-ttc");dd.textContent=mode.replace(/^[^:]+:\s*/,"").replace(/\.$/,"");
+      prix.querySelector("dl").append(ligne);
+    }
+    inserer("prix",prix);
+
+    const mentions=cards.mentions.querySelector("[data-lcdp-card-mentions-facture]");
+    const p=mentions.querySelector("[data-lcdp-facture-mentions]");
+    const contenu=[...sections.prix.filter(l=>l!==mode),...sections.certification];
+    p.replaceChildren();
+    for(const [i,l] of contenu.entries()){if(i)p.append(document.createElement("br"));p.append(document.createTextNode(l));}
+    inserer("certification",mentions);
   }
 
   // PDF A4 autonome, généré localement à partir des mêmes données.
@@ -203,51 +256,52 @@
     window.setTimeout(()=>URL.revokeObjectURL(url),60000);
   }
 
-  async function ouvrir({html,dfa,fragment,cardAsso,slot,urlObjet,afficherErreur}) {
+  async function ouvrir({html,dfa,fragment,cards,parcours,afficherErreur}) {
     const donnees=lireRecu(html,dfa);
     const box=fragment.querySelector("[data-lcdp-attestation-dfa]");
-    if(!box||!slot)throw new Error("Conteneur attestation indisponible.");
-    const asso=cardAsso.querySelector("[data-lcdp-card-asso]");
-    if(!asso)throw new Error("Card asso indisponible.");
-    box.querySelector("[data-lcdp-attestation-beneficiaire]").replaceChildren(asso);
-    remplir(box,donnees);
-    const logo=box.querySelector("[data-site-src]");
-    logo.src=urlObjet(logo.dataset.siteSrc);
+    if(!box||!parcours?.contenu)throw Error("Conteneur attestation indisponible.");
+    remplir(box,donnees,dfa,cards);
     const fermer=box.querySelector("[data-lcdp-attestation-close]");
     const imprimer=box.querySelector("[data-lcdp-attestation-print]");
-    const focusInitial=document.activeElement;
-    const zones=[...slot.parentElement.children].filter(n=>n!==slot&&!n.inert);
+    const bandeau=document.getElementById("lcdp-bandeau-slot");
+    const original=bandeau?.querySelector(".lcdp-box-bandeau-nav");
+    if(!original)throw Error("Bandeau standard indisponible.");
+    // Même bandeau et même wrapper ; version non cliquable uniquement durant la consultation.
+    const lecture=original.cloneNode(true);
+    const lien=lecture.querySelector(".lcdp-box-bandeau-nav__logo-link");
+    const fixe=document.createElement("div");
+    fixe.className=lien.className;
+    fixe.append(...lien.childNodes);
+    lien.replaceWith(fixe);
+    lecture.querySelector(".lcdp-box-bandeau-nav__burger-slot")?.remove();
+    const label=lecture.querySelector("[data-lcdp-bandeau-nav-label]");
+    if(label)label.textContent="La Clé du Parc";
+    const pied=document.getElementById("lcdp-footer-slot");
+    const etatPied=pied?.hidden;
+    original.replaceWith(lecture);
+    if(pied)pied.hidden=true;
     let ferme=false;
     const clore=()=>{
       if(ferme)return;
       ferme=true;
       document.removeEventListener("keydown",clavier);
-      box.remove();zones.forEach(n=>n.inert=false);
-      if(focusInitial?.isConnected)focusInitial.focus();
+      lecture.replaceWith(original);
+      if(pied)pied.hidden=etatPied;
+      parcours.fermer();
     };
-    const clavier=e=>{
-      if(e.key==="Escape"){e.preventDefault();clore();}
-      else if(e.key==="Tab"){
-        const choix=[fermer,imprimer].filter(n=>!n.disabled);
-        const premier=choix[0],dernier=choix[choix.length-1];
-        if(e.shiftKey&&document.activeElement===premier){e.preventDefault();dernier.focus();}
-        else if(!e.shiftKey&&document.activeElement===dernier){e.preventDefault();premier.focus();}
-      }
-    };
+    const clavier=e=>{if(e.key==="Escape"){e.preventDefault();clore();}};
     fermer.addEventListener("click",clore);
-    box.addEventListener("click",e=>{if(e.target===box)clore();});
     imprimer.addEventListener("click",async()=>{
       if(imprimer.disabled)return;
       imprimer.disabled=true;
       imprimer.setAttribute("aria-busy","true");
       try{await telecharger(donnees);}
-      catch(e){console.error("PDF DFA :",e);if(!ferme){clore();afficherErreur("Impossible de générer le PDF de cette attestation.");}}
+      catch(e){console.error("PDF DFA :",e);if(!ferme)afficherErreur("Impossible de générer le PDF de cette attestation.");}
       finally{imprimer.disabled=false;imprimer.removeAttribute("aria-busy");}
     });
-    slot.replaceChildren(box);
-    zones.forEach(n=>n.inert=true);
+    parcours.contenu.replaceChildren(box);
     document.addEventListener("keydown",clavier);
-    fermer.focus();
+    imprimer.focus({preventScroll:true});
   }
   window.LCDP_ATTESTATION_DFA=Object.freeze({ouvrir});
 })();
