@@ -1,6 +1,6 @@
 /* Composition du tunnel de paiement autonome. Les objets (cards, bandeau, boutons) conservent leurs CSS propriétaires. */
 body.lcdp-stripe-page #paiement-sous-titre {
-  margin: 0 0 16px;
+  margin: 0 0 4px;
 }
 body.lcdp-stripe-page #paiement-formulaire > .lcdp-actions-centrees {
   margin-block: 10px 6px;
@@ -12,5 +12,25 @@ body.lcdp-stripe-page #paiement-formulaire + .lcdp-actions-centrees {
 
 /* Même accent produit que le bon de commande bienfaiteur. */
 body.lcdp-stripe-page[data-lcdp-paiement-bienfaiteur] #paiement-titre {
+  color: var(--lcdp-color-orange, #f2a23a);
+}
+
+/* Référence et montant : lecture directe, sans carte récapitulative parallèle. */
+body.lcdp-stripe-page #numero-commande {
+  margin: 0 0 12px;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+body.lcdp-stripe-page #paiement-montant {
+  margin: 0 0 12px;
+}
+body.lcdp-stripe-page #bienfaiteur-cartes {
+  --lcdp-form-gap: 8px;
+  margin: 0 0 12px;
+}
+body.lcdp-stripe-page[data-lcdp-paiement-bienfaiteur] #bienfaiteur-cartes .lcdp-box-card-produit__nom {
   color: var(--lcdp-color-orange, #f2a23a);
 }
