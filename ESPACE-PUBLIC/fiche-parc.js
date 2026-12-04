@@ -2057,7 +2057,7 @@
         "[data-lcdp-card-parc-description]"
       );
       const actions = card.querySelector(
-        ".lcdp-box-card-parc__actions"
+        ".lcdp-card-actions"
       );
       const badgePrepa = card.querySelector(
         "[data-lcdp-card-parc-badge-prepa]"
@@ -2149,12 +2149,12 @@
       if (options.carteFicheVueDediee) {
         // Recto officiel du diaporama : on réutilise son gabarit et
         // le média de la Card Parc (photo, légende et badge).
-        const recto = fragmentRecto?.querySelector("[data-lcdp-card-parc-diaporama]")?.cloneNode(true);
+        const recto = fragmentRecto?.querySelector("[data-lcdp-card-recto-verso]")?.cloneNode(true);
         const ouvrirRecto = recto?.querySelector("[data-lcdp-diaporama-retourner]");
         if (!recto || !ouvrirRecto || !media) {
           throw new Error("Recto officiel de la Card Parc introuvable.");
         }
-        recto.classList.add("lcdp-box-card-parc-diaporama--recto-seul");
+        recto.classList.add("lcdp-card-recto-verso--recto-seul");
         recto.querySelector("[data-lcdp-diaporama-dos-contenu]")?.replaceChildren();
         // Dans la vue Carte, la photo reste purement informative.
         // Remplacer le bouton du recto par un élément non interactif :
@@ -2450,12 +2450,12 @@
     const conteneur = document.createElement("div");
     conteneur.className =
       "lcdp-box-fiche-parc__actions-style " +
-      "lcdp-box-card-parc--reserver";
+      "lcdp-card--commandes";
 
     const actions = document.createElement("div");
     actions.className =
-      "lcdp-box-card-parc__actions " +
-      "lcdp-box-card-parc__actions--reserver " +
+      "lcdp-card-actions " +
+      "lcdp-card-actions--reserver " +
       "lcdp-box-fiche-parc__actions-grid";
 
     conteneur.appendChild(actions);
@@ -2521,8 +2521,8 @@
     bouton.type = "button";
     bouton.className =
       "lcdp-button " +
-      "lcdp-box-card-parc__action " +
-      "lcdp-box-card-parc__action--" +
+      "lcdp-card-action " +
+      "lcdp-card-action--" +
       configuration.variante;
     bouton.setAttribute(
       "aria-label",
@@ -2533,8 +2533,8 @@
 
     const icone = document.createElement("img");
     icone.className =
-      "lcdp-box-card-parc__action-icone " +
-      "lcdp-box-card-parc__action-icone--" +
+      "lcdp-card-action-icone " +
+      "lcdp-card-action-icone--" +
       configuration.icone;
     icone.src = construireUrlObjetFiche(
       options,
@@ -2551,7 +2551,7 @@
 
     const libelle = document.createElement("span");
     libelle.className =
-      "lcdp-box-card-parc__action-libelle";
+      "lcdp-card-action-libelle";
     libelle.textContent = configuration.libelle;
 
     bouton.appendChild(icone);
@@ -3008,7 +3008,7 @@
     const barre = document.createElement("div");
     barre.className =
       "lcdp-box-fiche-parc__actions-barre " +
-      "lcdp-box-card-parc--reserver";
+      "lcdp-card--commandes";
     barre.setAttribute("aria-label", "Actions du parc");
 
     const boutonPresentation = creerBoutonActionFicheParc(
