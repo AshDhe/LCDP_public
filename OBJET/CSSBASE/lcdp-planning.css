@@ -4892,3 +4892,28 @@ to {
     margin-top: 12px;
   }
 }
+
+/* ABO-RÉZA : fond commun à la journée en préparation et à sa légende. */
+body.lcdp-page-reserver {
+  --lcdp-color-planification-en-cours: #8eb6de;
+}
+
+body.lcdp-page-reserver #lcdp-planifier-calendrier-slot
+[data-lcdp-box-calendrier-mois]
+[data-lcdp-card-jour-mois].lcdp-planifier-jour--planification-en-cours:not(.lcdp-box-card-jour-in-calendrier-mois--past):not(.lcdp-box-card-jour-in-calendrier-mois--empty) {
+  background: var(--lcdp-color-planification-en-cours) !important;
+  color: #172e45 !important;
+}
+
+body.lcdp-page-reserver #lcdp-planifier-calendrier-slot
+[data-lcdp-box-calendrier-mois]
+.lcdp-planifier-jour--planification-en-cours
+[data-lcdp-card-jour-mois-number] {
+  color: #172e45 !important;
+}
+
+body.lcdp-page-reserver .lcdp-planifier-legende-planning
+.lcdp-box-legende__carre--planification-en-cours {
+  background: var(--lcdp-color-planification-en-cours) !important;
+  border-color: var(--lcdp-color-planification-en-cours) !important;
+}
