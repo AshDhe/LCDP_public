@@ -424,14 +424,6 @@ figure.lcdp-editorial-inline-figure[hidden] {display:none!important;}
   gap: 0;
 }
 
-/* Origine : lcdp-objets-specifiques.css, ligne 3326 */
-@media (min-width: 768px) {
-.lcdp-box-fiche-parc__galerie .lcdp-box-galerie__list {
-    
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  }
-}
-
 /* Origine : lcdp-objets-specifiques.css, ligne 3386 */
 .lcdp-box-fiche-parc__galerie .lcdp-box-galerie__list {
   display: grid !important;
@@ -1025,12 +1017,7 @@ img.lcdp-box-galerie__image {
   padding: 13px !important;
 }
 
-:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
-.lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"] .lcdp-box-fiche-parc__galerie .lcdp-box-galerie__list {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) !important;
-  
-}
+
 
 :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
 .lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"] .lcdp-box-fiche-parc__section--galerie .lcdp-box-galerie__card {
@@ -1058,6 +1045,8 @@ img.lcdp-box-galerie__image {
 
 :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
 .lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"] .lcdp-box-fiche-parc__galerie .lcdp-box-galerie__list {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
   gap: 7px !important;
 }
 
