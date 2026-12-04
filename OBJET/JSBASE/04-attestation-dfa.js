@@ -46,8 +46,14 @@
     const donateur=lignes.slice(d+1,m).filter(disponible);
     const suite=lignes.slice(m+1);
     const date=valeur(suite.find(x=>/^Date du versement\s*:/i.test(x)))||"—";
-    const certification=lignes.slice(0,b).filter(l=>l!==titre&&l!==ordre);
-    certification.push(...suite.filter(l=>!/^Date du versement\s*:|^Mode de versement\s*:|^Forme du don\s*:/i.test(l)));
+    const estMetadonnee=l=>/^(?:Date(?: du versement| d[’']émission(?: de l[’']attestation)?)?|Mode de versement|Forme du don|Nature|Signature|Qualité|Représentant légal|Signataire)\s*:/i.test(l);
+    const certification=[...lignes.slice(0,b).filter(l=>l!==titre&&l!==ordre),...suite]
+      .filter(l=>!estMetadonnee(l)&&!/^Attestation à conserver\.?$/i.test(l));
+    const nature=suite.find(l=>/^Nature\s*:/i.test(l))||"Nature : numéraire";
+    const emission=Number.isFinite(Date.parse(dfa.dateConfirmation))
+      ? new Intl.DateTimeFormat("fr-FR",{timeZone:"Europe/Paris",day:"2-digit",month:"2-digit",year:"numeric"}).format(new Date(dfa.dateConfirmation))
+      : "—";
+    certification.push(nature,"Attestation à conserver.","Date d’émission : "+emission,"Signataire : Président de l’association");
     const montant=Number.isSafeInteger(dfa.montantCentimes)?new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR"}).format(dfa.montantCentimes/100):"—";
     return {titre:"Attestation DFA",numero,nomAsso:"Association La Clé du Parc",adresseAsso,siret,date,montant,sections:[
       ["Donateur",donateur,"donateur"],
@@ -117,7 +123,21 @@
     const contenu=document.createElement("div");
     contenu.className="lcdp-box-champ-formulaire__lecture";
     const mentions=sections.certification;
-    lignesDans(contenu,mentions);
+    const texte=document.createElement("div");
+    texte.textContent=mentions.slice(0,-2).join(" ");
+    texte.style.fontWeight="400";
+    contenu.append(texte);
+    for(const mention of mentions.slice(-2)){
+      const ligne=document.createElement("div");
+      const separation=mention.indexOf(":");
+      const libelle=document.createElement("strong");
+      libelle.textContent=mention.slice(0,separation+1);
+      const valeur=document.createElement("span");
+      valeur.textContent=mention.slice(separation+1);
+      valeur.style.fontWeight="400";
+      ligne.append(libelle,valeur);
+      contenu.append(ligne);
+    }
     field.querySelector("[data-lcdp-champ-control]").append(contenu);
     inserer("certification",field);
   }
