@@ -49,11 +49,8 @@
     const emission=Number.isFinite(Date.parse(dfa.dateConfirmation))
       ? new Intl.DateTimeFormat("fr-FR",{timeZone:"Europe/Paris",day:"2-digit",month:"2-digit",year:"numeric"}).format(new Date(dfa.dateConfirmation))
       : "—";
-    const simulation=dfa.modeTest===true||/^TEST-DFA-/i.test(numero)||lignes.some(x=>/sans valeur justificative|aucun versement réel/i.test(x));
-    const certification=simulation
-      ? ["Aucun versement réel. Cette attestation ne constitue pas un reçu fiscal."]
-      : ["Ce don ouvre potentiellement droit à une réduction d’impôt conformément à l’article 200 du CGI, sous réserve de l’éligibilité de l’association et des conditions légales."];
-    certification.push("Attestation à conserver.","Date d’émission de l’attestation : "+emission,"Signataire : Président de l’association");
+    const certification=lignes.slice(0,b).filter(l=>l!==titre&&l!==ordre);
+    certification.push(...suite.filter(l=>!/^Date du versement\s*:|^Mode de versement\s*:|^Forme du don\s*:|^Nature\s*:/i.test(l)));
     const montant=Number.isSafeInteger(dfa.montantCentimes)?new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR"}).format(dfa.montantCentimes/100):"—";
     return {titre:"Attestation DFA",numero,nomAsso:"Association La Clé du Parc",adresseAsso,siret,date,montant,sections:[
       ["Donateur",donateur,"donateur"],
