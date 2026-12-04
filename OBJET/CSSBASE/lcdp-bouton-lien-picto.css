@@ -813,7 +813,10 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__ferm
 
 .lcdp-button-accueil-orange {
   background: var(--lcdp-color-orange);
-  border-color: var(--lcdp-color-orange);
+  border: 1px solid var(--lcdp-color-orange);
+  appearance: none;
+  -webkit-appearance: none;
+  text-shadow: none;
   color: var(--lcdp-color-text);
 }
 
@@ -1142,7 +1145,8 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__ferm
 }
 
 
-html .lcdp-button:is(.lcdp-button-orange,.lcdp-button-accueil-orange) {
+html .lcdp-button:is(.lcdp-button-orange,.lcdp-button-accueil-orange),
+html :is(.lcdp-button--compact,.lcdp-dialogue-ref__bouton).lcdp-button-accueil-orange {
   --lcdp-button-texture: linear-gradient(to bottom right, #e59834, #cc8125);
   --lcdp-button-texture-shadow: rgb(245 158 11 / 10%);
 }
@@ -1175,17 +1179,17 @@ html .lcdp-fiche-parc__commande-detail .lcdp-button.lcdp-button-primary {
 }
 
 html .lcdp-button:is(.lcdp-button-orange,.lcdp-button-primary,.lcdp-button-accueil-blue,.lcdp-button-compte--parc,.lcdp-button-compte--coach,.lcdp-button-compte--membre,.lcdp-button-accueil-orange,.lcdp-button-accueil-green,.lcdp-button-accueil-coach):not(.is-disabled,[aria-disabled="true"]):is(:not(:disabled),[aria-busy="true"]):not(:has(> .lcdp-button-compte__icone)),
-html :is(.lcdp-button--compact,.lcdp-dialogue-ref__bouton):is(.lcdp-button-accueil-blue,.lcdp-button-accueil-green,.lcdp-button--foret,.lcdp-dialogue-ref__bouton--principal):not(.is-disabled,[aria-disabled="true"]):is(:not(:disabled),[aria-busy="true"]):not(:has(> .lcdp-button-compte__icone)) {
+html :is(.lcdp-button--compact,.lcdp-dialogue-ref__bouton):is(.lcdp-button-accueil-orange,.lcdp-button-accueil-blue,.lcdp-button-accueil-green,.lcdp-button--foret,.lcdp-dialogue-ref__bouton--principal):not(.is-disabled,[aria-disabled="true"]):is(:not(:disabled),[aria-busy="true"]):not(:has(> .lcdp-button-compte__icone)) {
   background-image: var(--lcdp-button-texture) !important;
 }
 
 html .lcdp-button:is(.lcdp-button-orange,.lcdp-button-primary,.lcdp-button-accueil-blue,.lcdp-button-compte--parc,.lcdp-button-compte--coach,.lcdp-button-compte--membre,.lcdp-button-accueil-orange,.lcdp-button-accueil-green,.lcdp-button-accueil-coach):not(.is-disabled):is(:not(:disabled),[aria-busy="true"]):not(:has(> .lcdp-button-compte__icone)),
-html :is(.lcdp-button--compact,.lcdp-dialogue-ref__bouton):is(.lcdp-button-accueil-blue,.lcdp-button-accueil-green,.lcdp-button--foret,.lcdp-dialogue-ref__bouton--principal):not(.is-disabled,[aria-disabled="true"]):is(:not(:disabled),[aria-busy="true"]):not(:has(> .lcdp-button-compte__icone)) {
+html :is(.lcdp-button--compact,.lcdp-dialogue-ref__bouton):is(.lcdp-button-accueil-orange,.lcdp-button-accueil-blue,.lcdp-button-accueil-green,.lcdp-button--foret,.lcdp-dialogue-ref__bouton--principal):not(.is-disabled,[aria-disabled="true"]):is(:not(:disabled),[aria-busy="true"]):not(:has(> .lcdp-button-compte__icone)) {
   box-shadow: 0 10px 15px -3px var(--lcdp-button-texture-shadow), 0 4px 6px -4px var(--lcdp-button-texture-shadow) !important;
 }
 
 html .lcdp-button:is(.lcdp-button-orange,.lcdp-button-primary,.lcdp-button-accueil-blue,.lcdp-button-compte--parc,.lcdp-button-compte--coach,.lcdp-button-compte--membre,.lcdp-button-accueil-orange,.lcdp-button-accueil-green,.lcdp-button-accueil-coach):not(:disabled,.is-disabled):hover:not(:has(> .lcdp-button-compte__icone)),
-html :is(.lcdp-button--compact,.lcdp-dialogue-ref__bouton):is(.lcdp-button-accueil-blue,.lcdp-button-accueil-green,.lcdp-button--foret,.lcdp-dialogue-ref__bouton--principal):not(:disabled,.is-disabled,[aria-disabled="true"]):hover:not(:has(> .lcdp-button-compte__icone)) {
+html :is(.lcdp-button--compact,.lcdp-dialogue-ref__bouton):is(.lcdp-button-accueil-orange,.lcdp-button-accueil-blue,.lcdp-button-accueil-green,.lcdp-button--foret,.lcdp-dialogue-ref__bouton--principal):not(:disabled,.is-disabled,[aria-disabled="true"]):hover:not(:has(> .lcdp-button-compte__icone)) {
   box-shadow: 0 20px 25px -5px var(--lcdp-button-texture-shadow), 0 8px 10px -6px var(--lcdp-button-texture-shadow) !important;
 }
 
@@ -4097,7 +4101,7 @@ body.lcdp-formulaire-unifie .lcdp-box-formulaire__actions .lcdp-button-primary:w
 }
 
 /* Les boutons d’action compacts reprennent la typographie standard. */
-:is(.lcdp-button--compact,.lcdp-dialogue-ref__bouton):is(.lcdp-button-accueil-blue,.lcdp-button-accueil-green,.lcdp-button--foret,.lcdp-dialogue-ref__bouton--principal) {
+:is(.lcdp-button--compact,.lcdp-dialogue-ref__bouton):is(.lcdp-button-accueil-orange,.lcdp-button-accueil-blue,.lcdp-button-accueil-green,.lcdp-button--foret,.lcdp-dialogue-ref__bouton--principal) {
   font-weight: 600;
 }
 
