@@ -6358,9 +6358,11 @@ html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-hom
   align-items: center;
   justify-content: center;
   flex: none;
+  align-self: center;
   width: auto;
   min-width: var(--lcdp-action-ligne-taille, 24px);
   max-width: 100%;
+  height: var(--lcdp-action-ligne-taille, 24px);
   min-height: var(--lcdp-action-ligne-taille, 24px);
   margin: 0;
   padding: var(--lcdp-compteur-padding, 3px 7px);
@@ -6374,6 +6376,7 @@ html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-hom
 /* Variante de lecture compacte, sans modifier les compteurs interactifs. */
 .lcdp-app-wrapper .lcdp-pastille-compteur.lcdp-pastille-compteur--compacte {
   min-width:var(--lcdp-compteur-compact-taille,19px);
+  height:var(--lcdp-compteur-compact-taille,19px);
   min-height:var(--lcdp-compteur-compact-taille,19px);
   padding:var(--lcdp-compteur-compact-padding,1px 4px);
   border-radius:5px;
@@ -6397,7 +6400,7 @@ html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-hom
 .lcdp-app-wrapper .lcdp-button--repli {
   width: var(--lcdp-action-ligne-taille, 24px);
   padding: 0;
-  border-radius: var(--lcdp-radius-button);
+  border-radius: var(--lcdp-action-ligne-rayon, 8px);
   font-size: var(--lcdp-action-ligne-picto, 14px);
   line-height: 1;
 }
