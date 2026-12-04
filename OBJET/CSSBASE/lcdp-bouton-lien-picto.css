@@ -633,6 +633,13 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__ferm
   transform: none;
 }
 
+/* Paiement : couleur de référence conservée pendant la saisie, action désactivée. */
+.lcdp-stripe-page #bouton-payer.lcdp-button-accueil-blue:disabled {
+  background: var(--lcdp-button-texture) !important;
+  border-color: var(--lcdp-color-blue);
+  opacity: .65;
+}
+
 .lcdp-button:focus-visible,
 .lcdp-stripe-page :focus-visible,
 .lcdp-stripe-page #dfa-abandon:focus-visible {
