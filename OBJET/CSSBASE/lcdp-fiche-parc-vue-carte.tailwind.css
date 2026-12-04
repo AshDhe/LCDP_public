@@ -46,19 +46,19 @@
   box-shadow: none;
 }
 :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
-.lcdp-carte-dynamique--vue-fiche .lcdp-box-card-parc-diaporama--recto-seul {
+.lcdp-carte-dynamique--vue-fiche .lcdp-card-recto-verso--recto-seul {
   @apply box-border block w-full min-w-0 mx-auto;
   max-width: 370px;
 }
 :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
-.lcdp-carte-dynamique--vue-fiche .lcdp-box-card-parc-diaporama--recto-seul .lcdp-box-card-parc-diaporama__scene {
+.lcdp-carte-dynamique--vue-fiche .lcdp-card-recto-verso--recto-seul .lcdp-card-recto-verso__scene {
   @apply w-full! aspect-video! h-auto! min-h-0!;
   max-height: none !important;
 }
 :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
-.lcdp-carte-dynamique--vue-fiche .lcdp-box-card-parc-diaporama--recto-seul .lcdp-box-card-parc__media,
+.lcdp-carte-dynamique--vue-fiche .lcdp-card-recto-verso--recto-seul .lcdp-box-card-parc__media,
 :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
-.lcdp-carte-dynamique--vue-fiche .lcdp-box-card-parc-diaporama--recto-seul .lcdp-box-card-parc__image {
+.lcdp-carte-dynamique--vue-fiche .lcdp-card-recto-verso--recto-seul .lcdp-box-card-parc__image {
   @apply w-full h-full! object-cover;
 }
 
@@ -151,29 +151,29 @@ body.lcdp-mes-acces-page #lcdp-mes-acces-fiche-slot .lcdp-box-shift-detail-parc[
 
 /* Spinner des autres boxes du wrapper MES ACCÈS : même dessin et
    même défilement unique, sans apparition de boîte partiellement montée. */
-body.lcdp-mes-acces-page .lcdp-site-main > .lcdp-planning-vue-secondaire > .lcdp-mes-acces-calque-attente {
+body.lcdp-mes-acces-page .lcdp-site-main > .lcdp-mes-acces-vue-secondaire > .lcdp-mes-acces-calque-attente {
   @apply absolute inset-0 z-40 flex items-center justify-center;
   background: var(--lcdp-color-background, #f7f9fb);
 }
-body.lcdp-mes-acces-page .lcdp-site-main > .lcdp-planning-vue-secondaire .lcdp-mes-acces-calque-attente .lcdp-loading-spinner {
+body.lcdp-mes-acces-page .lcdp-site-main > .lcdp-mes-acces-vue-secondaire .lcdp-mes-acces-calque-attente .lcdp-loading-spinner {
   @apply relative flex w-16 h-16 items-center justify-center;
 }
-body.lcdp-mes-acces-page .lcdp-site-main > .lcdp-planning-vue-secondaire .lcdp-mes-acces-calque-attente .lcdp-loading-spinner > svg {
+body.lcdp-mes-acces-page .lcdp-site-main > .lcdp-mes-acces-vue-secondaire .lcdp-mes-acces-calque-attente .lcdp-loading-spinner > svg {
   @apply absolute inset-0 w-full h-full;
 }
-body.lcdp-mes-acces-page .lcdp-site-main > .lcdp-planning-vue-secondaire .lcdp-mes-acces-calque-attente .lcdp-loading-spinner__track {
+body.lcdp-mes-acces-page .lcdp-site-main > .lcdp-mes-acces-vue-secondaire .lcdp-mes-acces-calque-attente .lcdp-loading-spinner__track {
   color: rgba(6, 95, 70, .1);
 }
-body.lcdp-mes-acces-page .lcdp-site-main > .lcdp-planning-vue-secondaire .lcdp-mes-acces-calque-attente .lcdp-loading-spinner__arc {
+body.lcdp-mes-acces-page .lcdp-site-main > .lcdp-mes-acces-vue-secondaire .lcdp-mes-acces-calque-attente .lcdp-loading-spinner__arc {
   color: #e59834;
   animation: lcdp-mes-acces-calque-rotation .8s linear infinite;
 }
-body.lcdp-mes-acces-page .lcdp-site-main > .lcdp-planning-vue-secondaire .lcdp-mes-acces-calque-attente .lcdp-loading-spinner__dot {
+body.lcdp-mes-acces-page .lcdp-site-main > .lcdp-mes-acces-vue-secondaire .lcdp-mes-acces-calque-attente .lcdp-loading-spinner__dot {
   @apply w-2 h-2 rounded-full;
   background: #4e6838;
 }
 @media (prefers-reduced-motion: reduce) {
-  body.lcdp-mes-acces-page .lcdp-site-main > .lcdp-planning-vue-secondaire .lcdp-mes-acces-calque-attente .lcdp-loading-spinner__arc {
+  body.lcdp-mes-acces-page .lcdp-site-main > .lcdp-mes-acces-vue-secondaire .lcdp-mes-acces-calque-attente .lcdp-loading-spinner__arc {
     animation: none;
   }
 }
