@@ -7231,13 +7231,24 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   font: inherit;
   color: inherit;
 }
-.lcdp-box-card-membre--identite .lcdp-box-card-membre__action {
+:is(.lcdp-box-card-membre--identite,.lcdp-box-card-adresse-groupe) .lcdp-box-card-membre__action {
   --lcdp-champ-modifiable-action-size: 24px;
   --lcdp-champ-modifiable-icon-size: 12px;
   --lcdp-champ-action-position: static;
   --lcdp-champ-action-transform: none;
   flex: 0 0 24px;
   align-self: center;
+  margin: 0 0 0 auto;
+}
+.lcdp-box-card-adresse-groupe {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.lcdp-box-card-adresse-groupe > .lcdp-box-formulaire__fields {
+  flex: 1;
+  min-width: 0;
 }
 .lcdp-box-card-membre--identite .lcdp-box-card-membre__portrait {
   flex: 0 0 42px;
