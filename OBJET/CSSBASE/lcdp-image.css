@@ -1470,3 +1470,15 @@ body.lcdp-mes-acces-page .lcdp-mes-acces-entree__photo {
   object-fit:contain;
   border-radius:var(--lcdp-radius-small, 8px);
 }
+
+/* Visuel générique de capture et prévisualisation du selfie. */
+.lcdp-selfie-visuel:is(video, img) {
+  display: block;
+  width: 100%;
+  max-height: min(56dvh, 420px);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--lcdp-radius-small);
+  background: var(--lcdp-color-text);
+  transform: scaleX(-1);
+}
