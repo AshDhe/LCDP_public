@@ -419,7 +419,7 @@ body.lcdp-page-mon-compte
 }
 
 .lcdp-box-dialogue-champ__content {
-  margin-bottom: var(--lcdp-space-3);
+  margin-bottom: 0;
   text-align: left;
 }
 
@@ -948,7 +948,8 @@ dialog.lcdp-box-dialogue-bouton__card[open] {
 
 .lcdp-dialogue-ref, .lcdp-dialogue-ref * { box-sizing: border-box; }
 
-.lcdp-dialogue-ref__card {
+.lcdp-dialogue-ref__card,
+.lcdp-box-dialogue-champ[aria-modal="true"] > .lcdp-box-dialogue-champ__card {
   width: 100%;
   max-width: 384px;
   max-height: calc(100dvh - 32px);
@@ -964,7 +965,8 @@ dialog.lcdp-box-dialogue-bouton__card[open] {
 
 .lcdp-dialogue-ref__icone { margin-inline: auto; }
 
-.lcdp-dialogue-ref__titre {
+.lcdp-dialogue-ref__titre,
+.lcdp-box-dialogue-champ .lcdp-box-dialogue-champ__title {
   margin: 16px 0 0;
   color: #1c1917;
   font-size: 18px;
@@ -984,7 +986,8 @@ dialog.lcdp-box-dialogue-bouton__card[open] {
   white-space: pre-line;
 }
 
-.lcdp-dialogue-ref__actions {
+.lcdp-dialogue-ref__actions,
+.lcdp-box-dialogue-champ .lcdp-box-dialogue-champ__actions {
   margin-top: 24px;
   display: grid;
   grid-template-columns: 1fr;
@@ -993,6 +996,24 @@ dialog.lcdp-box-dialogue-bouton__card[open] {
 
 .lcdp-dialogue-ref__actions--choix {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* DIALOGUE CHAMP : mêmes fondations que les dialogues de référence. */
+.lcdp-box-dialogue-champ .lcdp-box-dialogue-champ__title {
+  margin: 0 auto 12px;
+}
+.lcdp-box-dialogue-champ .lcdp-box-dialogue-champ__actions {
+  margin-top: 8px;
+  align-items: stretch;
+  justify-content: stretch;
+  grid-template-columns: minmax(0, 1fr);
+}
+.lcdp-box-dialogue-champ[aria-modal="true"] {
+  background: rgba(28, 25, 23, .5);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  font-family: var(--lcdp-font-main);
+  -webkit-font-smoothing: antialiased;
 }
 
 /* Fondations des dialogues communs. */
@@ -1164,7 +1185,7 @@ body.lcdp-page-mon-compte [data-lcdp-compte-parcours-contenu] :is(.lcdp-box-dial
 
 body.lcdp-page-mon-compte [data-lcdp-compte-parcours-contenu] .lcdp-box-dialogue-champ__actions {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   align-items: stretch;
 }
 
@@ -1206,7 +1227,7 @@ body.lcdp-page-mon-compte #lcdp-lightbox-slot > :is(.lcdp-compte-dialogue-alias,
 
 body.lcdp-page-mon-compte #lcdp-lightbox-slot > :is(.lcdp-compte-dialogue-alias, .lcdp-compte-dialogue-telephone) .lcdp-box-dialogue-champ__actions {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   align-items: stretch;
   gap: 10px;
   width: 100%;
