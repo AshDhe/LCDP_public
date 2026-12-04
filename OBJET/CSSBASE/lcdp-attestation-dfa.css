@@ -126,6 +126,20 @@ body.lcdp-document-impression { page: lcdp-document-a4; }
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
+
+  /* Attestation A4 : valeurs à la suite des libellés, comme sur la facture. */
+  .lcdp-document-impression [data-lcdp-attestation-dfa] [data-lcdp-attestation-prix] .lcdp-box-card-prix__row {
+    justify-content: flex-start;
+  }
+  .lcdp-document-impression [data-lcdp-attestation-dfa] [data-lcdp-attestation-prix] .lcdp-box-card-prix__row dt {
+    flex: 0 1 auto;
+  }
+  .lcdp-document-impression [data-lcdp-attestation-dfa] [data-lcdp-attestation-prix] .lcdp-box-card-prix__row dd {
+    text-align: left;
+    white-space: normal;
+    min-width: 0;
+    flex: 0 1 auto;
+  }
 }
 
 .lcdp-document-impression [data-lcdp-attestation-dfa] > .lcdp-box-formulaire {
