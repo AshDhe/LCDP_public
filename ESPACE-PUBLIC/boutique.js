@@ -316,11 +316,11 @@
   }
 
   function situationSouscriptionDepuisIndex(session) {
-    const compte = window.LCDP_controleCommande?.situation(session) || "inconnu";
+    const compte = window.LCDP_controleOuverture?.situation(session) || "inconnu";
     if (compte !== "actif") return {type:compte};
     if (!Object.hasOwn(session, "statuda")) return { type: "inconnu" };
     const statut = String(session.statuda ?? "").trim().toLowerCase();
-    if (!window.LCDP_controleCommande.refusFonctionnalite(session,"abonnement")) return { type: "validee" };
+    if (!window.LCDP_controleOuverture.refusFonctionnalite(session,"abonnement")) return { type: "validee" };
     if (statut === "encours") return { type: "encours" };
     if (statut === "non" || statut === "") return { type: "contexte-da" };
     return { type: "inconnu" };
@@ -346,7 +346,7 @@
   }
 
   async function autoriserCommandeBoutique(session) {
-    const type = window.LCDP_controleCommande?.situation(session) || "inconnu";
+    const type = window.LCDP_controleOuverture?.situation(session) || "inconnu";
     if (type === "actif") return true;
     const situation = {type:type === "inconnu" ? "session-inconnue" : type};
     if (type === "compte-ferme") situation.dateLimite = await lireDateLimiteFermetureBoutique();

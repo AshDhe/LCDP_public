@@ -25,11 +25,11 @@
   }
   let chargementControle;
   function chargerControle(){
-    if(window.LCDP_controleCommande?.ouvrirDestination)return Promise.resolve(window.LCDP_controleCommande);
-    if(window.LCDP_chargerControleCommande)return window.LCDP_chargerControleCommande();
+    if(window.LCDP_controleOuverture?.ouvrirDestination)return Promise.resolve(window.LCDP_controleOuverture);
+    if(window.LCDP_chargerControleOuverture)return window.LCDP_chargerControleOuverture();
     if(!chargementControle)chargementControle=new Promise((resolve,reject)=>{
-      const script=document.createElement('script');script.src=urlObjet('/JSBASE/04-controle-statut.js');
-      script.onload=()=>window.LCDP_controleCommande?.ouvrirDestination?resolve(window.LCDP_controleCommande):reject(Error('Contrôle indisponible.'));
+      const script=document.createElement('script');script.src=urlObjet('/JSBASE/04-controle-ouverture.js');
+      script.onload=()=>window.LCDP_controleOuverture?.ouvrirDestination?resolve(window.LCDP_controleOuverture):reject(Error('Contrôle indisponible.'));
       script.onerror=()=>{script.remove();reject(Error('Contrôle indisponible.'));};document.head.append(script);
     }).catch(e=>{chargementControle=null;throw e;});
     return chargementControle;
