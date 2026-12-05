@@ -452,12 +452,26 @@
     operation.controleur.abort(aborter());return true;
   }
   document.addEventListener('keydown',e=>{if(e.key==='Escape' && operation && ['verification','affichage'].includes(operation.phase)){e.preventDefault();e.stopImmediatePropagation();annuler();}},true);
-  // Une navigation cross-document est irréversible après assign ; pageshow BFCache nettoie la source.
+  // En navigation, conserver le masque sur la dernière image du document source.
+  // pagehide précède parfois le premier rendu du document de destination.
+  // La destruction du document libère ses ressources ; le BFCache les libère au retour.
   window.addEventListener('pagehide',()=>{
     const op=operation;
-    if(op){op.controleur.abort(aborter());liberer(op);}
+    if(!op)return;
+    if(op.phase==='navigation'){
+      clearTimeout(op.timer);
+      op.timer=null;
+      return;
+    }
+    op.controleur.abort(aborter());
+    liberer(op);
   });
-  window.addEventListener('pageshow',e=>{if(e.persisted && operation){operation.controleur.abort(aborter());liberer(operation);}});
+  window.addEventListener('pageshow',e=>{
+    if(e.persisted && operation){
+      operation.controleur.abort(aborter());
+      liberer(operation);
+    }
+  });
   function attendreAffichage(signal, afficher, contexte, onVisible) {
     return new Promise((resolve,reject)=>{
       let fini=false;
