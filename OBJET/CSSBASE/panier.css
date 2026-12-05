@@ -105,3 +105,31 @@
   grid-row: 1;
   justify-self: center;
 }
+
+/* Sélection d'une date 1J : composition du calendrier mensuel de référence. */
+.lcdp-date-jour-panier {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lcdp-space-2);
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+}
+.lcdp-date-jour-panier__calendrier:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lcdp-space-2);
+  width: 100%;
+  min-width: 0;
+}
+.lcdp-date-jour-panier__calendrier .lcdp-box-calendrier-mois__month {
+  min-width: 0;
+  font-size: clamp(1rem, 4vw, 1.4rem);
+}
+.lcdp-date-jour-panier__calendrier .lcdp-box-calendrier-mois__grid {
+  min-height: 0;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.lcdp-date-jour-panier__calendrier > p {
+  margin: 0;
+}
