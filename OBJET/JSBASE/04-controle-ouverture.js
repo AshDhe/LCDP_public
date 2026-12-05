@@ -1,7 +1,7 @@
 /* LCDP — contrôle unique des ouvertures.
  * Emplacement cible : OBJET/JSBASE/04-controle-ouverture.js (LCDP_public).
  * Charger avant les gestionnaires de clic. Aucun CSS, aucune écriture métier
- * (hors déconnexion explicitement confirmée), aucun contrôle de verrouillage.
+ * (hors déconnexion ou annulation du panier explicitement confirmées), aucun contrôle de verrouillage.
  * Les Workers et les contrôles défensifs des destinations restent obligatoires.
  *
  * Contrat d'intégration :
@@ -64,7 +64,7 @@
     if (!base) throw erreur('Le service de vérification des droits n’est pas configuré.');
     return String(base).replace(/\/+$/, '');
   }
-  async function requete(nom, chemin, signal, { methode = 'GET', delai = 15000 } = {}) {
+  async function requete(nom, chemin, signal, { methode = 'GET', delai = 15000, corps } = {}) {
     verifierSignal(signal);
     const controleur = new AbortController();
     const relayer = () => controleur.abort(signal.reason || aborter());
@@ -73,7 +73,8 @@
     try {
       const reponse = await fetch(endpoint(nom) + chemin, {
         method: methode, credentials: 'include', cache: 'no-store',
-        headers: { Accept: 'application/json' }, signal: controleur.signal
+        headers: { Accept: 'application/json', ...(corps!==undefined?{'Content-Type':'application/json'}:{}) },
+        body: corps===undefined?undefined:JSON.stringify(corps), signal: controleur.signal
       });
       const data = await reponse.json().catch(() => null);
       verifierSignal(signal);
@@ -250,7 +251,33 @@
   }
   function suitePanier(presentation,choix) {
     if(!presentation.actionsPanier.some(a=>a.valeur===choix))return 'stop';
-    return choix==='reprendre_panier'?'reprendre':choix==='annuler_panier'?'recommencer':choix==='continuer_panier'?'nouvelle':'stop';
+    return choix==='reprendre_panier'?'reprendre':choix==='annuler_panier'?'annulation_confirmee':choix==='continuer_panier'?'nouvelle':'stop';
+  }
+  // Confirmation sur la page source : NON restaure le dialogue, OUI annule sans navigation.
+  async function choisirActionPanier(p,contexte) {
+    while(true){
+      const choix=await afficherDialogue(p,contexte);
+      verifierSignal(contexte.signal);
+      if(choix!=='annuler_panier')return choix;
+      const confirmation=await afficherDialogue({profil:'suppression',titre:'Annuler le panier',
+        message:'Les accès planifiés dans le cadre de ce panier sont également annulés.',
+        libelleAction:'Oui, annuler le panier',libelleAnnuler:'Conserver le panier',valeurAction:'supprimer'},contexte);
+      verifierSignal(contexte.signal);
+      if(confirmation==='supprimer')return choix;
+    }
+  }
+  async function annulerPanierConfirme(panier,op) {
+    const signal=op.controleur.signal;
+    op.phase='verification';
+    op.terminer=commencerAttente('Annulation de votre panier');
+    const actuel=await lirePanierCommande(signal);
+    if(!actuel||String(actuel.idpanier)!==String(panier.idpanier)||!['en_cours','pret_paiement'].includes(actuel.statut))
+      throw erreur('Votre panier a changé. Vérifiez votre commande avant de poursuivre.');
+    const rep=await requete('panier','/annuler',signal,{methode:'POST',corps:{idpanier:actuel.idpanier}});
+    if(!rep.reponse.ok||rep.data?.ok!==true)throw erreur('L’annulation de votre panier n’est pas confirmée.');
+    const restant=await lirePanierCommande(signal);
+    if(restant&&String(restant.idpanier)===String(actuel.idpanier))throw erreur('L’annulation de votre panier n’est pas confirmée.');
+    window.dispatchEvent(new CustomEvent('lcdp:panier-annule',{detail:{idpanier:actuel.idpanier}}));
   }
   // A l'arrivée ou pour une ouverture locale, relire le panier. L'intention
   // transmise n'est jamais un droit : elle doit correspondre au panier courant.
@@ -271,9 +298,11 @@
       }
       const p=dialoguePanier(panier,nature);
       let choix=null;
-      if(intention&&String(panier.idpanier)===String(intention.idpanier)&&p.actionsPanier.some(a=>a.valeur===intention.action))choix=intention.action;
-      if(!choix)choix=await afficherDialogue(p,{signal:c.signal,onAffiche:visible,focus:document.activeElement});
-      return {suite:suitePanier(p,choix),panier};
+      if(intention&&intention.action!=='annuler_panier'&&String(panier.idpanier)===String(intention.idpanier)&&p.actionsPanier.some(a=>a.valeur===intention.action))choix=intention.action;
+      if(!choix)choix=await choisirActionPanier(p,{signal:c.signal,onAffiche:visible,focus:document.activeElement});
+      const suite=suitePanier(p,choix);
+      if(suite==='annulation_confirmee'){await annulerPanierConfirme(panier,op);return {suite:'annule'};}
+      return {suite,panier};
     } catch(e) {
       if(c.signal.aborted||e?.name==='AbortError')return {suite:'stop'};
       throw e;
@@ -411,7 +440,7 @@
   }
   async function chargerDialogue(p, signal) {
     const profil = p.profil || 'information';
-    if (!['information','erreur','abonnement-impaye','compte-ferme','choix'].includes(profil)) throw erreur('Profil de dialogue indisponible.');
+    if (!['information','erreur','abonnement-impaye','compte-ferme','choix','suppression'].includes(profil)) throw erreur('Profil de dialogue indisponible.');
     const css=urlSite('objet','/CSSBASE/lcdp-boite-dialogue.css');
     if(typeof window.LCDP_chargerCssDialogueUneFois==='function')await window.LCDP_chargerCssDialogueUneFois(css);
     else if(![...document.querySelectorAll('link[rel="stylesheet"]')].some(l=>l.href===new URL(css,location.href).href)){
@@ -427,9 +456,9 @@
     const boite = template.content.querySelector('[data-lcdp-dialogue-reference="'+profil+'"]');
     const titre = boite?.querySelector('[data-lcdp-dialogue-titre]');
     const message = boite?.querySelector('[data-lcdp-dialogue-message]');
-    const bouton = boite?.querySelector(profil==='choix'?'[data-lcdp-dialogue-action="confirmer"]':profil==='erreur'?'[data-lcdp-dialogue-action="fermer"]':'[data-lcdp-dialogue-action="compris"]');
-    const annuler = profil==='choix' ? boite?.querySelector('[data-lcdp-dialogue-action="annuler"]') : null;
-    if (!boite || !titre || !message || !bouton || (profil==='choix'&&!annuler)) throw erreur('Structure du dialogue de référence indisponible.');
+    const bouton = boite?.querySelector(profil==='suppression'?'[data-lcdp-dialogue-action="supprimer"]':profil==='choix'?'[data-lcdp-dialogue-action="confirmer"]':profil==='erreur'?'[data-lcdp-dialogue-action="fermer"]':'[data-lcdp-dialogue-action="compris"]');
+    const annuler = profil==='suppression' ? boite?.querySelector('[data-lcdp-dialogue-action="conserver"]') : profil==='choix' ? boite?.querySelector('[data-lcdp-dialogue-action="annuler"]') : null;
+    if (!boite || !titre || !message || !bouton || (['choix','suppression'].includes(profil)&&!annuler)) throw erreur('Structure du dialogue de référence indisponible.');
     boite.dataset.lcdpDialogueContext = 'conteneur';
     if (p.titre) titre.textContent=p.titre;
     if (p.message != null) {
@@ -638,11 +667,13 @@
       }
       if(resultat.refus){
         op.phase='refus';
-        const choix=await afficherDialogue(resultat.refus,contexte);
+        const choix=await (resultat.refus.actionsPanier?choisirActionPanier(resultat.refus,contexte):afficherDialogue(resultat.refus,contexte));
         verifierSignal(signal);
         // Une reprise explicite ouvre directement le panier choisi, jamais une seconde boîte récapitulative.
         if(resultat.refus.actionsPanier){
-          if(suitePanier(resultat.refus,choix)==='stop')return 'bloque';
+          const suite=suitePanier(resultat.refus,choix);
+          if(suite==='stop')return 'bloque';
+          if(suite==='annulation_confirmee'){await annulerPanierConfirme(resultat.refus.panierCommande,op);return 'bloque';}
           const destination=options.destination||destinationParDefaut(options);
           if(!destination)throw erreur('La page de commande est indisponible.');
           verifierRouteMetier(destination,options.fonctionnalite);
