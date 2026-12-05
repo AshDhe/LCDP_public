@@ -1230,7 +1230,10 @@ body.lcdp-page-reserver #lcdp-planifier-calendrier-slot
   max-height: var(--lcdp-date-jour-panier-hauteur);
   aspect-ratio: auto;
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
+  place-content: center;
+  text-align: center;
   padding: 0;
   margin: 0;
   gap: 0;
@@ -1240,6 +1243,8 @@ body.lcdp-page-reserver #lcdp-planifier-calendrier-slot
 }
 .lcdp-date-jour-panier__calendrier .lcdp-box-card-jour-in-calendrier-mois__number {
   display: block;
+  width: 100%;
+  place-self: center;
   margin: 0;
   padding: 0;
   font-size: .68rem;
