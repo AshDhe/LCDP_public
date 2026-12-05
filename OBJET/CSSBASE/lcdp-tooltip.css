@@ -71,3 +71,16 @@
     transition: none;
   }
 }
+
+/* CARD PARC LIGHT : ancrage au pied de la carte, à l'intérieur du média
+   masqué par overflow: hidden. Le design commun reste inchangé. */
+.lcdp-card-parc-light__actions .lcdp-tooltip {
+  position: static;
+}
+
+.lcdp-card-parc-light__actions .lcdp-tooltip__bubble {
+  inset-inline-start: auto;
+  inset-inline-end: 8px;
+  max-inline-size: min(240px, calc(100% - 16px));
+  transform: translateY(-8px);
+}
