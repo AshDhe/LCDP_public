@@ -71,3 +71,32 @@
     transition: none;
   }
 }
+
+/* Couche d'affichage hors des conteneurs rognés.
+   Aucun changement des valeurs graphiques de .lcdp-tooltip__bubble. */
+.lcdp-tooltip__bubble.lcdp-tooltip__bubble--flottante {
+  position: fixed;
+  inset: auto 16px 16px;
+  margin: 0 auto;
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+  z-index: 2147483647;
+  max-block-size: calc(100dvh - 32px);
+  overflow: auto;
+}
+.lcdp-tooltip__bubble--flottante:not([data-lcdp-tooltip-ouvert]),
+.lcdp-tooltip__bubble--flottante[hidden] {
+  display: none;
+}
+.lcdp-tooltip__bubble--flottante::before {
+  content: none;
+}
+@supports (position-area: top) {
+  .lcdp-tooltip__bubble--flottante.lcdp-tooltip__bubble--ancree {
+    inset: auto;
+    margin: 8px;
+    position-area: top;
+    position-try-fallbacks: flip-block;
+  }
+}
