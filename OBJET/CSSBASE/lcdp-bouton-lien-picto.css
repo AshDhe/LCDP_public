@@ -3940,6 +3940,7 @@ body.lcdp-formulaire-unifie .lcdp-box-formulaire__actions .lcdp-button-primary:w
   min-width: 0;
   min-height: 48px;
   height: auto;
+  margin: 0 auto;
   padding: 12px 10px;
   border-radius: 16px;
   font: inherit;
@@ -3985,8 +3986,8 @@ body.lcdp-formulaire-unifie .lcdp-box-formulaire__actions .lcdp-button-primary:w
 
 /* Palette unique des décisions : confirmer en vert, renoncer en blanc.
    Les pictogrammes d'alerte gardent leur rôle ; aucune couleur ne dépend d'une page. */
-[data-lcdp-box-dialogue-champ] [data-lcdp-dialogue-champ-submit],
-[data-lcdp-dialogue-reference] [data-lcdp-dialogue-action]:is([data-lcdp-dialogue-action="confirmer"],[data-lcdp-dialogue-action="supprimer"]),
+html [data-lcdp-box-dialogue-champ] [data-lcdp-dialogue-champ-submit],
+html [data-lcdp-dialogue-reference] [data-lcdp-dialogue-action]:is([data-lcdp-dialogue-action="confirmer"],[data-lcdp-dialogue-action="supprimer"]),
 .lcdp-panier-existant .lcdp-box-dialogue-bouton__actions .lcdp-button-primary,
 .planning-confirmation__actions :is(.planning-confirmation__valider,.planning-sortie-danger),
 .lcdp-box-diginum[data-lcdp-montant] .lcdp-box-diginum__validate,
@@ -4001,8 +4002,8 @@ body.lcdp-formulaire-unifie .lcdp-box-formulaire__actions .lcdp-button-primary:w
   font-weight: 600;
 }
 
-[data-lcdp-box-dialogue-champ] [data-lcdp-dialogue-champ-submit]:is(:hover,:focus-visible):not(:disabled),
-[data-lcdp-dialogue-reference] [data-lcdp-dialogue-action]:is([data-lcdp-dialogue-action="confirmer"],[data-lcdp-dialogue-action="supprimer"]):is(:hover,:focus-visible):not(:disabled),
+html [data-lcdp-box-dialogue-champ] [data-lcdp-dialogue-champ-submit]:is(:hover,:focus-visible):not(:disabled),
+html [data-lcdp-dialogue-reference] [data-lcdp-dialogue-action]:is([data-lcdp-dialogue-action="confirmer"],[data-lcdp-dialogue-action="supprimer"]):is(:hover,:focus-visible):not(:disabled),
 .lcdp-panier-existant .lcdp-box-dialogue-bouton__actions .lcdp-button-primary:is(:hover,:focus-visible):not(:disabled),
 .planning-confirmation__actions :is(.planning-confirmation__valider,.planning-sortie-danger):is(:hover,:focus-visible):not(:disabled),
 .lcdp-box-diginum[data-lcdp-montant] .lcdp-box-diginum__validate:is(:hover,:focus-visible):not(:disabled),
@@ -4012,12 +4013,13 @@ body.lcdp-formulaire-unifie .lcdp-box-formulaire__actions .lcdp-button-primary:w
   color: #fff;
 }
 
-[data-lcdp-box-dialogue-champ] [data-lcdp-dialogue-champ-cancel],
-[data-lcdp-dialogue-reference] [data-lcdp-dialogue-action]:is([data-lcdp-dialogue-action="annuler"],[data-lcdp-dialogue-action="conserver"]),
+html [data-lcdp-box-dialogue-champ] [data-lcdp-dialogue-champ-cancel],
+html [data-lcdp-dialogue-reference] [data-lcdp-dialogue-action]:is([data-lcdp-dialogue-action="annuler"],[data-lcdp-dialogue-action="conserver"]),
 .lcdp-panier-existant .lcdp-box-dialogue-bouton__actions .lcdp-button-secondary,
 .planning-confirmation__actions button:not(.planning-confirmation__valider,.planning-sortie-danger),
 .lcdp-box-diginum[data-lcdp-montant] .lcdp-box-diginum__cancel,
 #lcdp-rdv-da-dialogue [data-rdv-da-actions] button:not([type=submit]) {
+  --lcdp-button-texture: none;
   background: #fff;
   background-image: none;
   border: 1px solid #e7e5e4;
@@ -4026,8 +4028,8 @@ body.lcdp-formulaire-unifie .lcdp-box-formulaire__actions .lcdp-button-primary:w
   font-weight: 700;
 }
 
-[data-lcdp-box-dialogue-champ] [data-lcdp-dialogue-champ-cancel]:is(:hover,:focus-visible):not(:disabled),
-[data-lcdp-dialogue-reference] [data-lcdp-dialogue-action]:is([data-lcdp-dialogue-action="annuler"],[data-lcdp-dialogue-action="conserver"]):is(:hover,:focus-visible):not(:disabled),
+html [data-lcdp-box-dialogue-champ] [data-lcdp-dialogue-champ-cancel]:is(:hover,:focus-visible):not(:disabled),
+html [data-lcdp-dialogue-reference] [data-lcdp-dialogue-action]:is([data-lcdp-dialogue-action="annuler"],[data-lcdp-dialogue-action="conserver"]):is(:hover,:focus-visible):not(:disabled),
 .lcdp-panier-existant .lcdp-box-dialogue-bouton__actions .lcdp-button-secondary:is(:hover,:focus-visible):not(:disabled),
 .planning-confirmation__actions button:not(.planning-confirmation__valider,.planning-sortie-danger):is(:hover,:focus-visible):not(:disabled),
 .lcdp-box-diginum[data-lcdp-montant] .lcdp-box-diginum__cancel:is(:hover,:focus-visible):not(:disabled),
