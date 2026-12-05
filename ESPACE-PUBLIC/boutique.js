@@ -435,7 +435,9 @@
     const urlRetour = new URL(window.location.href);
     const retour = urlRetour.searchParams.get("retour");
     const cibleRetour = retour === "dfa" ? don : retour === "bienfaiteur" ? bienfaiteur : retour === "abonnement" ? souscrire : null;
-    if (cibleRetour) {
+    if (["abonnement", "bienfaiteur", "dfa"].includes(retour)) {
+      // Un retour de commande n'est jamais un lien d'ouverture de commande,
+      // même si le bouton cible n'a pas encore été monté.
       urlRetour.hash = retour === "bienfaiteur" || retour === "dfa" ? "dfa" : "boutique";
       urlRetour.searchParams.delete("retour");
       window.history.replaceState(window.history.state,"",urlRetour.href);
