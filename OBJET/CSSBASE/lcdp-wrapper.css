@@ -1,8 +1,8 @@
 /* WRAPPER — accès historique aux feuilles de composition des pages, sans règle de page dans le socle. */
-@import url("./lcdp-accueil.css?v=20261205-wrapper-v4");
-@import url("./lcdp-planifier-page.css?v=20261205-wrapper-v4");
-@import url("./lcdp-admin-layout.css?v=20261205-wrapper-v4");
-@import url("./lcdp-ecrans-systeme.css?v=20261205-wrapper-v4");
+@import url("./lcdp-accueil.css?v=20261205-wrapper-v5");
+@import url("./lcdp-planifier-page.css?v=20261205-wrapper-v5");
+@import url("./lcdp-admin-layout.css?v=20261205-wrapper-v5");
+@import url("./lcdp-ecrans-systeme.css?v=20261205-wrapper-v5");
 
 /* WRAPPER — enveloppe standard et enveloppe de tunnel. Aucune composition d’accueil ou de PLANIFIER. */
 @media (max-width: 767px) {
@@ -1067,31 +1067,7 @@ body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :i
   overflow: visible;
 }
 
-.lcdp-box-workflow-commande__content > .lcdp-box-calendrier-mois {
-  position: static;
-  inset: auto;
-  z-index: auto;
-  width: 100%;
-  padding: 0;
-  background: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  display: block;
-}
-
-.lcdp-box-workflow-commande__content .lcdp-box-calendrier-mois__card {
-  width: 100%;
-  max-width: none;
-  max-height: none;
-  overflow: visible;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  position: static;
-}
-
+.lcdp-box-workflow-commande__content > .lcdp-box-calendrier-mois,
 .lcdp-box-workflow-reservation__content > .lcdp-box-calendrier-mois,
 .lcdp-box-workflow-reservation__content > .lcdp-box-calendrier-jour {
   position: static;
@@ -1105,6 +1081,7 @@ body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :i
   display: block;
 }
 
+.lcdp-box-workflow-commande__content .lcdp-box-calendrier-mois__card,
 .lcdp-box-workflow-reservation__content .lcdp-box-calendrier-mois__card,
 .lcdp-box-workflow-reservation__content .lcdp-box-calendrier-jour__card {
   width: 100%;
