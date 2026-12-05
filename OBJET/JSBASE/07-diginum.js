@@ -26,7 +26,8 @@
   /**
    * ouvrir({ titre, placeholder, longueurMax, autoValider, verifier }) → Promise<string|null>
    * autoValider(code) : retourne true si la saisie doit être soumise.
-   * verifier(code) : retourne null/false/"" si valide, sinon un message d'erreur.
+   * verifier(code) : retourne null/false/"" si valide, sinon un message de refus.
+   * notifierRefus(message, profil) : notification optionnelle, sans changer les autres consommateurs.
    * modeMontant: true active la virgule, la validation explicite et la fermeture par bouton.
    * En mode code, le déclencheur reste autoValider.
    */
@@ -91,6 +92,7 @@
     let code = modeMontant && /^\d{1,3}(?:,\d{1,2})?$/.test(String(options.valeurInitiale || "")) ? String(options.valeurInitiale) : "";
     if (modeMontant) affichage.value = code;
     let verificationEnCours = false;
+    let notificationEnCours = false;
     let ferme = false;
     let resoudre;
     const resultat = new Promise(resolve => { resoudre = resolve; });
@@ -148,6 +150,19 @@
       zoneMessage.textContent = String(message || "");
       zoneMessage.hidden = !message;
     }
+    async function notifierRefus(message, profil) {
+      if (typeof options.notifierRefus !== "function") { montrerMessage(message); return; }
+      notificationEnCours = true;
+      const inertInitial = racine.inert;
+      racine.inert = true;
+      try { await options.notifierRefus(String(message), profil); }
+      catch { montrerMessage(message); }
+      finally {
+        racine.inert = inertInitial;
+        notificationEnCours = false;
+        if (!ferme) carte.focus({preventScroll:true});
+      }
+    }
     function fermer(valeur) {
       if (ferme) return;
       ferme = true;
@@ -169,10 +184,10 @@
       try {
         const message = typeof options.verifier === "function" ? await options.verifier(code) : null;
         if (ferme) return;
-        if (message) { montrerMessage(String(message)); return; }
+        if (message) { await notifierRefus(String(message), "information"); return; }
         fermer(code);
       } catch (erreur) {
-        if (!ferme) montrerMessage(erreur?.message || "Vérification indisponible. Réessayez.");
+        if (!ferme) await notifierRefus(erreur?.message || "Vérification indisponible. Réessayez.", erreur?.information === true ? "information" : "erreur");
       } finally {
         verificationEnCours = false;
         racine.removeAttribute("aria-busy");
@@ -194,7 +209,7 @@
       montrerMessage("");
     }
     function clavier(event) {
-      if (ferme) return;
+      if (ferme || notificationEnCours) return;
       if (event.key === "Escape") {
         event.preventDefault();
         event.stopPropagation();
