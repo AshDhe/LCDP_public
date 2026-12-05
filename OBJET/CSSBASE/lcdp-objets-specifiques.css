@@ -1724,55 +1724,42 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 /* OBJET : CARTE DÉPARTEMENT — carte interactive, liste carte et fiche parc.
    Structure SVG, navigation, cartouche et variantes d'intégration.
    Textes, pictogrammes, champs et images : feuilles propriétaires. */
-:is(#lcdp-planifier-fiche-overlay-slot,#lcdp-fiche-parc-slot,#lcdp-mes-acces-fiche-slot) .lcdp-carte-dynamique--vue-fiche {
+/* Vue Carte de la fiche : même cartouche sous la carte dans tous les espaces. */
+.lcdp-carte-dynamique--vue-fiche {
   width: 100%;
-  min-width: calc(var(--spacing, 0.25rem) * 0);
+  min-width: 0;
+  max-width: none;
+  margin-inline: 0;
 }
-
-:is(#lcdp-planifier-fiche-overlay-slot,#lcdp-fiche-parc-slot,#lcdp-mes-acces-fiche-slot) .lcdp-carte-dynamique--vue-fiche .lcdp-planifier-carte-cartouche {
-  position: static !important;
-  margin-top: calc(var(--spacing, 0.25rem) * 4) !important;
+.lcdp-carte-dynamique--vue-fiche .lcdp-planifier-carte-cartouche {
+  position: static;
+  inset: auto;
+  transform: none;
   display: grid;
   width: 100%;
-  min-width: calc(var(--spacing, 0.25rem) * 0);
-  gap: calc(var(--spacing, 0.25rem) * 3);
+  min-width: 0;
+  margin: var(--lcdp-space-2) 0 0;
+  padding: 0;
+  gap: var(--lcdp-space-2);
   overflow: visible;
-  background-color: transparent;
-  padding: calc(var(--spacing, 0.25rem) * 0);
-  inset: auto !important;
-  transform: none !important;
-  max-width: 100%;
-  margin-inline: auto;
+  background: transparent;
   border: 0;
   box-shadow: none;
 }
-
-:is(#lcdp-planifier-fiche-overlay-slot,#lcdp-fiche-parc-slot,#lcdp-mes-acces-fiche-slot) .lcdp-carte-dynamique--vue-fiche .lcdp-card-recto-verso--recto-seul {
-  margin-inline: auto;
+.lcdp-carte-dynamique--vue-fiche .lcdp-card-recto-verso--recto-seul {
   box-sizing: border-box;
   display: block;
   width: 100%;
-  min-width: calc(var(--spacing, 0.25rem) * 0);
+  min-width: 0;
   max-width: 370px;
+  margin-inline: auto;
 }
-
-:is(#lcdp-planifier-fiche-overlay-slot,#lcdp-fiche-parc-slot,#lcdp-mes-acces-fiche-slot) .lcdp-carte-dynamique--vue-fiche .lcdp-card-recto-verso--recto-seul .lcdp-card-recto-verso__scene {
-  aspect-ratio: var(--aspect-video, 16 / 9) !important;
-  height: auto !important;
-  min-height: calc(var(--spacing, 0.25rem) * 0) !important;
-  width: 100% !important;
-  max-height: none !important;
-}
-
-#lcdp-mes-acces-fiche-slot .lcdp-carte-dynamique--fiche-parc.lcdp-carte-dynamique--vue-fiche {
-  width: 100% !important;
-  max-width: 100% !important;
-  margin-inline: 0 !important;
-}
-
-#lcdp-mes-acces-fiche-slot .lcdp-carte-dynamique--vue-fiche .lcdp-carte-dynamique__map-shell {
-  width: 100% !important;
-  max-width: 100% !important;
+.lcdp-carte-dynamique--vue-fiche .lcdp-card-recto-verso--recto-seul .lcdp-card-recto-verso__scene {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: none;
 }
 
 .lcdp-carte-dynamique {
@@ -2048,21 +2035,20 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 }
 
 @media (min-width: 768px) {
-:is(#lcdp-planifier-fiche-overlay-slot,#lcdp-fiche-parc-slot,#lcdp-mes-acces-fiche-slot) .lcdp-box-fiche-parc__section--map .lcdp-carte-dynamique--fiche-parc .lcdp-carte-dynamique__map-shell {
+  .lcdp-carte-dynamique--fiche-parc.lcdp-carte-dynamique--vue-fiche .lcdp-carte-dynamique__map-shell {
     box-sizing: border-box;
-    aspect-ratio: 1 / 1 !important;
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
+    aspect-ratio: 1;
+    height: auto;
+    min-height: 0;
+    max-height: none;
   }
-
-  :is(#lcdp-planifier-fiche-overlay-slot,#lcdp-fiche-parc-slot,#lcdp-mes-acces-fiche-slot) .lcdp-box-fiche-parc__section--map .lcdp-carte-dynamique--fiche-parc .lcdp-carte-dynamique__map {
-    position: absolute !important;
+  .lcdp-carte-dynamique--fiche-parc.lcdp-carte-dynamique--vue-fiche .lcdp-carte-dynamique__map {
+    position: absolute;
     inset: 0;
-    width: 100% !important;
-    height: 100% !important;
-    min-height: 0 !important;
-    max-height: none !important;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-height: none;
   }
 }
 
