@@ -688,18 +688,42 @@ body.lcdp-page-reserver :is(#lcdp-planifier-calendrier-slot, #lcdp-planifier-jou
   margin: 0 !important;
 }
 
+/* Navigation du planning : deux chevrons du carrousel seuls, sous le contenu. */
+body.lcdp-page-reserver .lcdp-planifier-navigation-carrousel.lcdp-box-carousel--progression {
+  border: 0;
+}
 body.lcdp-page-reserver .lcdp-planifier-navigation-carrousel .lcdp-box-carousel__navigation {
-  display: grid;
-  grid-template-columns: 24px minmax(0, 1fr) 24px;
+  display: flex;
+  justify-content: center;
   align-items: center;
+  gap: 20px;
   width: 100%;
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
-
-body.lcdp-page-reserver .lcdp-planifier-navigation-carrousel .lcdp-box-carousel__navigation > :nth-child(2) {
-  min-width: 0;
-  width: 100%;
-  text-align: center;
+body.lcdp-page-reserver .lcdp-planifier-navigation-carrousel .lcdp-box-carousel__navigation > .lcdp-box-carousel__button {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  max-width: 36px;
+  max-height: 36px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+body.lcdp-page-reserver .lcdp-planifier-navigation-carrousel .lcdp-box-carousel__navigation > .lcdp-box-carousel__button::before {
+  content: none;
+}
+body.lcdp-page-reserver .lcdp-planifier-navigation-carrousel .lcdp-box-carousel__chevron {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.4;
+}
+body.lcdp-page-reserver .lcdp-planifier-navigation-carrousel .lcdp-box-carousel__chevron path {
+  stroke-width: 2.4;
 }
 
 /* Catalogue PLANIFIER : titre commun, croix sur le même axe et sous-titre départemental. */
@@ -1019,7 +1043,7 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-jour-f
 body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-navigation-carrousel {
   width: 100%;
 }
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-navigation-carrousel .lcdp-planifier-heure-entete-date {
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-heure-entete-date {
   text-align: center;
   /* Deux lignes réservées : les jours et mois longs ne changent pas l'axe. */
   width: 100%;
@@ -1028,11 +1052,6 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-naviga
   display: flex !important;
   align-items: center;
   justify-content: center;
-}
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-navigation-carrousel .lcdp-box-carousel__navigation {
-  grid-template-columns: 24px minmax(0, 1fr) 24px;
-  align-items: center;
-  min-width: 0;
 }
 body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-navigation-carrousel .lcdp-box-carousel__button[aria-disabled="true"] {
   opacity: .4;
