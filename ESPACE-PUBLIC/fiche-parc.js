@@ -2059,8 +2059,7 @@
         ? new RegExp("(?:\\s*[-–—]\\s*|\\s*\\()" + departement + "\\)?\\s*$", "i")
         : null;
       const nomSansNumero = suffixe ? nomParc.replace(suffixe, "").trim() : nomParc;
-      const titreClassique = (nomSansNumero + (departement ? " (" + departement + ")" : ""))
-        .toLocaleUpperCase("fr-FR");
+      const titreClassique = nomParcAffiche(nomSansNumero + (departement ? " (" + departement + ")" : ""));
 
       if (titre) {
         const titreComplet = titre.closest(".lcdp-box-card-parc__title");
@@ -2073,10 +2072,7 @@
         media.classList.add("lcdp-box-card-parc__media--avec-nom");
         const nomImage = card.querySelector("[data-lcdp-card-parc-nom-image]");
         if (nomImage) {
-          const court = titreClassique
-            .replace(/^(?:parc\s+(?:(?:de|du|des)\s+|d[’']\s*)?)+/i, "")
-            .trim();
-          nomImage.textContent = court || titreClassique;
+          nomImage.textContent = nomParcAffiche(titreClassique);
         }
         card.querySelector(".lcdp-box-card-parc__body")?.remove();
       }
