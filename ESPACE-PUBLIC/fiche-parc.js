@@ -712,7 +712,7 @@
 
     retourFiche.removeAttribute("aria-current");
     retourFiche.setAttribute("aria-label", "Retour à la fiche du parc");
-    retourFiche.title = "Retour à la fiche du parc";
+    retourFiche.setAttribute("data-lcdp-tooltip", "Retour à la fiche du parc");
     retourFiche.addEventListener("click", (event) => {
       event.preventDefault();
       executerActionFiche(options.onRetourFiche, parc);
@@ -2530,8 +2530,7 @@
       "aria-label",
       configuration.ariaLabel || configuration.libelle
     );
-    bouton.title =
-      configuration.ariaLabel || configuration.libelle;
+    bouton.setAttribute("data-lcdp-tooltip", configuration.ariaLabel || configuration.libelle);
 
     const icone = document.createElement("img");
     icone.className =
@@ -3309,7 +3308,7 @@
     const plagesOuvertes = Object.values(planningJour?.plages || {}).filter(p => p.ouverte === true);
     const complet = plagesOuvertes.length > 0 && plagesOuvertes.every(p => Number(p.jauge) >= 100);
     card.disabled = estPasse || !ouvert || complet;
-    if (complet) card.title = "Toutes les plages sont complètes.";
+    if (complet) card.setAttribute("data-lcdp-tooltip", "Toutes les plages sont complètes.");
 
     if (estPasse) {
       card.classList.add(
@@ -3324,8 +3323,7 @@
     }
 
     if (!card.disabled) {
-      card.title =
-        "Afficher le détail horaire de la journée";
+      card.setAttribute("data-lcdp-tooltip", "Afficher le détail horaire de la journée");
       card.removeAttribute("aria-disabled");
     } else {
       card.setAttribute("aria-disabled", "true");
@@ -3346,7 +3344,7 @@
       slot.className =
         "lcdp-box-card-jour-in-calendrier-mois__slot";
       slot.removeAttribute("style");
-      slot.removeAttribute("title");
+      slot.removeAttribute("data-lcdp-tooltip");
       appliquerRenduPlagePlanningCommun(
         slot,
         nomPlage,
@@ -3364,10 +3362,10 @@
   ) {
     if (!plage || plage.ouverte !== true) {
       slot.style.visibility = "hidden";
-      slot.title = construireTitrePlagePlanningCommun(
+      slot.setAttribute("data-lcdp-tooltip", construireTitrePlagePlanningCommun(
         nomPlage,
         null
-      );
+      ));
       return;
     }
 
@@ -3406,10 +3404,10 @@
     }
 
     ajouterJaugePersonnelle(slot, plage.planningMembre, false);
-    slot.title = construireTitrePlagePlanningCommun(
+    slot.setAttribute("data-lcdp-tooltip", construireTitrePlagePlanningCommun(
       nomPlage,
       plage
-    );
+    ));
   }
 
   async function ouvrirJourPlanningParcCommun(
@@ -3974,9 +3972,9 @@
       );
     }
 
-    card.title = modeReservationMembre
+    card.setAttribute("data-lcdp-tooltip", modeReservationMembre
       ? "Choisir la plage " + libelle
-      : libelle;
+      : libelle);
     card.setAttribute(
       "aria-label",
       modeReservationMembre
@@ -3999,8 +3997,8 @@
     if (modeReservationMembre && (reserveAilleurs || occupes)) {
       card.classList.add("lcdp-planifier-heure--reservation");
       card.dataset.indisponible = "deja-reserve";
-      card.title = "Vous avez déjà un accès planifié sur cette plage.";
-      card.setAttribute("aria-label", card.title);
+      card.setAttribute("data-lcdp-tooltip", "Vous avez déjà un accès planifié sur cette plage.");
+      card.setAttribute("aria-label", card.getAttribute("data-lcdp-tooltip"));
     }
     const dateDebut = construireDateBookdFicheParc(contexte.jour.date, segment.debut);
     if (modeReservationMembre && !occupes && (Number(segment.jauge) >= 100 || !dateDebut || Date.parse(dateDebut) <= Date.now())) {
