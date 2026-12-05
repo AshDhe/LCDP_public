@@ -129,6 +129,7 @@ body.lcdp-page-reserver #lcdp-planifier-dialogues-slot > :is(
    Les boutons activent uniquement .lcdp-action-attente et aria-busy. */
 /* Indicateur sans balisage SVG : même motif que le composant commun. */
 button.lcdp-action-attente[aria-busy="true"]::before,
+[data-lcdp-attente-locale][aria-busy="true"]::before,
 .lcdp-attente-indicateur,
 .lcdp-setup-loading__spinner,
 .lcdp-acces-spinner {
@@ -142,7 +143,7 @@ button.lcdp-action-attente[aria-busy="true"]::before {content:"";width:20px;heig
 .lcdp-setup-loading__spinner {width:48px;height:48px;}
 .lcdp-acces-spinner {width:32px;height:32px;margin:1rem auto;}
 @media (prefers-reduced-motion:reduce) {
-  button.lcdp-action-attente[aria-busy="true"]::before,.lcdp-attente-indicateur,.lcdp-setup-loading__spinner,.lcdp-acces-spinner {animation:none;}
+  [data-lcdp-attente-locale][aria-busy="true"]::before,button.lcdp-action-attente[aria-busy="true"]::before,.lcdp-attente-indicateur,.lcdp-setup-loading__spinner,.lcdp-acces-spinner {animation:none;}
 }
 
 /* Voile d'attente de l'envoi d'un formulaire. */
@@ -937,4 +938,29 @@ html.lcdp-controle-cle-en-cours body {
 :where(html[data-lcdp-css~="pe8e93b40dc57"]) .rotation {
   transform-origin: 96px 96px;
   animation: tourner 3.36s steps(12, end) infinite;
+}
+
+
+/* Attente centrée sur l’objet seul : dimensions et fond d’origine conservés. */
+:is(.lcdp-box-card-heure-in-calendrier-jour,.lcdp-box-dialogue-bouton__card)[data-lcdp-attente-locale][aria-busy="true"] {
+  position: relative;
+  pointer-events: none;
+  cursor: wait;
+}
+:is(.lcdp-box-card-heure-in-calendrier-jour,.lcdp-box-dialogue-bouton__card)[data-lcdp-attente-locale][aria-busy="true"] > * {
+  visibility: hidden !important;
+}
+:is(.lcdp-box-card-heure-in-calendrier-jour,.lcdp-box-dialogue-bouton__card)[data-lcdp-attente-locale][aria-busy="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 32px;
+  height: 32px;
+  z-index: 3;
+  pointer-events: none;
+}
+.lcdp-box-dialogue-bouton__card[data-lcdp-attente-locale][aria-busy="true"]::before {
+  width: 48px;
+  height: 48px;
 }
