@@ -3984,12 +3984,20 @@ body.lcdp-formulaire-unifie .lcdp-box-formulaire__actions .lcdp-button-primary:w
 
 :is(.lcdp-button--destructif,.lcdp-dialogue-ref__bouton--suppression):hover { background: var(--lcdp-button-destructif-hover,#be123c); border-color: var(--lcdp-button-destructif-hover,#be123c); }
 
-/* Palette unique des décisions : confirmer en vert, renoncer en blanc.
-   Les pictogrammes d'alerte gardent leur rôle ; aucune couleur ne dépend d'une page. */
-html [data-lcdp-box-dialogue-champ] [data-lcdp-dialogue-champ-submit],
-html [data-lcdp-dialogue-reference] [data-lcdp-dialogue-action]:is([data-lcdp-dialogue-action="confirmer"],[data-lcdp-dialogue-action="supprimer"]),
+/* Alerte de sortie du planning : conserver la couleur d’avertissement historique. */
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-confirmation__actions .planning-sortie-danger {
+  color: #a34626;
+  border-color: #c99b8c;
+  background: #fff7f3;
+}
+
+/* Palette des aiguillages ordinaires : vert / blanc.
+   Le gabarit est commun ; les dialogues d'alerte, de suppression et les actions sensibles
+   conservent leurs couleurs sémantiques propres. */
+html [data-lcdp-box-dialogue-champ]:not(.lcdp-dialogue-ref--suppression,.lcdp-dialogue-ref--erreur,.lcdp-dialogue-ref--alerte) [data-lcdp-dialogue-champ-submit]:not(.lcdp-button--destructif,.lcdp-dialogue-ref__bouton--suppression),
+html [data-lcdp-dialogue-reference="choix"] [data-lcdp-dialogue-action="confirmer"]:not(.lcdp-button--destructif,.lcdp-dialogue-ref__bouton--suppression),
 .lcdp-panier-existant .lcdp-box-dialogue-bouton__actions .lcdp-button-primary,
-.planning-confirmation__actions :is(.planning-confirmation__valider,.planning-sortie-danger),
+.planning-confirmation__actions .planning-confirmation__valider:not(.planning-sortie-danger),
 .lcdp-box-diginum[data-lcdp-montant] .lcdp-box-diginum__validate,
 #lcdp-rdv-da-dialogue [data-rdv-da-actions] button[type=submit] {
   --lcdp-button-texture: linear-gradient(to bottom right, var(--lcdp-form-action-background), var(--lcdp-form-action-hover));
@@ -4002,10 +4010,10 @@ html [data-lcdp-dialogue-reference] [data-lcdp-dialogue-action]:is([data-lcdp-di
   font-weight: 600;
 }
 
-html [data-lcdp-box-dialogue-champ] [data-lcdp-dialogue-champ-submit]:is(:hover,:focus-visible):not(:disabled),
-html [data-lcdp-dialogue-reference] [data-lcdp-dialogue-action]:is([data-lcdp-dialogue-action="confirmer"],[data-lcdp-dialogue-action="supprimer"]):is(:hover,:focus-visible):not(:disabled),
+html [data-lcdp-box-dialogue-champ]:not(.lcdp-dialogue-ref--suppression,.lcdp-dialogue-ref--erreur,.lcdp-dialogue-ref--alerte) [data-lcdp-dialogue-champ-submit]:not(.lcdp-button--destructif,.lcdp-dialogue-ref__bouton--suppression):is(:hover,:focus-visible):not(:disabled),
+html [data-lcdp-dialogue-reference="choix"] [data-lcdp-dialogue-action="confirmer"]:not(.lcdp-button--destructif,.lcdp-dialogue-ref__bouton--suppression):is(:hover,:focus-visible):not(:disabled),
 .lcdp-panier-existant .lcdp-box-dialogue-bouton__actions .lcdp-button-primary:is(:hover,:focus-visible):not(:disabled),
-.planning-confirmation__actions :is(.planning-confirmation__valider,.planning-sortie-danger):is(:hover,:focus-visible):not(:disabled),
+.planning-confirmation__actions .planning-confirmation__valider:not(.planning-sortie-danger):is(:hover,:focus-visible):not(:disabled),
 .lcdp-box-diginum[data-lcdp-montant] .lcdp-box-diginum__validate:is(:hover,:focus-visible):not(:disabled),
 #lcdp-rdv-da-dialogue [data-rdv-da-actions] button[type=submit]:is(:hover,:focus-visible):not(:disabled) {
   background-color: var(--lcdp-form-action-hover);
@@ -4013,8 +4021,8 @@ html [data-lcdp-dialogue-reference] [data-lcdp-dialogue-action]:is([data-lcdp-di
   color: #fff;
 }
 
-html [data-lcdp-box-dialogue-champ] [data-lcdp-dialogue-champ-cancel],
-html [data-lcdp-dialogue-reference] [data-lcdp-dialogue-action]:is([data-lcdp-dialogue-action="annuler"],[data-lcdp-dialogue-action="conserver"]),
+html [data-lcdp-box-dialogue-champ]:not(.lcdp-dialogue-ref--suppression,.lcdp-dialogue-ref--erreur,.lcdp-dialogue-ref--alerte) [data-lcdp-dialogue-champ-cancel],
+html [data-lcdp-dialogue-reference="choix"] [data-lcdp-dialogue-action="annuler"],
 .lcdp-panier-existant .lcdp-box-dialogue-bouton__actions .lcdp-button-secondary,
 .planning-confirmation__actions button:not(.planning-confirmation__valider,.planning-sortie-danger),
 .lcdp-box-diginum[data-lcdp-montant] .lcdp-box-diginum__cancel,
@@ -4028,8 +4036,8 @@ html [data-lcdp-dialogue-reference] [data-lcdp-dialogue-action]:is([data-lcdp-di
   font-weight: 700;
 }
 
-html [data-lcdp-box-dialogue-champ] [data-lcdp-dialogue-champ-cancel]:is(:hover,:focus-visible):not(:disabled),
-html [data-lcdp-dialogue-reference] [data-lcdp-dialogue-action]:is([data-lcdp-dialogue-action="annuler"],[data-lcdp-dialogue-action="conserver"]):is(:hover,:focus-visible):not(:disabled),
+html [data-lcdp-box-dialogue-champ]:not(.lcdp-dialogue-ref--suppression,.lcdp-dialogue-ref--erreur,.lcdp-dialogue-ref--alerte) [data-lcdp-dialogue-champ-cancel]:is(:hover,:focus-visible):not(:disabled),
+html [data-lcdp-dialogue-reference="choix"] [data-lcdp-dialogue-action="annuler"]:is(:hover,:focus-visible):not(:disabled),
 .lcdp-panier-existant .lcdp-box-dialogue-bouton__actions .lcdp-button-secondary:is(:hover,:focus-visible):not(:disabled),
 .planning-confirmation__actions button:not(.planning-confirmation__valider,.planning-sortie-danger):is(:hover,:focus-visible):not(:disabled),
 .lcdp-box-diginum[data-lcdp-montant] .lcdp-box-diginum__cancel:is(:hover,:focus-visible):not(:disabled),
