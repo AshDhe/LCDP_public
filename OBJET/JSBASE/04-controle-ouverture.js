@@ -120,11 +120,12 @@
   function estPermanent(etat) {
     return ['1A', '11M', '10M'].includes(String(etat?.typeabo || etat?.abonnementEnCours?.typeabo || etat?.abonnementEnCours?.typeaboPrix || '').trim().toUpperCase());
   }
+  const MESSAGE_DA_REQUIS = 'Un droit d’abonnement (DA) valide est nécessaire pour s’abonner.';
   function refusFonctionnalite(etat, fonctionnalite) {
     if (fonctionnalite === 'abonnement') {
       const connue = etat?.statudaConnue === true || (etat?.statudaConnue === undefined && Object.hasOwn(etat || {}, 'statuda'));
       if (!connue) return refus('Abonnement', 'Impossible de vérifier le statut de votre DA.', 'DA_INCONNUE');
-      if (normaliser(etat.statuda) !== 'oui') return refus('Abonnement', 'Un DA valide est nécessaire pour souscrire un abonnement.', 'DA_INVALIDE');
+      if (normaliser(etat.statuda) !== 'oui') return refus('Abonnement', MESSAGE_DA_REQUIS, 'DA_INVALIDE');
     }
     if (fonctionnalite === 'recherche-nouvelle') {
       if (boolAbonne(etat?.abonne) !== true) return refus('Recherche enregistrée', 'Un abonnement est nécessaire.', 'ABONNEMENT_REQUIS');
@@ -227,7 +228,7 @@
       const contexte=donneesValides(await requete('da','/contexte',signal,{delai:20000}),'Impossible de vérifier le droit d’abonnement.',d=>d?.ok===true||d?.success===true);
       const statut=situationOuvertureDa(contexte);
       if(statut==='inconnu'||(statut==='validee'&&r))return {refus:refus('Droit d’abonnement','Le droit d’abonnement ne peut pas être vérifié. Veuillez réessayer.','DA_INCONNUE')};
-      if(statut==='absente'||statut==='renouvelable')return {refus:refus('Droit d’abonnement (DA) nécessaire','Un droit d’abonnement (DA) valide est nécessaire pour s’abonner.','DA_INVALIDE',{proposerDa:true})};
+      if(statut==='absente'||statut==='renouvelable')return {refus:refus('Droit d’abonnement (DA) nécessaire',MESSAGE_DA_REQUIS,'DA_INVALIDE',{proposerDa:true})};
       if(statut==='encours')return {refus:refus('Demande de DA en cours','Votre demande de DA est à l’étude.','DA_EN_COURS')};
       if(statut==='refusee'){const date=Date.parse(contexte.datenext);return {refus:refus('Droit d’abonnement non accordé',Number.isFinite(date)?'Vous pouvez faire une nouvelle demande à partir du '+new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris'}).format(new Date(date))+'.':'Vous ne pouvez pas faire de nouvelle demande actuellement.','DA_REFUSEE')};}
     }
@@ -237,7 +238,8 @@
       const resultat = await requete('dfa', '/contexte', signal);
       if (!resultat.reponse.ok || resultat.data?.ok !== true) {
         const message = String(resultat.data?.message || 'Impossible de vérifier l’accès à la DFA.').replace(/Une DA validée est nécessaire/gi, 'Un DA valide est nécessaire');
-        if (['DFA_DA_INVALIDE','DFA_IDENTITE_INCOMPLETE','DA_INVALIDE'].includes(resultat.data?.code)) return { refus: refus('Information', message, resultat.data.code) };
+        if (['DFA_DA_INVALIDE','DA_INVALIDE'].includes(resultat.data?.code)) return { refus: refus('Information', MESSAGE_DA_REQUIS, resultat.data.code) };
+        if (resultat.data?.code === 'DFA_IDENTITE_INCOMPLETE') return { refus: refus('Information', message, resultat.data.code) };
         throw erreur(message);
       }
       data = resultat.data;
