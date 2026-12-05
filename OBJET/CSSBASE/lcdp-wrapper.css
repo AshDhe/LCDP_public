@@ -634,21 +634,19 @@ body.lcdp-formulaire-public-unifie .lcdp-site-main .lcdp-page-section {
   overflow: visible;
 }
 
-/* Fiche/Carte intégrée : une seule surface blanche, le main du wrapper défile. */
+/* Parcours intégré : une seule enveloppe de page, sans carte décorative. */
 .lcdp-app-wrapper:has(:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot):not([hidden]) > [data-lcdp-shift-vue]:is([data-lcdp-shift-vue="fiche"], [data-lcdp-shift-vue="carte"])) {
-  border: 0 !important;
-  border-radius: 0 !important;
+  border: 0;
+  border-radius: 0;
   background: var(--lcdp-color-surface);
-  box-shadow: none !important;
+  box-shadow: none;
 }
-
 .lcdp-app-wrapper > .lcdp-site-main:has(:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot):not([hidden]) > [data-lcdp-shift-vue]:is([data-lcdp-shift-vue="fiche"], [data-lcdp-shift-vue="carte"])) {
-  background: var(--lcdp-color-surface) !important;
-  overflow-y: auto !important;
-  overflow-x: hidden !important;
+  background: var(--lcdp-color-surface);
+  overflow-y: auto;
+  overflow-x: hidden;
   min-height: 0;
 }
-
 .lcdp-app-wrapper > .lcdp-site-main:has(:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot):not([hidden]) > [data-lcdp-shift-vue]:is([data-lcdp-shift-vue="fiche"], [data-lcdp-shift-vue="carte"])) > .lcdp-page-section {
   box-sizing: border-box;
   width: 100%;
@@ -661,86 +659,37 @@ body.lcdp-formulaire-public-unifie .lcdp-site-main .lcdp-page-section {
   background: transparent;
   box-shadow: none;
 }
-
-body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :is(.lcdp-planifier-wrapper, .lcdp-app-wrapper) :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) {
+:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot),
+:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) :is(.lcdp-box-shift-detail-parc, .lcdp-box-shift-detail-parc__card, .lcdp-box-shift-detail-parc__content, .lcdp-fiche-parc__shift-view) {
   box-sizing: border-box;
-  display: block;
   width: 100%;
   min-width: 0;
-  max-width: 100%;
+  max-width: none;
+  min-height: 0;
+  max-height: none;
+  height: auto;
   margin: 0;
   padding: 0;
-}
-
-body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :is(.lcdp-planifier-wrapper, .lcdp-app-wrapper) :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) > [data-lcdp-box-shift-detail-parc] {
-  position: static !important;
-  inset: auto !important;
-  z-index: auto !important;
-  transform: none !important;
-  opacity: 1 !important;
-  display: block !important;
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-  height: auto !important;
-  min-height: 0;
-  max-height: none !important;
-  margin: 0;
-  padding: 0 !important;
-  overflow: visible !important;
+  overflow: visible;
   border: 0;
-  background: transparent !important;
-  backdrop-filter: none !important;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
-
-body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :is(.lcdp-planifier-wrapper, .lcdp-app-wrapper) :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) > [data-lcdp-box-shift-detail-parc] > .lcdp-box-shift-detail-parc__card {
-  position: relative !important;
-  transform: none !important;
-  box-sizing: border-box;
+:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) > .lcdp-box-shift-detail-parc {
+  position: static;
+  inset: auto;
   display: block;
-  width: 100% !important;
-  min-width: 0;
-  max-width: 100% !important;
-  height: auto !important;
-  min-height: 0;
-  max-height: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  overflow: visible !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
+  z-index: auto;
+  transform: none;
+  opacity: 1;
+  backdrop-filter: none;
+}
+:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) .lcdp-box-shift-detail-parc__card {
+  position: relative;
   scrollbar-gutter: auto;
 }
-
-body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) .lcdp-box-shift-detail-parc__content,
-body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) .lcdp-fiche-parc__shift-view {
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-}
-
-body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) .lcdp-box-fiche-parc--shift-detail,
-body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) [data-lcdp-box-calendrier-mois],
-body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) [data-lcdp-box-calendrier-jour] {
-  position: static !important;
-  inset: auto !important;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-  height: auto !important;
-  min-height: 0;
-  max-height: none !important;
-  padding: 0 !important;
-  margin: 0;
-  background: transparent !important;
-  backdrop-filter: none !important;
-}
+:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) [hidden] { display: none; }
 
 .lcdp-page-document-legal .lcdp-page-section {
   padding-top: clamp(1.25rem, 4vw, 2.5rem);
