@@ -154,6 +154,37 @@
     });
   }
 
+  let compteurInfobulle = 0;
+  function installerInfobulles(pied, planning, info, disponible) {
+    pied.classList.add("lcdp-tooltip");
+    const infobulles = new Map();
+    const afficher = actif => {
+      for (const [bouton, bulle] of infobulles) bulle.hidden = bouton !== actif;
+    };
+    pied.addEventListener("pointerleave", () => afficher(document.activeElement));
+    for (const [bouton, texte] of [[planning, disponible ? "Planning" : "Ouverture de ce parc prochainement."], [info, "Informations"]]) {
+      bouton.removeAttribute("title");
+      const bulle = document.createElement("span");
+      bulle.className = "lcdp-tooltip__bubble";
+      do { bulle.id = "lcdp-tooltip-card-parc-light-" + (++compteurInfobulle); }
+      while (document.getElementById(bulle.id));
+      bulle.setAttribute("role", "tooltip");
+      bulle.hidden = true;
+      if (bouton === planning && !disponible) {
+        bulle.append("Ouverture de ce parc", document.createElement("br"), "prochainement.");
+      } else {
+        bulle.textContent = texte;
+      }
+      bouton.setAttribute("aria-describedby", bulle.id);
+      infobulles.set(bouton, bulle);
+      bouton.addEventListener("pointerenter", () => afficher(bouton));
+      bouton.addEventListener("focus", () => afficher(bouton));
+      bouton.addEventListener("blur", () => afficher(null));
+      bouton.addEventListener("keydown", event => { if (event.key === "Escape") afficher(null); });
+      pied.appendChild(bulle);
+    }
+  }
+
   function creerCardParcLight(modele, options) {
     const card = modele.cloneNode(true);
     const boutonPhoto = card.querySelector("[data-lcdp-card-parc-light-photo]");
@@ -163,7 +194,8 @@
     const planning = card.querySelector('[data-action="voir-planning-parc"]');
     const info = card.querySelector('[data-action="ouvrir-fiche-parc"]');
     const picto = card.querySelector("[data-lcdp-card-parc-light-planning]");
-    if (![boutonPhoto, recto, verso, titre, planning, info, picto].every(Boolean)) throw Error("Objet Card Parc Light incomplet.");
+    const pied = card.querySelector(".lcdp-card-parc-light__pied");
+    if (![boutonPhoto, recto, verso, titre, planning, info, picto, pied].every(Boolean)) throw Error("Objet Card Parc Light incomplet.");
     const nom = options.nom || "Parc";
     card.dataset.idparc = String(options.idparc || "");
     titre.textContent = options.titre || nom;
@@ -177,8 +209,8 @@
     info.setAttribute("aria-label", "Informations du parc " + nom);
     if (!options.planningDisponible) {
       planning.setAttribute("aria-disabled", "true");
-      planning.title = "Ouverture de ce parc prochainement.";
     }
+    installerInfobulles(pied, planning, info, options.planningDisponible);
     const candidats = sourcesVerso(options.photoRecto);
     let versoPret = false, chargement = false, indisponible = false;
     function afficherFace(retournee) {
