@@ -1248,3 +1248,16 @@ to {
   }
 
 }
+
+/* Fiche Parc : toute la largeur intérieure du wrapper, sans retrait latéral. */
+.lcdp-app-wrapper > .lcdp-site-main:has(:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot):not([hidden]) > [data-lcdp-shift-vue="fiche"]) {
+  padding-inline: 0 !important;
+  scrollbar-gutter: auto;
+}
+.lcdp-app-wrapper > .lcdp-site-main:has(:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot):not([hidden]) > [data-lcdp-shift-vue="fiche"]) > .lcdp-page-section,
+.lcdp-app-wrapper > .lcdp-site-main:has(#lcdp-planifier-fiche-overlay-slot:not([hidden]) > [data-lcdp-shift-vue="fiche"]) > .lcdp-page-section > .lcdp-page-container,
+.lcdp-app-wrapper > .lcdp-site-main:has(#lcdp-planifier-fiche-overlay-slot:not([hidden]) > [data-lcdp-shift-vue="fiche"]) > .lcdp-page-section > .lcdp-page-container > .lcdp-page-content {
+  padding-inline: 0 !important;
+  margin-inline: 0;
+  max-width: none;
+}
