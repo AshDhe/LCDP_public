@@ -1374,3 +1374,19 @@ body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-pied-moi
   line-height: 1.15;
   text-align: left;
 }
+
+/* En-tête compact du planning de garantie : conserver le statut et le suivi. */
+body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-box-calendrier-mois__card:has(> [data-lcdp-mois-suivi]:not(:empty)) > .lcdp-page-header {
+  margin: 0 0 2px !important;
+  padding-block: 0;
+  gap: 0;
+}
+body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-box-calendrier-mois__card:has(> [data-lcdp-mois-suivi]:not(:empty)) #mention-statut-membre {
+  margin: 2px auto !important;
+}
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-box-calendrier-jour__header:has([data-lcdp-jour-suivi]:not(:empty)) .lcdp-planifier-jour-statut {
+  margin: 1px 0 !important;
+}
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-jour:has([data-lcdp-jour-suivi]:not(:empty)) {
+  row-gap: 2px;
+}
