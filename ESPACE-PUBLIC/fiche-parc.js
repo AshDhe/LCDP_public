@@ -25,14 +25,6 @@
     "plage4",
     "plage5"
   ];
-  const couleursCssPlanning = {
-    "gris-moyen": "#9ca09e",
-    "bleu-clair": "#cfe3f7",
-    "bleu-fonce": "#2f6fb3",
-    "violet": "#7b5aa6",
-    "orange-clair": "#ffd8a8",
-    "orange-fonce": "#f2a23a"
-  };
   const endpointNouvelleDateMembre = String(
     config.workerNouvelleDateMembreUrl ||
     config.WORKER_NOUVELLE_DATE_MEMBRE_URL ||
@@ -474,9 +466,9 @@
       if (sectionAcces) {
         const sectionOuverture = document.createElement("section");
         sectionOuverture.className = "lcdp-box-fiche-parc__section";
-        sectionOuverture.setAttribute("aria-label", "Ouverture du parc");
+        sectionOuverture.setAttribute("aria-label", "Ouverture en cours");
         const titreOuverture = document.createElement("h3");
-        titreOuverture.textContent = "Ouverture";
+        titreOuverture.textContent = "Ouverture en cours";
         ouverture = document.createElement("div");
         ouverture.className = "lcdp-box-fiche-parc__box-text";
         ouverture.setAttribute("data-lcdp-fiche-parc-ouverture", "");
@@ -1069,51 +1061,9 @@
         return;
       }
 
-      const hauteurCourante = ancienneVue
-        ? ancienneVue.getBoundingClientRect().height
-        : slot.getBoundingClientRect().height;
-
-      if (ancienneVue && hauteurCourante > 0) {
-        slot.style.minHeight =
-          hauteurCourante + "px";
-      }
-
-      if (ancienneVue) {
-        slot.appendChild(nouvelleVue);
-      } else {
-        slot.replaceChildren(nouvelleVue);
-      }
-
-      window.requestAnimationFrame(() => {
-        if (!actif) {
-          return;
-        }
-
-        if (ancienneVue) {
-          ancienneVue.classList.add(
-            "lcdp-fiche-parc__shift-view--leave"
-          );
-        }
-
-        nouvelleVue.classList.remove(
-          "lcdp-fiche-parc__shift-view--enter"
-        );
-      });
-
-      if (ancienneVue) {
-        await attendre(180);
-      }
-
-      if (!actif || operation !== operationCourante) {
-        return;
-      }
-
-      if (ancienneVue) {
-        ancienneVue._lcdpControleurCarte?.detruire?.();
-        ancienneVue.remove();
-      }
-
-      slot.style.removeProperty("min-height");
+      ancienneVue?._lcdpControleurCarte?.detruire?.();
+      nouvelleVue.classList.remove("lcdp-fiche-parc__shift-view--enter");
+      slot.replaceChildren(nouvelleVue);
       vueCourante = vue;
 
       if (typeof options.onVueChange === "function") {
@@ -1143,7 +1093,6 @@
         operationCourante += 1;
         slot.querySelector(".lcdp-fiche-parc__shift-view")
           ?._lcdpControleurCarte?.detruire?.();
-        slot.style.removeProperty("min-height");
       }
     };
 
@@ -1703,9 +1652,6 @@
           const estParcActif = marker.classList.contains("lcdp-carte-dynamique__marker--parc-actif");
           const rayon = rayonParc * (estParcActif ? 1.3 : 1);
           marker.setAttribute("r", String(rayon));
-          // La propriété CSS r peut primer sur l'attribut SVG :
-          // imposer la même dimension uniquement sur les marqueurs des parcs.
-          marker.style.setProperty("r", rayon + "px", "important");
         });
 
       // Taille et couleurs volontairement identiques sur la carte du diaporama
@@ -1714,10 +1660,6 @@
         .querySelectorAll(".lcdp-carte-dynamique__localite-marker")
         .forEach((marker) => {
           marker.setAttribute("r", String(rayonLocalite));
-          marker.style.setProperty("r", rayonLocalite + "px", "important");
-          marker.style.setProperty("fill", "#202020", "important");
-          marker.style.setProperty("stroke", "#202020", "important");
-          marker.style.setProperty("stroke-width", (uniteEcran * 2) + "px", "important");
         });
 
       coucheLocalites
@@ -1727,7 +1669,6 @@
           const y = Number(libelle.dataset.pointY);
 
           libelle.setAttribute("font-size", String(tailleLibelle));
-          libelle.style.setProperty("fill", "#202020", "important");
 
           if (carteMobile) {
             libelle.setAttribute("x", String(x));
@@ -2030,7 +1971,6 @@
       cardSlot.innerHTML = "";
       cardSlot.hidden = true;
       cardSlot.classList.remove("is-open");
-      cardSlot.style.removeProperty("display");
     }
 
     async function ouvrirCardParc(parcCarte) {
@@ -2161,7 +2101,7 @@
         // aucun clic, retour Fiche ou focus clavier sur l'image.
         const photoStatique = document.createElement("div");
         photoStatique.className = ouvrirRecto.className;
-        photoStatique.style.cursor = "default";
+        photoStatique.classList.add("lcdp-carte-dynamique__photo-statique");
         photoStatique.appendChild(media);
         ouvrirRecto.replaceWith(photoStatique);
         cardSlot.replaceChildren(recto);
@@ -2191,7 +2131,6 @@
       cardSlot.hidden = false;
       cardSlot.removeAttribute("hidden");
       cardSlot.classList.add("is-open");
-      cardSlot.style.display = "block";
     }
 
     const idParcActif = nettoyerTexte(parc.idparc || parc.id);
@@ -2228,8 +2167,6 @@
       marker.setAttribute("cy", String(point.y));
       marker.setAttribute("r", "0.1");
       marker.setAttribute("class", "lcdp-carte-dynamique__marker");
-      marker.style.pointerEvents = "all";
-      marker.style.cursor = "pointer";
       marker.dataset.idparc = idparc;
       marker.dataset.statut = nettoyerTexte(parcCarte.statut).toLowerCase();
       marker.classList.toggle("is-validcarte", parcCarte.validcarte === true);
@@ -3355,7 +3292,7 @@
     plage
   ) {
     if (!plage || plage.ouverte !== true) {
-      slot.style.visibility = "hidden";
+      slot.classList.add("lcdp-plage-fermee");
       slot.setAttribute("data-lcdp-tooltip", construireTitrePlagePlanningCommun(
         nomPlage,
         null
@@ -3363,7 +3300,7 @@
       return;
     }
 
-    slot.style.removeProperty("visibility");
+    slot.classList.remove("lcdp-plage-fermee");
     const couleurs = normaliserListeCouleursPlanningCommun(
       plage
     );
@@ -3372,10 +3309,7 @@
       slot.classList.add(
         "lcdp-box-card-jour-in-calendrier-mois__slot--multicolore"
       );
-      slot.style.setProperty(
-        "--lcdp-plage-fond",
-        construireDegradeCouleursPlanningCommun(couleurs)
-      );
+      dessinerRepartitionPlanning(slot, repartirCouleursPlanning(couleurs));
     } else {
       slot.classList.add(
         "lcdp-box-card-jour-in-calendrier-mois__slot--" +
@@ -3391,10 +3325,7 @@
       slot.classList.add(
         "lcdp-box-card-jour-in-calendrier-mois__slot--avec-jauge"
       );
-      slot.style.setProperty(
-        "--lcdp-jauge-largeur",
-        largeurJauge + "%"
-      );
+      slot.dataset.lcdpJauge = String(largeurJauge);
     }
 
     ajouterJaugePersonnelle(slot, plage.planningMembre, false);
@@ -3921,10 +3852,7 @@
       card.classList.add(
         "lcdp-box-card-heure-in-calendrier-jour--multicolore"
       );
-      card.style.setProperty(
-        "--lcdp-heure-fond",
-        construireDegradeCouleursPlanningCommun(couleurs)
-      );
+      dessinerRepartitionPlanning(card, repartirCouleursPlanning(couleurs));
     } else {
       card.classList.add(
         "lcdp-box-card-heure-in-calendrier-jour--" +
@@ -3934,21 +3862,19 @@
 
     if (Array.isArray(segment.segmentsDetail) && segment.segmentsDetail.length > 1) {
       const minutes = heure => { const [h,m]=heure.split(":").map(Number); return h*60+m+(segment.plage === "plage5" && h<6 ? 1440:0); };
-      const debut=minutes(segment.debut), fin=minutes(segment.fin), points=[];
-      let curseur=debut;
-      for(const detail of segment.segmentsDetail) {
-        const a=minutes(detail.debut), b=minutes(detail.fin);
-        if(a>curseur)points.push("#fff "+((curseur-debut)/(fin-debut)*100)+"%", "#fff "+((a-debut)/(fin-debut)*100)+"%");
-        const couleurs=normaliserListeCouleursPlanningCommun(detail);
-        couleurs.forEach((c,i)=>{
-          const couleur=couleursCssPlanning[c] || couleursCssPlanning["bleu-clair"];
-          points.push(couleur+" "+((a+(b-a)*i/couleurs.length-debut)/(fin-debut)*100)+"%",
-            couleur+" "+((a+(b-a)*(i+1)/couleurs.length-debut)/(fin-debut)*100)+"%");
-        });
-        curseur=b;
+      const debut = minutes(segment.debut), fin = minutes(segment.fin), parties = [];
+      let curseur = debut;
+      if (fin > debut) {
+        for (const detail of segment.segmentsDetail) {
+          const a = Math.max(debut, minutes(detail.debut)), b = Math.min(fin, minutes(detail.fin));
+          if (a > curseur) parties.push({couleur: "vide", debut: (curseur-debut)/(fin-debut)*100, fin: (a-debut)/(fin-debut)*100});
+          if (b > a) parties.push(...repartirCouleursPlanning(normaliserListeCouleursPlanningCommun(detail), (a-debut)/(fin-debut)*100, (b-debut)/(fin-debut)*100));
+          curseur = Math.max(curseur, b);
+        }
+        if (curseur < fin) parties.push({couleur: "vide", debut: (curseur-debut)/(fin-debut)*100, fin: 100});
+        card.classList.add("lcdp-box-card-heure-in-calendrier-jour--multicolore");
+        dessinerRepartitionPlanning(card, parties);
       }
-      card.classList.add("lcdp-box-card-heure-in-calendrier-jour--multicolore");
-      card.style.setProperty("--lcdp-heure-fond","linear-gradient(to right, "+points.join(", ")+")");
     }
 
     const largeurJauge =
@@ -3960,10 +3886,7 @@
       card.classList.add(
         "lcdp-box-card-heure-in-calendrier-jour--avec-jauge"
       );
-      card.style.setProperty(
-        "--lcdp-jauge-largeur",
-        largeurJauge + "%"
-      );
+      card.dataset.lcdpJauge = String(largeurJauge);
     }
 
     card.setAttribute("data-lcdp-tooltip", modeReservationMembre
@@ -4087,26 +4010,36 @@
       : ["bleu-clair"];
   }
 
-  function construireDegradeCouleursPlanningCommun(couleurs) {
-    const nombre = couleurs.length;
-    const segments = [];
+  function repartirCouleursPlanning(couleurs, debut = 0, fin = 100) {
+    return couleurs.map((couleur, index) => ({
+      couleur,
+      debut: debut + (fin - debut) * index / couleurs.length,
+      fin: debut + (fin - debut) * (index + 1) / couleurs.length
+    }));
+  }
 
-    couleurs.forEach((couleur, index) => {
-      const debut = (index * 100) / nombre;
-      const fin = ((index + 1) * 100) / nombre;
-      const valeurCss =
-        couleursCssPlanning[couleur] ||
-        couleursCssPlanning["bleu-clair"];
-
-      segments.push(
-        valeurCss + " " + debut + "%",
-        valeurCss + " " + fin + "%"
-      );
+  // Les rectangles SVG décrivent les données de répartition ; la palette et
+  // la mise en page résident exclusivement dans le CSS propriétaire.
+  function dessinerRepartitionPlanning(element, parties) {
+    element.querySelector("[data-lcdp-planning-visuel]")?.remove();
+    const svg = creerElementSvg("svg");
+    svg.setAttribute("class", "lcdp-planning-visuel");
+    svg.setAttribute("data-lcdp-planning-visuel", "");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    svg.setAttribute("viewBox", "0 0 100 1");
+    svg.setAttribute("preserveAspectRatio", "none");
+    parties.forEach(({couleur, debut, fin}) => {
+      if (!(fin > debut)) return;
+      const rect = creerElementSvg("rect");
+      rect.setAttribute("class", "lcdp-planning-visuel__" + couleur);
+      rect.setAttribute("x", String(debut));
+      rect.setAttribute("y", "0");
+      rect.setAttribute("width", String(fin-debut));
+      rect.setAttribute("height", "1");
+      svg.appendChild(rect);
     });
-
-    return "linear-gradient(to right, " +
-      segments.join(", ") +
-      ")";
+    element.prepend(svg);
   }
 
   function normaliserLargeurJaugePlanning(valeur) {
@@ -4376,30 +4309,9 @@
       );
     }
 
-    const hauteurCourante = ancienneVue
-      ? ancienneVue.getBoundingClientRect().height
-      : contenu.getBoundingClientRect().height;
-
-    if (hauteurCourante > 0) {
-      contenu.style.minHeight = hauteurCourante + "px";
-    }
-
-    contenu.appendChild(nouvelleVue);
-
-    requestAnimationFrame(() => {
-      if (ancienneVue) {
-        ancienneVue.classList.add("lcdp-fiche-parc__shift-view--leave");
-      }
-      nouvelleVue.classList.remove("lcdp-fiche-parc__shift-view--enter");
-    });
-
-    await attendre(180);
-
-    if (ancienneVue) {
-      ancienneVue.remove();
-    }
-
-    contenu.style.minHeight = "";
+    ancienneVue?._lcdpControleurCarte?.detruire?.();
+    nouvelleVue.classList.remove("lcdp-fiche-parc__shift-view--enter");
+    contenu.replaceChildren(nouvelleVue);
   }
   async function afficherCalendrierMoisParcDansShift(contenu, parc, mode) {
     const fragment = await chargerFragment("/OBJET/HTMLBASE/04-calendrier-mois.html");
