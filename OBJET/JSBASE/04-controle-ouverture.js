@@ -281,11 +281,11 @@
   }
   // A l'arrivée ou pour une ouverture locale, relire le panier. L'intention
   // transmise n'est jamais un droit : elle doit correspondre au panier courant.
-  async function controlerPanierCommande({bienfaiteur=false,intention=null,onAffiche}={}) {
+  async function controlerPanierCommande({bienfaiteur=false,intention=null,onAffiche,attenteLocale=false}={}) {
     if(operation)return {suite:'stop'};
     const c=new AbortController();
     const nature=bienfaiteur?'bienfaiteur':'abonnement';
-    const terminer=commencerAttente('Vérification de votre panier');
+    const terminer=attenteLocale===true?()=>{}:commencerAttente('Vérification de votre panier');
     const op={controleur:c,phase:'verification',terminer,focus:document.activeElement};
     operation=op;
     const visible=()=>{op.phase='refus';terminer();onAffiche?.();};
@@ -651,7 +651,9 @@
     if(options.signal?.aborted)return 'annule';
     const controleur=new AbortController();
     const signal=controleur.signal;
-    const op={controleur,phase:'verification',focus:document.activeElement,terminer:commencerAttente(),signalExterne:options.signal};
+    // Le dialogue appelant peut porter le spinner officiel jusqu'à onAffiche.
+    // Les contrôles et les verrouillages métier restent identiques.
+    const op={controleur,phase:'verification',focus:document.activeElement,terminer:options.attenteLocale===true?()=>{}:commencerAttente(),signalExterne:options.signal};
     operation=op;
     op.relayer=()=>{if(op.phase!=='navigation'&&op.phase!=='deconnexion')controleur.abort(aborter());};
     options.signal?.addEventListener('abort',op.relayer,{once:true});
