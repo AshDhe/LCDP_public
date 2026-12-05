@@ -986,32 +986,23 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-sl
   box-shadow: none !important;
 }
 
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois]
-.lcdp-box-card-jour-in-calendrier-mois--planning-lecture:not(.lcdp-box-card-jour-in-calendrier-mois--closed):not(.lcdp-box-card-jour-in-calendrier-mois--past)
-[data-lcdp-card-jour-mois-slot].lcdp-planifier-jauge--60 {
-  --lcdp-slot-remplissage: 60%;
+.lcdp-planifier-jauge--60 {
+  --lcdp-capacite-occupee: 60%;
 }
 
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois]
-.lcdp-box-card-jour-in-calendrier-mois--planning-lecture:not(.lcdp-box-card-jour-in-calendrier-mois--closed):not(.lcdp-box-card-jour-in-calendrier-mois--past)
-[data-lcdp-card-jour-mois-slot].lcdp-planifier-jauge--80 {
-  --lcdp-slot-remplissage: 80%;
+.lcdp-planifier-jauge--80 {
+  --lcdp-capacite-occupee: 80%;
 }
 
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois]
-.lcdp-box-card-jour-in-calendrier-mois--planning-lecture:not(.lcdp-box-card-jour-in-calendrier-mois--closed):not(.lcdp-box-card-jour-in-calendrier-mois--past)
-[data-lcdp-card-jour-mois-slot].lcdp-planifier-jauge--100 {
-  --lcdp-slot-remplissage: 100%;
+.lcdp-planifier-jauge--100 {
+  --lcdp-capacite-occupee: 100%;
 }
 
 body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
 [data-lcdp-box-calendrier-mois]
 .lcdp-box-card-jour-in-calendrier-mois--planning-lecture:not(.lcdp-box-card-jour-in-calendrier-mois--closed):not(.lcdp-box-card-jour-in-calendrier-mois--past)
 [data-lcdp-card-jour-mois-slot].lcdp-box-card-jour-in-calendrier-mois__slot--avec-jauge:not(.lcdp-planifier-plage--non-ouverte):not(.lcdp-planifier-plage--acces-personnel):not(.lcdp-planifier-plage--invitation-recue):not(.lcdp-planifier-plage--acces-et-invitation) {
-  background: linear-gradient(to right, #707780 var(--lcdp-slot-remplissage), #e59834 var(--lcdp-slot-remplissage)) !important;
+  background: linear-gradient(to left, #fff var(--lcdp-capacite-occupee, 0%), #e59834 var(--lcdp-capacite-occupee, 0%)) !important;
 }
 
 body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot [data-lcdp-card-jour-mois] {
