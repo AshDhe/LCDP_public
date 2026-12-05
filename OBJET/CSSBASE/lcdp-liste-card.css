@@ -95,3 +95,34 @@ body.lcdp-page-reserver .lcdp-planifier-wrapper #lcdp-planifier-jour-overlay-slo
   max-width: none;
   margin: 0;
 }
+
+
+/* Liste des dates : en-tête de page, commande de fermeture et cartes autonomes. */
+.lcdp-box-liste-card.lcdp-planifier-choix-jour > .lcdp-box-liste-card__header {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 34px;
+  align-items: start;
+  gap: 6px;
+  padding: 7px 0 8px;
+  box-sizing: border-box;
+}
+.lcdp-planifier-choix-jour > .lcdp-box-liste-card__header > .lcdp-box-liste-card__heading {
+  grid-column: 2;
+  min-width: 0;
+  text-align: center;
+}
+.lcdp-planifier-choix-jour .lcdp-box-liste-card__heading > .lcdp-planifier-titre-page {
+  display: grid;
+  align-items: center;
+  min-height: 34px;
+  margin: 0;
+}
+.lcdp-planifier-choix-jour > .lcdp-box-liste-card__header > .lcdp-box-liste-card__commande {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: center;
+}
+.lcdp-planifier-choix-jour > .lcdp-box-liste-card__list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--lcdp-space-2);
+}

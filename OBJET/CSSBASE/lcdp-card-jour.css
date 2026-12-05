@@ -7,10 +7,10 @@
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  padding: 10px 14px;
+  padding: 5px 14px;
   min-height: 44px;
   border: 1px solid var(--lcdp-color-border);
-  border-radius: var(--lcdp-radius-large, 12px);
+  border-radius: var(--lcdp-radius-button, 8px);
   background: var(--lcdp-color-surface, #fff);
   color: var(--lcdp-color-text, #292524);
   font: inherit;
@@ -45,9 +45,8 @@
 .lcdp-card-jour--proche:not(:disabled):hover {
   background: #deefdf;
 }
-.lcdp-planifier-choix-jour .lcdp-card-jour {
-  width: 60%;
-  margin-inline: auto;
+.lcdp-card-jour[aria-busy="true"] {
+  cursor: wait;
 }
 .lcdp-card-jour[aria-disabled="true"] {
   cursor: pointer;
