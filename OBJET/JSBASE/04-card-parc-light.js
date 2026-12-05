@@ -162,43 +162,11 @@
     });
   }
 
-  let compteurInfobulle = 0;
-  function installerInfobulles(pied, planning, info, disponible) {
-    pied.classList.add("lcdp-tooltip");
-    const infobulles = new Map();
-    const afficher = actif => {
-      for (const [bouton, bulle] of infobulles) bulle.hidden = bouton !== actif;
-    };
-    pied.addEventListener("pointerleave", () => afficher(null));
+  // Les pictogrammes utilisent exclusivement le contrôleur commun.
+  function installerInfobulles(planning, info, disponible) {
     for (const [bouton, texte] of [[planning, disponible ? "Planning" : "Ouverture de ce parc prochainement."], [info, "Informations"]]) {
       bouton.removeAttribute("title");
-      const bulle = document.createElement("span");
-      bulle.className = "lcdp-tooltip__bubble";
-      do { bulle.id = "lcdp-tooltip-card-parc-light-" + (++compteurInfobulle); }
-      while (document.getElementById(bulle.id));
-      bulle.setAttribute("role", "tooltip");
-      bulle.hidden = true;
-      if (bouton === planning && !disponible) {
-        bulle.append("Ouverture de ce parc", document.createElement("br"), "prochainement.");
-      } else {
-        bulle.textContent = texte;
-      }
-      bouton.setAttribute("aria-describedby", bulle.id);
-      infobulles.set(bouton, bulle);
-      bouton.addEventListener("pointerenter", event => {
-        if (event.pointerType !== "touch") afficher(bouton);
-      });
-      bouton.addEventListener("focus", () => {
-        if (bouton.matches(":focus-visible")) afficher(bouton);
-      });
-      bouton.addEventListener("blur", () => afficher(null));
-      // Une activation ouvre la fonctionnalité, jamais une infobulle persistante.
-      bouton.addEventListener("pointerdown", () => afficher(null));
-      bouton.addEventListener("click", () => afficher(null));
-      bouton.addEventListener("keydown", event => {
-        if (["Escape", "Enter", " "].includes(event.key)) afficher(null);
-      });
-      pied.appendChild(bulle);
+      bouton.setAttribute("data-lcdp-tooltip", texte);
     }
   }
 
@@ -227,7 +195,7 @@
     if (!options.planningDisponible) {
       planning.setAttribute("aria-disabled", "true");
     }
-    installerInfobulles(pied, planning, info, options.planningDisponible);
+    installerInfobulles(planning, info, options.planningDisponible);
     const candidats = sourcesVerso(options.photoRecto);
     let versoPret = false, chargement = false;
     function afficherFace(retournee) {
