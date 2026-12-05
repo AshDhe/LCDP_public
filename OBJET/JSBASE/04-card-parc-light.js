@@ -131,11 +131,19 @@
 
   function sourcesVerso(photoRecto) {
     const recto = new URL(photoRecto, document.baseURI);
-    if (!recto.pathname.endsWith("/card1.webp")) return [];
-    const cle = recto.pathname.split("/").slice(-3,-1).map(decodeURIComponent).join("/");
-    const existantes = (photosExistantes[cle] || []).map(chemin =>
-      new URL("../../" + chemin.split("/").map(encodeURIComponent).join("/"), recto).href);
-    return [...new Set([new URL("card2.webp", recto).href, ...existantes])].filter(url => url !== recto.href);
+    const racine = recto.pathname.lastIndexOf("/IMAG/PARC/");
+    const defaut = racine >= 0
+      ? new URL(recto.pathname.slice(0, racine) + "/IMAG/PARC/galeriedefaut.jpg", recto).href
+      : new URL("galeriedefaut.jpg", recto).href;
+    const candidates = [];
+    if (recto.pathname.endsWith("/card1.webp")) {
+      const cle = recto.pathname.split("/").slice(-3,-1).map(decodeURIComponent).join("/");
+      const existantes = (photosExistantes[cle] || []).map(chemin =>
+        new URL("../../" + chemin.split("/").map(encodeURIComponent).join("/"), recto).href);
+      candidates.push(new URL("card2.webp", recto).href, ...existantes);
+    }
+    // Même image de secours que la galerie de la fiche parc.
+    return [...new Set([...candidates, defaut])].filter(url => url !== recto.href);
   }
 
   function chargerImage(image, url) {
@@ -212,20 +220,15 @@
     }
     installerInfobulles(pied, planning, info, options.planningDisponible);
     const candidats = sourcesVerso(options.photoRecto);
-    let versoPret = false, chargement = false, indisponible = false;
+    let versoPret = false, chargement = false;
     function afficherFace(retournee) {
       boutonPhoto.setAttribute("aria-pressed", String(retournee));
       boutonPhoto.setAttribute("aria-label", retournee ? "Revenir à la première photo" : "Voir la deuxième photo");
       recto.setAttribute("aria-hidden", String(retournee));
       verso.setAttribute("aria-hidden", String(!retournee));
     }
-    if (!candidats.length) {
-      indisponible = true;
-      boutonPhoto.setAttribute("aria-disabled", "true");
-      boutonPhoto.setAttribute("aria-label", "Une seule photo disponible");
-    }
     boutonPhoto.addEventListener("click", async () => {
-      if (chargement || indisponible) return;
+      if (chargement) return;
       if (versoPret) {
         afficherFace(boutonPhoto.getAttribute("aria-pressed") !== "true");
         return;
@@ -235,15 +238,17 @@
       try {
         for (const url of candidats) {
           if (await chargerImage(verso, url)) {
+            verso.alt = new URL(url).pathname.endsWith("/galeriedefaut.jpg")
+              ? "Image d’illustration par défaut"
+              : "Deuxième photo du parc " + nom;
             versoPret = true;
             afficherFace(true);
             return;
           }
         }
         verso.removeAttribute("src");
-        indisponible = true;
-        boutonPhoto.setAttribute("aria-disabled", "true");
-        boutonPhoto.setAttribute("aria-label", "Une seule photo disponible");
+        // Un échec réseau ne désactive pas définitivement le retournement.
+        boutonPhoto.setAttribute("aria-label", "Réessayer d’afficher la deuxième photo");
       } finally {
         chargement = false;
         boutonPhoto.removeAttribute("aria-busy");
