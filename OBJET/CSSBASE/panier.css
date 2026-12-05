@@ -76,3 +76,32 @@
 .lcdp-wrapper-panier__content > .lcdp-dialogue-ref__actions {
   margin-top: 0;
 }
+
+/* Planification : une commande centrée, un retour indépendant à gauche. */
+.lcdp-wrapper-panier__planification {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--lcdp-space-2);
+  width: 100%;
+  min-width: 0;
+}
+.lcdp-wrapper-panier__planification > .lcdp-ui-badge {
+  align-self: center;
+}
+.lcdp-wrapper-panier__planification > .lcdp-wrapper-panier__action-planifier {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--lcdp-button-haut-etroit-width)) minmax(0, 1fr);
+  align-items: center;
+  gap: 0;
+}
+.lcdp-wrapper-panier__action-planifier > [data-lcdp-planification-retour] {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: center;
+}
+.lcdp-wrapper-panier__action-planifier > [data-lcdp-planification-continuer] {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+}

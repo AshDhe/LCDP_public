@@ -2837,7 +2837,8 @@ body.lcdp-page-hello > dialog.lcdp-contact-info[data-lcdp-contact-info="juridiqu
   outline-offset: 2px;
 }
 
-.lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__navigation > .lcdp-box-carousel__button {
+.lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__navigation > .lcdp-box-carousel__button,
+.lcdp-picto-retour-panier {
   position: relative;
   inset: auto;
   transform: none;
@@ -2853,7 +2854,8 @@ body.lcdp-page-hello > dialog.lcdp-contact-info[data-lcdp-contact-info="juridiqu
   font-size: 14px;
 }
 
-.lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__navigation > .lcdp-box-carousel__button::before {
+.lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__navigation > .lcdp-box-carousel__button::before,
+.lcdp-picto-retour-panier::before {
   content: "";
   position: absolute;
   box-sizing: border-box;
@@ -2867,7 +2869,8 @@ body.lcdp-page-hello > dialog.lcdp-contact-info[data-lcdp-contact-info="juridiqu
   pointer-events: none;
 }
 
-.lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__navigation > .lcdp-box-carousel__button:hover::before {
+.lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__navigation > .lcdp-box-carousel__button:hover::before,
+.lcdp-picto-retour-panier:hover::before {
   border-color: #4e6838;
 }
 
@@ -5727,6 +5730,23 @@ button.lcdp-dactif-portrait:disabled { cursor: default; }
 .lcdp-box-workflow-reservation--detail-acces > .lcdp-box-workflow-reservation__card > button[aria-label="Fermer"],
 .lcdp-box-workflow-reservation--detail-acces .lcdp-box-card-reservation-membre [data-lcdp-card-reservation-close] {
   display: none !important;
+}
+
+/* Retour autonome : même gabarit que le chevron du carrousel. */
+.lcdp-picto-retour-panier {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  color: #4e6838;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.lcdp-picto-retour-panier:focus-visible {
+  outline: 2px solid #4e6838;
+  outline-offset: 2px;
 }
 
 /* CARROUSEL — chevron géométrique centré dans le bouton de navigation. */
