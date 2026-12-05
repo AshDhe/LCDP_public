@@ -1,6 +1,5 @@
 /* WORKFLOW COMMANDE : région intégrée et véritable dialogue de paiement. */
 
-
 /* Dialogue de paiement : géométrie réservée au rôle dialog. */
 .lcdp-box-workflow-commande[role="dialog"] {
   position: fixed;
@@ -42,7 +41,6 @@
   opacity: 0;
 }
 
-
 /* LOT 4 — règles aspirées du CSS central ; ordre historique avant PLANIFIER et paiement. */
 
 .lcdp-workflow-commande-box {
@@ -53,7 +51,6 @@
 .lcdp-workflow-commande-box--sortie {
   animation: lcdp-workflow-commande-exit 70ms ease-in both;
 }
-
 
 @media (min-width: 768px) {
 .lcdp-box-workflow-commande[role="dialog"] {
@@ -96,7 +93,6 @@
   overflow: hidden !important;
 }
 
-
 .lcdp-box-workflow-commande.lcdp-aboreza-etape2 .lcdp-aboreza-etape2-informations {
   box-sizing: border-box;
   flex: 1 1 auto;
@@ -109,9 +105,6 @@
   scrollbar-width: thin;
   scrollbar-color: #abb5a6 transparent;
 }
-
-
-
 
 /* COMMANDE intégrée : aucune géométrie de lightbox ; le main est le seul scroll. */
 body.lcdp-page-reserver #lcdp-aboreza-workflow-slot > .lcdp-box-workflow-commande[role="region"],
@@ -142,7 +135,6 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-recapitulatif 
   margin-top: 8px;
 }
 
-
 /* Mise en page des actions du tunnel abonnement et transitions. */
 .lcdp-workflow-commande__dialogue-actions {
   width: 100%;
@@ -156,7 +148,6 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-recapitulatif 
   justify-items: center;
 }
 
-
 .lcdp-workflow-commande__actions-row {
   width: 100%;
   display: grid;
@@ -166,13 +157,11 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-recapitulatif 
   justify-items: stretch;
 }
 
-
 .lcdp-workflow-commande__actions-full {
   width: 100%;
   display: flex;
   justify-content: center;
 }
-
 
 .lcdp-workflow-commande__emails-actions {
   width: 100%;
@@ -190,7 +179,6 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-recapitulatif 
 .lcdp-workflow-commande__emails-actions .lcdp-workflow-commande__actions-row {
   width: min(100%, 520px);
 }
-
 
 @keyframes lcdp-workflow-commande-enter {
   from {
@@ -485,3 +473,76 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-paiement-refonte__pied
   text-align: center;
 }
 
+/* Variantes de sélection et panier */
+.lcdp-panier-planning__table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 0.8rem; }
+
+.lcdp-panier-planning__table th,
+.lcdp-panier-planning__table td {
+  padding: 0.55rem 0.2rem; border-bottom: 1px solid var(--lcdp-color-border); vertical-align: middle;
+  text-align: center; overflow-wrap: anywhere;
+}
+
+.lcdp-panier-planning__table th:first-child,
+.lcdp-panier-planning__table td:first-child { width: 54%; text-align: left; }
+
+.lcdp-panier-planning__table th:nth-child(2) { width: 16%; }
+
+.lcdp-panier-planning__table th:nth-child(3) { width: 30%; }
+
+.lcdp-panier-planning__table td:first-child > strong,
+.lcdp-panier-planning__table td:first-child > span { display: block; }
+
+.lcdp-panier-planning__table td:first-child > strong { font-size: 0.9rem; }
+
+.lcdp-panier-planning__couverture { font-size: 1.35rem; font-weight: 700; }
+
+.lcdp-panier-planning__couverture--oui { color: #587242; }
+
+.lcdp-panier-planning__couverture--non { color: #c66a00; }
+
+.lcdp-panier-planning__couverture--inconnue { color: var(--lcdp-color-text-muted); }
+
+@media (min-width: 768px) {
+.lcdp-panier-planning__table { font-size: 0.95rem; }
+}
+
+.lcdp-panier-planning__offres { margin-bottom: var(--lcdp-space-3, 1rem); }
+
+.lcdp-panier-planning__offre { text-align: left; padding: var(--lcdp-space-3, 1rem); margin-bottom: var(--lcdp-space-2, .5rem); border: 1px solid var(--lcdp-color-border); border-radius: var(--lcdp-radius-small); background: var(--lcdp-color-surface); }
+
+#lcdp-planifier-jour-overlay-slot .lcdp-aboreza-choix-validation {
+  position: static;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 14px -3px -3px;
+  padding: 12px 8px 5px;
+  border-top: 1px solid #e2e8df;
+  border-radius: 0 0 9px 9px;
+  background: #fff;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+#lcdp-planifier-jour-overlay-slot .lcdp-aboreza-choix-validation {
+    margin-top: 12px;
+  }
+}
+
+.lcdp-box-workflow-commande--aboreza-continu .lcdp-aboreza-choix-horaire .lcdp-box-calendrier-jour__grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  border-top: 1px solid #e1e7df;
+  padding-top: 15px;
+}
+
+@media (max-width: 767px) {
+.lcdp-box-workflow-commande--aboreza-continu .lcdp-aboreza-choix-horaire .lcdp-box-calendrier-jour__grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+
+#lcdp-planifier-jour-overlay-slot.lcdp-aboreza-choix-jour .lcdp-box-calendrier-jour__grid {
+  margin-bottom: 0;
+}

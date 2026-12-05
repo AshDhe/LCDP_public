@@ -28,3 +28,70 @@
     justify-content: space-between;
   }
 }
+
+/* Distributions des listes historiques */
+.lcdp-planifier-parcs-card #lcdp-liste-card-parcs-slot[hidden] { display:none !important; }
+
+.lcdp-box-shift-detail-parc--planning-jour
+  .lcdp-fiche-parc__planning-jour-box
+  .lcdp-box-calendrier-jour__grid {
+  width: min(100%, 340px);
+  margin-inline: auto;
+  gap: 0.42rem;
+}
+
+.lcdp-box-calendrier-jour__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+.lcdp-box-calendrier-jour__grid {
+    grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+    gap: 10px;
+  }
+}
+
+.lcdp-box-calendrier-jour--planning-lecture
+.lcdp-box-calendrier-jour__grid {
+  width: 100%;
+  max-width: 420px;
+  margin-inline: auto;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.lcdp-fiche-parc__planning-jour-box
+  .lcdp-box-calendrier-jour__grid {
+  width: min(100%, 320px);
+  margin-inline: auto;
+  gap: 0.42rem;
+}
+
+.lcdp-fiche-parc__planning-jour-box .lcdp-box-calendrier-jour__grid { margin-top: 1.25rem; }
+
+.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-box-calendrier-jour__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 142px), 1fr));
+      gap: 10px;
+    }
+
+@media (max-width: 480px) {
+.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-box-calendrier-jour__grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+}
+
+body.lcdp-page-reserver .lcdp-planifier-wrapper #lcdp-planifier-jour-overlay-slot .lcdp-box-calendrier-jour__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+}

@@ -1,5 +1,5 @@
 @import url("./parc.css?v=20261204-fiche-parc-v1");
-@import url("./lcdp-liste-card.css?v=20261205-objets-planifier-v2");
+@import url("./lcdp-liste-card.css?v=20261205-calendriers-proprietaires-v3");
 @import url("./lcdp-card-parc.css?v=20261205-objets-planifier-v2");
 @import url("./lcdp-card-jour.css?v=20261205-objets-planifier-v2");
 
@@ -6551,4 +6551,858 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied { padding: 12px 19px 20px; 
   text-decoration: none !important;
   border-bottom: 0;
   box-shadow: none;
+}
+
+/* Légendes, jauges, cartes et tableaux */
+.lcdp-box-shift-detail-parc--planning-jour
+  .lcdp-fiche-parc__planning-jour-box
+  .lcdp-box-calendrier-jour__meta--legende {
+  font-size: 0.72rem;
+  line-height: 1.15;
+}
+
+.lcdp-box-calendrier-mois__legende-planning {
+  width: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--lcdp-space-2);
+  color: var(--lcdp-color-text);
+  font-family: var(--lcdp-font-main);
+  font-size: 0.78rem;
+  line-height: 1.25;
+  box-sizing: border-box;
+}
+
+.lcdp-box-calendrier-mois__legende-ligne {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.lcdp-box-calendrier-mois__legende-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-weight: 400;
+}
+
+.lcdp-box-calendrier-mois__legende-carre {
+  width: 12px;
+  height: 12px;
+  min-width: 12px;
+  min-height: 12px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  box-sizing: border-box;
+}
+
+.lcdp-box-calendrier-mois__legende-carre--bleu-fonce {
+  background: #2f6fb3;
+  border-color: #255c96;
+}
+
+.lcdp-box-calendrier-mois__legende-carre--violet {
+  background: #7b5aa6;
+  border-color: #684993;
+}
+
+.lcdp-box-calendrier-mois__legende-carre--orange-fonce {
+  background: #f2a23a;
+  border-color: #d98b24;
+}
+
+.lcdp-box-calendrier-mois__legende-carre--orange-clair {
+  background: #ffd8a8;
+  border-color: #f0b96f;
+}
+
+.lcdp-box-calendrier-mois__legende-carre--bleu-clair {
+  background: #cfe3f7;
+  border-color: #a9cbea;
+}
+
+@media (min-width: 768px) {
+.lcdp-box-calendrier-mois__legende-planning {
+    font-size: 0.9rem;
+  }
+
+.lcdp-box-calendrier-mois__legende-ligne {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    column-gap: var(--lcdp-space-3);
+    row-gap: var(--lcdp-space-1);
+  }
+}
+
+.lcdp-box-calendrier-mois[data-lcdp-planning-parc-lecture="true"]
+  .lcdp-box-calendrier-mois__legende-planning {
+  order: 3;
+  position: static !important;
+  float: none !important;
+  clear: both;
+}
+
+.lcdp-box-calendrier-mois__legende-planning,
+.lcdp-box-calendrier-mois__legende-planning * {
+  font-weight: 400 !important;
+}
+
+.lcdp-box-calendrier-jour--planning-lecture
+.lcdp-box-calendrier-jour__meta--legende {
+  margin-top: 0;
+}
+
+.lcdp-fiche-parc__planning-jour-box
+  .lcdp-box-calendrier-jour__meta--legende {
+  font-size: 0.72rem;
+  line-height: 1.15;
+}
+
+.lcdp-planifier-admin .lcdp-planifier-jauge--60 { --lcdp-jauge-largeur: 60%; }
+
+.lcdp-planifier-admin .lcdp-planifier-jauge--80 { --lcdp-jauge-largeur: 80%; }
+
+.lcdp-planifier-admin .lcdp-planifier-jauge--100 { --lcdp-jauge-largeur: 100%; }
+
+.lcdp-planning-en-cours { display: grid; gap: 1rem; max-height: 55vh; overflow-y: auto; }
+
+.lcdp-planning-en-cours__carte { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 0.5rem; text-align: left; align-items: center; }
+
+.lcdp-page-reserver .lcdp-planifier-jauge--60 { --lcdp-jauge-largeur: 60%; }
+
+.lcdp-page-reserver .lcdp-planifier-jauge--80 { --lcdp-jauge-largeur: 80%; }
+
+.lcdp-page-reserver .lcdp-planifier-jauge--100 { --lcdp-jauge-largeur: 100%; }
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-planning-parc-admin__entete {
+  margin-bottom: .9rem;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin #lcdp-planning-parc-table-slot {
+  width: 100%;
+  min-width: 0;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-planning-parc-admin__outils {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 0 0 14px;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-planning-parc-admin__ouvertures {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  color: #263f2e;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-planning-parc-admin__scroll-haut {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  height: 17px;
+  margin-bottom: 7px;
+  scrollbar-width: auto;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-planning-parc-admin__scroll-haut[hidden] {
+  display: none;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-planning-parc-admin__scroll-haut-interieur {
+  height: 1px;
+}
+
+.lcdp-planning-checkin {
+  margin-top: 1.25rem;
+}
+
+.lcdp-planning-avec-membre {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.lcdp-planning-jauge-membre {
+  position: absolute;
+  z-index: 3;
+  inset: 0 auto 0 0;
+  width: 20%;
+  height: 100%;
+  box-sizing: border-box;
+  background: #587242;
+  color: #fff;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.1;
+  overflow-wrap: normal;
+}
+
+.lcdp-planning-parc-admin__scroll-haut-interieur {
+  width: max-content;
+  min-width: 100%;
+  height: 1px;
+}
+
+.lcdp-planning-fond-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.lcdp-planning-remplissage--gris-moyen {
+  fill: #9ca09e;
+}
+
+.lcdp-planning-remplissage--bleu-clair {
+  fill: #cfe3f7;
+}
+
+.lcdp-planning-remplissage--bleu-fonce {
+  fill: #2f6fb3;
+}
+
+.lcdp-planning-remplissage--violet {
+  fill: #7b5aa6;
+}
+
+.lcdp-planning-remplissage--orange-clair {
+  fill: #ffd8a8;
+}
+
+.lcdp-planning-remplissage--orange-fonce {
+  fill: #f2a23a;
+}
+
+.lcdp-planning-remplissage--blanc {
+  fill: #fff;
+}
+
+.lcdp-planning-jauge-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.lcdp-planning-jauge-remplissage {
+  fill: #343836;
+}
+
+.lcdp-planning-parc-admin__scroll-haut-mesure {
+  display: block;
+  width: auto;
+  max-width: none;
+  height: 1px;
+}
+
+.lcdp-planifier-parcs-diaporama {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) .lcdp-box-card-abonnement:has(.lcdp-box-card-abonnement__micro-action) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  box-shadow: none;
+  gap: 9px;
+}
+
+:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) .lcdp-box-card-abonnement:has(.lcdp-box-card-abonnement__micro-action) .lcdp-box-card-abonnement__row {
+  gap: 7px 12px;
+}
+
+:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) .lcdp-box-card-abonnement:has(.lcdp-box-card-abonnement__micro-action) .lcdp-box-card-abonnement__mention {
+  margin: 0;
+  font-size: .82rem;
+  line-height: 1.35;
+}
+
+:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) .lcdp-box-card-abonnement:has(.lcdp-box-card-abonnement__micro-action) .lcdp-box-card-abonnement__micro-action {
+  min-height: 36px;
+  margin: 0;
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-size: .78rem;
+  line-height: 1.25;
+  white-space: normal;
+}
+
+body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-parcs-carte.is-loading {
+  position: relative;
+  min-height: 326px;
+}
+
+body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-parcs-carte {
+  width: 100%;
+  min-width: 0;
+}
+
+body.lcdp-page-reserver .lcdp-planifier-wrapper #lcdp-planifier-jour-overlay-slot .lcdp-planifier-jour-legende {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px 10px;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0 0 14px;
+  padding: 10px;
+  border: 1px solid #e6e9e2;
+  border-radius: 11px;
+  background: #f7f8f5;
+}
+
+body.lcdp-page-reserver .lcdp-planifier-wrapper #lcdp-planifier-jour-overlay-slot .lcdp-planifier-jour-legende .lcdp-aboreza-choix-horaire__legende-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  min-width: 0;
+  font-size: .70rem;
+  font-weight: 650;
+  line-height: 1.3;
+  white-space: normal;
+}
+
+body.lcdp-page-reserver .lcdp-planifier-wrapper #lcdp-planifier-jour-overlay-slot .lcdp-planifier-jour-legende .lcdp-aboreza-choix-horaire__pastille {
+  display: inline-block;
+  flex: 0 0 11px;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+}
+
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-aboreza-choix-horaire__pastille--duo { background: #f2a23a; }
+
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-aboreza-choix-horaire__pastille--famille { background: #626262; }
+
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-aboreza-choix-horaire__pastille--coach { background: #8660c8; }
+
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-aboreza-choix-horaire__pastille--famille-coach { background: #287a53; }
+
+body.lcdp-page-reserver .lcdp-planifier-carte-cartouche.lcdp-planifier-parcs-diaporama {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 14px 0 0;
+  padding: 0;
+}
+
+body.lcdp-page-reserver .lcdp-planifier-carte-hote .lcdp-carte-dynamique__map-shell {
+  position: relative;
+}
+
+body.lcdp-page-reserver .lcdp-planifier-carte-hote .lcdp-planifier-carte-sans-parc {
+  position: absolute;
+  z-index: 3;
+  left: 12px;
+  right: 12px;
+  bottom: 15px;
+  box-sizing: border-box;
+  max-width: 330px;
+  margin: 0 auto;
+  padding: 11px 12px;
+  border: 1px solid #dae3d9;
+  border-radius: 12px;
+  background: rgba(255,255,255,.96);
+  color: #354b36;
+  font-size: .88rem;
+  font-weight: 600;
+  line-height: 1.42;
+  text-align: center;
+  box-shadow: 0 3px 10px rgba(20,35,24,.10);
+  pointer-events: none;
+}
+
+body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-planifier-legende-planning {
+  box-sizing: border-box;
+  margin: 7px 0 0;
+  padding: 7px 0 0;
+  border-top: 1px solid #f1f5f9;
+  font-family: var(--lcdp-font-main);
+  line-height: 1.25;
+}
+
+body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-planifier-legende-planning .lcdp-box-legende__contenu,
+body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-planifier-legende-planning .lcdp-box-legende__ligne {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-planifier-legende-planning .lcdp-box-legende__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-planifier-legende-planning {
+  font-size: .66rem;
+  color: var(--lcdp-color-text-muted);
+}
+
+body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-planifier-legende-planning .lcdp-box-legende__ligne {
+  flex-wrap: wrap;
+  column-gap: 12px;
+  row-gap: 5px;
+}
+
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-legende-horaires {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 10px 0 0;
+  padding: 10px 0 0;
+  border-top: 1px solid #f1f5f9;
+  color: var(--lcdp-color-text-muted);
+  font-family: var(--lcdp-font-main);
+}
+
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-legende-horaires .lcdp-box-legende__contenu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  width: 100%;
+}
+
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-legende-horaires .lcdp-box-legende__ligne {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-legende-horaires .lcdp-box-legende__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 400;
+}
+
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot
+.lcdp-planifier-legende-horaires {
+  padding-top: 6px !important;
+  margin-top: 7px !important;
+  font-size: .59rem !important;
+  line-height: 1.2 !important;
+}
+
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot
+.lcdp-planifier-legende-horaires .lcdp-box-legende__ligne {
+  gap: 4px 9px !important;
+}
+
+.lcdp-planifier-legende-planning .lcdp-box-legende__item[hidden],
+.lcdp-planifier-legende-horaires .lcdp-box-legende__item[hidden] {display:none!important;}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  border-radius: 8px;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  line-height: 1.45;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__table th,
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__table td {
+  box-sizing: border-box;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__table thead tr:first-child th {
+  background: #edf1e8;
+  color: #273b2f;
+  font-weight: 700;
+  padding-block: 12px;
+  border-bottom: 1px solid #c9d6c4;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__table tbody tr:nth-child(even) {
+  background: #f8faf6;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__table tbody tr:hover {
+  background: #eef4e8;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__table th:nth-child(2),
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__table td:nth-child(2) {
+  text-align: left;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__table th:nth-child(n+5):nth-child(-n+10),
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__table td:nth-child(n+5):nth-child(-n+10) {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__sorts th {
+  padding: 4px 5px;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__filters th {
+  padding: 5px 4px;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__pagination {
+  font-size: 13px;
+}
+
+@media (max-width:650px) {
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__table {
+    min-width: 1040px;
+  }
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__table {
+  font-size: 14px;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__table th,
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__table td {
+  font-size: 14px;
+  padding: 10px 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__table td:nth-child(4) {
+  max-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #526256;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__table th:nth-child(4),
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__table td:nth-child(4) {
+  width: 18%;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__table th:nth-child(n+5):nth-child(-n+10),
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__table td:nth-child(n+5):nth-child(-n+10) {
+  width: 5.5%;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__table th:last-child,
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__table td:last-child {
+  width: 14%;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__table {
+  min-width: 850px;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__table th:nth-child(1),
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__table td:nth-child(1) {
+  width: 7%;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__table th:nth-child(2),
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__table td:nth-child(2) {
+  width: 25%;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__table th:nth-child(3),
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__table td:nth-child(3) {
+  width: 10%;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__table th:nth-child(n+4):nth-child(-n+9),
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__table td:nth-child(n+4):nth-child(-n+9) {
+  width: 7%;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__table th:nth-child(10),
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__table td:nth-child(10) {
+  width: 16%;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__scroll {
+  scrollbar-width: none;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__scroll::-webkit-scrollbar {
+  display: none;
+}
+
+:where(html[data-lcdp-css~="p5be7b884ee8e"]) .planning-shell,
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-shell {
+  background: white;
+  padding: 24px;
+  border-radius: 16px;
+  min-width: 0;
+}
+
+:where(html[data-lcdp-css~="p5be7b884ee8e"]) .planning-head,
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-head {
+  display: flex;
+  align-items: end;
+  gap: 16px;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #fff;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #ddd;
+}
+
+:where(html[data-lcdp-css~="p5be7b884ee8e"]) .planning-head label,
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-head label {
+  display: grid;
+  gap: 5px;
+}
+
+:where(html[data-lcdp-css~="p5be7b884ee8e"]) .identite,
+:where(html[data-lcdp-css~="p929bc4e76737"]) .identite {
+  font-size: 1.3rem;
+  margin: 18px 0 8px;
+  color: #244837;
+}
+
+:where(html[data-lcdp-css~="p5be7b884ee8e"]) .planning-tabs,
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-tabs {
+  display: flex;
+  gap: 8px;
+  margin: 18px 0;
+}
+
+:where(html[data-lcdp-css~="p5be7b884ee8e"]) .planning-scroll,
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-scroll {
+  overflow: auto;
+  max-height: 73vh;
+  border: 1px solid #ccd1cb;
+  margin: 12px 0 18px;
+}
+
+:where(html[data-lcdp-css~="p5be7b884ee8e"]) .planning-table,
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  font-size: 13px;
+  text-align: center;
+}
+
+:where(html[data-lcdp-css~="p5be7b884ee8e"]) .planning-table th,
+:where(html[data-lcdp-css~="p5be7b884ee8e"]) .planning-table td,
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-table th {
+  border-right: 1px solid #d6dad4;
+  border-bottom: 1px solid #d6dad4;
+  min-width: 40px;
+  height: 34px;
+  padding: 3px;
+}
+
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-table td {
+  border-right: 1px solid #d6dad4;
+  border-bottom: 1px solid #d6dad4;
+  height: 34px;
+  padding: 3px;
+}
+
+:where(html[data-lcdp-css~="p5be7b884ee8e"]) .planning-table thead th,
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-table thead th {
+  position: sticky;
+  top: 0;
+  background: #edf1ea;
+  z-index: 3;
+}
+
+:where(html[data-lcdp-css~="p5be7b884ee8e"]) .planning-table th:first-child,
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-table th:first-child {
+  position: sticky;
+  left: 0;
+  min-width: 185px;
+  text-align: left;
+  background: #f3f5f0;
+  z-index: 2;
+  padding-left: 10px;
+  font-weight: 500;
+}
+
+:where(html[data-lcdp-css~="p5be7b884ee8e"]) .planning-table thead th:first-child,
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-table thead th:first-child {
+  z-index: 4;
+}
+
+:where(html[data-lcdp-css~="p5be7b884ee8e"]) .planning-table .closed,
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-table .closed {
+  background: #d7dbd7;
+}
+
+:where(html[data-lcdp-css~="p5be7b884ee8e"]) .planning-table .winter td,
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-table .winter td {
+  background: #edf4e8;
+}
+
+:where(html[data-lcdp-css~="p5be7b884ee8e"]) .planning-table .weekend,
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-table .weekend {
+  background: #e0e6d9;
+}
+
+:where(html[data-lcdp-css~="p5be7b884ee8e"]) .planning-table .group th,
+:where(html[data-lcdp-css~="p5be7b884ee8e"]) .planning-table .group td,
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-table .group th,
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-table .group td {
+  background: #e5eadf;
+  font-weight: 600;
+  height: 26px;
+}
+
+:where(html[data-lcdp-css~="p5be7b884ee8e"]) .planning-note,
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-note {
+  font-size: 13px;
+  color: #506051;
+  line-height: 1.5;
+}
+
+:where(html[data-lcdp-css~="p5be7b884ee8e"]) .planning-status,
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-status {
+  min-height: 24px;
+  margin: 12px 0;
+  white-space: pre-line;
+}
+
+:where(html[data-lcdp-css~="p5be7b884ee8e"]) .planning-status[data-error=true],
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-status[data-error=true] {
+  color: #a22b23;
+}
+
+:where(html[data-lcdp-css~="p5be7b884ee8e"]) .planning-footer,
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-footer {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+:where(html[data-lcdp-css~="p5be7b884ee8e"]) .operation,
+:where(html[data-lcdp-css~="p929bc4e76737"]) .operation {
+  padding: 14px;
+  border: 1px solid #d1d8cd;
+  border-radius: 8px;
+  margin: 10px 0;
+}
+
+:where(html[data-lcdp-css~="p5be7b884ee8e"]) .dictee,
+:where(html[data-lcdp-css~="p929bc4e76737"]) .dictee {
+  background: #f2f5ee;
+  padding: 22px;
+  border-radius: 12px;
+  margin: 18px 0;
+}
+
+:where(html[data-lcdp-css~="p5be7b884ee8e"]) .dictee pre,
+:where(html[data-lcdp-css~="p929bc4e76737"]) .dictee pre {
+  white-space: pre-wrap;
+  font-family: inherit;
+}
+
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-shell.planning-modifie {
+  box-shadow: none;
+}
+
+:where(html[data-lcdp-css~="p929bc4e76737"]) #etat-save[data-non-enregistre="true"] {
+  color: #607065;
+  font-weight: 600;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+}
+
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-table tbody tr.group > th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 6;
+  background: #e5eadf;
+  text-align: left;
+  white-space: nowrap;
+  min-width: 185px;
+  box-shadow: 2px 0 3px -2px #859388;
+}
+
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-table tbody tr.group > td {
+  background: #e5eadf;
+}
+
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-exclusivite {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #784422;
+  background: #fff0d9;
+  border: 1px solid #dfc19a;
+  border-radius: 4px;
+  padding: 4px 2px;
+  white-space: nowrap;
+}
+
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-table td {
+  min-width: 48px;
+}
+
+.lcdp-aboreza-choix-horaire__legende {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px 12px;
+  margin: 5px auto 15px;
+  font-size: .70rem;
+  color: #677269;
+}
+
+.lcdp-aboreza-choix-horaire__legende-item { display: inline-flex; align-items: center; gap: 5px; }
+
+body.lcdp-page-reserver .lcdp-planifier-legende-planning
+.lcdp-box-legende__carre--planification-en-cours {
+  background: var(--lcdp-color-planification-en-cours) !important;
+  border-color: var(--lcdp-color-planification-en-cours) !important;
 }
