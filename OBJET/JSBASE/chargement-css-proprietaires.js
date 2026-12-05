@@ -3,11 +3,38 @@
   "use strict";
   if (window.LCDP_CSS_PROPRIETAIRES) return;
   const inclusDansCentral = new Set([
-    "cssbase.css","lcdp-bandeau-nav.css","lcdp-menu-burger.css","lcdp-footer.css",
-    "lcdp-wrapper.css","lcdp-attente.css","lcdp-bouton-lien-picto.css",
-    "lcdp-boite-dialogue.css","lcdp-formulaire.css","lcdp-box-texte.css","lcdp-image.css",
-    "lcdp-objets-specifiques.css","lcdp-invitation-abonnement.css",
-    "lcdp-liste-commandes.css","lcdp-commande.css","lcdp-planning.css","lcdp-filtre.css"
+    "cssbase.css",
+    "lcdp-bandeau-nav.css",
+    "lcdp-menu-burger.css",
+    "lcdp-footer.css",
+    "lcdp-accueil.css",
+    "lcdp-planifier-page.css",
+    "lcdp-admin-layout.css",
+    "lcdp-ecrans-systeme.css",
+    "lcdp-wrapper.css",
+    "lcdp-tooltip.css",
+    "lcdp-bouton-lien-picto.css",
+    "lcdp-boite-dialogue.css",
+    "lcdp-formulaire.css",
+    "lcdp-invitation-abonnement.css",
+    "lcdp-liste-commandes.css",
+    "lcdp-central-module-13-editorial-email.css",
+    "lcdp-box-texte.css",
+    "parc.css",
+    "lcdp-liste-card.css",
+    "lcdp-card-parc.css",
+    "lcdp-card-jour.css",
+    "lcdp-objets-specifiques.css",
+    "lcdp-image.css",
+    "lcdp-attente.css",
+    "lcdp-commande.css",
+    "lcdp-calendrier-annuel.css",
+    "lcdp-card-heure.css",
+    "lcdp-planning.css",
+    "lcdp-filtre.css",
+    "lcdp-ma-cle.css",
+    "lcdp-paiement.css",
+    "lcdp-attestation-dfa.css"
   ]);
   const enCours = new Map();
   function chargerCssProprietaireUneFois(href) {
