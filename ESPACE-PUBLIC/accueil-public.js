@@ -322,7 +322,7 @@
 
         appliquerRoutesSite(slot);
 
-        await chargerScriptUneFois("/ESPACE-PUBLIC/box-menu-burger-public.js?v=20261202-burger-immediat-v1");
+        await chargerScriptUneFois("/ESPACE-PUBLIC/box-menu-burger-public.js");
 
         if (typeof window.LCDP_initialiserMenuBurgerPublic === "function") {
           await window.LCDP_initialiserMenuBurgerPublic();

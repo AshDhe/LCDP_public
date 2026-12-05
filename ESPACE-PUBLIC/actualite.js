@@ -138,7 +138,7 @@ async function init(){
       if(!window.LCDP_BANDEAU_ACTUALITES){
         await new Promise((resolve,reject)=>{
           const script=document.createElement('script');
-          const chemin='/JSBASE/01-bandeau-actualites.js?v=20261202-bandeau-actualites-v1';
+          const chemin='/JSBASE/01-bandeau-actualites.js';
           script.src=typeof cfg.objetUrl==='function'?cfg.objetUrl(chemin):url('/OBJET'+chemin);
           script.onload=resolve;script.onerror=()=>reject(Error('Moteur bandeau actualités indisponible'));
           document.head.append(script);
