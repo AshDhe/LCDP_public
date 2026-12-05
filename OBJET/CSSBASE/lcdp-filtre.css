@@ -688,3 +688,20 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-legend
 #lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-invites {grid-template-columns:repeat(2,minmax(0,1fr));}
 
 }
+
+/* Commandes permanentes dans la Card Filtre invités, sous les critères repliables. */
+body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-legende-autorisations .lcdp-planifier-modes-filtre,
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-jour .lcdp-planifier-legende-autorisations .lcdp-planifier-modes-filtre {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 8px;
+  width: 100% !important;
+  min-width: 0;
+  margin: 8px 0 0 !important;
+}
+body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-legende-autorisations .lcdp-planifier-modes-filtre > .lcdp-planifier-filtre,
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-jour .lcdp-planifier-legende-autorisations .lcdp-planifier-modes-filtre > .lcdp-planifier-filtre {
+  width: 100% !important;
+  min-width: 0 !important;
+}
