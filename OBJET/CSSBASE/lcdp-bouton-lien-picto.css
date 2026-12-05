@@ -6423,8 +6423,9 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage .lcd
 
 body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-preparation .lcdp-box-dialogue-bouton__close {
   position: absolute !important;
-  top: 24px !important;
-  right: 24px !important;
+  /* Axe du badge : aligner le centre de la croix sur le centre du label. */
+  top: calc(30px + 0.432rem + 6px - 19px) !important;
+  right: 12px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -6437,6 +6438,12 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-preparation .l
   font-size: 23px !important;
   line-height: 1 !important;
   cursor: pointer;
+}
+
+@media (max-width: 480px) {
+  body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-preparation .lcdp-box-dialogue-bouton__close {
+    top: calc(24px + 0.432rem + 6px - 19px) !important;
+  }
 }
 
 body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-preparation__icone {
