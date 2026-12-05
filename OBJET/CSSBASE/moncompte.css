@@ -62,3 +62,27 @@ body.lcdp-page-mon-compte .lcdp-box-card-dfa--produit a.lcdp-ui-badge--action:is
   border-color: var(--lcdp-color-espace-accent, #4e6838);
   color: var(--lcdp-color-espace-accent, #4e6838);
 }
+
+/* DA : statut et date (ou action) sur une seule ligne, sans réserve de deuxième ligne. */
+body.lcdp-page-mon-compte .lcdp-box-formulaire--lecture-compacte
+.lcdp-box-champ-formulaire--etat[data-lcdp-box-champ-formulaire]:has(#champ-da-membre) {
+  min-height: calc(max(var(--lcdp-form-field-height, 20px), var(--lcdp-form-label-line-height)) + 14px);
+  align-items: center;
+  align-content: center;
+}
+
+body.lcdp-page-mon-compte .lcdp-box-formulaire--lecture-compacte
+.lcdp-box-champ-formulaire--etat[data-lcdp-box-champ-formulaire]:has(#champ-da-membre):not(:has(> .lcdp-box-champ-formulaire__control[hidden])) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+}
+
+body.lcdp-page-mon-compte .lcdp-box-formulaire--lecture-compacte
+.lcdp-box-champ-formulaire--etat:has(#champ-da-membre) > :is(.lcdp-box-champ-formulaire__label-zone, .lcdp-box-champ-formulaire__control) {
+  align-self: center;
+  align-items: center;
+}
+
+body.lcdp-page-mon-compte .lcdp-box-formulaire--lecture-compacte
+.lcdp-box-champ-formulaire--etat:has(#champ-da-membre) > .lcdp-box-champ-formulaire__control {
+  justify-content: flex-end;
+}
