@@ -106,7 +106,8 @@
     monterDansConteneur:
       monterParcoursFicheParcDansConteneur,
     rendreDansConteneur: rendreFicheParcDansConteneur,
-    rendrePlanningDansConteneur: rendrePlanningParcDansConteneur
+    rendrePlanningDansConteneur: rendrePlanningParcDansConteneur,
+    ouvrirDialoguePartageEmails: ouvrirDialoguePartageEmailsPublic
   };
 
   if (document.readyState === "loading") {
@@ -5042,159 +5043,103 @@
     }
   }
 
-  async function ouvrirDialoguePartageEmailsPublic() {
+  // Objet Dialogue Champ et champs de formulaire communs aux espaces public et membre.
+  async function ouvrirDialoguePartageEmailsPublic({
+    hote = document.body,
+    chargerObjet = chemin => chargerFragment("/OBJET" + chemin)
+  } = {}) {
+    const [fragment, fragmentChamp] = await Promise.all([
+      chargerObjet("/HTMLBASE/04-dialogue-champ.html"),
+      chargerObjet("/HTMLBASE/03-champ-formulaire.html")
+    ]);
     const conteneur = document.createElement("div");
-    document.body.appendChild(conteneur);
-
-    const fragment = await chargerFragment(
-      "/OBJET/HTMLBASE/04-listemails.html"
-    );
     conteneur.appendChild(fragment);
-
-    const box = conteneur.querySelector(
-      "[data-lcdp-box-card-listemails]"
-    );
-    const titre = conteneur.querySelector(
-      "[data-lcdp-listemails-title]"
-    );
-    const message = conteneur.querySelector(
-      "[data-lcdp-listemails-message]"
-    );
-    const liste = conteneur.querySelector(
-      "[data-lcdp-listemails-list]"
-    );
-    const actions = conteneur.querySelector(
-      "[data-lcdp-listemails-actions]"
-    );
-    const boutonFermer = conteneur.querySelector(
-      "[data-lcdp-listemails-close]"
-    );
-
-    if (!box || !titre || !message || !liste || !actions) {
-      conteneur.remove();
-      throw new Error("Structure liste e-mails incomplète.");
+    const box = conteneur.querySelector("[data-lcdp-box-dialogue-champ]");
+    const form = conteneur.querySelector("[data-lcdp-dialogue-champ-form]");
+    const titre = conteneur.querySelector("[data-lcdp-dialogue-champ-title]");
+    const message = conteneur.querySelector("[data-lcdp-dialogue-champ-error]");
+    const liste = conteneur.querySelector("[data-lcdp-dialogue-champ-content]");
+    const actions = conteneur.querySelector("[data-lcdp-dialogue-champ-actions]");
+    const envoyer = conteneur.querySelector("[data-lcdp-dialogue-champ-submit]");
+    const annuler = conteneur.querySelector("[data-lcdp-dialogue-champ-cancel]");
+    const modeleChamp = fragmentChamp.querySelector("[data-lcdp-box-champ-formulaire]");
+    if (![box, form, titre, message, liste, actions, envoyer, annuler, modeleChamp].every(Boolean)
+      || !modeleChamp.querySelector("[data-lcdp-champ-control]")) {
+      throw new Error("Structure du formulaire de partage incomplète.");
     }
 
-    titre.textContent = "Partager la page";
+    titre.textContent = "Partager ce parc";
+    titre.tabIndex = -1;
     message.hidden = true;
-    message.textContent = "";
+    form.autocomplete = "off";
+    envoyer.textContent = "Envoyer";
+    envoyer.classList.remove("lcdp-button-accueil-blue");
+    envoyer.classList.add("lcdp-button--foret");
 
-    const ajouterChamp = (valeur = "") => {
-      const item = document.createElement("li");
-      item.className = "lcdp-box-card-listemails__item";
-
+    const ajouterChamp = () => {
+      const champ = modeleChamp.cloneNode(true);
+      champ.querySelector("[data-lcdp-champ-label-zone]")?.remove();
       const input = document.createElement("input");
       input.type = "email";
-      input.value = valeur;
+      input.name = "destinataire-" + (liste.children.length + 1);
       input.placeholder = "Adresse e-mail";
-      input.autocomplete = "email";
-      input.className = "lcdp-box-card-listemails__input";
-
-      item.appendChild(input);
-      liste.appendChild(item);
-      input.focus();
+      input.autocomplete = "off";
+      input.setAttribute("aria-label", "Adresse e-mail " + (liste.children.length + 1));
+      champ.querySelector("[data-lcdp-champ-control]").appendChild(input);
+      liste.appendChild(champ);
     };
 
     ajouterChamp();
-    actions.innerHTML = "";
-    actions.appendChild(
-      creerBoutonPartagePublic(
-        "Ajouter un e-mail",
-        "lcdp-button-secondary",
-        () => ajouterChamp()
-      )
-    );
+    const ajouter = document.createElement("button");
+    ajouter.type = "button";
+    ajouter.className = "lcdp-button--compact lcdp-button-accueil-orange";
+    ajouter.textContent = "Ajouter un e-mail";
+    ajouter.addEventListener("click", ajouterChamp);
+    actions.prepend(ajouter);
 
-    return new Promise((resolve) => {
+    const focusAvant = document.activeElement;
+    hote.appendChild(conteneur);
+    // Le dialogue reçoit le focus, jamais un champ destinataire à l'ouverture.
+    titre.focus({preventScroll:true});
+
+    return new Promise(resolve => {
       let resolu = false;
-
       function fermer(valeur) {
-        if (resolu) {
-          return;
-        }
-
+        if (resolu) return;
         resolu = true;
         conteneur.remove();
+        if (valeur === null && focusAvant?.isConnected) focusAvant.focus({preventScroll:true});
         resolve(valeur);
       }
 
-      actions.appendChild(
-        creerBoutonPartagePublic(
-          "Envoyer",
-          "lcdp-button-primary",
-          () => {
-            const emailsSaisis = Array.from(
-              liste.querySelectorAll("input[type='email']")
-            )
-              .map((input) => nettoyerEmailPartage(input.value))
-              .filter(Boolean);
-            const emailsInvalides = emailsSaisis.filter(
-              (email) => !emailValidePartage(email)
-            );
-
-            if (!emailsSaisis.length) {
-              message.hidden = false;
-              message.textContent =
-                "Renseignez au moins une adresse e-mail.";
-              return;
-            }
-
-            if (emailsInvalides.length) {
-              message.hidden = false;
-              message.textContent =
-                "Une adresse e-mail est invalide.";
-              return;
-            }
-
-            const emails = emailsSaisis.filter(
-              (email, index, array) =>
-                array.indexOf(email) === index
-            );
-
-            if (emails.length > 10) {
-              message.hidden = false;
-              message.textContent =
-                "Le partage est limité à 10 adresses e-mail.";
-              return;
-            }
-
-            fermer(emails);
-          }
-        )
-      );
-
-      actions.appendChild(
-        creerBoutonPartagePublic(
-          "Annuler",
-          "lcdp-button-secondary",
-          () => fermer(null)
-        )
-      );
-
-      if (boutonFermer) {
-        boutonFermer.addEventListener(
-          "click",
-          () => fermer(null)
-        );
-      }
-
-      box.addEventListener("click", (event) => {
-        if (event.target === box) {
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        const emailsSaisis = Array.from(liste.querySelectorAll("input[type='email']"))
+          .map(input => nettoyerEmailPartage(input.value)).filter(Boolean);
+        const emails = [...new Set(emailsSaisis)];
+        let erreur = "";
+        if (!emailsSaisis.length) erreur = "Renseignez au moins une adresse e-mail.";
+        else if (emailsSaisis.some(email => !emailValidePartage(email))) erreur = "Une adresse e-mail est invalide.";
+        else if (emails.length > 10) erreur = "Le partage est limité à 10 adresses e-mail.";
+        if (erreur) {
+          message.textContent = erreur;
+          message.hidden = false;
+          return;
+        }
+        fermer(emails);
+      });
+      annuler.addEventListener("click", () => fermer(null));
+      box.addEventListener("click", event => {
+        if (event.target === box) fermer(null);
+      });
+      box.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          event.stopPropagation();
           fermer(null);
         }
       });
     });
-  }
-
-  function creerBoutonPartagePublic(label, style, action) {
-    const bouton = document.createElement("button");
-    bouton.type = "button";
-    bouton.className =
-      "lcdp-button " +
-      (style || "lcdp-button-primary");
-    bouton.textContent = label;
-    bouton.addEventListener("click", action);
-    return bouton;
   }
 
   async function envoyerPartagePublic(
