@@ -116,8 +116,6 @@ body.lcdp-mes-acces-page #lcdp-mes-acces-fiche-slot .lcdp-box-shift-detail-parc[
     padding: var(--lcdp-space-4) 0;
   }
 
-
-
 }
 
 .lcdp-box-fiche-parc__actions-list {
@@ -146,8 +144,6 @@ body.lcdp-mes-acces-page #lcdp-mes-acces-fiche-slot .lcdp-box-shift-detail-parc[
   > .lcdp-card-action:last-child {
   grid-column: 1 / -1;
 }
-
-
 
 .lcdp-box-fiche-parc__actions-style
   .lcdp-box-fiche-parc__actions-grid,
@@ -284,10 +280,6 @@ body.lcdp-mes-acces-page #lcdp-mes-acces-fiche-slot .lcdp-box-shift-detail-parc[
   min-width: 0;
 }
 
-
-
-
-
 :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
 .lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"] .lcdp-box-fiche-parc__card {
   display: flex !important;
@@ -384,4 +376,72 @@ body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :i
 
 .lcdp-fiche-transition {
   overflow-anchor: none;
+}
+
+/* Règles internes à cet objet ou parcours, extraites du Wrapper. */
+.lcdp-fiche-parc-page-content {
+  width: 100%;
+  max-width: 1060px;
+  margin-inline: auto;
+}
+
+.lcdp-box-shift-detail-parc--planning-jour
+  .lcdp-fiche-parc__planning-jour-box
+  .lcdp-box-calendrier-jour {
+  position: static;
+  inset: auto;
+  width: 100%;
+  padding: 0;
+  background: transparent;
+  display: block;
+}
+
+.lcdp-box-shift-detail-parc--planning-jour
+  .lcdp-fiche-parc__planning-jour-box
+  .lcdp-box-calendrier-jour__card {
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  min-height: 0;
+  overflow: visible;
+  padding: clamp(0.95rem, 2.4vw, 1.25rem);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.lcdp-box-shift-detail-parc--planning-jour
+  .lcdp-fiche-parc__planning-jour-box
+  .lcdp-box-calendrier-jour__header {
+  gap: 0.45rem;
+}
+
+.lcdp-fiche-parc__planning-jour-box
+  .lcdp-box-calendrier-jour {
+  position: static;
+  inset: auto;
+  width: 100%;
+  padding: 0;
+  background: transparent;
+  display: block;
+}
+
+.lcdp-fiche-parc__planning-jour-box
+  .lcdp-box-calendrier-jour__card {
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  min-height: 0;
+  overflow: visible;
+  padding: clamp(0.95rem, 2.4vw, 1.25rem);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.lcdp-fiche-parc__planning-jour-box
+  .lcdp-box-calendrier-jour__header {
+  gap: 0.45rem;
 }

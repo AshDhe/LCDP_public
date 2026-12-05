@@ -1,12 +1,16 @@
-/* SHIFT DÉTAIL — enveloppe commune des vues Fiche, Carte et Planning. */
-@media (max-width: 767px) {
+/* WRAPPER — accès historique aux feuilles de composition des pages, sans règle de page dans le socle. */
+@import url("./lcdp-accueil.css?v=20261205-wrapper-v4");
+@import url("./lcdp-planifier-page.css?v=20261205-wrapper-v4");
+@import url("./lcdp-admin-layout.css?v=20261205-wrapper-v4");
+@import url("./lcdp-ecrans-systeme.css?v=20261205-wrapper-v4");
 
+/* WRAPPER — enveloppe standard et enveloppe de tunnel. Aucune composition d’accueil ou de PLANIFIER. */
+@media (max-width: 767px) {
 .lcdp-box-shift-detail-parc__card:has(.lcdp-carte-dynamique--fiche-parc),
-  .lcdp-box-fiche-parc__card:has(.lcdp-carte-dynamique--fiche-parc) {
+.lcdp-box-fiche-parc__card:has(.lcdp-carte-dynamique--fiche-parc) {
     -webkit-overflow-scrolling: touch;
     overscroll-behavior-y: contain;
   }
-
 }
 
 .lcdp-box-shift-detail-parc {
@@ -63,7 +67,6 @@
 }
 
 @media (min-width: 768px) {
-
 .lcdp-box-shift-detail-parc {
     padding: var(--lcdp-space-2);
   }
@@ -73,59 +76,53 @@
     max-height: calc(100dvh - (var(--lcdp-space-2) * 2));
     padding: var(--lcdp-space-5);
   }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
-
 .lcdp-box-shift-detail-parc__content {
     transition: none;
   }
-
 }
 
 #lcdp-planifier-fiche-overlay-slot > [data-lcdp-box-shift-detail-parc] { z-index: 5500; }
 
-/* LCDP — WRAPPER MOBILE-FIRST. Feuille propriétaire du conteneur applicatif. */
-
-/* Audit transversal — lot 5, origine : cssbase.css */
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-site-page:where(:not(.lcdp-app-wrapper)) {
+.lcdp-site-page:where(:not(.lcdp-app-wrapper)) {
   width: 100%;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-site-main {
+.lcdp-site-main {
   width: 100%;
   flex: 1 0 auto;
   padding-bottom: 56px;
 }
 
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-section {
+.lcdp-page-section {
   width: 100%;
   padding-top: var(--lcdp-space-5);
   padding-bottom: var(--lcdp-space-5);
 }
 
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-container {
+.lcdp-page-container {
   width: 100%;
   max-width: var(--lcdp-page-width);
   margin-inline: auto;
   padding-inline: var(--lcdp-page-padding-mobile);
 }
 
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-content {
+.lcdp-page-content {
   width: 100%;
   max-width: var(--lcdp-text-width);
   margin-inline: auto;
 }
 
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-content--avec-entete {
+.lcdp-page-content--avec-entete {
   gap: var(--lcdp-space-2);
 }
 
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-header {
+.lcdp-page-header {
   width: 100%;
   max-width: var(--lcdp-text-width);
   margin-inline: auto;
@@ -136,81 +133,74 @@
   gap: 4px;
 }
 
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-header #mention-statut-membre.lcdp-mention-connexion {
+.lcdp-page-header #mention-statut-membre.lcdp-mention-connexion {
   margin: 0 auto;
 }
 
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-header + * {
+.lcdp-page-header + * {
   margin-top: 0;
 }
 
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-component {
+.lcdp-component {
   width: 100%;
 }
 
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-stack {
+.lcdp-stack {
   display: flex;
   flex-direction: column;
   gap: var(--lcdp-space-3);
 }
 
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-stack-small {
+.lcdp-stack-small {
   display: flex;
   flex-direction: column;
   gap: var(--lcdp-space-2);
 }
 
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-stack-large {
+.lcdp-stack-large {
   display: flex;
   flex-direction: column;
   gap: var(--lcdp-space-4);
 }
 
 @media (min-width: 768px) {
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-content--avec-entete {
+.lcdp-page-content--avec-entete {
     gap: var(--lcdp-space-2);
   }
 }
 
 @media (min-width: 768px) {
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-header {
+.lcdp-page-header {
     gap: var(--lcdp-space-1);
   }
 }
 
 @media (min-width: 768px) {
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-container {
+.lcdp-page-container {
     padding-inline: var(--lcdp-page-padding-desktop);
   }
 }
 
 @media (min-width: 768px) {
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-section {
+.lcdp-page-section {
     padding-top: var(--lcdp-space-4);
     padding-bottom: var(--lcdp-space-6);
   }
 }
 
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-main-presentation {
+.lcdp-main-presentation {
   padding-top: 0;
   padding-bottom: 72px;
 }
 
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-main-presentation .lcdp-page-section {
+.lcdp-main-presentation .lcdp-page-section {
   padding-top: var(--lcdp-space-3);
   padding-bottom: var(--lcdp-space-5);
 }
 
 @media (min-width: 768px) {
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-main-presentation .lcdp-page-section {
+.lcdp-main-presentation .lcdp-page-section {
     padding-top: var(--lcdp-space-4);
-  }
-}
-
-@media (max-width: 767px) {
-:where(html:not([data-lcdp-css~="c085"])) :is(.lcdp-page-accueil-public, .lcdp-page-accueil-membre)
-    .lcdp-site-main > .lcdp-page-section {
-    padding-top: calc(var(--lcdp-space-5) * 0.42);
   }
 }
 
@@ -229,6 +219,7 @@ body.lcdp-app-page {
   font-size: 14px;
   line-height: 1.5;
 }
+
 .lcdp-app-wrapper {
   box-sizing: border-box;
   position: relative;
@@ -248,6 +239,7 @@ body.lcdp-app-page {
   box-shadow: none;
   overflow: hidden;
 }
+
 .lcdp-app-wrapper > .lcdp-site-main {
   box-sizing: border-box;
   width: 100%;
@@ -263,14 +255,11 @@ body.lcdp-app-page {
   scrollbar-width: thin;
 }
 
-/* Les workflows intégrés partagent la surface du wrapper.
-   Les dialogues autonomes et les cartes de contenu gardent leur style. */
-/* La navigation et le verrou de sortie partagent le même wrapper.
-   Le marqueur existant sans navigation couvre aussi les tunnels autonomes. */
 .lcdp-app-wrapper.lcdp-app-wriper--sans:not(.lcdp-app-wrapper--securite, .lcdp-ma-cle-wrapper) > :is(.lcdp-site-main, .public-home__main),
 .lcdp-app-wrapper > :is(.lcdp-site-main, .public-home__main):has(:is(.lcdp-box-workflow-commande[role="region"], .lcdp-box-workflow-reservation--mes-acces, [data-lcdp-compte-parcours]:not([hidden]))) {
   background: #fff;
 }
+
 .lcdp-app-wrapper :is(.lcdp-box-workflow-commande[role="region"], .lcdp-box-workflow-reservation--mes-acces),
 .lcdp-app-wrapper :is(.lcdp-box-workflow-commande[role="region"], .lcdp-box-workflow-reservation--mes-acces) > :is(.lcdp-box-workflow-commande__card, .lcdp-box-workflow-reservation__card) {
   border: 0 !important;
@@ -280,6 +269,7 @@ body.lcdp-app-page {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
+
 .lcdp-app-wrapper :is(.lcdp-box-workflow-commande[role="region"], .lcdp-box-workflow-reservation--mes-acces) :is(.lcdp-box-workflow-commande__content, .lcdp-box-workflow-reservation__content) > :is(.lcdp-box-dialogue-bouton, .lcdp-box-dialogue-champ-inviter, .lcdp-box-calendrier-an, .lcdp-box-calendrier-mois, .lcdp-box-calendrier-jour, .lcdp-box-card-listemails) > :is(.lcdp-box-dialogue-bouton__card, .lcdp-box-dialogue-champ-inviter__card, .lcdp-box-calendrier-an__card, .lcdp-box-calendrier-mois__card, .lcdp-box-calendrier-jour__card, .lcdp-box-card-listemails__card) {
   border: 0 !important;
   border-radius: 0 !important;
@@ -287,8 +277,6 @@ body.lcdp-app-page {
   box-shadow: none !important;
 }
 
-/* Les enveloppes d'écrans intégrés sont neutres. Les champs, cartes métier
-   et vrais dialogues modaux ne sont pas des enveloppes de workflow. */
 .lcdp-app-wrapper.lcdp-app-wriper--sans > :is(.lcdp-site-main, .public-home__main) .lcdp-box-formulaire-page:not(.lcdp-dialogue-ref *, .lcdp-box-dialogue-bouton *) > .lcdp-box-formulaire-page__inner,
 .lcdp-app-wrapper.lcdp-app-wriper--sans > :is(.lcdp-site-main, .public-home__main) .lcdp-box-formulaire-page:not(.lcdp-dialogue-ref *, .lcdp-box-dialogue-bouton *) > .lcdp-box-formulaire-page__inner > .lcdp-box-formulaire,
 .lcdp-app-wrapper [data-lcdp-compte-parcours-contenu] > .lcdp-dialogue-ref[role="region"] > .lcdp-dialogue-ref__card,
@@ -307,7 +295,9 @@ body.lcdp-app-page {
   margin: 0;
   padding: 20px;
 }
-.lcdp-app-wrapper .lcdp-page-container, .lcdp-app-wrapper .lcdp-page-content {
+
+.lcdp-app-wrapper .lcdp-page-container,
+.lcdp-app-wrapper .lcdp-page-content {
   box-sizing: border-box;
   width: 100%;
   max-width: none;
@@ -315,6 +305,7 @@ body.lcdp-app-page {
   padding: 0;
   margin: 0;
 }
+
 .lcdp-app-wrapper .lcdp-page-content.lcdp-stack-large {
   display: flex;
   flex-direction: column;
@@ -334,54 +325,63 @@ body.lcdp-app-page {
 }
 
 @media (min-width: 768px) {
-  body.lcdp-app-page {
+body.lcdp-app-page {
     align-items: center;
     padding: 16px;
   }
-  .lcdp-app-wrapper {
+
+.lcdp-app-wrapper {
     height: calc(100vh - 32px);
     height: calc(100dvh - 32px);
   }
 }
+
 @media (max-width: 360px) {
-  .lcdp-app-wrapper > .lcdp-site-main > .lcdp-page-section {
+.lcdp-app-wrapper > .lcdp-site-main > .lcdp-page-section {
   padding: 14px;
   }
 }
+
 @media (max-height: 720px) {
-  .lcdp-app-wrapper > .public-home__main {
+.lcdp-app-wrapper > .public-home__main {
   padding: .75rem 1.5rem;
   }
 }
+
 @media (max-height: 560px) {
-  .lcdp-app-wrapper > .public-home__main {
+.lcdp-app-wrapper > .public-home__main {
   padding-top: .5rem;
   padding-bottom: .5rem;
   }
 }
 
-/* Documents juridiques : adaptation du même wrapper. */
 :where(html[data-lcdp-css~="c083"]) body.lcdp-app-page.lcdp-page-document-legal {
   background: var(--lcdp-color-surface);
   color: var(--lcdp-color-text);
 }
+
 :where(html[data-lcdp-css~="c083"]) body.lcdp-page-document-legal .lcdp-app-wrapper {
   border-color: var(--lcdp-color-border);
   box-shadow: none;
 }
+
 :where(html[data-lcdp-css~="c083"]) body.lcdp-page-document-legal .lcdp-app-wrapper > .lcdp-site-main {
   background: var(--lcdp-color-surface);
 }
+
 :where(html[data-lcdp-css~="c083"]) body.lcdp-page-document-legal .lcdp-app-wrapper > .lcdp-site-main > .lcdp-page-section {
   padding-top: clamp(1.25rem, 4vw, 2.5rem);
   padding-bottom: clamp(3rem, 8vw, 5rem);
 }
+
 :where(html[data-lcdp-css~="c083"]) body.lcdp-page-document-legal .lcdp-app-wrapper .lcdp-page-content.lcdp-document-legal {
   gap: clamp(1rem, 2.4vw, 1.5rem);
 }
 
 @media print {
-  :where(html[data-lcdp-css~="c083"]) body.lcdp-app-page, :where(html[data-lcdp-css~="c083"]) .lcdp-app-wrapper, :where(html[data-lcdp-css~="c083"]) .lcdp-app-wrapper > .lcdp-site-main {
+:where(html[data-lcdp-css~="c083"]) body.lcdp-app-page,
+:where(html[data-lcdp-css~="c083"]) .lcdp-app-wrapper,
+:where(html[data-lcdp-css~="c083"]) .lcdp-app-wrapper > .lcdp-site-main {
   overflow: visible !important;
   height: auto !important;
   max-height: none !important;
@@ -390,9 +390,6 @@ body.lcdp-app-page {
   }
 }
 
-/* Gabarit sans navigation : tunnels de connexion, de sécurité et de formulaires.
-   La classe est ajoutée à .lcdp-app-wrapper ; aucune navigation n'est chargée.
-   Cette règle protège également le rendu si un ancien script réinsère un bandeau. */
 .lcdp-app-wrapper.lcdp-app-wriper--sans {
   display: flex;
   flex-direction: column;
@@ -403,12 +400,10 @@ body.lcdp-app-page {
   min-height: 0;
 }
 
-/* TUNNELS INTÉGRÉS — occuper la surface INTÉRIEURE du wrapper permanent.
-   Aucun changement de dimensions, de marge, de bordure ou d'arrondi
-   du wrapper général ; le main reste l'unique zone de défilement. */
 .lcdp-app-wrapper > :is(.lcdp-site-main, .public-home__main):has(:is(.lcdp-box-workflow-commande[role="region"], [data-lcdp-compte-parcours]:not([hidden]), #lcdp-planifier-jour-overlay-slot:not([hidden]), [data-lcdp-cle-workflow]:not([hidden]))) {
   padding: 0 !important;
 }
+
 .lcdp-app-wrapper > .lcdp-site-main:has(:is(#lcdp-planifier-jour-overlay-slot:not([hidden]), [data-lcdp-cle-workflow]:not([hidden]))) > .lcdp-page-section,
 .lcdp-app-wrapper > .lcdp-site-main:has(:is(#lcdp-planifier-jour-overlay-slot:not([hidden]), [data-lcdp-cle-workflow]:not([hidden]))) > .lcdp-page-section > .lcdp-page-container,
 .lcdp-app-wrapper > .lcdp-site-main:has(:is(#lcdp-planifier-jour-overlay-slot:not([hidden]), [data-lcdp-cle-workflow]:not([hidden]))) > .lcdp-page-section > .lcdp-page-container > .lcdp-page-content {
@@ -418,6 +413,7 @@ body.lcdp-app-page {
   padding: 0 !important;
   margin: 0;
 }
+
 .lcdp-app-wrapper :is(.lcdp-box-workflow-commande[role="region"], .lcdp-box-workflow-reservation--mes-acces, [data-lcdp-compte-parcours]:not([hidden]), [data-lcdp-cle-workflow]:not([hidden]), #lcdp-aboreza-workflow-slot:not([hidden]), #lcdp-planifier-jour-overlay-slot:not([hidden])) {
   box-sizing: border-box;
   width: 100%;
@@ -425,42 +421,47 @@ body.lcdp-app-page {
   min-height: 100%;
   margin: 0 !important;
 }
+
 .lcdp-app-wrapper .lcdp-box-workflow-commande[role="region"] > .lcdp-box-workflow-commande__card,
 .lcdp-app-wrapper .lcdp-box-workflow-reservation--mes-acces > .lcdp-box-workflow-reservation__card {
   width: 100% !important;
   max-width: none !important;
 }
 
-/* PLANNING et COMMANDE : deux vues alternatives, jamais imbriquées.
-   Le main conserve son défilement et sa hauteur disponible. */
 .lcdp-app-wrapper > .lcdp-site-main > :is(.lcdp-box-workflow-planning, #lcdp-aboreza-workflow-slot)[hidden] {
   display: none !important;
 }
+
 .lcdp-app-wrapper > .lcdp-site-main:has(> #lcdp-aboreza-workflow-slot:not([hidden])) {
   display: flex;
   flex-direction: column;
   padding: 0 !important;
   gap: 0;
 }
+
 .lcdp-app-wrapper > .lcdp-site-main > #lcdp-aboreza-workflow-slot:not([hidden]) {
   flex: 1 0 auto;
   min-height: 100%;
   display: flex;
   flex-direction: column;
 }
+
 .lcdp-app-wrapper > .lcdp-site-main > #lcdp-aboreza-workflow-slot > .lcdp-box-workflow-commande[role="region"] {
   flex: 1 0 auto;
   display: flex !important;
   flex-direction: column;
 }
+
 .lcdp-app-wrapper > .lcdp-site-main > #lcdp-aboreza-workflow-slot > .lcdp-box-workflow-commande[role="region"] > .lcdp-box-workflow-commande__card {
   flex: 1 0 auto;
   display: flex !important;
   flex-direction: column;
 }
+
 .lcdp-app-wrapper > .lcdp-site-main > #lcdp-aboreza-workflow-slot > .lcdp-box-workflow-commande[role="region"] > .lcdp-box-workflow-commande__card > .lcdp-box-workflow-commande__content {
   flex: 1 0 auto;
 }
+
 .lcdp-app-wrapper > .lcdp-site-main > .lcdp-box-workflow-planning:not([hidden]) {
   box-sizing: border-box;
   width: 100%;
@@ -468,27 +469,30 @@ body.lcdp-app-page {
   margin: 0;
 }
 
-/* Factures et avoirs : largeur A4 à l'écran, défilement dans le wrapper commun. */
 body.lcdp-app-page.lcdp-page-facture-a4 {
   background: var(--lcdp-color-surface);
   color: #1f2c24;
   font-family: var(--lcdp-font-main);
 }
+
 .lcdp-app-wrapper.lcdp-app-wrapper--a4 {
   max-width: calc(210mm + 2rem);
 }
+
 .lcdp-app-wrapper--a4 > .lcdp-site-main {
   display: block;
   padding: 1rem;
   background: var(--lcdp-color-surface);
 }
+
 @media (max-width: 480px) {
-  .lcdp-app-wrapper--a4 > .lcdp-site-main { padding: 0; }
+.lcdp-app-wrapper--a4 > .lcdp-site-main { padding: 0; }
 }
+
 @media print {
-  body.lcdp-app-page.lcdp-page-facture-a4,
-  .lcdp-app-wrapper.lcdp-app-wrapper--a4,
-  .lcdp-app-wrapper--a4 > .lcdp-site-main {
+body.lcdp-app-page.lcdp-page-facture-a4,
+.lcdp-app-wrapper.lcdp-app-wrapper--a4,
+.lcdp-app-wrapper--a4 > .lcdp-site-main {
     display: block !important;
     width: auto !important;
     max-width: none !important;
@@ -505,16 +509,17 @@ body.lcdp-app-page.lcdp-page-facture-a4 {
   }
 }
 
-/* Écrans de sécurité autonomes : même surface blanche que le wrapper commun. */
 body.lcdp-app-page.lcdp-app-page--securite {
   background: var(--lcdp-color-surface);
   color: var(--lcdp-color-text);
 }
+
 .lcdp-app-wrapper.lcdp-app-wrapper--securite {
   background: var(--lcdp-color-surface);
   border-color: var(--lcdp-color-border);
   box-shadow: none;
 }
+
 .lcdp-app-wrapper--securite > .lcdp-site-main {
   display: flex;
   flex-direction: column;
@@ -526,45 +531,13 @@ body.lcdp-app-page.lcdp-app-page--securite {
   text-align: center;
 }
 
-/* Paiement autonome : pas de réservation de place pour le footer de planification. */
 body.lcdp-stripe-page .lcdp-app-wrapper > .lcdp-site-main {
   padding: 0;
   background: #fff;
 }
+
 .lcdp-app-wrapper--securite > .lcdp-site-main > * { flex-shrink: 0; }
 
-/* Accueil d'un parcours intégré dans le wrapper. */
-html body :is(.lcdp-app-wrapper,.lcdp-site-page) > :is(main,.lcdp-site-main,#lcdp-accueil-contenu):has(> [data-lcdp-paiement-impaye-parcours]) > [hidden] {
-  display:none !important;
-}
-
-html body :is(.lcdp-app-wrapper,.lcdp-site-page) > :is(main,.lcdp-site-main,#lcdp-accueil-contenu) > [data-lcdp-paiement-impaye-parcours] {
-  box-sizing:border-box;display:flex;align-items:center;justify-content:center;
-  width:100%;min-width:0;min-height:100%;margin:0;padding:16px;
-}
-
-html body :is(.lcdp-app-wrapper,.lcdp-site-page) > :is(main,.lcdp-site-main,#lcdp-accueil-contenu) > [data-lcdp-paiement-impaye-parcours] > [data-lcdp-compte-parcours-contenu] {
-  box-sizing:border-box;width:100%;min-width:0;max-width:460px;margin:0 auto;padding:0;
-}
-
-[data-lcdp-paiement-impaye-parcours] [data-lcdp-compte-parcours-contenu] {
-  box-sizing:border-box;width:100%;min-width:0;margin:0;padding:0;
-}
-
-[data-lcdp-paiement-impaye-parcours] [hidden] {
-  display:none !important;
-}
-
-html body :is(.lcdp-app-wrapper,.lcdp-site-page) > :is(main,.lcdp-site-main,#lcdp-accueil-contenu):has(> [data-lcdp-paiement-impaye-parcours]) {
-  display:block; min-width:0; min-height:0; padding:0; overflow-x:hidden; overflow-y:auto;
-  background:#fff; box-sizing:border-box;
-}
-
-html body :is(.lcdp-app-wrapper,.lcdp-site-page) > :is(main,.lcdp-site-main,#lcdp-accueil-contenu) > [data-lcdp-paiement-impaye-parcours] [data-lcdp-compte-parcours-contenu] {
-  display:block;max-width:none;
-}
-
-/* WRAPPER : variante de sécurisation sans navigation */
 body.lcdp-security-tunnel {
   background: var(--lcdp-color-surface);
   color: #334155;
@@ -602,132 +575,6 @@ body.lcdp-security-tunnel .lcdp-page-container { max-width: 448px; }
 body.lcdp-security-tunnel .lcdp-site-main { padding: 10px !important; align-items:flex-start; }
 }
 
-/* Tunnel inscription et états associés — règles transférées, mobile-first conservé. */
-:where(html[data-lcdp-css~="pc7d2c1f1f705"]) body.optin-termine {
-  background: #fff;
-}
-
-:where(html[data-lcdp-css~="pc7d2c1f1f705"]) body.optin-termine > .lcdp-site-page {
-  display: none !important;
-}
-
-:where(html[data-lcdp-css~="c085"]) body.lcdp-app-page.optin-termine {
-  background: #fff;
-}
-
-:where(html[data-lcdp-css~="c085"]) body.lcdp-app-page.optin-termine > .lcdp-site-page {
-  display: none !important;
-}
-
-/* Composants communs extraits de l'ancienne feuille centrale ; mêmes règles et adaptations responsive. */
-
-:where(html[data-lcdp-css~="c085"]) .lcdp-site-page:where(:not(.lcdp-app-wrapper)) {
-  width: 100%;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-:where(html[data-lcdp-css~="c085"]) .lcdp-site-main {
-  width: 100%;
-  flex: 1 0 auto;
-  padding-bottom: 56px;
-}
-
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-section {
-  width: 100%;
-  padding-top: var(--lcdp-space-5);
-  padding-bottom: var(--lcdp-space-5);
-}
-
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-container {
-  width: 100%;
-  max-width: var(--lcdp-page-width);
-  margin-inline: auto;
-  padding-inline: var(--lcdp-page-padding-mobile);
-}
-
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-content {
-  width: 100%;
-  max-width: var(--lcdp-text-width);
-  margin-inline: auto;
-}
-
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-header {
-  width: 100%;
-  max-width: var(--lcdp-text-width);
-  margin-inline: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 4px;
-}
-
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-header #mention-statut-membre.lcdp-mention-connexion {
-  margin: 0 auto;
-}
-
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-header + * {
-  margin-top: 0;
-}
-
-:where(html[data-lcdp-css~="c085"]) .lcdp-component {
-  width: 100%;
-}
-
-:where(html[data-lcdp-css~="c085"]) .lcdp-stack {
-  display: flex;
-  flex-direction: column;
-  gap: var(--lcdp-space-3);
-}
-
-:where(html[data-lcdp-css~="c085"]) .lcdp-stack-small {
-  display: flex;
-  flex-direction: column;
-  gap: var(--lcdp-space-2);
-}
-
-:where(html[data-lcdp-css~="c085"]) .lcdp-stack-large {
-  display: flex;
-  flex-direction: column;
-  gap: var(--lcdp-space-4);
-}
-
-@media (min-width: 768px) {
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-header {
-    gap: var(--lcdp-space-1);
-  }
-
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-container {
-    padding-inline: var(--lcdp-page-padding-desktop);
-  }
-
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-section {
-    padding-top: var(--lcdp-space-4);
-    padding-bottom: var(--lcdp-space-6);
-  }
-
-}
-:where(html[data-lcdp-css~="c085"]) .lcdp-main-presentation {
-  padding-top: 0;
-  padding-bottom: 72px;
-}
-
-:where(html[data-lcdp-css~="c085"]) .lcdp-main-presentation .lcdp-page-section {
-  padding-top: var(--lcdp-space-3);
-  padding-bottom: var(--lcdp-space-5);
-}
-
-@media (min-width: 768px) {
-:where(html[data-lcdp-css~="c085"]) .lcdp-main-presentation .lcdp-page-section {
-    padding-top: var(--lcdp-space-4);
-  }
-
-}
-
-/* Gabarit des formulaires PUBLIC et de la consultation MON COMPTE.
-   Les parcours de saisie sécurisés conservent leur propre largeur compacte. */
 body.lcdp-formulaire-public-unifie .lcdp-site-main .lcdp-page-section {
   padding-top: var(--lcdp-space-3);
   padding-bottom: var(--lcdp-space-5);
@@ -740,113 +587,11 @@ body.lcdp-formulaire-public-unifie .lcdp-site-main .lcdp-page-container {
 }
 
 @media (min-width: 768px) {
-  body.lcdp-formulaire-public-unifie .lcdp-site-main .lcdp-page-section {
+body.lcdp-formulaire-public-unifie .lcdp-site-main .lcdp-page-section {
     padding-top: var(--lcdp-space-4);
   }
 }
 
-/* Accueil public autonome — règles historiques transférées du central, sans refonte graphique. */
-:where(html[data-lcdp-css~="c085"]) .public-home {
-  --home-slate-50: #f8fafc;
-  --home-slate-100: #f1f5f9;
-  --home-slate-200: #e2e8f0;
-  --home-slate-300: #cbd5e1;
-  --home-slate-400: #94a3b8;
-  --home-slate-500: #64748b;
-  --home-slate-600: #475569;
-  --home-slate-800: #1e293b;
-  --home-slate-900: #0f172a;
-  overflow-x: hidden;
-  -webkit-text-size-adjust: 100%;
-}
-
-.public-home *, .public-home *::before, :where(html[data-lcdp-css~="c085"]) .public-home *::after {
-  box-sizing: border-box;
-}
-
-:where(html[data-lcdp-css~="c085"]) .public-home svg {
-  display: block;
-}
-
-:where(html[data-lcdp-css~="c085"]) .public-home__main::before, :where(html[data-lcdp-css~="c085"]) .public-home__main::after {
-  content: "";
-  display: block;
-  min-height: 0;
-  flex-basis: 0;
-}
-
-:where(html[data-lcdp-css~="c085"]) .public-home__main::before {
-  flex-grow: 35;
-}
-
-:where(html[data-lcdp-css~="c085"]) .public-home__main::after {
-  flex-grow: 65;
-}
-
-:where(html[data-lcdp-css~="c085"]) .public-home__intro {
-  text-align: center;
-}
-
-:where(html[data-lcdp-css~="c085"]) .public-home__actions {
-  width: 100%;
-  max-width: min(220px, 100%);
-  min-width: 0;
-  flex: 0 0 auto;
-  margin: 1.3rem auto 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-html[data-lcdp-css~="c085"] body.public-home .public-home__main::before {
-  display: none;
-}
-
-html[data-lcdp-css~="c085"] body.public-home .public-home__bandeau-reserve {
-
-  flex: 0 0 auto;
-  min-width: 0;
-  width: 100%;
-
-  margin: .25rem 0 .75rem;
-}
-
-html[data-lcdp-css~="c085"] body.public-home .public-home__editorial-links {
-  display: flex;
-  flex: 0 0 auto;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  margin: 6.4px 0 0;
-}
-
-@media (max-height:610px) {
-  html[data-lcdp-css~="c085"] body.public-home .public-home__bandeau-reserve {
-
-    margin-bottom: .5rem;
-  }
-}
-
-@media (max-height: 720px) {
-  :where(html[data-lcdp-css~="c085"]) .public-home__actions {
-    gap: .75rem;
-    margin-top: .975rem;
-  }
-  
-}
-
-@media (max-height: 560px) {
-  :where(html[data-lcdp-css~="c085"]) .public-home__actions {
-    gap: .5rem;
-    margin-top: .65rem;
-  }
-  
-}
-
-/* Lecture compacte et composants associés — règles de référence. */
-
-/* Gabarit du formulaire de liste d'attente — extraction du CSS central, sélecteurs historiques conservés. */
 :where(html[data-lcdp-css~="c027"]) .lcdp-page-formulaire-liste-attente .lcdp-formulaire-liste-attente-main {
   padding-top: 0;
   padding-bottom: 72px;
@@ -861,14 +606,6 @@ html[data-lcdp-css~="c085"] body.public-home .public-home__editorial-links {
 :where(html[data-lcdp-css~="c027"]) .lcdp-page-formulaire-liste-attente .lcdp-formulaire-liste-attente-main .lcdp-page-section {
     padding-top: var(--lcdp-space-4);
   }
-
-}
-
-/* Fiche Parc intégrée : variantes partagées, anciennes feuilles dédiées. */
-.lcdp-fiche-parc-page-content {
-  width: 100%;
-  max-width: 1060px;
-  margin-inline: auto;
 }
 
 .lcdp-box-shift-detail-parc.lcdp-box-shift-detail-parc--page {
@@ -914,7 +651,6 @@ html[data-lcdp-css~="c085"] body.public-home .public-home__editorial-links {
     max-height: none !important;
     overflow: visible !important;
   }
-
 }
 
 :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
@@ -926,13 +662,6 @@ html[data-lcdp-css~="c085"] body.public-home .public-home__editorial-links {
   padding: 12px !important;
   max-height: none !important;
   overflow: visible !important;
-}
-
-body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page).lcdp-planifier-vue-fiche-active .lcdp-planifier-wrapper .lcdp-page-header,
-body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page).lcdp-planifier-vue-fiche-active #lcdp-planifier-calendrier-slot,
-body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page).lcdp-planifier-vue-fiche-active #lcdp-planifier-parcs-vue,
-body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page).lcdp-planifier-vue-fiche-active #lcdp-planifier-jour-overlay-slot {
-  display: none !important;
 }
 
 body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :is(.lcdp-planifier-wrapper, .lcdp-app-wrapper) :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) {
@@ -1014,128 +743,6 @@ body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :i
   backdrop-filter: none !important;
 }
 
-/* Audit transversal — lot 5, origine : lcdp-objets-specifiques.css */
-body.lcdp-mes-acces-page > .lcdp-app-wrapper > .lcdp-site-main {
-  position: relative;
-}
-
-body.lcdp-mes-acces-page.lcdp-mes-acces-calque-fiche-actif > .lcdp-app-wrapper > .lcdp-site-main > .lcdp-page-section {
-  display: none !important;
-}
-
-:where(body.lcdp-mes-acces-page) .lcdp-page-content:has(> .lcdp-page-header > #mention-statut-membre) {
-        box-sizing:border-box;
-        width:100%;
-        min-width:0;
-        padding:18px 16px 24px;
-      }
-
-:where(body.lcdp-mes-acces-page) .lcdp-page-content:has(> .lcdp-page-header > #mention-statut-membre) > .lcdp-page-header {
-        display:flex;
-        justify-content:center;
-        align-items:center;
-        box-sizing:border-box;
-        width:100%;
-        margin:0 0 20px;
-        padding:0;
-      }
-
-/* Audit transversal — lot 5, origine : lcdp-boite-dialogue.css */
-body.lcdp-page-reserver .lcdp-planifier-wrapper {
-  position: relative;
-}
-
-/* Audit transversal — lot 5, origine : lcdp-central-mobile-first.css */
-body.lcdp-page-reserver .lcdp-site-main {
-  padding-bottom: calc(var(--lcdp-reserver-footer-height, 56px) + 24px);
-}
-
-body.lcdp-page-reserver.lcdp-reserver-actions-footer-active .lcdp-site-main {
-  padding-bottom: calc(
-    var(--lcdp-reserver-footer-height, 56px) +
-    var(--lcdp-reserver-actions-footer-height, 78px) +
-    24px +
-    env(safe-area-inset-bottom)
-  );
-}
-
-[data-lcdp-wraper-onglets-slot],
-.lcdp-wraper-onglets,
-.lcdp-wraper-onglets__contenu,
-.lcdp-wraper-onglets__panneau,
-[data-lcdp-contenu-onglet] {
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-}
-
-.lcdp-wraper-onglets {
-  margin-inline: auto;
-}
-
-.lcdp-wraper-onglets__navigation {
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: end;
-  gap: 2px;
-}
-
-.lcdp-wraper-onglets--1 .lcdp-wraper-onglets__navigation {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.lcdp-wraper-onglets--2 .lcdp-wraper-onglets__navigation {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.lcdp-wraper-onglets--3 .lcdp-wraper-onglets__navigation {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.lcdp-wraper-onglets--4 .lcdp-wraper-onglets__navigation {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.lcdp-wraper-onglets__contenu {
-  padding: var(--lcdp-space-1);
-  border: 1px solid var(--lcdp-color-border-strong);
-  border-radius: 0 0 var(--lcdp-radius-medium) var(--lcdp-radius-medium);
-  background: var(--lcdp-color-surface);
-  overflow: hidden;
-}
-
-.lcdp-wraper-onglets__panneau[hidden] {
-  display: none !important;
-}
-
-@media (min-width: 600px) {
-.lcdp-wraper-onglets__navigation {
-    width: min(100%, 460px);
-    gap: 4px;
-  }
-}
-
-@media (min-width: 600px) {
-.lcdp-wraper-onglets__contenu {
-    padding: var(--lcdp-space-3);
-  }
-}
-
-@media (min-width: 900px) {
-.lcdp-wraper-onglets__navigation {
-    width: 520px;
-  }
-}
-
-@media (min-width: 900px) {
-.lcdp-wraper-onglets__contenu {
-    padding: var(--lcdp-space-4);
-  }
-}
-
 .lcdp-page-document-legal .lcdp-page-section {
   padding-top: clamp(1.25rem, 4vw, 2.5rem);
   padding-bottom: clamp(3rem, 8vw, 5rem);
@@ -1145,232 +752,6 @@ body.lcdp-page-reserver.lcdp-reserver-actions-footer-active .lcdp-site-main {
   width: min(100%, 980px);
 }
 
-:where(html[data-lcdp-css~="c081"]) [data-lcdp-wraper-onglets-slot],:where(html[data-lcdp-css~="c081"]) .lcdp-wraper-onglets,:where(html[data-lcdp-css~="c081"]) .lcdp-wraper-onglets__contenu,:where(html[data-lcdp-css~="c081"]) .lcdp-wraper-onglets__panneau,:where(html[data-lcdp-css~="c081"]) [data-lcdp-contenu-onglet] {
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-}
-
-:where(html[data-lcdp-css~="c081"]) .lcdp-wraper-onglets {
-  margin-inline: auto;
-}
-
-:where(html[data-lcdp-css~="c081"]) .lcdp-wraper-onglets__navigation {
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: end;
-  gap: 2px;
-}
-
-:where(html[data-lcdp-css~="c081"]) .lcdp-wraper-onglets--1 .lcdp-wraper-onglets__navigation {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-:where(html[data-lcdp-css~="c081"]) .lcdp-wraper-onglets--2 .lcdp-wraper-onglets__navigation {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-:where(html[data-lcdp-css~="c081"]) .lcdp-wraper-onglets--3 .lcdp-wraper-onglets__navigation {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-:where(html[data-lcdp-css~="c081"]) .lcdp-wraper-onglets--4 .lcdp-wraper-onglets__navigation {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-:where(html[data-lcdp-css~="c081"]) .lcdp-wraper-onglets__contenu {
-  padding: var(--lcdp-space-1);
-  border: 1px solid var(--lcdp-color-border-strong);
-  border-radius: 0 0 var(--lcdp-radius-medium) var(--lcdp-radius-medium);
-  background: var(--lcdp-color-surface);
-  overflow: hidden;
-}
-
-:where(html[data-lcdp-css~="c081"]) .lcdp-wraper-onglets__panneau[hidden] {
-  display: none !important;
-}
-
-@media (min-width: 600px) {
-:where(html[data-lcdp-css~="c081"]) .lcdp-wraper-onglets__navigation {
-    width: min(100%, 460px);
-    gap: 4px;
-  }
-}
-
-@media (min-width: 600px) {
-:where(html[data-lcdp-css~="c081"]) .lcdp-wraper-onglets__contenu {
-    padding: var(--lcdp-space-3);
-  }
-}
-
-@media (min-width: 900px) {
-:where(html[data-lcdp-css~="c081"]) .lcdp-wraper-onglets__navigation {
-    width: 520px;
-  }
-}
-
-@media (min-width: 900px) {
-:where(html[data-lcdp-css~="c081"]) .lcdp-wraper-onglets__contenu {
-    padding: var(--lcdp-space-4);
-  }
-}
-
-:where(html[data-lcdp-css~="c039"]) body.lcdp-page-reserver .lcdp-site-main {
-  padding-bottom: calc(var(--lcdp-reserver-footer-height, 56px) + 24px);
-}
-
-:where(html[data-lcdp-css~="c039"]) body.lcdp-page-reserver.lcdp-reserver-actions-footer-active .lcdp-site-main {
-  padding-bottom: calc( var(--lcdp-reserver-footer-height, 56px) + var(--lcdp-reserver-actions-footer-height, 78px) + 24px + env(safe-area-inset-bottom) );
-}
-
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-content--avec-entete {
-  gap: var(--lcdp-space-2);
-}
-
-:where(html) .lcdp-page-accueil-public .lcdp-accueil-main {
-  flex: 1 0 auto;
-  display: flex;
-  align-items: stretch;
-  justify-content: center;
-  padding-bottom: 0;
-}
-
-:where(html) .lcdp-page-accueil-public .lcdp-accueil-content {
-  max-width: 460px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  gap: var(--lcdp-space-4);
-}
-
-@media (min-width: 768px) {
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-content--avec-entete {
-    gap: var(--lcdp-space-2);
-  }
-}
-
-@media (max-width: 767px) {
-:where(html[data-lcdp-css~="c085"]) :is(.lcdp-page-accueil-public, .lcdp-page-accueil-membre) .lcdp-site-main > .lcdp-page-section {
-    padding-top: calc(var(--lcdp-space-5) * 0.42);
-  }
-}
-
-@media (max-width: 767px) {
-:where(html[data-lcdp-css~="padbc791a1579"]) .lcdp-page-accueil-public .lcdp-site-main > .lcdp-page-section.lcdp-accueil-section {
-    padding-top: calc(var(--lcdp-space-5, 36px) * 0.42 * 0.7 * 3 * 0.85);
-  }
-}
-
-@media (max-width: 767px) {
-:where(html[data-lcdp-css~="padbc791a1579"]) .lcdp-page-accueil-public .lcdp-accueil-content {
-    gap: calc(var(--lcdp-space-4, 24px) * 0.7);
-  }
-}
-
-@media (min-width: 768px) {
-:where(html[data-lcdp-css~="padbc791a1579"]) .lcdp-page-accueil-public .lcdp-site-main > .lcdp-page-section.lcdp-accueil-section {
-    padding-top: calc(var(--lcdp-space-4, 24px) * 2);
-  }
-}
-
-:where(html[data-lcdp-css~="padbc791a1579"]) .lcdp-page-accueil-public .lcdp-accueil-main {
-  flex-direction: column;
-}
-
-/* Audit transversal — lot 8 : navigation, menus et footer. */
-/* Origine : lcdp-central-mobile-first.css, ligne 6010 */
-
-/* Origine : lcdp-central-mobile-first.css, ligne 6019 */
-
-/* Origine : lcdp-central-mobile-first.css, ligne 14615 */
-
-/* Origine : lcdp-central-mobile-first.css, ligne 14624 */
-
-/* Accueil public : réservation de l'espace avant le montage du bandeau. */
-.public-home__bandeau-reserve { --lcdp-bandeau-taille:clamp(42px,12vw,72px); min-height:calc(var(--lcdp-bandeau-taille) + 40px); }
-@media(max-height:610px){ .public-home__bandeau-reserve { --lcdp-bandeau-taille:clamp(32px,9vh,52px); } }
-
-/* Variante de l'objet ALERTE PLANIFIER intégrée au socle propriétaire de MON COMPTE. */
-
-/* PAIEMENT — règles transférées du tunnel, sélecteurs et valeurs conservés. */
-.lcdp-stripe-page *,.lcdp-stripe-page *::before,.lcdp-stripe-page *::after {box-sizing:border-box}
-
-.lcdp-paiement-elements-actif {
-  display:flex !important;
-  flex-direction:column !important;
-  min-height:0;
-}
-.lcdp-paiement-elements-actif > [data-lcdp-paiement-elements-masque] {
-  display:none !important;
-}
-.lcdp-paiement-elements-actif > main[data-lcdp-paiement-elements-main] {
-  display:block !important;
-  position:relative !important;
-  flex:1 1 0% !important;
-  align-self:stretch;
-  box-sizing:border-box;
-  width:100% !important;
-  min-width:0 !important;
-  height:auto !important;
-  min-height:0 !important;
-  max-height:none !important;
-  margin:0 !important;
-  padding:0 !important;
-  overflow-x:hidden !important;
-  overflow-y:auto !important;
-  overscroll-behavior-y:auto !important;
-  touch-action:auto !important;
-  -webkit-overflow-scrolling:touch;
-  background:#fff;
-  scrollbar-width:thin;
-}
-.lcdp-paiement-elements-actif > main[data-lcdp-paiement-elements-main]::before,
-.lcdp-paiement-elements-actif > main[data-lcdp-paiement-elements-main]::after {
-  content:none !important;display:none !important;
-}
-[data-lcdp-paiement-elements-main] > [data-lcdp-paiement-elements].lcdp-stripe-page {
-  display:block;
-  box-sizing:border-box;
-  color:#292524;
-  font-family:inherit;
-  width:100%;
-  height:auto;
-  min-height:0;
-  max-height:none;
-  margin:0;
-  padding:0;
-  background:#fff;
-}
-
-html body :is(.lcdp-app-wrapper,.lcdp-site-page) > :is(main,.lcdp-site-main,#lcdp-accueil-contenu) > [data-lcdp-paiement-impaye-parcours]:has([data-lcdp-impaye-liste]) {
-  align-items:flex-start;
-}
-
-html body :is(.lcdp-app-wrapper,.lcdp-site-page) > :is(main,.lcdp-site-main,#lcdp-accueil-contenu) > [data-lcdp-paiement-impaye-parcours]:has([data-lcdp-impaye-liste]) > [data-lcdp-compte-parcours-contenu] {
-  max-width:680px;
-}
-
-/* PAIEMENT — conteneur Stripe et visibilité des éléments. */
-.lcdp-stripe-page [hidden] {display:none!important}
-[data-lcdp-paiement-elements-main] > .lcdp-stripe-page.lcdp-stripe {
-  display:block;
-  background:#fff;
-  width:100%;
-  max-width:none;
-  height:auto;
-  min-height:0;
-  max-height:none;
-  margin:0;
-  border:0;
-  border-radius:0;
-  box-shadow:none;
-  overflow:visible;
-}
-
-/* FACTURE ET AVOIR — gabarits d’impression et neutralisation du wrapper. */
 @page lcdp-facture-a4 {
   size:A4 portrait;
   margin:8mm;
@@ -1390,16 +771,16 @@ body.lcdp-print-facture-active {
 }
 
 @media print {
-  html:has(> body.lcdp-page-facture-a4),
-  body.lcdp-page-facture-a4 {
+html:has(> body.lcdp-page-facture-a4),
+body.lcdp-page-facture-a4 {
     margin: 0 !important;
     padding: 0 !important;
     background: #fff !important;
     overflow: visible !important;
   }
 
-  html:has(> body.lcdp-print-facture-active),
-  body.lcdp-print-facture-active {
+html:has(> body.lcdp-print-facture-active),
+body.lcdp-print-facture-active {
     width: 210mm !important;
     height: 297mm !important;
     min-height: 0 !important;
@@ -1410,8 +791,8 @@ body.lcdp-print-facture-active {
     background: #fff !important;
   }
 
-  body.lcdp-print-facture-active .lcdp-site-page,
-  body.lcdp-print-facture-active #lcdp-lightbox-slot {
+body.lcdp-print-facture-active .lcdp-site-page,
+body.lcdp-print-facture-active #lcdp-lightbox-slot {
     display: block !important;
     position: static !important;
     inset: auto !important;
@@ -1425,642 +806,22 @@ body.lcdp-print-facture-active {
     background: #fff !important;
   }
 
-  body.lcdp-print-facture-active .lcdp-site-page > *:not(#lcdp-lightbox-slot),
-  body.lcdp-print-facture-active #lcdp-bandeau-slot,
-  body.lcdp-print-facture-active #lcdp-footer-slot,
-  body.lcdp-print-facture-active .lcdp-site-main {
+body.lcdp-print-facture-active .lcdp-site-page > *:not(#lcdp-lightbox-slot),
+body.lcdp-print-facture-active #lcdp-bandeau-slot,
+body.lcdp-print-facture-active #lcdp-footer-slot,
+body.lcdp-print-facture-active .lcdp-site-main {
     display: none !important;
   }
-
 }
 
-/* PAIEMENT STRIPE — composition du gabarit autonome ou intégré. */
-.lcdp-stripe-page .lcdp-stripe__entete {display:flex;align-items:center;gap:12px;padding:21px 26px;border-bottom:1px solid #f5f5f4}
-.lcdp-stripe-page .lcdp-stripe__marque {flex:1}
-.lcdp-stripe-page .lcdp-stripe__corps {padding:25px 26px 29px}
-@media(max-width:480px) {
-  .lcdp-stripe-page .lcdp-stripe__entete {padding:18px}
-  .lcdp-stripe-page .lcdp-stripe__corps {padding:22px 18px}
-}
-
-/* Présentation commune aux écrans Stripe autonomes et intégrés. */
-[data-lcdp-paiement-elements-main] .lcdp-stripe__entete,
-body.lcdp-stripe-page .lcdp-app-wrapper > main.lcdp-stripe .lcdp-stripe__entete {padding:16px 18px;}
-[data-lcdp-paiement-elements-main] .lcdp-stripe__corps,
-body.lcdp-stripe-page .lcdp-app-wrapper > main.lcdp-stripe .lcdp-stripe__corps {padding:20px 18px 24px;min-width:0;}
-
-/* PLANNING — dernières variantes des composants propriétaires. */
-.lcdp-page-accueil-membre .lcdp-app-wrapper { position: relative; }
-
-/* MA CLÉ — variantes transférées du parcours et compatibilité historique. */
-:where(html[data-lcdp-css~="c007"]) .lcdp-page-cle-admin .lcdp-admin-page-content,:where(html[data-lcdp-css~="c007"]) #lcdp-cle-onglets-slot,:where(html[data-lcdp-css~="c007"]) .lcdp-cle-admin__table,:where(html[data-lcdp-css~="c007"]) .lcdp-cle-admin__edition {
+:where(html[data-lcdp-css~="c007"]) #lcdp-cle-onglets-slot {
   width: 100%;
   max-width: 100%;
   min-width: 0;
 }
 
-:where(html[data-lcdp-css~="c007"]) .lcdp-cle-admin__entete {
-  margin: 0 0 var(--lcdp-space-4);
-}
-
-:where(html[data-lcdp-css~="c007"]) .lcdp-cle-admin__barre-actions {
-  display: flex;
-  justify-content: flex-end;
-  margin: 0 0 var(--lcdp-space-4);
-}
-
-:where(html[data-lcdp-css~="c007"]) .lcdp-page-cle-admin #lcdp-cle-onglets-slot [data-lcdp-wraper-onglets-navigation] {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  width: 100%;
-}
-
-@media (max-width:700px) {
-  :where(html[data-lcdp-css~="c007"]) .lcdp-page-cle-admin #lcdp-cle-onglets-slot [data-lcdp-wraper-onglets-navigation] {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-  }
-
-}
-:where(html[data-lcdp-css~="c021"]) .lcdp-page-cle-du-parc {
-  min-height: 100vh;
-  background: var(--lcdp-color-surface, #ffffff);
-}
-
-:where(html[data-lcdp-css~="c021"]) .lcdp-page-cle-du-parc .lcdp-site-main {
-  width: 100%;
-}
-
-:where(html[data-lcdp-css~="c021"]) .lcdp-cle-ecran {
-  width: 100%;
-}
-
-:where(html[data-lcdp-css~="c021"]) .lcdp-cle-ecran[hidden] {
-  display: none;
-}
-
-:where(html[data-lcdp-css~="c021"]) .lcdp-cle-workflow {
-  width: 100%;
-}
-
-:where(html[data-lcdp-css~="c021"]) .lcdp-cle-workflow[hidden] {
+body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)[hidden] {
   display: none !important;
-}
-
-:where(html[data-lcdp-css~="c021"], html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-cle-box {
-  width: min(100%, 520px);
-  margin: 0 auto;
-}
-
-:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) body.lcdp-page-cle-du-parc .lcdp-ma-cle-wrapper > .lcdp-ma-cle-navigation-slot {
-  box-sizing: border-box;
-  flex: 0 0 auto;
-  width: 100%;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border-bottom: 1px solid #e2e8f0;
-  background: #fff;
-}
-
-:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) body.lcdp-page-cle-du-parc .lcdp-ma-cle-wrapper > .lcdp-site-main > .lcdp-page-section {
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  margin: 0;
-  padding: 14px 12px 24px;
-}
-
-:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) body.lcdp-page-cle-du-parc .lcdp-ma-cle-wrapper .lcdp-page-container.lcdp-page-content {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: none;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-}
-
-:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) body.lcdp-page-cle-du-parc .lcdp-ma-cle-wrapper .lcdp-page-content.lcdp-stack-large {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) body.lcdp-page-cle-du-parc .lcdp-ma-cle-wrapper .lcdp-acces,
-:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) body.lcdp-page-cle-du-parc .lcdp-ma-cle-wrapper .lcdp-cle-workflow {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-}
-
-:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) body.lcdp-page-cle-du-parc .lcdp-ma-cle-wrapper .lcdp-cle-box {
-  width: 100%;
-  max-width: 100%;
-}
-
-:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) body.lcdp-page-cle-du-parc .lcdp-ma-cle-wrapper .lcdp-box-formulaire-page__inner {
-  max-width: 100%;
-}
-
-:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) body.lcdp-page-cle-du-parc .lcdp-ma-cle-wrapper > #lcdp-bandeau-slot,
-:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) body.lcdp-page-cle-du-parc .lcdp-ma-cle-wrapper > #lcdp-footer-slot,
-:where(html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) body.lcdp-page-cle-du-parc .lcdp-ma-cle-wrapper > .lcdp-ma-cle-navigation-slot {
-  flex-shrink: 0;
-}
-
-/* Accueils — variantes des composants existants, sans feuille de page. */
-:where(html[data-lcdp-css~="c002"]) .lcdp-page-accueil-admin .lcdp-page-section,
-:where(html[data-lcdp-css~="c002"]) .lcdp-page-admin-interieure .lcdp-page-section,
-:where(html[data-lcdp-css~="c001"]) .lcdp-page-accueil-admin .lcdp-page-section,
-:where(html[data-lcdp-css~="c001"]) .lcdp-page-admin-interieure .lcdp-page-section {
-  padding-top: var(--lcdp-space-3);
-  padding-bottom: var(--lcdp-space-4);
-}
-
-:where(html[data-lcdp-css~="c002"]) .lcdp-page-accueil-admin .lcdp-page-container,
-:where(html[data-lcdp-css~="c002"]) .lcdp-page-admin-interieure .lcdp-page-container,
-:where(html[data-lcdp-css~="c001"]) .lcdp-page-accueil-admin .lcdp-page-container,
-:where(html[data-lcdp-css~="c001"]) .lcdp-page-admin-interieure .lcdp-page-container {
-  max-width: 1500px;
-}
-
-:where(html[data-lcdp-css~="c002"]) .lcdp-admin-accueil-layout,
-:where(html[data-lcdp-css~="c002"]) .lcdp-admin-page-layout,
-:where(html[data-lcdp-css~="c001"]) .lcdp-admin-accueil-layout,
-:where(html[data-lcdp-css~="c001"]) .lcdp-admin-page-layout {
-  width: 100%;
-  display: grid;
-  grid-template-columns: minmax(190px, 220px) minmax(0, 1fr);
-  gap: var(--lcdp-space-3);
-  align-items: start;
-}
-
-@media (max-width: 899px) {
-  :where(html[data-lcdp-css~="c002"]) .lcdp-admin-accueil-layout,
-  :where(html[data-lcdp-css~="c002"]) .lcdp-admin-page-layout,
-  :where(html[data-lcdp-css~="c001"]) .lcdp-admin-accueil-layout,
-  :where(html[data-lcdp-css~="c001"]) .lcdp-admin-page-layout {
-    grid-template-columns: 1fr;
-  }
-
-}
-:where(html[data-lcdp-css~="c020"]) .lcdp-page-accueil-coach {
-  --lcdp-coach-accent: var(--lcdp-color-coach, #8660c8);
-  --lcdp-coach-ink: var(--lcdp-color-text, #253329);
-  --lcdp-coach-border: var(--lcdp-color-border, #d8dbd5);
-}
-
-:where(html[data-lcdp-css~="c020"]) .lcdp-page-accueil-coach .lcdp-site-main .lcdp-page-container {
-  box-sizing: border-box;
-  width: min(100% - 40px, 1000px);
-  max-width: 1000px;
-  margin-inline: auto;
-}
-
-:where(html[data-lcdp-css~="c020"]) .lcdp-page-accueil-coach .lcdp-accueil-coach-content {
-  width: 100%;
-  max-width: none;
-  margin: 0;
-  padding: clamp(30px, 5vw, 64px) 0 68px;
-}
-
-:where(html[data-lcdp-css~="c020"]) .lcdp-coach-entete {
-  margin-bottom: 28px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--lcdp-coach-border);
-}
-
-:where(html[data-lcdp-css~="c020"]) .lcdp-coach-principal {
-  width: 100%;
-  min-width: 0;
-}
-
-:where(html[data-lcdp-css~="c020"]) .lcdp-page-accueil-coach #lcdp-menu-central-slot [data-lcdp-menu-bouton-list].lcdp-accueil-actions {
-  box-sizing: border-box;
-  display: grid !important;
-  grid-template-columns: repeat(3, minmax(0,1fr));
-  align-items: stretch;
-  gap: 18px;
-  width: 100%;
-  max-width: none;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-@media (max-width: 760px) {
-  :where(html[data-lcdp-css~="c020"]) .lcdp-page-accueil-coach #lcdp-menu-central-slot [data-lcdp-menu-bouton-list].lcdp-accueil-actions {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-}
-@media (max-width: 640px) {
-  :where(html[data-lcdp-css~="c020"]) .lcdp-page-accueil-coach .lcdp-site-main .lcdp-page-container {
-    width: calc(100% - 32px);
-  }
-
-  :where(html[data-lcdp-css~="c020"]) .lcdp-page-accueil-coach .lcdp-accueil-coach-content {
-    padding: 30px 0 42px;
-  }
-
-}
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-public .lcdp-accueil-section,
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre .lcdp-accueil-section,
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach .lcdp-accueil-section {
-  flex: 1 1 auto;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding-bottom: clamp(24px, 6vh, 56px);
-}
-
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-public .lcdp-accueil-container,
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-public .lcdp-accueil-content,
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-public #lcdp-menu-central-slot,
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre .lcdp-accueil-container,
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre .lcdp-accueil-content,
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre #lcdp-menu-central-slot,
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach .lcdp-accueil-container,
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach .lcdp-accueil-content,
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach #lcdp-menu-central-slot {
-  flex: 1 1 auto;
-  display: flex;
-  width: 100%;
-}
-
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-public .lcdp-accueil-container,
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre .lcdp-accueil-container,
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach .lcdp-accueil-container,
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-public #lcdp-menu-central-slot {
-  align-items: flex-start;
-  justify-content: center;
-}
-
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-public .lcdp-accueil-actions,
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre .lcdp-accueil-actions,
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach .lcdp-accueil-actions {
-  width: 100%;
-  max-width: 460px;
-  min-height: auto;
-  margin: 0 auto;
-  align-self: center;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  gap: clamp(16px, 3.5vh, 24px);
-  align-items: stretch;
-  justify-items: stretch;
-}
-
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre .lcdp-accueil-main,
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach .lcdp-accueil-main {
-  flex: 1 0 auto;
-  display: flex;
-  align-items: stretch;
-  justify-content: center;
-  padding-bottom: 0;
-}
-
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre .lcdp-accueil-content,
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach .lcdp-accueil-content {
-  max-width: 460px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  gap: var(--lcdp-space-4);
-}
-
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre .lcdp-accueil-header,
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach .lcdp-accueil-header {
-  gap: var(--lcdp-space-1);
-}
-
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre #lcdp-menu-central-slot,
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach #lcdp-menu-central-slot {
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  gap: var(--lcdp-space-4);
-}
-
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre .lcdp-text-strong-lead + .lcdp-accueil-actions,
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach .lcdp-text-strong-lead + .lcdp-accueil-actions {
-  margin-top: 0;
-  margin-bottom: 0;
-}
-
-@media (min-width: 768px) {
-  :where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-public .lcdp-accueil-content,
-  :where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-public .lcdp-accueil-actions,
-  :where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre .lcdp-accueil-content,
-  :where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre .lcdp-accueil-actions,
-  :where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach .lcdp-accueil-content,
-  :where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach .lcdp-accueil-actions {
-    max-width: 500px;
-  }
-
-  :where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-public .lcdp-accueil-actions,
-  :where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre .lcdp-accueil-actions,
-  :where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach .lcdp-accueil-actions {
-    min-height: auto;
-    justify-content: flex-start;
-    gap: clamp(34px, 6vh, 76px);
-  }
-
-}
-@media (min-width: 768px) {
-  :where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre #lcdp-menu-central-slot,
-  :where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach #lcdp-menu-central-slot {
-    gap: var(--lcdp-space-4);
-  }
-
-}
-@media (max-width: 767px) {
-  :where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre #message-accueil-membre + #mention-statut-membre {
-    margin-top: calc(-1 * var(--lcdp-space-2) - (var(--lcdp-space-4) - var(--lcdp-space-2)) * 0.08);
-  }
-
-  :where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre .lcdp-accueil-actions,
-  :where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach .lcdp-accueil-actions {
-    gap: clamp(15.04px, 3.29vh, 22.56px);
-  }
-
-}
-:where(html[data-lcdp-css~="c085"]) :is(.lcdp-page-accueil-public, .lcdp-page-accueil-membre) .lcdp-accueil-intro {
-  width: 100%;
-  min-height: 84px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 11px;
-}
-
-:where(html[data-lcdp-css~="c085"]) :is(.lcdp-page-accueil-public, .lcdp-page-accueil-membre) .lcdp-accueil-intro > .lcdp-accueil-mention,:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre .lcdp-accueil-intro > #mention-statut-membre.lcdp-mention-connexion {
-  margin: 0 auto;
-}
-
-@media (max-width: 350px) {
-  :where(html[data-lcdp-css~="c085"]) :is(.lcdp-page-accueil-public, .lcdp-page-accueil-membre) .lcdp-accueil-intro {
-    min-height: 110px;
-  }
-
-}
-@media (min-width: 768px) {
-  :where(html[data-lcdp-css~="c085"]) :is(.lcdp-page-accueil-public, .lcdp-page-accueil-membre) .lcdp-accueil-intro {
-    min-height: 93px;
-    gap: 12px;
-  }
-
-}
-@media (max-width: 767px) {
-  :where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach .lcdp-site-main > .lcdp-page-section {
-    padding-top: calc(var(--lcdp-space-5) * 0.42);
-  }
-
-  :where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach #message-accueil-coach + #mention-statut-coach {
-    margin-top: calc(-1 * var(--lcdp-space-2) - (var(--lcdp-space-4) - var(--lcdp-space-2)) * 0.08);
-  }
-
-}
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach .lcdp-accueil-intro {
-  width: 100%;
-  min-height: 84px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 11px;
-}
-
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach .lcdp-accueil-intro > .lcdp-accueil-mention,:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach .lcdp-accueil-intro > #mention-statut-coach.lcdp-mention-connexion {
-  margin: 0 auto;
-}
-
-@media (max-width: 350px) {
-  :where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach .lcdp-accueil-intro {
-    min-height: 110px;
-  }
-
-}
-@media (min-width: 768px) {
-  :where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach .lcdp-accueil-intro {
-    min-height: 93px;
-    gap: 12px;
-  }
-
-}
-:where(html[data-lcdp-css~="p06912beca6de"]) .lcdp-page-accueil-membre #lcdp-menu-central-slot,
-:where(html[data-lcdp-css~="p06912beca6de"]) .lcdp-page-accueil-membre #lcdp-menu-central-slot > *,
-:where(html[data-lcdp-css~="p06912beca6de"]) .lcdp-page-accueil-membre #lcdp-menu-central-slot .lcdp-accueil-actions,
-:where(html[data-lcdp-css~="pd802b67dbe10"]) .lcdp-page-accueil-membre #lcdp-menu-central-slot,
-:where(html[data-lcdp-css~="pd802b67dbe10"]) .lcdp-page-accueil-membre #lcdp-menu-central-slot > *,
-:where(html[data-lcdp-css~="pd802b67dbe10"]) .lcdp-page-accueil-membre #lcdp-menu-central-slot .lcdp-accueil-actions,
-:where(html[data-lcdp-css~="padbc791a1579"]) .lcdp-page-accueil-public #lcdp-menu-central-slot,
-:where(html[data-lcdp-css~="padbc791a1579"]) .lcdp-page-accueil-public #lcdp-menu-central-slot > *,
-:where(html[data-lcdp-css~="padbc791a1579"]) .lcdp-page-accueil-public #lcdp-menu-central-slot .lcdp-accueil-actions {
-  width: 100%;
-  min-width: 0;
-}
-
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre .lcdp-accueil-intro > #mention-statut-membre.lcdp-etiquette-statut-membre {
-  margin: var(--lcdp-space-3) auto var(--lcdp-space-2);
-}
-
-/* Rationalisation : QUESTIONNAIRE et ALERTE PLANIFIER — règles existantes, sans changement de valeurs. */
-body.lcdp-page-accueil-membre > .public-home__app.lcdp-app-wrapper {
-  position:relative;
-  isolation:isolate;
-}
-
-/* MES ACCÈS — visibilité des zones du wrapper. */
-#mention-statut-membre[hidden] { display:none !important; }
-
-body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)[hidden],
-body.lcdp-mes-acces-page > .lcdp-app-wrapper > .lcdp-site-main > #lcdp-mes-acces-fiche-slot[hidden],
-#lcdp-mes-acces-slot[hidden],
-#lcdp-mes-acces-fiche-slot[hidden] {
-  display: none !important;
-}
-
-body.lcdp-mes-acces-page > .lcdp-app-wrapper > .lcdp-site-main > #lcdp-mes-acces-fiche-slot {
-  /* Le main du wrapper défile déjà. Ce calque n'a AUCUN scroll propre. */
-  position: relative;
-  z-index: 30;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  min-height: 100%;
-  height: auto;
-  overflow: visible;
-  padding: 14px 12px 24px;
-  background: var(--lcdp-color-background, #f7f9fb);
-}
-
-/* Règles propriétaires transférées de cssbase.css. */
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-public .lcdp-accueil-section {
-  flex: 1 1 auto;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding-bottom: clamp(24px, 6vh, 56px);
-}
-
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-public .lcdp-accueil-container,
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-public .lcdp-accueil-content,
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-public #lcdp-menu-central-slot {
-  flex: 1 1 auto;
-  display: flex;
-  width: 100%;
-}
-
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-public .lcdp-accueil-container,
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-public #lcdp-menu-central-slot {
-  align-items: flex-start;
-  justify-content: center;
-}
-
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-public .lcdp-accueil-actions {
-  width: 100%;
-  max-width: 460px;
-  min-height: auto;
-  margin: 0 auto;
-  align-self: center;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  gap: clamp(16px, 3.5vh, 24px);
-  align-items: stretch;
-  justify-items: stretch;
-}
-
-:where(html:not([data-lcdp-css~="c085"])) #mention-suspension-abonnement-membre,
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-mention-suspension-abonnement {
-  width: 100%;
-  max-width: var(--lcdp-text-width);
-  margin: calc(var(--lcdp-space-2) * -1) auto 0;
-  color: var(--lcdp-color-text-muted);
-  font-size: 0.95rem;
-  line-height: 1.25;
-  font-weight: 400;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--lcdp-space-1);
-}
-
-:where(html:not([data-lcdp-css~="c085"])) #mention-suspension-abonnement-membre.lcdp-mention-connexion + * {
-  margin-top: 0;
-}
-
-@media (min-width: 768px) {
-
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-public .lcdp-accueil-content,
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-public .lcdp-accueil-actions {
-    max-width: 500px;
-  }
-
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-public .lcdp-accueil-actions {
-    min-height: auto;
-    justify-content: flex-start;
-    gap: clamp(34px, 6vh, 76px);
-  }
-
-:where(html:not([data-lcdp-css~="c085"])) #mention-suspension-abonnement-membre,
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-mention-suspension-abonnement {
-    flex-direction: row;
-    gap: var(--lcdp-space-2);
-  }
-
-}
-
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-membre .lcdp-accueil-main {
-  flex: 1 0 auto;
-  display: flex;
-  align-items: stretch;
-  justify-content: center;
-  padding-bottom: 0;
-}
-
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-membre .lcdp-accueil-section {
-  flex: 1 1 auto;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding-bottom: clamp(24px, 6vh, 56px);
-}
-
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-membre .lcdp-accueil-container,
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-membre .lcdp-accueil-content,
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-membre #lcdp-menu-central-slot {
-  flex: 1 1 auto;
-  display: flex;
-  width: 100%;
-}
-
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-membre .lcdp-accueil-container {
-  align-items: flex-start;
-  justify-content: center;
-}
-
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-membre .lcdp-accueil-content {
-  max-width: 460px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  gap: var(--lcdp-space-4);
-}
-
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-membre .lcdp-accueil-header {
-  gap: var(--lcdp-space-1);
-}
-
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-membre #lcdp-menu-central-slot {
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  gap: var(--lcdp-space-4);
-}
-
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-membre .lcdp-text-strong-lead + .lcdp-accueil-actions {
-  margin-top: 0;
-  margin-bottom: 0;
-}
-
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-membre .lcdp-accueil-actions {
-  width: 100%;
-  max-width: 460px;
-  min-height: auto;
-  margin: 0 auto;
-  align-self: center;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  gap: clamp(16px, 3.5vh, 24px);
-  align-items: stretch;
-  justify-items: stretch;
-}
-
-@media (min-width: 768px) {
-
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-membre .lcdp-accueil-content,
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-membre .lcdp-accueil-actions {
-    max-width: 500px;
-  }
-
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-membre #lcdp-menu-central-slot {
-    gap: var(--lcdp-space-4);
-  }
-
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-membre .lcdp-accueil-actions {
-    min-height: auto;
-    justify-content: flex-start;
-    gap: clamp(34px, 6vh, 76px);
-  }
-
 }
 
 html:where(html:not([data-lcdp-css~="c085"])).lcdp-compte-bloque,
@@ -2074,211 +835,8 @@ html:where(html:not([data-lcdp-css~="c085"])).lcdp-compte-bloque body > *:not(#l
 
 :where(html:not([data-lcdp-css~="c085"])) #lcdp-compte-bloque .lcdp-compte-bloque-actions { margin-top: auto; padding-top: 24px; padding-bottom: env(safe-area-inset-bottom); }
 
-@media (max-width: 767px) {
-
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-membre #message-accueil-membre + #mention-statut-membre {
-    margin-top: calc(-1 * var(--lcdp-space-2) - (var(--lcdp-space-4) - var(--lcdp-space-2)) * 0.08);
-  }
-
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-membre .lcdp-accueil-actions {
-    gap: clamp(15.04px, 3.29vh, 22.56px);
-  }
-
-}
-
-:where(html:not([data-lcdp-css~="c085"])) :is(.lcdp-page-accueil-public, .lcdp-page-accueil-membre) .lcdp-accueil-intro {
-  width: 100%;
-  min-height: 84px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 11px;
-}
-
-:where(html:not([data-lcdp-css~="c085"])) :is(.lcdp-page-accueil-public, .lcdp-page-accueil-membre) .lcdp-accueil-intro > .lcdp-accueil-mention,
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-membre .lcdp-accueil-intro > #mention-statut-membre.lcdp-mention-connexion {
-  margin: 0 auto;
-}
-
-@media (max-width: 350px) {
-
-:where(html:not([data-lcdp-css~="c085"])) :is(.lcdp-page-accueil-public, .lcdp-page-accueil-membre) .lcdp-accueil-intro {
-    min-height: 110px;
-  }
-
-}
-
-@media (min-width: 768px) {
-
-:where(html:not([data-lcdp-css~="c085"])) :is(.lcdp-page-accueil-public, .lcdp-page-accueil-membre) .lcdp-accueil-intro {
-    min-height: 93px;
-    gap: 12px;
-  }
-
-}
-
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-coach .lcdp-accueil-main {
-  flex: 1 0 auto;
-  display: flex;
-  align-items: stretch;
-  justify-content: center;
-  padding-bottom: 0;
-}
-
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-coach .lcdp-accueil-section {
-  flex: 1 1 auto;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding-bottom: clamp(24px, 6vh, 56px);
-}
-
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-coach .lcdp-accueil-container,
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-coach .lcdp-accueil-content,
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-coach #lcdp-menu-central-slot {
-  flex: 1 1 auto;
-  display: flex;
-  width: 100%;
-}
-
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-coach .lcdp-accueil-container {
-  align-items: flex-start;
-  justify-content: center;
-}
-
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-coach .lcdp-accueil-content {
-  max-width: 460px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  gap: var(--lcdp-space-4);
-}
-
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-coach .lcdp-accueil-header {
-  gap: var(--lcdp-space-1);
-}
-
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-coach #lcdp-menu-central-slot {
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  gap: var(--lcdp-space-4);
-}
-
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-coach .lcdp-text-strong-lead + .lcdp-accueil-actions {
-  margin-top: 0;
-  margin-bottom: 0;
-}
-
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-coach .lcdp-accueil-actions {
-  width: 100%;
-  max-width: 460px;
-  min-height: auto;
-  margin: 0 auto;
-  align-self: center;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  gap: clamp(16px, 3.5vh, 24px);
-  align-items: stretch;
-  justify-items: stretch;
-}
-
-@media (min-width: 768px) {
-
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-coach .lcdp-accueil-content,
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-coach .lcdp-accueil-actions {
-    max-width: 500px;
-  }
-
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-coach #lcdp-menu-central-slot {
-    gap: var(--lcdp-space-4);
-  }
-
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-coach .lcdp-accueil-actions {
-    min-height: auto;
-    justify-content: flex-start;
-    gap: clamp(34px, 6vh, 76px);
-  }
-
-}
-
-@media (max-width: 767px) {
-
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-coach .lcdp-site-main > .lcdp-page-section {
-    padding-top: calc(var(--lcdp-space-5) * 0.42);
-  }
-
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-coach #message-accueil-coach + #mention-statut-coach {
-    margin-top: calc(-1 * var(--lcdp-space-2) - (var(--lcdp-space-4) - var(--lcdp-space-2)) * 0.08);
-  }
-
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-coach .lcdp-accueil-actions { gap: clamp(15.04px, 3.29vh, 22.56px); }
-
-}
-
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-coach .lcdp-accueil-intro {
-  width: 100%; min-height: 84px; display: flex; flex-direction: column;
-  align-items: center; justify-content: center; gap: 11px;
-}
-
-@media (max-width: 350px) {
-
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-coach .lcdp-accueil-intro { min-height: 110px; }
-
-}
-
-@media (min-width: 768px) {
-
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-coach .lcdp-accueil-intro { min-height: 93px; gap: 12px; }
-
-}
-
-/* Règles propriétaires transférées de Central Mobile First. */
 .lcdp-page-carte-parc .lcdp-page-container {
   max-width: 1044px;
-}
-
-.lcdp-page-carte-parc .lcdp-admin-page-content {
-  width: 100%;
-  max-width: 980px;
-  min-width: 0;
-  margin-inline: auto;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-:where(html[data-lcdp-css~="c085"]) #mention-suspension-abonnement-membre,:where(html[data-lcdp-css~="c085"]) .lcdp-mention-suspension-abonnement {
-  width: 100%;
-  max-width: var(--lcdp-text-width);
-  margin: calc(var(--lcdp-space-2) * -1) auto 0;
-  color: var(--lcdp-color-text-muted);
-  font-size: 0.95rem;
-  line-height: 1.25;
-  font-weight: 400;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--lcdp-space-1);
-}
-
-:where(html[data-lcdp-css~="c085"]) #mention-suspension-abonnement-membre.lcdp-mention-connexion + * {
-  margin-top: 0;
-}
-
-@media (min-width: 768px) {
-
-:where(html[data-lcdp-css~="c085"]) #mention-suspension-abonnement-membre,:where(html[data-lcdp-css~="c085"]) .lcdp-mention-suspension-abonnement {
-    flex-direction: row;
-    gap: var(--lcdp-space-2);
-  }
-
 }
 
 :where(html[data-lcdp-css~="c085"]) html.lcdp-compte-bloque {
@@ -2323,224 +881,28 @@ html.lcdp-compte-bloque body>*:not(#lcdp-compte-bloque) {
   padding-bottom: env(safe-area-inset-bottom);
 }
 
-/* Administration : variantes des objets existants, transférées de Central Mobile First. */
-:where(html[data-lcdp-css~="c008"]) .lcdp-page-prixabo .lcdp-admin-page-content {
-  display: flex;
-  flex-direction: column;
-  gap: var(--lcdp-space-3);
-  min-width: 0;
-}
-
-:where(html[data-lcdp-css~="c006"]) .lcdp-page-calculpoints .lcdp-admin-page-content {
-  display: flex;
-  flex-direction: column;
-  gap: var(--lcdp-space-4);
-}
-
-:where(html[data-lcdp-css~="c013"]) .lcdp-page-reglement-app-admin .lcdp-admin-page-content {
-  display: flex;
-  flex-direction: column;
-  gap: var(--lcdp-space-3);
-}
-
-:where(html[data-lcdp-css~="c010"]) .lcdp-page-faq-admin .lcdp-admin-page-content {
-  display: flex;
-  flex-direction: column;
-  gap: var(--lcdp-space-3);
-}
-
-:where(html[data-lcdp-css~="c012"]) .lcdp-page-mentions-legales-admin .lcdp-admin-page-content {
-  display: flex;
-  flex-direction: column;
-  gap: var(--lcdp-space-3);
-}
-
-:where(html[data-lcdp-css~="c014"]) .lcdp-page-reglement-club-admin .lcdp-admin-page-content {
-  display: flex;
-  flex-direction: column;
-  gap: var(--lcdp-space-3);
-}
-
-:where(html[data-lcdp-css~="c011"]) .lcdp-page-listpoints .lcdp-admin-page-content {
-  display: flex;
-  flex-direction: column;
-  gap: var(--lcdp-space-3);
-}
-
-:where(html[data-lcdp-css~="c017"]) .lcdp-page-inscrit-admin .lcdp-admin-page-content,:where(html[data-lcdp-css~="c017"]) #lcdp-inscrit-onglets-slot,:where(html[data-lcdp-css~="c017"]) .lcdp-inscrit-admin__table,:where(html[data-lcdp-css~="c017"]) .lcdp-inscrit-admin__fiche {
+:where(html[data-lcdp-css~="c017"]) #lcdp-inscrit-onglets-slot {
   width: 100%;
   max-width: 100%;
   min-width: 0;
 }
 
-:where(html[data-lcdp-css~="c019"]) .lcdp-page-suspension-admin .lcdp-admin-page-content,:where(html[data-lcdp-css~="c019"]) #lcdp-suspension-onglets-slot,:where(html[data-lcdp-css~="c019"]) .lcdp-suspension-admin__table,:where(html[data-lcdp-css~="c019"]) .lcdp-suspension-admin__fiche {
+:where(html[data-lcdp-css~="c019"]) #lcdp-suspension-onglets-slot {
   width: 100%;
   max-width: 100%;
   min-width: 0;
 }
 
-:where(html[data-lcdp-css~="c018"]) .lcdp-page-parrains-admin .lcdp-admin-page-content,:where(html[data-lcdp-css~="c018"]) #lcdp-parrains-onglets-slot,:where(html[data-lcdp-css~="c018"]) .lcdp-parrains-admin__table {
+:where(html[data-lcdp-css~="c018"]) #lcdp-parrains-onglets-slot {
   width: 100%;
   max-width: 100%;
   min-width: 0;
-}
-
-:where(html[data-lcdp-css~="c025"]) .lcdp-page-faq-admin .lcdp-admin-page-content {
-  display: flex;
-  flex-direction: column;
-  gap: var(--lcdp-space-3);
-}
-
-/* Règles des composants transférées de Central Mobile First. */
-html:where([data-lcdp-css~="p1041f3aa6456"] ) {
-  font-family: var(--lcdp-font-main);
-  background: #151718;
-  color: #fff;
-}
-
-:where(html[data-lcdp-css~="p1041f3aa6456"]) body {
-  margin: 0;
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-}
-
-:where(html[data-lcdp-css~="p1041f3aa6456"]) main {
-  max-width: 560px;
-  padding: 32px 24px;
-  text-align: center;
-}
-
-html:where([data-lcdp-css~="p34e91f4dcc86"] ) {
-  font-family: var(--lcdp-font-main);
-  background: #151718;
-  color: #fff;
-}
-
-:where(html[data-lcdp-css~="p34e91f4dcc86"]) body {
-  margin: 0;
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-}
-
-:where(html[data-lcdp-css~="p34e91f4dcc86"]) main {
-  max-width: 560px;
-  padding: 32px 24px;
-  text-align: center;
-}
-
-html:where([data-lcdp-css~="pb7e3b489417d"] ) {
-  font-family: var(--lcdp-font-main);
-  background: #17191a;
-  color: #fff;
-}
-
-:where(html[data-lcdp-css~="pb7e3b489417d"]) body {
-  margin: 0;
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-}
-
-:where(html[data-lcdp-css~="pb7e3b489417d"]) main {
-  box-sizing: border-box;
-  width: min(500px,100%);
-  padding: 24px;
-  text-align: center;
-}
-
-:where(html[data-lcdp-css~="p0fdefe76cf13"]) .lcdp-mise-a-jour {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 45vh;
-  padding: 32px 0;
-  gap: 28px;
-  text-align: center;
-}
-
-:where(html[data-lcdp-css~="padbc791a1579"]) #le-club {
-  width: 100%;
-  flex: 0 0 auto;
-}
-
-:where(html[data-lcdp-css~="padbc791a1579"]) #le-club[hidden] {
-  display: none !important;
-}
-
-:where(html[data-lcdp-css~="pab3a742bb4e6"]) .lcdp-mise-a-jour,
-:where(html[data-lcdp-css~="pd40b46a0ac10"]) .lcdp-mise-a-jour,
-:where(html[data-lcdp-css~="pe8e93b40dc57"]) .lcdp-mise-a-jour {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 45vh;
-  padding: 32px 0;
-  gap: 28px;
-  text-align: center;
-}
-
-[data-lcdp-external-style="s0ba527f17571"] {
-  height: 176px !important;
-  min-height: 0 !important;
-  max-height: calc(100svh - 36px);
-  padding: 56px 20px 6px;
-  overflow: hidden !important;
-  box-sizing: border-box;
-}
-
-[data-lcdp-external-style="s0ebcb42449ab"] {
-  margin: 28px auto;
-  max-width: 360px;
-  text-align: left;
-}
-
-[data-lcdp-external-style="s6aa34d7432e7"] {
-  display: none;
-}
-
-[data-lcdp-external-style="s84c17a6c70d6"] {
-  display: flex;
-}
-
-[data-lcdp-external-style="sa3d4b1c97186"] {
-  margin-inline-start: auto;
-}
-
-[data-lcdp-external-style="sb651c4de043a"] {
-  display: block;
-  margin-bottom: 8px;
-}
-
-[data-lcdp-external-style="sb7aa1ec0049d"] {
-  width: 100%;
-}
-
-[data-lcdp-external-style="sc984854a60c4"] {
-  padding: 18px 0 4px;
-}
-
-@media (max-width: 767px) {
-
-#mention-statut-membre {
-    margin-top: 0.35rem;
-    margin-bottom: 0.45rem;
-  }
-
-#lcdp-mes-informations-slot {
-    margin-top: 0.25rem;
-  }
-
 }
 
 .lcdp-parc-color-context {
   --lcdp-color-logo-green: var(--lcdp-color-parc);
 }
 
-/* Enveloppes calendrier et transitions de tunnel */
 .lcdp-box-shift-detail-parc .lcdp-box-calendrier-mois,
 .lcdp-box-shift-detail-parc .lcdp-box-calendrier-jour {
   position: static;
@@ -2573,45 +935,14 @@ html:where([data-lcdp-css~="pb7e3b489417d"] ) {
 }
 
 .lcdp-box-shift-detail-parc--planning-jour
-  .lcdp-fiche-parc__planning-jour-box
-  .lcdp-box-calendrier-jour {
-  position: static;
-  inset: auto;
-  width: 100%;
-  padding: 0;
-  background: transparent;
-  display: block;
-}
-
-.lcdp-box-shift-detail-parc--planning-jour
-  .lcdp-fiche-parc__planning-jour-box
-  .lcdp-box-calendrier-jour__card {
-  width: 100%;
-  max-width: none;
-  max-height: none;
-  min-height: 0;
-  overflow: visible;
-  padding: clamp(0.95rem, 2.4vw, 1.25rem);
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-.lcdp-box-shift-detail-parc--planning-jour
-  .lcdp-fiche-parc__planning-jour-box
-  .lcdp-box-calendrier-jour__header {
-  gap: 0.45rem;
-}
-
-.lcdp-box-shift-detail-parc--planning-jour
   .lcdp-box-calendrier-jour__body {
   min-height: 0 !important;
   height: auto !important;
   padding-bottom: var(--lcdp-space-2);
 }
 
-.lcdp-box-calendrier-mois {
+.lcdp-box-calendrier-mois,
+.lcdp-box-calendrier-jour {
   position: fixed;
   inset: 0;
   z-index: 5000;
@@ -2635,7 +966,8 @@ html:where([data-lcdp-css~="pb7e3b489417d"] ) {
   box-shadow: 0 18px 50px rgba(31, 42, 36, 0.18);
 }
 
-.lcdp-box-calendrier-mois__header {
+.lcdp-box-calendrier-mois__header,
+.lcdp-box-calendrier-jour__header {
   padding-right: 44px;
   padding-bottom: var(--lcdp-space-3);
   border-bottom: 1px solid var(--lcdp-color-border);
@@ -2732,17 +1064,6 @@ html:where([data-lcdp-css~="pb7e3b489417d"] ) {
   padding-top: var(--lcdp-space-1);
 }
 
-.lcdp-box-calendrier-jour {
-  position: fixed;
-  inset: 0;
-  z-index: 5000;
-  padding: var(--lcdp-space-3);
-  background: rgba(31, 42, 36, 0.46);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
 .lcdp-box-calendrier-jour__card {
   position: relative;
   width: 100%;
@@ -2754,12 +1075,6 @@ html:where([data-lcdp-css~="pb7e3b489417d"] ) {
   border-radius: var(--lcdp-radius-large);
   background: var(--lcdp-color-surface);
   box-shadow: 0 18px 50px rgba(31, 42, 36, 0.18);
-}
-
-.lcdp-box-calendrier-jour__header {
-  padding-right: 44px;
-  padding-bottom: var(--lcdp-space-3);
-  border-bottom: 1px solid var(--lcdp-color-border);
 }
 
 .lcdp-box-calendrier-jour__body {
@@ -2780,54 +1095,6 @@ html:where([data-lcdp-css~="pb7e3b489417d"] ) {
 .lcdp-box-calendrier-jour--planning-lecture
 .lcdp-box-calendrier-jour__body {
   padding-top: var(--lcdp-space-3);
-}
-
-.lcdp-fiche-parc__planning-jour-box
-  .lcdp-box-calendrier-jour {
-  position: static;
-  inset: auto;
-  width: 100%;
-  padding: 0;
-  background: transparent;
-  display: block;
-}
-
-.lcdp-fiche-parc__planning-jour-box
-  .lcdp-box-calendrier-jour__card {
-  width: 100%;
-  max-width: none;
-  max-height: none;
-  min-height: 0;
-  overflow: visible;
-  padding: clamp(0.95rem, 2.4vw, 1.25rem);
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-.lcdp-fiche-parc__planning-jour-box
-  .lcdp-box-calendrier-jour__header {
-  gap: 0.45rem;
-}
-
-#lcdp-lightbox-slot .lcdp-box-calendrier-mois:has(.lcdp-planifier-entete-filtres) .lcdp-box-calendrier-mois__card {
-  box-sizing: border-box;
-  width: min(100%, 600px);
-  max-width: 600px;
-  padding: 9px 9px 10px;
-}
-
-#lcdp-lightbox-slot .lcdp-box-calendrier-mois:has(.lcdp-planifier-entete-filtres) .lcdp-box-calendrier-mois__body {
-  padding-top: 6px;
-}
-
-@media (min-width: 900px) {
-#lcdp-lightbox-slot .lcdp-box-calendrier-mois:has(.lcdp-planifier-entete-filtres) .lcdp-box-calendrier-mois__card {
-    width: min(100%, 600px);
-    max-width: 600px;
-    padding: 12px 15px 15px;
-  }
 }
 
 body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) .lcdp-box-calendrier-mois__card,
@@ -2918,18 +1185,6 @@ body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :i
   box-shadow: none;
 }
 
-#lcdp-planifier-jour-overlay-slot.lcdp-aboreza-choix-jour .lcdp-box-calendrier-jour__card {
-  box-sizing: border-box;
-  max-height: calc(100dvh - 24px);
-  overflow-y: auto;
-}
-
-@media (max-width: 600px) {
-#lcdp-planifier-jour-overlay-slot.lcdp-aboreza-choix-jour .lcdp-box-calendrier-jour__card {
-    padding: 16px 12px;
-  }
-}
-
 .lcdp-box-workflow-reservation--mes-acces .lcdp-box-workflow-reservation__content .lcdp-box-calendrier-mois__card {
   padding: var(--lcdp-space-3);
   border: 1px solid var(--lcdp-color-border);
@@ -2943,196 +1198,6 @@ body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :i
     padding: var(--lcdp-space-4);
   }
 }
-
-.lcdp-page-reserver [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__header {
-      border-bottom: 0 !important;
-    }
-
-:where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver .lcdp-box-calendrier-mois__card {
-  position: relative;
-}
-
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__card {
-  position: relative;
-  width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
-}
-
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__header {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  height: auto;
-  max-height: none;
-  overflow: visible;
-  padding: 12px 44px 14px 12px;
-  border-bottom: 1px solid #e7eae4 !important;
-  background: #fff;
-  border-radius: 18px 18px 0 0;
-  box-sizing: border-box;
-}
-
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__body { padding-top: 10px; }
-
-@media (min-width: 600px) {
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__header {
-    padding: 16px 54px 16px 18px;
-  }
-}
-
-@media (min-width: 900px) {
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__body {
-    padding-top: 13px;
-  }
-}
-
-@media (min-width: 900px) {
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__card {
-    max-width: 650px;
-    padding: 12px 15px 16px;
-  }
-
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__header {
-    padding: 12px 46px 12px 14px;
-  }
-}
-
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot > [data-lcdp-box-calendrier-mois] {
-  position: static !important;
-  inset: auto !important;
-  z-index: auto !important;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  height: auto;
-  min-height: 0;
-  margin: 0;
-  padding: 0 !important;
-  border: 0;
-  background: transparent !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot > [data-lcdp-box-calendrier-mois] > .lcdp-box-calendrier-mois__card {
-  position: relative;
-  box-sizing: border-box;
-  display: block;
-  width: 100% !important;
-  max-width: 100% !important;
-  min-width: 0;
-  height: auto;
-  max-height: none !important;
-  min-height: 0;
-  margin: 0;
-  padding: 9px 8px 13px !important;
-  overflow: visible;
-  border: 1px solid #e4eae4;
-  border-radius: 16px;
-  background: #fff;
-  box-shadow: 0 1px 4px rgba(31,42,36,.08);
-}
-
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-box-calendrier-mois__header {
-  padding: 12px 42px 10px 8px !important;
-}
-
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-box-calendrier-mois__body {
-  padding-top: 8px;
-}
-
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot [data-lcdp-box-calendrier-mois]::backdrop {
-  background: transparent;
-}
-
-body.lcdp-page-reserver .lcdp-planifier-wrapper #lcdp-planifier-jour-overlay-slot > .lcdp-box-calendrier-jour {
-  position: static !important;
-  inset: auto !important;
-  z-index: auto !important;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  margin: 0;
-  padding: 0 !important;
-  border: 0;
-  background: transparent !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-
-body.lcdp-page-reserver .lcdp-planifier-wrapper #lcdp-planifier-jour-overlay-slot .lcdp-box-calendrier-jour__card {
-  position: relative;
-  box-sizing: border-box;
-  width: 100% !important;
-  min-width: 0;
-  max-width: 100% !important;
-  min-height: 0;
-  max-height: none !important;
-  height: auto;
-  margin: 0;
-  padding: 14px 12px 16px !important;
-  overflow: visible;
-  border: 1px solid #e4eae4;
-  border-radius: 16px;
-  background: #fff;
-  box-shadow: 0 1px 4px rgba(31,42,36,.08);
-}
-
-body.lcdp-page-reserver .lcdp-planifier-wrapper #lcdp-planifier-jour-overlay-slot .lcdp-box-calendrier-jour__header {
-  padding: 6px 38px 12px 0;
-  border-bottom: 1px solid #e5eae3;
-}
-
-body.lcdp-page-reserver .lcdp-planifier-wrapper #lcdp-planifier-jour-overlay-slot .lcdp-box-calendrier-jour__body {
-  padding-top: 12px;
-}
-
-@media (max-width: 359px) {
-body.lcdp-page-reserver .lcdp-planifier-wrapper #lcdp-planifier-jour-overlay-slot .lcdp-box-calendrier-jour__card {
-    padding: 12px 9px 14px !important;
-  }
-}
-
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__header {
-  padding-top: 2px !important;
-}
-
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__header {
-  border-bottom: 0 !important;
-  padding-bottom: 2px !important;
-}
-
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-[data-lcdp-box-calendrier-mois] .lcdp-box-calendrier-mois__body {
-  padding-top: 0 !important;
-}
-
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-box-calendrier-jour__header {
-  padding-right: 38px;
-}
-
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-box-calendrier-jour__header {
-  box-sizing: border-box;
-  padding: 2px 0 12px !important;
-}
-
-body.lcdp-page-reserver {
-  --lcdp-reserver-footer-height: 56px;
-  --lcdp-reserver-actions-footer-height: 78px;
-}
-
-@media (max-width: 767px) {
-body.lcdp-page-reserver {
-    --lcdp-reserver-actions-footer-height: 70px;
-  }
-}
-
-body.lcdp-page-reserver #lcdp-lightbox-slot [data-lcdp-box-shift-detail-parc] { z-index: 5500; }
 
 .lcdp-box-workflow-reservation--detail-acces .lcdp-acces-reservation-vues {
   width: 100%;
@@ -3153,409 +1218,9 @@ body.lcdp-page-reserver #lcdp-lightbox-slot [data-lcdp-box-shift-detail-parc] { 
   }
 }
 
-:where(html[data-lcdp-css~="c015"]) .lcdp-planning-parc-admin__shift [data-lcdp-shift-detail-parc-content] {
-  min-width: 0;
-}
-
-:where(html[data-lcdp-css~="c072"]) .lcdp-planifier-parcs-card .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] {
-  flex-direction: row;
-  gap: 8px;
-}
-
-@media (min-width: 768px) {
-:where(html[data-lcdp-css~="c072"]) .lcdp-planifier-parcs-card .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] {
-    gap: 12px;
-  }
-}
-
 .lcdp-planning-conteneur-haut {
   position: relative;
   z-index: 9000;
-}
-
-@media (max-width: 767px) {
-:where(html[data-lcdp-css~="c077"]) body.lcdp-page-reserver #lcdp-lightbox-slot .lcdp-planifier-entete-identite {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
-    width: 100%;
-    min-width: 0;
-  }
-
-:where(html[data-lcdp-css~="c077"]) body.lcdp-page-reserver #lcdp-lightbox-slot .lcdp-planifier-entete-parc {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 3px;
-    width: 100%;
-    min-width: 0;
-  }
-}
-
-:where(html[data-lcdp-css~="c075"]) body.lcdp-page-reserver .lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"]:not(.lcdp-box-shift-detail-parc--page) > .lcdp-box-shift-detail-parc__card {
-  width: 100%;
-  max-width: 520px;
-  max-height: calc(100dvh - 16px);
-  min-width: 0;
-  padding: 14px;
-  overflow-x: hidden;
-  overflow-y: auto;
-}
-
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-reserver .lcdp-page-header > #mention-statut-membre.lcdp-etiquette-statut-membre {
-  margin: var(--lcdp-space-3) auto var(--lcdp-space-4);
-}
-
-body.lcdp-express-ouverture-jour:not(.lcdp-planifier-vue-jour-active) #lcdp-planifier-calendrier-slot { visibility:hidden; }
-
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-planifier-entete-identite {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 5px;
-  width: 100%;
-  min-width: 0;
-}
-
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-planifier-entete-parc {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  min-width: 0;
-  width: 100%;
-}
-
-@media (min-width: 600px) {
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-planifier-entete-identite {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px 18px;
-  }
-
-:is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois] .lcdp-planifier-entete-parc {
-    flex: 1 1 180px;
-    width: auto;
-  }
-}
-
-.lcdp-planifier-parcs-card .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] {
-  display: flex;
-  flex-direction: column !important;
-  flex-wrap: nowrap;
-  align-items: stretch;
-  justify-content: center;
-  gap: 9px;
-  width: 100%;
-}
-
-@media (min-width: 768px) {
-.lcdp-planifier-parcs-card .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] {
-    flex-direction: row !important;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-  }
-}
-
-body.lcdp-page-reserver .lcdp-planifier-parcs-card .lcdp-planifier-parcs-carte > p {
-  max-width: 100%;
-  margin: 10px auto;
-  padding-inline: 6px;
-  text-align: center;
-  overflow-wrap: anywhere;
-}
-
-body.lcdp-page-reserver .lcdp-planifier-wrapper {
-  min-width: 0;
-}
-
-body.lcdp-page-reserver .lcdp-planifier-wrapper > .lcdp-site-main {
-  overflow-x: hidden;
-  overflow-y: auto;
-  min-width: 0;
-}
-
-body.lcdp-page-reserver .lcdp-box-workflow-planning {
-  padding: 14px 12px 24px;
-}
-
-body.lcdp-page-reserver .lcdp-box-workflow-planning .lcdp-page-content.lcdp-stack-large {
-  gap: 10px;
-  max-width: none;
-}
-
-body.lcdp-page-reserver .lcdp-planifier-wrapper .lcdp-page-header {
-  margin: 0;
-}
-
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot {
-  width: 100%;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-}
-
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-planifier-entete-parc {
-  width: 100%;
-  flex: none;
-}
-
-body.lcdp-page-reserver #lcdp-planifier-parcs-vue[hidden] {
-  display: none !important;
-}
-
-body.lcdp-page-reserver.lcdp-planifier-vue-parcs-active .lcdp-planifier-wrapper .lcdp-page-header,
-body.lcdp-page-reserver.lcdp-planifier-vue-parcs-active #lcdp-planifier-calendrier-slot {
-  display: none !important;
-}
-
-body.lcdp-page-reserver #lcdp-planifier-parcs-vue {
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-  margin: 0;
-  padding: 0;
-}
-
-body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-parcs-etape {
-  width: 100%;
-  min-width: 0;
-}
-
-body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: stretch;
-  gap: 7px;
-}
-
-body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-parcs-diaporama {
-  width: 100%;
-  min-width: 0;
-}
-
-body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-parcs-diaporama[hidden],
-body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-parcs-carte[hidden] {
-  display: none !important;
-}
-
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot[hidden] {
-  display: none !important;
-}
-
-body.lcdp-page-reserver.lcdp-planifier-vue-jour-active #lcdp-planifier-calendrier-slot,
-body.lcdp-page-reserver.lcdp-planifier-vue-jour-active #lcdp-planifier-parcs-vue {
-  display: none !important;
-}
-
-body.lcdp-page-reserver .lcdp-planifier-wrapper #lcdp-planifier-jour-overlay-slot {
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-  margin: 0;
-  padding: 0;
-}
-
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-planifier-entete-identite {
-  min-width: 0;
-}
-
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-.lcdp-planifier-entete-filtres:not(.lcdp-planifier-entete-avec-parc)
-.lcdp-planifier-entete-parc {
-  min-height: 34px;
-  justify-content: center;
-}
-
-body.lcdp-page-reserver .lcdp-planifier-wrapper .lcdp-page-header {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0;
-}
-
-body.lcdp-page-reserver .lcdp-planifier-wrapper .lcdp-page-header .lcdp-planifier-parc-en-tete {
-  display: block;
-  width: 100%;
-  box-sizing: border-box;
-  margin: 9px 0 2px;
-  padding: 0;
-  color: #172118;
-  font-size: clamp(1rem, 3.7vw, 1.16rem);
-  font-weight: 750;
-  line-height: 1.3;
-  overflow-wrap: anywhere;
-}
-
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-.lcdp-planifier-entete-identite {
-  display: flex !important;
-  flex-direction: row !important;
-  width: 100%;
-}
-
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-.lcdp-planifier-entete-identite .lcdp-planifier-entete-parc {
-  min-width: 0;
-}
-
-body.lcdp-page-reserver .lcdp-planifier-wrapper .lcdp-page-header
-.lcdp-planifier-parc-en-tete {
-  text-align: center;
-  text-transform: uppercase;
-}
-
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-.lcdp-planifier-entete-identite {
-  justify-content: flex-start !important;
-  align-items: center !important;
-  gap: 12px !important;
-  min-height: 34px;
-}
-
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-.lcdp-planifier-entete-identite .lcdp-planifier-entete-parc {
-  display: flex !important;
-  flex: 0 1 auto !important;
-  justify-content: center;
-  align-items: flex-start;
-  min-height: 34px;
-  width: auto !important;
-}
-
-@media (max-width: 360px) {
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
-  .lcdp-planifier-entete-identite { gap: 7px !important; }
-}
-
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-jour {
-  padding: 0;
-  font-family: var(--lcdp-font-main);
-}
-
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-identite {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding-right: 0;
-}
-
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-parc {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-jour {
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  margin: 0 0 10px;
-}
-
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-jour .lcdp-planifier-entete-parc {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: flex-start !important;
-  gap: 3px;
-  min-width: 0;
-}
-
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-jour .lcdp-planifier-jour-ligne-titre {
-  min-width: 0;
-  width: 100%;
-}
-
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-jour .lcdp-planifier-entete-identite {
-  padding-right: 0;
-}
-
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-jour .lcdp-planifier-entete-parc {
-  width: 100%;
-  flex: 1 1 auto;
-}
-
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot
-.lcdp-planifier-entete-jour .lcdp-planifier-jour-ligne-titre {
-  display: flex !important;
-  flex-direction: row !important;
-  flex-wrap: nowrap !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
-  gap: 12px !important;
-  min-height: 34px;
-  padding-right: 36px;
-  box-sizing: border-box;
-}
-
-body.lcdp-page-reserver.lcdp-planifier-vue-jour-active .lcdp-planifier-wrapper .lcdp-page-header {
-  display: flex !important;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0;
-}
-
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-jour .lcdp-planifier-entete-identite {
-  display: flex !important;
-  flex-direction: row !important;
-  justify-content: flex-start !important;
-  width: 100%;
-  min-height: 34px;
-  padding: 0 38px 0 0 !important;
-  box-sizing: border-box;
-}
-
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-jour .lcdp-planifier-entete-identite .lcdp-planifier-entete-parc {
-  display: flex !important;
-  flex: 0 1 auto !important;
-  width: auto !important;
-  min-height: 34px;
-  align-items: center !important;
-  justify-content: flex-start !important;
-}
-
-body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-entete-identite,
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-jour .lcdp-planifier-entete-identite {
-  align-items: center !important;
-  gap: 9px !important;
-}
-
-@media (max-width: 400px) {
-body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-entete-identite,
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-jour .lcdp-planifier-entete-identite {
-    gap: 6px !important;
-  }
-}
-
-body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-ligne-parc,
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-ligne-parc {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  min-height: 34px;
-  width: 100%;
-  min-width: 0;
-}
-
-body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-ligne-parc .lcdp-planifier-parc-en-tete,
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-ligne-parc .lcdp-planifier-parc-en-tete {
-  display: inline-flex;
-  align-items: center;
-  justify-content: flex-start;
-  width: auto;
-  max-width: 100%;
-  margin: 0;
-  border-radius: 12px;
-  text-align: left;
-  text-transform: uppercase;
-  overflow-wrap: anywhere;
 }
 
 .lcdp-box-workflow-reservation {
@@ -3720,78 +1385,4 @@ to {
     transform: translateY(0);
   }
 
-}
-
-:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-page-section {
-  width: 100%;
-  min-width: 0;
-}
-
-:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-page-container {
-  width: 100%;
-  max-width: none;
-  margin-inline: auto;
-  padding-inline: clamp(12px,1.6vw,30px);
-  box-sizing: border-box;
-}
-
-:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-admin-page-layout {
-  width: 100%;
-  max-width: none;
-  min-width: 0;
-  display: flex;
-  align-items: flex-start;
-  gap: clamp(12px,1.3vw,22px);
-}
-
-:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-admin-page-content {
-  flex: 1 1 0;
-  width: auto;
-  max-width: none;
-  min-width: 0;
-  box-sizing: border-box;
-  padding: clamp(16px,1.6vw,26px);
-}
-
-@media (max-width:900px) {
-:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-page-container {
-    padding-inline: 10px;
-  }
-
-:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-admin-page-content {
-    padding: 14px;
-  }
-}
-
-@media (max-width:650px) {
-:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-admin-page-layout {
-    display: block;
-  }
-
-:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-admin-page-content {
-    width: 100%;
-  }
-}
-
-:where(html[data-lcdp-css~="p5be7b884ee8e"]) [hidden],
-:where(html[data-lcdp-css~="p929bc4e76737"]) [hidden] {
-  display: none !important;
-}
-
-:where(html[data-lcdp-css~="p5be7b884ee8e"]) .planning-pc,
-:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-pc {
-  display: none;
-}
-
-@media (max-width:900px) {
-:where(html[data-lcdp-css~="p5be7b884ee8e"]) .planning-pc,
-:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-pc {
-    display: block;
-    padding: 30px;
-  }
-
-:where(html[data-lcdp-css~="p5be7b884ee8e"]) .planning-layout,
-:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-layout {
-    display: none !important;
-  }
 }

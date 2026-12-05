@@ -1,0 +1,227 @@
+/* ADMINISTRATION — disposition des pages et des tableaux, hors wrapper applicatif. */
+:where(html[data-lcdp-css~="c007"]) .lcdp-page-cle-admin .lcdp-admin-page-content,
+:where(html[data-lcdp-css~="c007"]) .lcdp-cle-admin__table,
+:where(html[data-lcdp-css~="c007"]) .lcdp-cle-admin__edition {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+:where(html[data-lcdp-css~="c007"]) .lcdp-cle-admin__entete {
+  margin: 0 0 var(--lcdp-space-4);
+}
+
+:where(html[data-lcdp-css~="c007"]) .lcdp-cle-admin__barre-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 0 var(--lcdp-space-4);
+}
+
+:where(html[data-lcdp-css~="c007"]) .lcdp-page-cle-admin #lcdp-cle-onglets-slot [data-lcdp-wraper-onglets-navigation] {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+}
+
+@media (max-width:700px) {
+:where(html[data-lcdp-css~="c007"]) .lcdp-page-cle-admin #lcdp-cle-onglets-slot [data-lcdp-wraper-onglets-navigation] {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+:where(html[data-lcdp-css~="c002"]) .lcdp-page-accueil-admin .lcdp-page-section,
+:where(html[data-lcdp-css~="c002"]) .lcdp-page-admin-interieure .lcdp-page-section,
+:where(html[data-lcdp-css~="c001"]) .lcdp-page-accueil-admin .lcdp-page-section,
+:where(html[data-lcdp-css~="c001"]) .lcdp-page-admin-interieure .lcdp-page-section {
+  padding-top: var(--lcdp-space-3);
+  padding-bottom: var(--lcdp-space-4);
+}
+
+:where(html[data-lcdp-css~="c002"]) .lcdp-page-accueil-admin .lcdp-page-container,
+:where(html[data-lcdp-css~="c002"]) .lcdp-page-admin-interieure .lcdp-page-container,
+:where(html[data-lcdp-css~="c001"]) .lcdp-page-accueil-admin .lcdp-page-container,
+:where(html[data-lcdp-css~="c001"]) .lcdp-page-admin-interieure .lcdp-page-container {
+  max-width: 1500px;
+}
+
+:where(html[data-lcdp-css~="c002"]) .lcdp-admin-accueil-layout,
+:where(html[data-lcdp-css~="c002"]) .lcdp-admin-page-layout,
+:where(html[data-lcdp-css~="c001"]) .lcdp-admin-accueil-layout,
+:where(html[data-lcdp-css~="c001"]) .lcdp-admin-page-layout {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(190px, 220px) minmax(0, 1fr);
+  gap: var(--lcdp-space-3);
+  align-items: start;
+}
+
+@media (max-width: 899px) {
+:where(html[data-lcdp-css~="c002"]) .lcdp-admin-accueil-layout,
+:where(html[data-lcdp-css~="c002"]) .lcdp-admin-page-layout,
+:where(html[data-lcdp-css~="c001"]) .lcdp-admin-accueil-layout,
+:where(html[data-lcdp-css~="c001"]) .lcdp-admin-page-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lcdp-page-carte-parc .lcdp-admin-page-content {
+  width: 100%;
+  max-width: 980px;
+  min-width: 0;
+  margin-inline: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+:where(html[data-lcdp-css~="c008"]) .lcdp-page-prixabo .lcdp-admin-page-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lcdp-space-3);
+  min-width: 0;
+}
+
+:where(html[data-lcdp-css~="c006"]) .lcdp-page-calculpoints .lcdp-admin-page-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lcdp-space-4);
+}
+
+:where(html[data-lcdp-css~="c013"]) .lcdp-page-reglement-app-admin .lcdp-admin-page-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lcdp-space-3);
+}
+
+:where(html[data-lcdp-css~="c010"]) .lcdp-page-faq-admin .lcdp-admin-page-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lcdp-space-3);
+}
+
+:where(html[data-lcdp-css~="c012"]) .lcdp-page-mentions-legales-admin .lcdp-admin-page-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lcdp-space-3);
+}
+
+:where(html[data-lcdp-css~="c014"]) .lcdp-page-reglement-club-admin .lcdp-admin-page-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lcdp-space-3);
+}
+
+:where(html[data-lcdp-css~="c011"]) .lcdp-page-listpoints .lcdp-admin-page-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lcdp-space-3);
+}
+
+:where(html[data-lcdp-css~="c017"]) .lcdp-page-inscrit-admin .lcdp-admin-page-content,
+:where(html[data-lcdp-css~="c017"]) .lcdp-inscrit-admin__table,
+:where(html[data-lcdp-css~="c017"]) .lcdp-inscrit-admin__fiche {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+:where(html[data-lcdp-css~="c019"]) .lcdp-page-suspension-admin .lcdp-admin-page-content,
+:where(html[data-lcdp-css~="c019"]) .lcdp-suspension-admin__table,
+:where(html[data-lcdp-css~="c019"]) .lcdp-suspension-admin__fiche {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+:where(html[data-lcdp-css~="c018"]) .lcdp-page-parrains-admin .lcdp-admin-page-content,
+:where(html[data-lcdp-css~="c018"]) .lcdp-parrains-admin__table {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+:where(html[data-lcdp-css~="c025"]) .lcdp-page-faq-admin .lcdp-admin-page-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lcdp-space-3);
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-planning-parc-admin__shift [data-lcdp-shift-detail-parc-content] {
+  min-width: 0;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-page-section {
+  width: 100%;
+  min-width: 0;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-page-container {
+  width: 100%;
+  max-width: none;
+  margin-inline: auto;
+  padding-inline: clamp(12px,1.6vw,30px);
+  box-sizing: border-box;
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-admin-page-layout {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(12px,1.3vw,22px);
+}
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-admin-page-content {
+  flex: 1 1 0;
+  width: auto;
+  max-width: none;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: clamp(16px,1.6vw,26px);
+}
+
+@media (max-width:900px) {
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-page-container {
+    padding-inline: 10px;
+  }
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-admin-page-content {
+    padding: 14px;
+  }
+}
+
+@media (max-width:650px) {
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-admin-page-layout {
+    display: block;
+  }
+
+:where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-admin-page-content {
+    width: 100%;
+  }
+}
+
+:where(html[data-lcdp-css~="p5be7b884ee8e"]) [hidden],
+:where(html[data-lcdp-css~="p929bc4e76737"]) [hidden] {
+  display: none !important;
+}
+
+:where(html[data-lcdp-css~="p5be7b884ee8e"]) .planning-pc,
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-pc {
+  display: none;
+}
+
+@media (max-width:900px) {
+:where(html[data-lcdp-css~="p5be7b884ee8e"]) .planning-pc,
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-pc {
+    display: block;
+    padding: 30px;
+  }
+
+:where(html[data-lcdp-css~="p5be7b884ee8e"]) .planning-layout,
+:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-layout {
+    display: none !important;
+  }
+}

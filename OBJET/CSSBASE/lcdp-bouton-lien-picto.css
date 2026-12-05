@@ -4178,7 +4178,7 @@ input[type="file"]::file-selector-button {min-height:36px;margin-right:var(--lcd
       font-size: inherit !important;
       line-height: inherit !important;
     }
-.lcdp-page-accueil-membre :is(.lcdp-box-dialogue-bouton,.lcdp-box-alerte) :is(button,a):focus-visible{
+.lcdp-page-accueil-membre :is(.lcdp-box-dialogue-bouton,.lcdp-box-alerte) :is(button,a):focus-visible {
   outline:3px solid var(--lcdp-modal-focus);outline-offset:3px;
 }
 
@@ -9656,4 +9656,42 @@ body.lcdp-planifier-origine-alerte #lcdp-commande-bar-reserver-slot .lcdp-box-co
 
 :where(html[data-lcdp-css~="p929bc4e76737"]) #edition:has([data-tab="base"][aria-selected="true"]) #base-panel:not([hidden]) #nouvelle-base:not([hidden]) {
   display: inline-block !important;
+}
+
+/* Règles internes à cet objet ou parcours, extraites du Wrapper. */
+:where(html[data-lcdp-css~="c072"]) .lcdp-planifier-parcs-card .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] {
+  flex-direction: row;
+  gap: 8px;
+}
+
+@media (min-width: 768px) {
+:where(html[data-lcdp-css~="c072"]) .lcdp-planifier-parcs-card .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] {
+    gap: 12px;
+  }
+}
+
+.lcdp-planifier-parcs-card .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] {
+  display: flex;
+  flex-direction: column !important;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+.lcdp-planifier-parcs-card .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] {
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 7px;
 }
