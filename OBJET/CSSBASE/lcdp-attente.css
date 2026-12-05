@@ -942,15 +942,15 @@ html.lcdp-controle-cle-en-cours body {
 
 
 /* Attente centrée sur l’objet seul : dimensions et fond d’origine conservés. */
-:is(.lcdp-box-card-heure-in-calendrier-jour,.lcdp-box-dialogue-bouton__card)[data-lcdp-attente-locale][aria-busy="true"] {
+:is(.lcdp-box-card-heure-in-calendrier-jour,.lcdp-box-dialogue-bouton__card,.lcdp-dialogue-ref__card)[data-lcdp-attente-locale][aria-busy="true"] {
   position: relative;
   pointer-events: none;
   cursor: wait;
 }
-:is(.lcdp-box-card-heure-in-calendrier-jour,.lcdp-box-dialogue-bouton__card)[data-lcdp-attente-locale][aria-busy="true"] > * {
+:is(.lcdp-box-card-heure-in-calendrier-jour,.lcdp-box-dialogue-bouton__card,.lcdp-dialogue-ref__card)[data-lcdp-attente-locale][aria-busy="true"] > * {
   visibility: hidden !important;
 }
-:is(.lcdp-box-card-heure-in-calendrier-jour,.lcdp-box-dialogue-bouton__card)[data-lcdp-attente-locale][aria-busy="true"]::before {
+:is(.lcdp-box-card-heure-in-calendrier-jour,.lcdp-box-dialogue-bouton__card,.lcdp-dialogue-ref__card)[data-lcdp-attente-locale][aria-busy="true"]::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -964,7 +964,7 @@ html.lcdp-controle-cle-en-cours body {
   background-color: var(--lcdp-attente-fond);
   border-radius: 50%;
 }
-.lcdp-box-dialogue-bouton__card[data-lcdp-attente-locale][aria-busy="true"]::before {
+:is(.lcdp-box-dialogue-bouton__card,.lcdp-dialogue-ref__card)[data-lcdp-attente-locale][aria-busy="true"]::before {
   width: 48px;
   height: 48px;
 }
