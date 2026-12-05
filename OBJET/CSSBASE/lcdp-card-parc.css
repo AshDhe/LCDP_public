@@ -99,3 +99,87 @@ body.lcdp-page-reserver .lcdp-planifier-carte-cartouche.lcdp-planifier-parcs-dia
   min-height: 0 !important;
   gap: 13px !important;
 }
+
+/* CARD PARC LIGHT — variante du catalogue PLANIFIER, sans recto-verso. */
+.lcdp-page-reserver .lcdp-card-parc-light {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.lcdp-page-reserver .lcdp-card-parc-light > .lcdp-box-card-parc__media {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.lcdp-page-reserver .lcdp-card-parc-light .lcdp-box-card-parc__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lcdp-page-reserver .lcdp-card-parc-light .lcdp-box-card-parc__nom-image {
+  box-sizing: border-box;
+  padding-right: 100px;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.lcdp-page-reserver .lcdp-card-parc-light__actions {
+  position: absolute;
+  z-index: 3;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  gap: 6px;
+}
+
+.lcdp-page-reserver .lcdp-card-parc-light__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 40px;
+  height: 40px;
+  padding: 6px;
+  border: 1px solid var(--lcdp-color-border);
+  border-radius: 50%;
+  background: var(--lcdp-color-surface, #fff);
+  color: #4e6838;
+  cursor: pointer;
+}
+
+.lcdp-page-reserver .lcdp-card-parc-light__action img {
+  display: block;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.lcdp-page-reserver .lcdp-card-parc-light__info {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  box-sizing: border-box;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  font: 700 17px/1 var(--lcdp-font-main);
+}
+
+.lcdp-page-reserver .lcdp-card-parc-light__action[aria-disabled="true"] {
+  opacity: .65;
+}
+
+.lcdp-page-reserver .lcdp-card-parc-light__action:focus-visible {
+  outline: 2px solid var(--lcdp-color-focus, #52793d);
+  outline-offset: 2px;
+}
