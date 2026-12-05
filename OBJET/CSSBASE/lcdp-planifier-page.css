@@ -901,3 +901,106 @@ body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-catalogue-ligh
   border-radius: var(--lcdp-radius-large);
   box-shadow: none;
 }
+
+/* PLANIFIER : le calendrier horaire porte son propre en-tête complet. */
+body.lcdp-page-reserver.lcdp-planifier-vue-jour-active .lcdp-planifier-wrapper .lcdp-page-header {
+  display: none !important;
+}
+body.lcdp-page-reserver.lcdp-planifier-vue-jour-active .lcdp-box-workflow-planning {
+  padding-top: 0;
+}
+body.lcdp-page-reserver .lcdp-planifier-wrapper #lcdp-planifier-jour-overlay-slot .lcdp-box-calendrier-jour__card {
+  width: 100% !important;
+  min-height: 100%;
+  margin: 0;
+  padding: 6px 8px 14px !important;
+  border: 0;
+  box-shadow: none;
+}
+body.lcdp-page-reserver .lcdp-planifier-wrapper #lcdp-planifier-jour-overlay-slot .lcdp-box-calendrier-jour__header {
+  padding: 0 0 6px !important;
+  border-bottom: 0;
+}
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-jour-titre-page {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 34px;
+  align-items: center;
+  width: 100%;
+  gap: 4px;
+  margin: 0;
+}
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-jour-titre-page > .lcdp-planifier-titre-page {
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+}
+body.lcdp-page-reserver .lcdp-planifier-wrapper #lcdp-planifier-jour-overlay-slot .lcdp-planifier-jour-titre-page > .lcdp-box-calendrier-jour__close {
+  grid-column: 3;
+  grid-row: 1;
+  position: static !important;
+  inset: auto !important;
+  transform: none !important;
+  float: none;
+  margin: 0;
+  align-self: center;
+}
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-jour-statut {
+  margin: 3px auto 6px !important;
+  text-align: center;
+}
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-jour {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 0 6px;
+}
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-jour .lcdp-planifier-entete-identite {
+  padding: 0 !important;
+  min-height: 0;
+}
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot [data-lcdp-jour-suivi] {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+}
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot [data-lcdp-jour-suivi]:empty {
+  display: none;
+}
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot [data-lcdp-jour-suivi] > .lcdp-aboreza-suivi--progression {
+  border: 0 !important;
+  background: transparent;
+  padding-inline: 0;
+}
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-jour .lcdp-planifier-legende-autorisations {
+  margin: 0 !important;
+}
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-jour-filtre:not([open]) > .lcdp-box-legende__ligne {
+  display: none !important;
+}
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-jour-filtre > summary {
+  display: list-item !important;
+  cursor: pointer;
+  margin: 0 !important;
+}
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-jour-filtre[open] > summary {
+  margin-bottom: 6px !important;
+}
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-navigation-carrousel {
+  width: 100%;
+}
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-heure-entete-date {
+  text-align: center;
+  font-weight: 600;
+}
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-navigation-carrousel .lcdp-box-carousel__button[aria-disabled="true"] {
+  opacity: .4;
+  cursor: pointer;
+  pointer-events: auto !important;
+}
+body.lcdp-page-reserver .lcdp-planifier-wrapper #lcdp-planifier-jour-overlay-slot .lcdp-box-calendrier-jour__body {
+  padding-top: 6px;
+}
