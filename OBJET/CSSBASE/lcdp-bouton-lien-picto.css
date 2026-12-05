@@ -54,7 +54,6 @@
 }
 
 
-
 /* Lot 8 bis — conteneur générique de boutons, extrait de lcdp-menu-burger.css. */
 :where(html) .lcdp-box-menu-bouton__list {
   width: 100%;
@@ -932,7 +931,6 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__ferm
 }
 
 
-
 @media (min-width: 768px) {
   .lcdp-button-logo,.lcdp-logo-nav {
       width: var(--lcdp-button-logo-size-desktop);
@@ -1452,8 +1450,6 @@ html .lcdp-app-wrapper :is(.lcdp-button,.lcdp-dialogue-ref__bouton):is(.lcdp-but
 .lcdp-box-card-impaye__ligne > button {width:auto; min-width:84px; gap:6px; padding-inline:14px;}
 
 
-
-
 .lcdp-paiement-retractation-info__lien {
   width:fit-content;max-width:100%;border:0;padding:4px 0;
   background:none;color:var(--lcdp-color-paiement-lien);font:inherit;font-weight:650;
@@ -1643,9 +1639,6 @@ body.lcdp-page-hello > dialog.lcdp-contact-info[data-lcdp-contact-info="juridiqu
 #dfa-page .dfa-amount[data-montant-selectionne] .dfa-value {font-size:1.5rem;color:#0f172a;}
 
 #dfa-page .dfa-amount svg {width:calc(var(--spacing,.25rem)*6);height:calc(var(--spacing,.25rem)*6);flex-shrink:0;color:#4e6838;}
-
-
-
 
 
 /* Compatibilité Ma Clé — variante historique Brighta */
@@ -1947,9 +1940,6 @@ body.lcdp-page-hello > dialog.lcdp-contact-info[data-lcdp-contact-info="juridiqu
 }
 
 
-
-
-
 #lcdp-rdv-da-dialogue [data-rdv-da-actions] button:disabled {
   opacity: .55;
   cursor: wait;
@@ -2116,7 +2106,6 @@ body.lcdp-page-hello > dialog.lcdp-contact-info[data-lcdp-contact-info="juridiqu
   background: #ffffff;
   border-color: #537440;
 }
-
 
 
 .lcdp-carte-dynamique__card-close {
@@ -2640,11 +2629,9 @@ body.lcdp-page-hello > dialog.lcdp-contact-info[data-lcdp-contact-info="juridiqu
 }
 
 
-
 :where(html[data-lcdp-css~="c014"]) .lcdp-reglement-club-admin__actions .lcdp-button {
   margin: 0;
 }
-
 
 
 :where(html[data-lcdp-css~="c019"]) .lcdp-suspension-admin__resultats button {
@@ -2983,7 +2970,6 @@ body.lcdp-page-hello > dialog.lcdp-contact-info[data-lcdp-contact-info="juridiqu
 }
 
 
-
 .lcdp-carte-dynamique__marker {
   stroke-width: 1.4;
   vector-effect: non-scaling-stroke;
@@ -3038,7 +3024,6 @@ body.lcdp-page-hello > dialog.lcdp-contact-info[data-lcdp-contact-info="juridiqu
   cursor: not-allowed;
   pointer-events: none;
 }
-
 
 
 .lcdp-box-card-acces-parc__close {
@@ -3259,7 +3244,6 @@ body.lcdp-page-hello > dialog.lcdp-contact-info[data-lcdp-contact-info="juridiqu
 .lcdp-box-formulaire__actions .lcdp-button:active {
   transform: scale(.99);
 }
-
 
 
 :where(html[data-lcdp-css~="c084"]) .lcdp-mise-a-jour .lcdp-mise-a-jour-picto {
@@ -4298,14 +4282,6 @@ html[data-lcdp-css~="c085"] .lcdp-boutique-services > .public-home__action {
 .lcdp-mineurs-actions .lcdp-button {min-height:44px; }
 
 
-/* Pictogramme de fermeture de la fiche Parc. */
-:where(body:not(.lcdp-fiche-parc-publique)) .lcdp-box-fiche-parc .lcdp-box-fiche-parc__card--organisee .lcdp-box-fiche-parc__close {
-      width: 32px;
-      height: 32px;
-      font-size: 1.35rem;
-      color: #546354;
-    }
-
 .lcdp-page-accueil-membre #mention-suspension-abonnement-membre > button { margin: 0; }
 
 /* Commande Effacer du formulaire de filtrage des accès. */
@@ -4416,15 +4392,6 @@ html[data-lcdp-css~="c085"] .lcdp-boutique-services > .public-home__action {
 .lcdp-panier-existant .lcdp-box-dialogue-bouton__close:hover {background:#e7e5e4;color:#44403c}
 
 .lcdp-panier-existant__icone {display:grid;place-items:center;box-sizing:border-box;width:60px;height:60px;margin:0 auto 9px;border:1px solid #c7dcc3;border-radius:20px;background:#f0f7ef;color:#4e6838}
-
-
-
-
-
-
-
-
-
 
 
 .lcdp-panier-existant .lcdp-button:focus-visible,.lcdp-panier-existant .lcdp-box-dialogue-bouton__close:focus-visible {outline:2px solid #4b6333;outline-offset:3px}
@@ -4931,6 +4898,9 @@ button.lcdp-dactif-portrait:disabled { cursor: default; }
   white-space: nowrap;
 }
 .lcdp-box-fiche-parc__actions-barre .lcdp-card-action-icone {
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
   width: 20px;
   height: 20px;
   flex: 0 0 20px;
@@ -5052,7 +5022,6 @@ button.lcdp-dactif-portrait:disabled { cursor: default; }
     font-size: 1.35rem;
   }
 }
-
 
 
 .lcdp-planifier-parcs-card .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] > button,
@@ -8450,27 +8419,6 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot
   filter: brightness(0) invert(1);
 }
 
-:where(html:not(:has(> body.lcdp-fiche-parc-publique))):where(html[data-lcdp-css~="c075"]) .lcdp-box-shift-detail-parc__close {
-  position: sticky;
-  top: var(--lcdp-space-2);
-  float: right;
-  z-index: 4;
-  width: 40px;
-  height: 40px;
-  margin: 0 0 var(--lcdp-space-2) var(--lcdp-space-2);
-  border: 0;
-  border-radius: 999px;
-  background: var(--lcdp-color-surface-soft);
-  color: var(--lcdp-color-text);
-  font: inherit;
-  font-size: 1.8rem;
-  line-height: 1;
-  cursor: pointer;
-}
-
-:where(html:not(:has(> body.lcdp-fiche-parc-publique))):where(html[data-lcdp-css~="c075"]) .lcdp-box-shift-detail-parc__close:hover {
-  background: var(--lcdp-color-surface-soft);
-}
 
 :where(html[data-lcdp-css~="p5be7b884ee8e"]) .planning-shell button,
 :where(html[data-lcdp-css~="p929bc4e76737"]) .planning-shell button {
@@ -8505,9 +8453,6 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot
   color: #526f43;
   font-size: 22px;
 }
-
-
-
 
 
 :where(html[data-lcdp-css~="p929bc4e76737"]) .planning-shell .planning-confirmation__actions button:focus-visible {
@@ -8614,13 +8559,6 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-ligne-
 }
 
 
-
-
-
-
-
-
-
 :where(html[data-lcdp-css~="c021"], html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-page-cle-du-parc [data-lcdp-alerte-ok] {
   background: var(--lcdp-color-blue);
   border-color: var(--lcdp-color-blue);
@@ -8718,11 +8656,9 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-ligne-
 }
 
 
-
 :where(html[data-lcdp-css~="c085"]) :is(.lcdp-page-accueil-public, .lcdp-page-accueil-membre) :is(button, a, [role="button"]):focus:not(:focus-visible) {
   outline: none;
 }
-
 
 
 :where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach :is(button, a, [role="button"]):focus:not(:focus-visible) {
@@ -8770,12 +8706,10 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-ligne-
 }
 
 
-
 :where(html:not([data-lcdp-css~="c085"])) :is(.lcdp-page-accueil-public, .lcdp-page-accueil-membre)
   :is(button, a, [role="button"]):focus:not(:focus-visible) {
   outline: none;
 }
-
 
 
 :where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-coach :is(button, a, [role="button"]):focus:not(:focus-visible) { outline: none; }
@@ -9275,7 +9209,6 @@ body.lcdp-planifier-origine-alerte #lcdp-commande-bar-reserver-slot .lcdp-box-co
   color: #fff;
   font-weight: 700;
 }
-
 
 
 :where(html[data-lcdp-css~="p929bc4e76737"]) #nouvelle-base {
