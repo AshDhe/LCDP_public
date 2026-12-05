@@ -1536,7 +1536,7 @@
           fichierImage
         ),
         imageAlt: String(metadonnees.alt || "Photo " + numero + " du parc de " + nom),
-        imageLegende: String(metadonnees.legende || ""),
+        imageLegende: window.LCDP_nomParcPhoto(nom) + (metadonnees.legende ? " — " + metadonnees.legende : ""),
         texte: String(metadonnees.texte || "")
       });
     }
@@ -2072,7 +2072,7 @@
         media.classList.add("lcdp-box-card-parc__media--avec-nom");
         const nomImage = card.querySelector("[data-lcdp-card-parc-nom-image]");
         if (nomImage) {
-          nomImage.textContent = titreClassique;
+          nomImage.textContent = window.LCDP_nomParcPhoto(nomSansNumero + (departement ? " (" + departement + ")" : ""));
         }
         card.querySelector(".lcdp-box-card-parc__body")?.remove();
       }
