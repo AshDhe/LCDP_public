@@ -6,7 +6,7 @@
   const chemin = {
     planifier: '/ESPACE-MEMBRE/reserver-membre.html',
     mes_acces: '/ESPACE-MEMBRE/planning-membre.html',
-    ma_cle: '/ESPACE-MEMBRE/lacleduparc.html?v=20261113-invites-e4-v14'
+    ma_cle: '/ESPACE-MEMBRE/lacleduparc.html'
   };
   const libelles = {planifier:'PLANIFIER',mes_acces:'MES ACCÈS',ma_cle:'MA CLÉ'};
   const MINUTE = 60000;
@@ -182,7 +182,7 @@
   async function ouvrirRegularisation(etat) {
     if (!window.LCDP_PaiementImpaye) await new Promise((resolve,reject) => {
       const script=document.createElement('script');
-      script.src=urlMembre('/ESPACE-MEMBRE/workflow-paiement-impaye.js?v=20261126-v17');
+      script.src=urlMembre('/ESPACE-MEMBRE/workflow-paiement-impaye.js');
       script.onload=resolve;script.onerror=reject;document.head.appendChild(script);
     });
     return window.LCDP_PaiementImpaye.ouvrir(etat || {});

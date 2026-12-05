@@ -46,8 +46,8 @@
 
   async function initialiserDemande() {
     await chargerScriptUneFois("/OBJET/JSBASE/03-formulaire.js");
-    await chargerScriptUneFois("/OBJET/JSBASE/03-formulaire-protege.js?v=20261119-contact-isole");
-    await chargerScriptUneFois("/ESPACE-PUBLIC/contact-coach.js?v=20261119-contact-isole");
+    await chargerScriptUneFois("/OBJET/JSBASE/03-formulaire-protege.js");
+    await chargerScriptUneFois("/ESPACE-PUBLIC/contact-coach.js");
     const initialiser = window.LCDP_initialiserContactCoach;
     if (typeof initialiser !== "function") {
       throw new Error("Initialisation du contact coach indisponible.");

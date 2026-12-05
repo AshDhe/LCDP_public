@@ -118,7 +118,7 @@
   }
 
   function construireUrlScriptMenuMembre() {
-    return construireUrlMembre("/ESPACE-MEMBRE/box-menu-burger-membre.js?v=20261202-burger-immediat-v1");
+    return construireUrlMembre("/ESPACE-MEMBRE/box-menu-burger-membre.js");
   }
 
   let chargementScriptMenuMembre = null;
@@ -130,7 +130,7 @@
       if (!window.LCDP_CSS_PROPRIETAIRES) {
         await new Promise((resolve, reject) => {
           const script = document.createElement("script");
-          script.src = construireUrlSite("/OBJET/JSBASE/chargement-css-proprietaires.js?v=20261202-dialogues-v1");
+          script.src = construireUrlSite("/OBJET/JSBASE/chargement-css-proprietaires.js");
           script.onload = () => window.LCDP_CSS_PROPRIETAIRES
             ? resolve()
             : (script.remove(), reject(new Error("Chargeur CSS commun non initialisé.")));
@@ -413,7 +413,7 @@
       if (!window.LCDP_chargementGalerieCommune) {
         window.LCDP_chargementGalerieCommune = new Promise((resolve, reject) => {
           const script = document.createElement("script");
-          script.src = window.SITE_CONFIG.objetUrl("/JSBASE/bandeau-image.js?v=20261202-galerie-baseline-v1");
+          script.src = window.SITE_CONFIG.objetUrl("/JSBASE/bandeau-image.js");
           script.onload = () => typeof window.LCDP_BANDEAU_IMAGE?.ouvrirGalerie === "function"
             ? resolve() : reject(new Error("Galerie indisponible."));
           script.onerror = () => { script.remove(); reject(new Error("Galerie indisponible.")); };
