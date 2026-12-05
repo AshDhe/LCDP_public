@@ -186,6 +186,10 @@
     const titrePage = document.getElementById("lcdp-mentions-legales-titre");
     const fragment = document.createDocumentFragment();
     let dernierContenu = null;
+    let index = 0;
+    if (typeof window.LCDP_rendreRubriqueRepliable !== "function") {
+      await chargerScriptUneFois("/OBJET/JSBASE/03-formulaire.js").catch(console.warn);
+    }
 
     titrePage.textContent = documentPublic.titre;
 
@@ -198,12 +202,17 @@
       enveloppe.appendChild(await chargerFragment("/OBJET/HTMLBASE/01-text.html"));
       const box = enveloppe.querySelector("[data-lcdp-boxtext]");
       if (!box) throw new Error("Objet BoxText incomplet.");
-      box.querySelector("[data-lcdp-boxtext-title]").textContent = titre;
+      const titreSection = box.querySelector("[data-lcdp-boxtext-title]");
+      titreSection.id = `lcdp-mentions-legales-bloc-${index + 1}`;
+      titreSection.textContent = titre;
+      box.classList.add("lcdp-box-formulaire--lecture-compacte");
       dernierContenu = box.querySelector("[data-lcdp-boxtext-content]");
       dernierContenu.innerHTML = html;
       if (!/^\s*(?:(?:article|section|chapitre)\s*)?\d+(?=\s|[.):\-])/i.test(titre)) {
         enveloppe.classList.add("lcdp-legal-section--numerotation-auto");
       }
+      window.LCDP_rendreRubriqueRepliable?.(box, { deployee: index === 0 });
+      index += 1;
       fragment.appendChild(enveloppe);
     }
 
@@ -218,8 +227,8 @@
       window.LCDP_DOCUMENTS_LEGAUX.ouvrirDemandeJuridique().catch(console.error);
     });
     actions.appendChild(bouton);
-    dernierContenu.appendChild(actions);
     conteneur.replaceChildren(fragment);
+    conteneur.insertAdjacentElement("afterend", actions);
     appliquerRoutesSite(conteneur);
   }
 
