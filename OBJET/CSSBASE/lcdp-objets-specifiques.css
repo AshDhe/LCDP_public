@@ -7347,3 +7347,33 @@ body.lcdp-page-reserver .lcdp-planifier-legende-planning
     padding: var(--lcdp-space-4);
   }
 }
+
+
+/* Carte abonnement : résumé à deux champs, sans suivi ni actions. */
+.lcdp-dialogue-ref .lcdp-box-card-abonnement--resume {
+  width: 100%;
+  margin: 12px auto 0;
+  padding: 9px 12px;
+  box-shadow: none;
+  background: var(--lcdp-color-surface-soft, #fafaf9);
+  font-size: .83rem;
+}
+.lcdp-dialogue-ref .lcdp-box-card-abonnement--resume .lcdp-box-card-abonnement__row--main {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  align-items: center;
+}
+.lcdp-dialogue-ref .lcdp-box-card-abonnement--resume .lcdp-box-card-abonnement__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  margin: 0;
+  min-width: 0;
+  max-width: none;
+  text-align: center;
+}
+.lcdp-dialogue-ref .lcdp-box-card-abonnement--resume .lcdp-box-card-abonnement__value {
+  overflow-wrap: anywhere;
+}

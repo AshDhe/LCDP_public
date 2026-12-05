@@ -246,7 +246,7 @@
     if(!compatible)message=panierBienfaiteur
       ? 'Une commande membre bienfaiteur est en cours sur votre compte.\nReprenez-la depuis la rubrique Devenir membre bienfaiteur.'+(annulable?' Vous pouvez aussi l’annuler.':'')
       : 'Un abonnement est en cours de commande sur votre compte.\n'+(annulable?'Vous pouvez annuler cette commande.':'Vous pouvez reprendre votre démarche de membre bienfaiteur.');
-    return refus('Commande en cours',message,'PANIER_DEJA_OUVERT',{panierCommande:panier,actionsPanier:actions});
+    return refus('Commande en cours',message,'PANIER_DEJA_OUVERT',{profil:'erreur',panierCommande:panier,actionsPanier:actions});
   }
   function suitePanier(presentation,choix) {
     if(!presentation.actionsPanier.some(a=>a.valeur===choix))return 'stop';
@@ -366,6 +366,49 @@
   function commencerDestination(libelle='Chargement de la fonctionnalité',options={}) {
     return commencerAttente(libelle,options);
   }
+  // Réutiliser la carte abonnement de référence, limitée au contrat et au début prévu.
+  function resumePanierCommande(panier) {
+    const formule=String(panier?.formule??'').trim().toUpperCase();
+    const abonnement=({'1J':'1 jour','1M':'1 mois','3M':'3 mois','5M':'5 mois','10M':'10 mois','11M':'11 mois','12M':'1 an','1A':'1 an'})[formule]||'Non disponible';
+    const iso=String(panier?.dateDebut??'');
+    const date=/^\d{4}-\d{2}-\d{2}$/.test(iso)?new Date(iso+'T12:00:00Z'):null;
+    const debut=date&&Number.isFinite(date.getTime())&&date.toISOString().slice(0,10)===iso
+      ?new Intl.DateTimeFormat('fr-FR',{timeZone:'UTC',day:'2-digit',month:'2-digit',year:'numeric'}).format(date)
+      :'Non disponible';
+    return {abonnement,debut};
+  }
+  async function chargerResumePanier(panier,signal) {
+    const chargerCss=window.LCDP_chargerCssProprietaireUneFois;
+    if(typeof chargerCss==='function')await Promise.all([
+      chargerCss(urlSite('objet','/CSSBASE/lcdp-objets-specifiques.css')),
+      chargerCss(urlSite('objet','/CSSBASE/lcdp-box-texte.css'))
+    ]);
+    verifierSignal(signal);
+    const rep=await fetch(urlSite('objet','/HTMLBASE/04-card-abonnement.html'),{
+      credentials:'omit',cache:'no-store',signal:AbortSignal.any([signal,AbortSignal.timeout(12000)])
+    });
+    if(!rep.ok)throw erreur('Le récapitulatif de votre panier est indisponible.');
+    const modele=document.createElement('template');
+    modele.innerHTML=(await rep.text()).trim();
+    verifierSignal(signal);
+    const carte=modele.content.querySelector('[data-lcdp-box-card-abonnement]');
+    const ligne=carte?.querySelector('.lcdp-box-card-abonnement__row--main');
+    const nom=ligne?.querySelector('[data-lcdp-card-abonnement-type]');
+    const debut=ligne?.querySelector('[data-lcdp-card-abonnement-debut]');
+    const labelNom=nom?.parentElement?.querySelector('.lcdp-box-card-abonnement__label');
+    const labelDate=debut?.parentElement?.querySelector('.lcdp-box-card-abonnement__label');
+    if(!carte||!ligne||!nom||!debut||!labelNom||!labelDate)throw erreur('Le récapitulatif de votre panier est indisponible.');
+    const resume=resumePanierCommande(panier);
+    labelNom.textContent='Abonnement';
+    labelDate.textContent='Date de début';
+    nom.textContent=resume.abonnement;
+    debut.textContent=resume.debut;
+    ligne.querySelector('[data-lcdp-card-abonnement-invites]')?.remove();
+    carte.replaceChildren(ligne);
+    carte.classList.add('lcdp-box-card-abonnement--resume');
+    carte.setAttribute('aria-label','Abonnement en cours de commande');
+    return carte;
+  }
   async function chargerDialogue(p, signal) {
     const profil = p.profil || 'information';
     if (!['information','erreur','abonnement-impaye','compte-ferme','choix'].includes(profil)) throw erreur('Profil de dialogue indisponible.');
@@ -400,12 +443,15 @@
     if(p.actionsPanier){
       const zone=boite.querySelector('.lcdp-dialogue-ref__actions');
       if(!zone)throw erreur('Actions du dialogue indisponibles.');
+      const resume=await chargerResumePanier(p.panierCommande,signal);
+      zone.before(resume);
       zone.replaceChildren();
       actions.length=0;
       for(const [i,a] of p.actionsPanier.entries()){
         const b=bouton.cloneNode(false);
         b.removeAttribute('id');b.removeAttribute('data-lcdp-dialogue-action');
         b.className='lcdp-dialogue-ref__bouton lcdp-button--compact '+(i===0&&['reprendre_panier','continuer_panier'].includes(a.valeur)?'lcdp-dialogue-ref__bouton--principal lcdp-button--foret':'lcdp-dialogue-ref__bouton--secondaire lcdp-button--neutre');
+        if(a.valeur==='annuler_panier')b.classList.add('lcdp-button--destructif-discret');
         b.textContent=a.label;zone.append(b);actions.push([b,a.valeur]);
       }
     }
