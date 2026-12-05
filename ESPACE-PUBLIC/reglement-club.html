@@ -274,7 +274,10 @@
         conteneur.innerHTML = "";
         conteneur.classList.add("lcdp-stack-large");
 
-        for (const bloc of documentPublic.blocs || []) {
+        if (typeof window.LCDP_rendreRubriqueRepliable !== "function") {
+          await chargerScriptUneFois("/OBJET/JSBASE/03-formulaire.js").catch(console.warn);
+        }
+        for (const [index, bloc] of (documentPublic.blocs || []).entries()) {
           const enveloppe = document.createElement("div");
           enveloppe.appendChild(
             await chargerFragment("/OBJET/HTMLBASE/01-text.html")
@@ -289,9 +292,10 @@
           }
 
           const titreBloc = String(bloc?.titre || "");
-          box.querySelector(
-            "[data-lcdp-boxtext-title]"
-          ).textContent = titreBloc;
+          const titreSection = box.querySelector("[data-lcdp-boxtext-title]");
+          titreSection.id = `${slotId}-bloc-${index + 1}`;
+          titreSection.textContent = titreBloc;
+          box.classList.add("lcdp-box-formulaire--lecture-compacte");
 
           // Numéro visuel seulement : la donnée administrative reste intacte.
           // Ne pas doubler un numéro déjà présent (1., Article 1, section 2...).
@@ -305,6 +309,7 @@
             String(bloc?.html || "")
           );
 
+          window.LCDP_rendreRubriqueRepliable?.(box, { deployee: index === 0 });
           conteneur.appendChild(enveloppe);
         }
 
