@@ -858,7 +858,7 @@
       );
     }
 
-    async function verifierPlanification(parc) {
+    async function verifierPlanification(parc, onAffiche) {
       const parcCible = actualiserParc(parc);
       const modeUsage =
         normaliserModeUsagePlanning(options);
@@ -875,7 +875,8 @@
         return (
           await options.verifierReservation(
             parcCible,
-            api
+            api,
+            onAffiche
           )
         ) !== false;
       }
@@ -940,7 +941,7 @@
       );
 
       if (
-        !(await verifierPlanification(parcCible))
+        !(await verifierPlanification(parcCible, contexte.onAffiche))
       ) {
         return;
       }
@@ -950,6 +951,7 @@
         parc: parcCible, dateIso: contexte.jour.date, heure: segment.debut,
         heureFin: segment.fin, plagebookd: segment.plage,
         retourMois: contexte.fermerJour,
+        onAffiche: contexte.onAffiche,
         planningMembre: segment.planningMembre || [],
         actualiser: async () => {
           const frais = await chargerPlanningJourCommun({parc:parcCible}, contexte.jour.date, options);
@@ -3883,6 +3885,7 @@
     element.classList.add("lcdp-planning-avec-membre"); element.appendChild(jauge);
   }
 
+  let choixSegmentPlanningEnCours = false;
   function creerCardSegmentPlanningCommun(
     segment,
     options,
@@ -4006,9 +4009,26 @@
     if (modeReservationMembre) {
       card.addEventListener(
         "click",
-        (event) => {
+        async (event) => {
           event.preventDefault();
           event.stopPropagation();
+          if (choixSegmentPlanningEnCours) return;
+          choixSegmentPlanningEnCours = true;
+          const ariaBusy = card.getAttribute("aria-busy");
+          const ariaLabel = card.getAttribute("aria-label");
+          card.setAttribute("data-lcdp-attente-locale", "");
+          card.setAttribute("aria-busy", "true");
+          card.setAttribute("aria-label", "Vérification de cet horaire");
+          let attenteRetiree = false;
+          const terminer = () => {
+            if (attenteRetiree) return;
+            attenteRetiree = true;
+            card.removeAttribute("data-lcdp-attente-locale");
+            for (const [nom,valeur] of [["aria-busy",ariaBusy],["aria-label",ariaLabel]]) {
+              if (valeur === null) card.removeAttribute(nom);
+              else card.setAttribute(nom,valeur);
+            }
+          };
 
           const action =
             typeof options.onPlanifierJour ===
@@ -4020,13 +4040,21 @@
             segments: [segment]
           };
 
-          Promise.resolve(
-            action({
+          try {
+            await action({
               ...contexte,
               jour: jourCible,
-              segment
-            })
-          ).catch(console.error);
+              segment,
+              onAffiche: terminer
+            });
+          } catch (erreur) {
+            if (typeof options.onErreur === "function") await options.onErreur(
+              erreur?.message || "Impossible de sélectionner cette plage.", {onAffiche: terminer});
+            else console.error(erreur);
+          } finally {
+            terminer();
+            choixSegmentPlanningEnCours = false;
+          }
         }
       );
     }
