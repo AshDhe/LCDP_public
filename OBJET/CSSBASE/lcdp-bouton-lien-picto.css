@@ -9290,6 +9290,19 @@ html .lcdp-dialogue-ref__bouton.lcdp-button--destructif-discret:is(:hover, :focu
   color: var(--lcdp-button-destructif-hover, #be123c);
 }
 
+/* FRANCE : couleur du bouton primaire de référence, dimensions du label conservées. */
+body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-commande-parcs-labels #bouton-changer-departement.lcdp-ui-badge--green {
+  --lcdp-badge-fond: var(--lcdp-color-espace-accent, var(--lcdp-color-logo-green));
+  --lcdp-badge-bordure: var(--lcdp-badge-fond);
+  --lcdp-badge-texte: #fff;
+}
+body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-commande-parcs-labels #bouton-changer-departement.lcdp-ui-badge--green:hover {
+  --lcdp-badge-fond: var(--lcdp-color-espace-accent-hover, var(--lcdp-color-primary));
+}
+body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-commande-parcs-labels #bouton-changer-departement.lcdp-ui-badge--green .lcdp-box-commande-bar__icone {
+  filter: brightness(0) invert(1);
+}
+
 /* La commande Carte du catalogue light reprend le label ambre de référence.
    Le picto SVG externe sert de masque pour partager exactement sa couleur. */
 .lcdp-planifier-parcs-card #bouton-voir-carte.lcdp-ui-badge--amber {
