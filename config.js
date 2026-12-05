@@ -118,3 +118,15 @@
   // Le verrou « Ma Clé » est contrôlé exclusivement dans les espaces authentifiés.
   // Le site public ne sonde pas /lock-status et ne modifie pas window.fetch.
 })();
+
+
+// Contrôleur d’infobulles commun, sans style local ni duplication.
+(() => {
+  "use strict";
+  if (window.LCDPInfobulles || document.querySelector("script[data-lcdp-infobulles]")) return;
+  const script = document.createElement("script");
+  script.src = window.SITE_CONFIG.objetUrl("/JSBASE/lcdp-tooltip.js");
+  script.setAttribute("data-lcdp-infobulles", "");
+  script.addEventListener("error", () => { script.remove(); console.error("Contrôleur d’infobulles indisponible."); }, {once:true});
+  document.head.appendChild(script);
+})();
