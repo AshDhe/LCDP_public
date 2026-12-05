@@ -141,7 +141,7 @@
 
         appliquerRoutesSite(slot);
 
-        await chargerScriptUneFois("/ESPACE-PUBLIC/box-menu-burger-public.js?v=20261202-burger-immediat-v1");
+        await chargerScriptUneFois("/ESPACE-PUBLIC/box-menu-burger-public.js");
 
         if (typeof window.LCDP_initialiserMenuBurgerPublic === "function") {
           await window.LCDP_initialiserMenuBurgerPublic();
@@ -205,7 +205,7 @@
             throw new Error("Liste des témoignages invalide.");
           }
           if (typeof window.LCDP_monterCitations !== "function") {
-            await chargerScriptUneFois("/OBJET/JSBASE/01-citation.js?v=20261202-citation-v1");
+            await chargerScriptUneFois("/OBJET/JSBASE/01-citation.js");
           }
           const nombre = await window.LCDP_monterCitations(liste, data.temoignages);
           etat.textContent = nombre > 0 ? "" : "Aucun témoignage publié pour le moment.";

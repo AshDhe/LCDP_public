@@ -1478,7 +1478,7 @@ module.exports = QRCode;
   // Aucun jeton ni donnée de sécurité n'est transmis au chargeur de fragment.
   if (!mobile && (modeActualisation || flow)) {
     try {
-      const url = new URL("../OBJET/HTMLBASE/04-qr-code.html?v=20261203-qr-objet-v1", location.href);
+      const url = new URL("../OBJET/HTMLBASE/04-qr-code.html", location.href);
       const reponse = await fetch(url, {credentials:"same-origin", cache:"no-cache", referrerPolicy:"no-referrer", signal:AbortSignal.timeout(8000)});
       if (!reponse.ok) throw new Error("Gabarit QR indisponible.");
       const template = document.createElement("template");
