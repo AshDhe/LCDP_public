@@ -1,0 +1,34 @@
+name: LCDP - Noms sur les photos
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  noms-photos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const vm = require('node:vm');
+          const assert = require('node:assert/strict');
+          const window = {};
+          vm.runInNewContext(fs.readFileSync('OBJET/JSBASE/03-galerie.js', 'utf8'), {window});
+          const nom = window.LCDP_nomParcPhoto;
+          for (const [source, attendu] of [
+            ['Ménars', 'PARC DE MÉNARS'],
+            ['Parc de Ménars', 'PARC DE MÉNARS'],
+            ['PARC DE PARC DE Ménars (41)', 'PARC DE MÉNARS (41)'],
+            ['Parc du Moulin', 'PARC DE MOULIN'],
+            ['Parc d’Avaray', 'PARC DE AVARAY'],
+            ['Parc des Basses Fontaines', 'PARC DE BASSES FONTAINES'],
+            ['La Noue', 'PARC DE LA NOUE']
+          ]) {
+            assert.equal(nom(source), attendu);
+            assert.equal(nom(attendu), attendu);
+          }
+          assert.match(fs.readFileSync('ESPACE-PUBLIC/fiche-parc.js','utf8'), /nomImage\.textContent = window\.LCDP_nomParcPhoto\(/);
+          assert.match(fs.readFileSync('ESPACE-PUBLIC/fiche-parc.js','utf8'), /imageLegende: window\.LCDP_nomParcPhoto\(/);
+          assert.match(fs.readFileSync('OBJET/JSBASE/04-card-parc-light.js','utf8'), /titre\.textContent = window\.LCDP_nomParcPhoto\(/);
+          NODE
