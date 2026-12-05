@@ -663,8 +663,6 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__ferm
 }
 
 .lcdp-button {
-  width: 100%;
-  max-width: 320px;
   min-height: 52px;
   padding: 12px 20px;
   border: 1px solid var(--lcdp-color-espace-accent, var(--lcdp-color-logo-green));
@@ -925,16 +923,7 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__ferm
   color: #ffffff;
 }
 
-@media (min-width: 768px) {
-  .lcdp-button {
-      width: auto;
-      min-width: 190px;
-      max-width: 300px;
-      min-height: 48px;
-      padding: 11px 18px;
-      font-size: 17px;
-    }
-}
+
 
 @media (min-width: 768px) {
   .lcdp-button-logo,.lcdp-logo-nav {
@@ -979,10 +968,6 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__ferm
     }
 }
 
-.lcdp-actions-centrees .lcdp-button {
-  width: 100%;
-  max-width: 320px;
-}
 
 .lcdp-button-compte--membre {
   --lcdp-compte-color: var(--lcdp-color-membre);
@@ -1041,14 +1026,7 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__ferm
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 0;
-  min-height: 0;
-  max-width: 100%;
-  width: auto;
-  padding: 12px 16px;
   border: 0;
-  border-radius: var(--lcdp-radius-button);
-  font: 700 12px/1.35 var(--lcdp-font-main);
   letter-spacing: .05em;
   text-transform: uppercase;
   text-align: center;
@@ -1083,8 +1061,6 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__ferm
 }
 
 .lcdp-app-wrapper a.lcdp-button-primary {
-  width: 100%;
-  padding: 13px 16px;
   background: var(--lcdp-color-espace-accent, #4e6838);
   border-color: var(--lcdp-color-espace-accent, #4e6838);
   color: #fff;
@@ -1096,7 +1072,6 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__ferm
 }
 
 .lcdp-app-wrapper a.lcdp-button-secondary {
-  width: 100%;
   background: #fff;
   border: 1px solid #e2e8f0;
   color: #334155;
@@ -1375,10 +1350,6 @@ html .lcdp-app-wrapper :is(.lcdp-button,.lcdp-dialogue-ref__bouton):is(.lcdp-but
   user-select: text;
 }
 
-.lcdp-contact-info__actions .lcdp-button {
-  max-width: 180px;
-  min-height: 48px;
-}
 
 .lcdp-box-affiche__close {
   position: absolute;
@@ -1421,15 +1392,8 @@ html .lcdp-app-wrapper :is(.lcdp-button,.lcdp-dialogue-ref__bouton):is(.lcdp-but
 [data-lcdp-paiement-cb-dialogue] [data-lcdp-paiement-cb-payer]:hover:not(:disabled) {background:#3d5129;}
 
 [data-lcdp-paiement-cb-dialogue] [data-lcdp-paiement-cb-payer][hidden] {display:none!important;}/* États communs de fermeture des dialogues dans le wrapper. */
-
 /* Commandes — lcdp-ma-cle.css */
 
-.lcdp-page-cle-du-parc .lcdp-acces-invites-form button[type="submit"] {
-  min-height: 44px;
-  width: 100%;
-  max-width: 100%;
-  border-radius: 12px;
-}
 
 .lcdp-acces-lightbox button:disabled { opacity: .5; cursor: default; }
 
@@ -1454,10 +1418,6 @@ html .lcdp-app-wrapper :is(.lcdp-button,.lcdp-dialogue-ref__bouton):is(.lcdp-but
   background: var(--lcdp-color-surface-soft);
 }
 
-body.lcdp-page-cle-du-parc .lcdp-acces[data-screen="codr_entry"] .lcdp-acces-form > .lcdp-button {
-  width: 100%;
-  min-height: 44px;
-}
 
 .lcdp-page-cle-du-parc .lcdp-cle-alerte-bouton {
   align-self: center; width: auto; min-height: 44px; padding: 8px 18px;
@@ -1479,11 +1439,8 @@ body.lcdp-page-cle-du-parc .lcdp-acces[data-screen="codr_entry"] .lcdp-acces-for
 
 .lcdp-box-card-impaye__ligne > button {width:auto; min-width:84px; gap:6px; padding-inline:14px;}
 
-[data-lcdp-impaye-liste] > button {max-width:460px; justify-self:center;}
 
-@media(max-width:350px) {
-.lcdp-box-card-impaye__ligne > button {width:100%;}
-}
+
 
 .lcdp-paiement-retractation-info__lien {
   width:fit-content;max-width:100%;border:0;padding:4px 0;
@@ -1515,21 +1472,11 @@ body.lcdp-page-hello > dialog.lcdp-contact-info[data-lcdp-contact-info="juridiqu
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  max-width: none;
-  min-width: 0;
-  min-height: 48px;
-  padding: 12px 10px;
   margin: 0;
   border: 1px solid #4b6333;
-  border-radius: 16px;
   background: #4b6333;
   color: #fff;
   box-shadow: 0 1px 2px rgba(0, 0, 0, .05);
-  font: inherit;
-  font-size: 12px;
-  font-weight: 800;
-  line-height: 1.3;
   cursor: pointer;
   transition: background-color .15s ease, border-color .15s ease, transform .15s ease;
 }
@@ -1731,16 +1678,8 @@ body.lcdp-page-hello > dialog.lcdp-contact-info[data-lcdp-contact-info="juridiqu
   line-height: 1;
   cursor: pointer;
 }
-
-.lcdp-box-facture__actions .lcdp-button {
-  min-width: min(100%, 16rem);
-}
-
 /* Factures — lcdp-factures-a4.css */
 
-.lcdp-box-facture-a4__actions .lcdp-button {
-  min-width: 15rem;
-}
 
 /* Mon compte — validation et commandes sécurité */
 
@@ -2213,11 +2152,7 @@ body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot
   border-color: #537440;
 }
 
-@media (max-width: 760px) {
-.lcdp-carte-dynamique__actions .lcdp-button {
-    width: 100%;
-  }
-}
+
 
 .lcdp-carte-dynamique__card-close {
   position: absolute;
@@ -2277,8 +2212,6 @@ body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot
 }
 
 .lcdp-box-card-listemails__actions .lcdp-button {
-  width: 100%;
-  max-width: 320px;
   margin-top: 0;
 }
 
@@ -2376,7 +2309,6 @@ body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot
 
 .lcdp-box-card-listemails-item__actions .lcdp-button {
   margin-top: 0;
-  min-width: 120px;
 }
 
 .lcdp-card-recto-verso__ouvrir { position: relative; display: block; width: 100%; height: 100%; border: 0; padding: 0; background: transparent; cursor: pointer; text-align: left; }
@@ -2735,21 +2667,13 @@ body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot
   margin: 0;
 }
 
-@media (max-width: 620px) {
-:where(html[data-lcdp-css~="c013"]) .lcdp-reglement-app-admin__actions .lcdp-button {
-    width: 100%;
-  }
-}
+
 
 :where(html[data-lcdp-css~="c014"]) .lcdp-reglement-club-admin__actions .lcdp-button {
   margin: 0;
 }
 
-@media (max-width: 620px) {
-:where(html[data-lcdp-css~="c014"]) .lcdp-reglement-club-admin__actions .lcdp-button {
-    width: 100%;
-  }
-}
+
 
 :where(html[data-lcdp-css~="c019"]) .lcdp-suspension-admin__resultats button {
   text-align: left;
@@ -2902,14 +2826,6 @@ body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot
 :where(html[data-lcdp-css~="c085"]) .lcdp-app-wrapper .lcdp-editorial-card .lcdp-editorial-cta > a.lcdp-button {
   box-sizing: border-box;
   display: inline-flex;
-  width: 100%;
-  max-width: none;
-  min-height: 0;
-  padding: 12px 16px;
-  border-radius: 12px;
-  font-size: 12px;
-  line-height: 1.35;
-  font-weight: 700;
   letter-spacing: .05em;
   text-align: center;
   text-transform: uppercase;
@@ -3064,11 +2980,7 @@ body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot
   margin: 0;
 }
 
-@media (max-width: 620px) {
-.lcdp-mentions-admin__actions .lcdp-button {
-    width: 100%;
-  }
-}/* Commandes standard — formulaires, accès, accueil, invitations, cartes et onglets. Les variantes métier PLANIFIER, abonnement et Ma Clé restent en place. */
+/* Commandes standard — formulaires, accès, accueil, invitations, cartes et onglets. Les variantes métier PLANIFIER, abonnement et Ma Clé restent en place. */
 
 .lcdp-dialogue-echeances-impayees .lcdp-workflow-micro-action {
   width: auto;
@@ -3095,16 +3007,10 @@ body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot
 }
 
 .lcdp-card-actions .lcdp-button {
-  width: 100%;
-  max-width: none;
   margin-top: 0;
 }
 
-@media (min-width: 768px) {
-.lcdp-card-actions .lcdp-button {
-    min-width: 0;
-  }
-}
+
 
 .lcdp-carte-dynamique__marker {
   stroke-width: 1.4;
@@ -3139,10 +3045,6 @@ body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot
   stroke: #b97171;
 }
 
-.lcdp-carte-dynamique__card-slot .lcdp-card-actions .lcdp-button {
-  width: 100%;
-  min-width: 0;
-}
 
 .lcdp-carte-dynamique--fiche-parc .lcdp-carte-dynamique__marker {
   fill: #ffffff !important;
@@ -3165,12 +3067,7 @@ body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot
   pointer-events: none;
 }
 
-@media (min-width: 768px) {
-.lcdp-box-formulaire-page--compact .lcdp-box-formulaire__actions .lcdp-button {
-    width: 100%;
-    max-width: 260px;
-  }
-}
+
 
 .lcdp-box-card-acces-parc__close {
   position: sticky;
@@ -3362,14 +3259,7 @@ body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot
 
 .lcdp-box-formulaire__actions .lcdp-button:where(:not(.lcdp-button--haut-etroit)) {
   box-sizing: border-box;
-  width: 100%;
-  max-width: none;
-  min-width: 0;
-  min-height: var(--lcdp-form-action-height, 46px);
-  padding: var(--lcdp-form-action-padding, 14px 16px);
   border: 0;
-  border-radius: var(--lcdp-form-action-radius, 12px);
-  font: 700 var(--lcdp-form-action-font-size, 12px)/1.3 var(--lcdp-font-main);
   letter-spacing: .05em;
   text-transform: uppercase;
   color: #fff;
@@ -3398,13 +3288,7 @@ body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot
   transform: scale(.99);
 }
 
-@media (min-width:768px) {
-.lcdp-box-formulaire__actions .lcdp-button:where(:not(.lcdp-button--haut-etroit)) {
-    width: 100%;
-    max-width: none;
-    min-width: 0;
-  }
-}
+
 
 :where(html[data-lcdp-css~="c084"]) .lcdp-mise-a-jour .lcdp-mise-a-jour-picto {
   display: block;
@@ -3437,10 +3321,6 @@ body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot
   display: none !important;
 }
 
-:where(html[data-lcdp-css~="c021"]) .lcdp-acces-form .lcdp-button,
-:where(html[data-lcdp-css~="c021"]) .lcdp-acces-lightbox .lcdp-button {
-  width: 100%;
-}
 
 :where(html[data-lcdp-css~="c001"]) .lcdp-page-nouveauparc .lcdp-box-formulaire__actions .lcdp-button {
   margin: 0;
@@ -3690,12 +3570,6 @@ body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot
 }
 
 [data-lcdp-invitation-invites-overlay] .lcdp-box-card-listinvites-oui-non__actions .lcdp-button {
-  width: 100% !important;
-  min-width: 0 !important;
-  max-width: none !important;
-  min-height: 54px !important;
-  margin: 0 !important;
-  padding: 10px 14px !important;
   box-sizing: border-box !important;
   display: inline-flex !important;
   align-items: center !important;
@@ -3726,18 +3600,10 @@ body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot
 
 .lcdp-formulaire-encadre .lcdp-box-formulaire__actions > :is(button[type="submit"],input[type="submit"],.lcdp-button):where(:not(.lcdp-button--haut-etroit)) {
   box-sizing: border-box;
-  display: block;
-  width: 100%;
-  min-width: 0;
-  min-height: 52px;
-  margin: 0;
-  padding: 14px 16px;
   border: 0;
-  border-radius: 12px;
   background: #4e6838;
   color: #fff;
   text-align: center;
-  font: 700 12px/1.5 var(--lcdp-font-main);
   letter-spacing: .05em;
   text-transform: uppercase;
   box-shadow: 0 4px 6px -1px rgb(6 78 59 / 10%);
@@ -3924,6 +3790,15 @@ body.lcdp-formulaire-unifie .lcdp-box-formulaire__actions .lcdp-button-primary:w
 
 /* Gabarit unique des commandes de décision (référence : Modifier mon e-mail).
    Les sélecteurs historiques ci-dessous réutilisent ce même composant, sans dimension locale. */
+.lcdp-button:where(:not(.lcdp-button--haut-etroit,.lcdp-button-logo,.lcdp-button-accueil,.lcdp-button-compte,.lcdp-box-menu-bouton__list .lcdp-button)),
+.lcdp-page-cle-du-parc .lcdp-acces-invites-form button[type="submit"],
+[data-lcdp-impaye-liste] > button,
+.lcdp-box-card-impaye__ligne > button,
+.lcdp-box-fiche-parc__action-reserver,
+.lcdp-box-fiche-parc__action-planning,
+#lcdp-planifier-jour-overlay-slot .lcdp-aboreza-choix-validation__bouton,
+.lcdp-workflow-commande-alerte [data-lcdp-alerte-ok],
+.lcdp-formulaire-encadre .lcdp-box-formulaire__actions > :is(button[type="submit"],input[type="submit"]):where(:not(.lcdp-button--haut-etroit)),
 :is(.lcdp-button--compact,.lcdp-dialogue-ref__bouton),
 .lcdp-panier-existant .lcdp-box-dialogue-bouton__actions .lcdp-button,
 .planning-shell .planning-confirmation__actions button,
@@ -4243,10 +4118,7 @@ input[type="file"]::file-selector-button {min-height:36px;margin-right:var(--lcd
 
 /* Variante de dimension du bouton de formulaire. */
 .lcdp-button.lcdp-button--formulaire-contact {
-  box-sizing:border-box!important;width:100%!important;max-width:320px!important;min-height:52px!important;
-  padding:12px 20px!important;border-width:2px!important;border-style:solid!important;
-  border-radius:var(--lcdp-radius-button)!important;font-size:17px!important;font-weight:600!important;
-  line-height:1.2!important;letter-spacing:normal!important;text-transform:none!important;
+  box-sizing:border-box!important;border-width:2px!important;border-style:solid!important;letter-spacing:normal!important;text-transform:none!important;
 }
 
 /* Variante de commande compacte de régularisation. */
@@ -4465,8 +4337,8 @@ html[data-lcdp-css~="c085"] .lcdp-boutique-services > .public-home__action {
     }
 
 /* Commandes de déclaration des mineurs. */
-.lcdp-mineurs-actions .lcdp-button { min-width:110px;min-height:44px; }
-@media (max-width:480px) { .lcdp-mineurs-actions .lcdp-button { flex:1;min-width:0; } }
+.lcdp-mineurs-actions .lcdp-button {min-height:44px; }
+
 
 /* Pictogramme de fermeture de la fiche Parc. */
 :where(body:not(.lcdp-fiche-parc-publique)) .lcdp-box-fiche-parc .lcdp-box-fiche-parc__card--organisee .lcdp-box-fiche-parc__close {
@@ -5281,9 +5153,7 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) :is(#lcdp-planifier-fiche-ove
   }
 }
 
-@media (max-width: 767px) {
-.lcdp-planifier-parcs-card .lcdp-box-commande-bar__actions > .lcdp-button { width: 100% !important; }
-}
+
 
 .lcdp-planifier-parcs-card .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] > button,
 .lcdp-planifier-parcs-card .lcdp-commande-parcs-modes [data-lcdp-commande-bar-actions] > button .lcdp-box-commande-bar__libelle {
@@ -5315,9 +5185,6 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) :is(#lcdp-planifier-fiche-ove
 }
 
 .lcdp-box-fiche-parc__action-reserver {
-  min-width: 112px;
-  width: 100%;
-  max-width: 260px;
   min-height: 44px;
   padding: 8px 16px;
   border: 2px solid var(--lcdp-color-orange);
@@ -5343,8 +5210,6 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) :is(#lcdp-planifier-fiche-ove
 }
 
 .lcdp-box-fiche-parc__action-planning {
-  width: 100%;
-  max-width: 260px;
   min-height: 44px;
 }
 
@@ -5747,8 +5612,7 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) :is(#lcdp-planifier-fiche-ove
 .lcdp-box-fiche-parc--planifier-tunnel [data-lcdp-fiche-parc-action-partager] .lcdp-card-action-libelle { color:#fff !important; }
 
 @media (max-width: 767px) {
-.lcdp-planifier-parcs-card .lcdp-card-actions--reserver > .lcdp-button {
-        flex: 1 1 0; width: 0; min-width: 0; max-width: none; min-height: 38px;
+.lcdp-planifier-parcs-card .lcdp-card-actions--reserver > .lcdp-button { min-height: 38px;
         padding: 6px 5px;  white-space: nowrap; overflow-wrap: normal; gap: 4px;
       }
 }
@@ -5765,9 +5629,6 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) :is(#lcdp-planifier-fiche-ove
 
 @media (min-width: 768px) {
 .lcdp-planifier-parcs-card .lcdp-card-actions--reserver > .lcdp-button {
-        width: auto;
-        min-width: 0;
-        max-width: none;
         min-height: 34px;
         padding: 5px 8px;
         font-size: 0.73rem;
@@ -6375,16 +6236,11 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-preparation__b
 }
 
 .lcdp-workflow-commande-box--email-duo .lcdp-box-dialogue-champ-inviter__actions .lcdp-button {
-  width: 100%;
-  min-width: 0;
-  max-width: none;
   margin-top: 0;
 }
 
 .lcdp-workflow-commande-box .lcdp-box-calendrier-an__actions .lcdp-button,
 .lcdp-workflow-commande-box .lcdp-box-calendrier-mois-abonnement__actions .lcdp-button {
-  width: 100%;
-  max-width: none;
   margin-top: 0;
 }
 
@@ -6418,11 +6274,6 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-preparation__b
   right: 6px;
 }
 
-.lcdp-box-workflow-commande--aboreza-continu .lcdp-aboreza-deuxieme-etape .lcdp-box-dialogue-bouton__actions > .lcdp-button,
-.lcdp-box-workflow-commande--aboreza-continu .lcdp-aboreza-recap-final .lcdp-box-dialogue-bouton__actions > .lcdp-button {
-  align-self: center;
-  min-width: 195px;
-}
 
 .lcdp-aboreza-cgv__intro a { color: #365c38; text-decoration: underline; text-underline-offset: 2px; }
 
@@ -6477,28 +6328,16 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-preparation__b
 .lcdp-box-workflow-commande.lcdp-aboreza-etape2 .lcdp-aboreza-etape2-actions > .lcdp-button:last-child {
   box-sizing: border-box;
   display: inline-flex;
-  flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  width: min(100%, 220px) !important;
-  max-width: 220px !important;
-  min-height: 44px;
   margin: 11px auto 0 !important;
-  padding: 10px 17px;
-  font-size: .95rem;
-  line-height: 1.2;
   white-space: normal;
   text-align: center;
 }
 
 #lcdp-planifier-jour-overlay-slot .lcdp-aboreza-choix-validation__bouton {
   box-sizing: border-box;
-  width: min(100%, 240px);
-  min-height: 44px;
   margin: 0;
-  padding: 9px 14px;
-  font-size: .95rem;
-  line-height: 1.2;
 }
 
 #lcdp-planifier-jour-overlay-slot .lcdp-aboreza-choix-validation__bouton:disabled {
@@ -6519,22 +6358,6 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-catalogue .lcd
   z-index: 2;
 }
 
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-catalogue__validation .lcdp-aboreza-catalogue__continuer.lcdp-button {
-  display: block !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  max-width: none !important;
-  min-height: 46px;
-  margin: 0 !important;
-  padding: 11px 14px;
-  border: 0;
-  border-radius: 14px;
-  background: var(--lcdp-color-espace-accent, #4b6333);
-  color: #fff;
-  font-size: .89rem;
-  font-weight: 800;
-  line-height: 1.3;
-}
 
 body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-catalogue__validation .lcdp-aboreza-catalogue__continuer.lcdp-button:disabled {
   opacity: .45;
@@ -6550,15 +6373,6 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage .lcd
 
 body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage .lcdp-box-calendrier-an__actions .lcdp-button {
   box-sizing: border-box;
-  width: 100% !important;
-  max-width: none !important;
-  min-width: 0 !important;
-  min-height: 48px !important;
-  margin: 0 !important;
-  padding: 10px !important;
-  border-radius: 15px !important;
-  font-size: .83rem !important;
-  font-weight: 750 !important;
 }
 
 body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-demarrage .lcdp-box-calendrier-an__actions [data-lcdp-calendrier-an-next] {
@@ -6618,18 +6432,9 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-preparation .l
   align-items: center !important;
   justify-content: center !important;
   gap: 14px !important;
-  width: 100% !important;
-  max-width: none !important;
-  min-width: 0 !important;
-  min-height: 56px !important;
-  margin: 0 !important;
-  padding: 14px 18px !important;
-  border-radius: 17px !important;
   border: 0 !important;
   background: var(--lcdp-color-espace-accent, #4b6333) !important;
   color: #fff !important;
-  font-size: .94rem !important;
-  font-weight: 800 !important;
   box-shadow: 0 4px 8px rgba(42, 60, 29, .18) !important;
 }
 
@@ -6662,17 +6467,7 @@ body.lcdp-page-reserver .lcdp-paiement-refonte .lcdp-box-card-recaporder__links 
 
 body.lcdp-page-reserver .lcdp-paiement-refonte .lcdp-box-card-recaporder__actions .lcdp-button {
   box-sizing: border-box;
-  width: 100% !important;
-  max-width: none !important;
-  min-width: 0;
-  min-height: 52px;
-  margin: 0 !important;
-  padding: 12px 14px !important;
-  border-radius: 17px !important;
   font-family: inherit;
-  font-size: .85rem;
-  font-weight: 800;
-  line-height: 1.3;
 }
 
 body.lcdp-page-reserver .lcdp-paiement-refonte .lcdp-box-card-recaporder__actions [data-lcdp-recaporder-cancel] {
@@ -7318,8 +7113,6 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-sl
 }
 .lcdp-box-card-recaporder__actions .lcdp-button,
 .lcdp-box-card-recaporder__code-zone .lcdp-button {
-  width: 100%;
-  max-width: 320px;
   margin-top: 0;
 }
 
@@ -7330,9 +7123,7 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-sl
 
 @media (min-width: 768px) {
 .lcdp-box-card-recaporder__links { gap: var(--lcdp-space-4); }
-.lcdp-box-card-recaporder__actions .lcdp-button {
-    max-width: none;
-  }
+
 }
 
 /* BON DE COMMANDE — disposition des liens dans ABO-RÉZA. */
@@ -7396,21 +7187,14 @@ body.lcdp-page-reserver .lcdp-paiement-refonte .lcdp-box-card-recaporder__action
 
 /* COMMANDE — dimensions des boutons du tunnel */
 .lcdp-workflow-commande__choice-zone .lcdp-button {
-  width: 100%;
-  max-width: 320px;
   margin-top: 0;
 }
 
 .lcdp-workflow-commande__actions-row .lcdp-button {
-  width: 100%;
-  min-width: 0;
-  max-width: none;
   margin-top: 0;
 }
 
 .lcdp-workflow-commande__actions-full .lcdp-button {
-  width: 100%;
-  max-width: 320px;
   margin-top: 0;
 }
 
@@ -7419,10 +7203,6 @@ body.lcdp-page-reserver .lcdp-paiement-refonte .lcdp-box-card-recaporder__action
 }
 
 .lcdp-workflow-commande-alerte [data-lcdp-alerte-ok] {
-  width: min(100%, 220px);
-  min-width: 0;
-  max-width: 220px;
-  min-height: 46px;
   margin-inline: auto;
 }
 
@@ -8301,40 +8081,22 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-legend
 
 /* PLANNING — première ventilation : dialogues et composants de CHOIX PLANIFIER. */
 .lcdp-box-calendrier-an__actions .lcdp-button {
-  width: 100%;
-  max-width: none;
   margin-top: 0;
 }
 
 :where(html[data-lcdp-css~="c045"]) .lcdp-box-calendrier-mois-abonnement__actions .lcdp-button {
-  width: 100%;
-  max-width: none;
   margin-top: 0;
 }
 
 body.lcdp-page-reserver [data-lcdp-box-dialogue-bouton] .lcdp-box-dialogue-bouton__actions .lcdp-button {
   box-sizing: border-box;
-  width: min(100%, 216px);
-  max-width: 216px;
-  min-width: 0;
-  min-height: 46px;
   margin-inline: auto;
-  padding: 10px 14px;
-  font-size: 1rem;
-  line-height: 1.3;
   text-align: center;
   white-space: normal;
 }
 
 body.lcdp-page-reserver .lcdp-planifier-dialogue-etat .lcdp-box-dialogue-bouton__actions .lcdp-button {
   box-sizing: border-box;
-  width: min(100%, 200px);
-  max-width: 200px;
-  min-height: 44px;
-  border-radius: 12px;
-  font-size: 0.875rem;
-  font-weight: 700;
-  line-height: 1.25;
 }
 
 #lcdp-lightbox-slot .lcdp-planifier-choix__close {
@@ -8405,9 +8167,6 @@ body.lcdp-page-reserver .lcdp-planifier-dialogue-etat .lcdp-box-dialogue-bouton_
 
 }
 .lcdp-workflow-reservation__actions-row .lcdp-button {
-  width: 100%;
-  min-width: 0;
-  max-width: none;
   margin-top: 0;
 }
 
@@ -9123,9 +8882,6 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-ligne-
   flex:0 0 auto;
 }
 
-#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-critere > .lcdp-button {
-  align-self:stretch;
-}
 
 #lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-critere .lcdp-button,
 #lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-formulaire__actions .lcdp-button {
@@ -9139,9 +8895,6 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-ligne-
   font-size:12px;
 }
 
-#lcdp-lightbox-slot .lcdp-alerte-planning-dialogue .lcdp-alerte-critere > .lcdp-button {
-  width:100%;
-}
 
 #lcdp-lightbox-slot .lcdp-recherche-express-dialogue .lcdp-express-dates button[aria-pressed="true"] {
   background:var(--lcdp-color-planifier-date-active);color:#fff;border-color:var(--lcdp-color-planifier-date-active)
