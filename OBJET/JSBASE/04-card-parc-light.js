@@ -188,10 +188,12 @@
     if (![boutonPhoto, recto, verso, titre, planning, info, picto, pied].every(Boolean)) throw Error("Objet Card Parc Light incomplet.");
     const nom = options.nom || "Parc";
     card.dataset.idparc = String(options.idparc || "");
-    const titreParc = String(options.titre || nom).trim();
-    titre.textContent = /^parc(?:\s|$)/i.test(titreParc)
-      ? titreParc
-      : "Parc de " + titreParc;
+    const titreParc = String(options.titre || nom).replace(/\s+/g, " ").trim();
+    const sansPrefixe = titreParc.replace(/^(?:parc\s+(?:(?:de|du|des)\s+|d[’']\s*)?)+/i, "").trim();
+    const article = titreParc.match(/^parc\s+(du|des)\s+/i);
+    const prefixe = article ? "Parc " + article[1].toLowerCase() + " "
+      : /^parc\s+d[’']/i.test(titreParc) ? "Parc d’" : "Parc de ";
+    titre.textContent = (prefixe + (sansPrefixe || titreParc || "nom inconnu")).toLocaleUpperCase("fr-FR");
     recto.alt = "Photo du parc " + nom;
     verso.alt = "Deuxième photo du parc " + nom;
     const photoDefaut = sourceSecours(options.photoRecto, options.photoDefaut);
