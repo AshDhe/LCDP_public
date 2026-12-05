@@ -2281,9 +2281,10 @@ html:where(html:not([data-lcdp-css~="c085"])).lcdp-compte-bloque body > *:not(#l
 
 }
 
-:where(html[data-lcdp-css~="c085"]) html.lcdp-compte-bloque,:where(html[data-lcdp-css~="c085"]) html.lcdp-compte-bloque body {
+:where(html[data-lcdp-css~="c085"]) html.lcdp-compte-bloque {
   
   color: #fff !important;
+
 }
 
 :where(html[data-lcdp-css~="c085"]) html.lcdp-compte-bloque body > *:not(#lcdp-compte-bloque) {
@@ -3610,17 +3611,6 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-ligne-
   will-change: opacity;
 }
 
-@keyframes lcdp-workflow-reservation-enter {
-from {
-    opacity: 0;
-  }
-
-to {
-    opacity: 1;
-  }
-
-}
-
 @media (min-width: 768px) {
 .lcdp-box-workflow-reservation {
     padding: var(--lcdp-space-4);
@@ -3681,19 +3671,6 @@ to {
 
 .lcdp-box-workflow-reservation--mes-acces .lcdp-box-workflow-reservation__content {
   width: 100%;
-}
-
-@keyframes lcdp-acces-reservation-vue-entree {
-from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-
-to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
 }
 
 .lcdp-box-workflow-reservation--detail-acces .lcdp-box-card-acces-parc--inline * {

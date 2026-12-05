@@ -3045,8 +3045,11 @@ body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot
 
 /* Bandeau image — pause et galerie */
 
-.lcdp-bandeau-image__pause,
-.lcdp-bandeau-image__galerie-fermer { border:0; cursor:pointer; }
+.lcdp-bandeau-image__pause { border:0; cursor:pointer; 
+}
+
+.lcdp-bandeau-image__galerie-fermer { cursor:pointer; 
+}
 
 .lcdp-bandeau-image__pause { appearance:none; background:transparent; color:inherit; font:inherit; font-size:.75rem; padding:4px 6px; }
 
@@ -5303,15 +5306,21 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) :is(#lcdp-planifier-fiche-ove
 }
 
 @media (min-width: 768px) {
-.lcdp-box-fiche-parc__actions-list .lcdp-button,
-  .lcdp-box-fiche-parc__action-reserver,
-  .lcdp-box-fiche-parc__action-planning {
+.lcdp-box-fiche-parc__actions-list .lcdp-button {
+
+    min-height: 40px;
+  
+}
+
+.lcdp-box-fiche-parc__action-reserver,
+.lcdp-box-fiche-parc__action-planning {
 
     min-height: 40px;
     margin: 0 !important;
     white-space: nowrap;
     flex: 0 0 auto !important;
-  }
+  
+}
 }
 
 @media (min-width: 768px) {
@@ -5977,9 +5986,9 @@ html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-hom
 }
 
 #lcdp-actualite-bandeau .lcdp-actu-bandeau-titre,
-:where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau .lcdp-actu-bandeau-titre,
 html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-home__phrase {
   text-decoration: none;
+
 }
 
 #lcdp-actualite-bandeau .lcdp-actu-bandeau-titre {
