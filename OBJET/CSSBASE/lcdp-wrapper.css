@@ -387,9 +387,9 @@ body.lcdp-app-page {
 }
 
 @media print {
-:where(html[data-lcdp-css~="c083"]) body.lcdp-app-page,
-:where(html[data-lcdp-css~="c083"]) .lcdp-app-wrapper,
-:where(html[data-lcdp-css~="c083"]) .lcdp-app-wrapper > .lcdp-site-main {
+:where(html[data-lcdp-css~="c083"]) body.lcdp-app-page:not(.lcdp-fiche-parc-publique),
+:where(html[data-lcdp-css~="c083"]) body:not(.lcdp-fiche-parc-publique) .lcdp-app-wrapper,
+:where(html[data-lcdp-css~="c083"]) body:not(.lcdp-fiche-parc-publique) .lcdp-app-wrapper > .lcdp-site-main {
   overflow: visible !important;
   height: auto !important;
   max-height: none !important;
@@ -636,10 +636,10 @@ body.lcdp-formulaire-public-unifie .lcdp-site-main .lcdp-page-section {
 
 /* Fiche/Carte intégrée : une seule surface blanche, le main du wrapper défile. */
 .lcdp-app-wrapper:has(:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot):not([hidden]) > [data-lcdp-shift-vue]:is([data-lcdp-shift-vue="fiche"], [data-lcdp-shift-vue="carte"])) {
-  border: 0;
-  border-radius: 0;
+  border: 0 !important;
+  border-radius: 0 !important;
   background: var(--lcdp-color-surface);
-  box-shadow: none;
+  box-shadow: none !important;
 }
 
 .lcdp-app-wrapper > .lcdp-site-main:has(:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot):not([hidden]) > [data-lcdp-shift-vue]:is([data-lcdp-shift-vue="fiche"], [data-lcdp-shift-vue="carte"])) {
