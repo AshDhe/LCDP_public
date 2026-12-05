@@ -187,6 +187,11 @@
       }
 
       async function chargerDocumentPublic(code, titreParDefaut) {
+        const params = new URLSearchParams(window.location.search);
+        if (params.has("publication")) {
+          // Ne jamais substituer le règlement courant à la publication soumise à l'opt-in.
+          return window.LCDP_DOCUMENTS_LEGAUX.chargerReglementPublication(code, params.get("publication"));
+        }
         const endpoints = endpointsEditingAdmin();
 
         if (endpoints.length < 1) {
@@ -340,7 +345,15 @@
         await initialiserFooter();
       }
 
-      initialiserPage().catch(console.error);
+      initialiserPage().catch((error) => {
+        console.error(error);
+        if (!new URLSearchParams(window.location.search).has("publication")) return;
+        const slot = document.getElementById("lcdp-boxtext-reglement-club-slot");
+        if (slot) {
+          slot.setAttribute("role", "alert");
+          slot.textContent = "Le règlement correspondant à cette publication est momentanément indisponible.";
+        }
+      });
     })();
   </script>
 </body>
