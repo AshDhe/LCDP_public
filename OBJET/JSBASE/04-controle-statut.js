@@ -2,6 +2,7 @@
  * Les dialogues restent les objets INFORMATION propriétaires déjà en service. */
 (() => {
   "use strict";
+  if(window.LCDP_controleCommande?.ouvrirDestination)return;
   function situation(etat) {
     if (!(etat?.sessionConfirmee === true || (etat?.connected === true && etat?.success === true))) return "inconnu";
     const causes = etat.causesSuspension;
@@ -123,9 +124,9 @@
   }
   // Garde d'ouverture pour les autres tunnels authentifiés. Les exceptions
   // (inscription et paiements) ne l'appellent pas : aucun blocage global.
-  async function verifierOuverture({onAffiche,origine="mon-compte",fonctionnalite,attente=false,verificationComplementaire} = {}) {
+  async function verifierOuverture({onAffiche,origine="mon-compte",fonctionnalite,attente=false,verificationComplementaire,etatVerifie} = {}) {
     const verifier=async()=>{
-      const etat=await lireIndex();
+      const etat=etatVerifie ?? await lireIndex();
       const type=situation(etat);
       if(type!=="actif")return type;
       return refusFonctionnalite(etat,fonctionnalite) || (verificationComplementaire ? await verificationComplementaire(etat) : null);

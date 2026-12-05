@@ -23,6 +23,22 @@
     const base = config.objetBaseUrl || config.OBJET_BASE || ((config.publicBaseUrl || config.PUBLIC_BASE || '').replace(/\/+$/, '') + '/OBJET');
     return String(base).replace(/\/+$/, '') + '/' + path.replace(/^\/+/, '');
   }
+  let chargementControle;
+  function chargerControle(){
+    if(window.LCDP_controleCommande?.ouvrirDestination)return Promise.resolve(window.LCDP_controleCommande);
+    if(window.LCDP_chargerControleCommande)return window.LCDP_chargerControleCommande();
+    if(!chargementControle)chargementControle=new Promise((resolve,reject)=>{
+      const script=document.createElement('script');script.src=urlObjet('/JSBASE/04-controle-statut.js');
+      script.onload=()=>window.LCDP_controleCommande?.ouvrirDestination?resolve(window.LCDP_controleCommande):reject(Error('Contrôle indisponible.'));
+      script.onerror=()=>{script.remove();reject(Error('Contrôle indisponible.'));};document.head.append(script);
+    }).catch(e=>{chargementControle=null;throw e;});
+    return chargementControle;
+  }
+  const origineAccueil=()=>/\/accueil-membre\.html$/.test(location.pathname)?'accueil-membre':'accueil-public';
+  async function ouvrirDestinationControlee(destination,fonctionnalite){
+    try{const controle=await chargerControle();await controle.ouvrirDestination(destination,{origine:origineAccueil(),fonctionnalite});}
+    catch(e){await alerte(e.message||'Contrôle indisponible.');}
+  }
   function endpoint(cle,ancienne,nom) {
     return String(config[cle] || config[ancienne] || (typeof config.apiUrl === 'function' ? config.apiUrl(nom) : '') || '').replace(/\/+$/, '');
   }
@@ -152,13 +168,13 @@
       fermer();
       if (action?.destination === 'regulariser') {
         ouvrirRegularisation(action.etat).catch(error => alerte(error.message || 'Paiement indisponible.').catch(console.error));
-      } else if (action) window.location.href = urlMembre(chemin[action.destination]);
+      } else if (action) void ouvrirDestinationControlee(urlMembre(chemin[action.destination]));
     }, {signal:controller.signal});
     annuler?.addEventListener('click',fermer,{signal:controller.signal});
     boutonAbonner?.addEventListener('click', () => {
       fermer();
       const source = /\/accueil-membre\.html$/.test(location.pathname) ? 'accueil-membre' : 'accueil-public';
-      window.location.href = urlMembre(chemin.planifier) + '?mode=aboreza&origine='+source;
+      void ouvrirDestinationControlee(urlMembre(chemin.planifier)+'?mode=aboreza&origine='+source,'abonnement');
     }, {signal:controller.signal});
     boite.addEventListener('click',event=>{
       if (event.target === boite) fermer();
@@ -259,10 +275,12 @@
         await alerte('Votre abonnement est impayé. Vous devez le régulariser pour utiliser la fonction '+libelles[action]+'.',regulariser(etat));
         return 'refuse';
       }
-      if(action==='planifier') {const destination=urlMembre(chemin.planifier);window.location.href=options.planifierMode==='ia' ? destination+'?mode=ia' : destination;return 'ouvert';}
-      // MES ACCÈS reste consultable même sans accès futur (onglet Passés).
-      // La connexion et la sanction du compte restent contrôlées ; les actions sont contrôlées par droit côté serveur.
-      if(action==='mes_acces') {window.location.href=urlMembre(chemin.mes_acces);return 'ouvert';}
+      if(action==='planifier'||action==='mes_acces'){
+        const controle=await chargerControle();
+        const destination=urlMembre(chemin[action])+(action==='planifier'&&options.planifierMode==='ia'?'?mode=ia':'');
+        const resultat=await controle.ouvrirDestination(destination,{origine:origineAccueil(),etatVerifie:etat,attente:false,onAffiche:options.onAffiche});
+        return ['autorise','navigation_sortie'].includes(resultat)?'ouvert':'refuse';
+      }
       return await gererMaCle(options, etat);
     } finally {traitementEnCours=false;}
   }
