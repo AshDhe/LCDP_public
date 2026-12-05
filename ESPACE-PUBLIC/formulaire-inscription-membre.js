@@ -322,7 +322,7 @@
             ? result.erreurs[0]
             : result?.message || "Erreur lors de l’envoi du formulaire.";
 
-          await afficherAlerte(messageErreur);
+          await afficherAlerte(expliciterErreurIdentite(messageErreur, data));
 
           if(result?.reason==="reglements_modifies") {
             // Aucun consentement n'est reporté vers une version nouvelle.
@@ -438,13 +438,11 @@
     const regleclub = form.querySelector("#regleclub_v1");
     const regleapp = form.querySelector("#regleapp_v1");
 
-    if (!nomValide(nommembre)) {
-      return "Vérifiez votre nom (120 caractères maximum).";
-    }
+    const erreurNom = erreurIdentite(nommembre, "nom");
+    if (erreurNom) return erreurNom;
 
-    if (!nomValide(prenommembre)) {
-      return "Vérifiez votre prénom (120 caractères maximum).";
-    }
+    const erreurPrenom = erreurIdentite(prenommembre, "prénom");
+    if (erreurPrenom) return erreurPrenom;
 
     if (!dptmtmembre) {
       return "Un département est nécessaire.";
@@ -490,6 +488,23 @@
   }
 
   function nomValide(value){return value.length>0&&value.length<=120&&/^[\p{L}\p{M}][\p{L}\p{M} .’'\-]*$/u.test(value.normalize("NFC"));}
+  function erreurIdentite(value, champ) {
+    if (!value) return "Renseignez votre " + champ + ".";
+    if (value.length > 120) return "Votre " + champ + " ne doit pas dépasser 120 caractères.";
+    if (/\p{N}/u.test(value)) return "Votre " + champ + " ne doit pas contenir de chiffres.";
+    if (!nomValide(value)) return "Votre " + champ + " doit commencer par une lettre et ne contenir que des lettres, des espaces, des apostrophes, des points ou des traits d’union.";
+    return "";
+  }
+
+  function expliciterErreurIdentite(message, data) {
+    if (/^Vérifiez (?:votre|le) (nom|prénom) \(120 caractères maximum\)\.$/u.test(message)) {
+      const champ = message.includes("prénom") ? "prénom" : "nom";
+      const valeur = champ === "prénom" ? data.prenommembre : data.nommembre;
+      return erreurIdentite(valeur, champ) || "Vérifiez votre " + champ + " : 120 caractères maximum, sans chiffre ni caractère non autorisé.";
+    }
+    return message;
+  }
+
   async function chargerTurnstile(){
     if(window.turnstile)return;
     const existant=document.querySelector('script[src^="https://challenges.cloudflare.com/turnstile/v0/api.js"]');
