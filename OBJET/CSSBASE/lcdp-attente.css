@@ -968,3 +968,16 @@ html.lcdp-controle-cle-en-cours body {
   width: 48px;
   height: 48px;
 }
+
+/* PLANIFIER : attente limitée à la grille, sans masquer le mois affiché. */
+body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-cadre-grille-mois {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-width: 0;
+}
+body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-cadre-grille-mois > .lcdp-planifier-attente-mois {
+  min-height: 0;
+  background: rgb(255 255 255 / 28%);
+  pointer-events: auto;
+}
