@@ -1,7 +1,7 @@
 /* LCDP — contrôle unique des ouvertures.
  * Emplacement cible : OBJET/JSBASE/04-controle-ouverture.js (LCDP_public).
  * Charger avant les gestionnaires de clic. Aucun CSS, aucune écriture métier
- * (hors déconnexion ou annulation du panier explicitement confirmées), aucun contrôle de verrouillage.
+ * (hors déconnexion, annulation confirmée et clôture des paniers dont la date de démarrage est passée), aucun contrôle de verrouillage.
  * Les Workers et les contrôles défensifs des destinations restent obligatoires.
  *
  * Contrat d'intégration :
@@ -24,6 +24,7 @@
   const API = Object.freeze({
     index: ['workerIndexMembreUrl', 'WORKER_INDEX_MEMBRE_URL', 'index-membre-api'],
     panier: ['workerAboRezaUrl', 'WORKER_ABOREZA_URL', 'aboreza-api'],
+    rezabo: ['workerRezaboUrl', 'WORKER_REZABO_URL', 'rezabo-api'],
     da: ['workerDaMembreUrl', 'WORKER_DA_MEMBRE_URL', 'da-membre-api'],
     dfa: ['workerDfaUrl', 'WORKER_DFA_URL', 'dfa-api'],
     duo: ['workerMonCompteMembreUrl', 'WORKER_MON_COMPTE_MEMBRE_URL', 'mon-compte-membre-api'],
@@ -224,12 +225,28 @@
     }
     return null;
   }
-  async function lirePanierCommande(signal) {
+  async function lirePanierCommande(signal, { verifierCaducite = true } = {}) {
     const rep=await requete('panier','/panier',signal);
     if(!rep.reponse.ok||rep.data?.ok!==true||!Object.hasOwn(rep.data,'panier'))throw erreur('Impossible de vérifier votre panier. Veuillez réessayer.');
     const panier=rep.data.panier;
     if(panier===null)return null;
     if(!panier||typeof panier!=='object'||Array.isArray(panier)||!String(panier.idpanier??'').trim()||!String(panier.statut??'').trim())throw erreur('Impossible de vérifier votre panier. Veuillez réessayer.');
+    if(verifierCaducite && panier.origine!=='bienfaiteur' && ['en_cours','pret_paiement'].includes(panier.statut)){
+      const regle=donneesValides(await requete('rezabo','/droits',signal),'Impossible de vérifier la date de votre panier.').droitsPlanning?.accpDl;
+      const iso=/^\d{4}-\d{2}-\d{2}$/;
+      if(!iso.test(String(regle?.dateParis||'')) || !iso.test(String(regle?.premiereDatePlanifiable||'')) || !iso.test(String(panier.dateDebut||'')))
+        throw erreur('Impossible de vérifier la date de votre panier.');
+      if(panier.dateDebut<regle.dateParis){
+        const annulation=await requete('panier','/annuler',signal,{methode:'POST',corps:{idpanier:panier.idpanier}});
+        if(!annulation.reponse.ok||annulation.data?.ok!==true)throw erreur('L’annulation du panier caduc n’est pas confirmée.');
+        const restant=await lirePanierCommande(signal,{verifierCaducite:false});
+        if(restant&&String(restant.idpanier)===String(panier.idpanier))throw erreur('L’annulation du panier caduc n’est pas confirmée.');
+        window.dispatchEvent(new CustomEvent('lcdp:panier-annule',{detail:{idpanier:panier.idpanier}}));
+        return restant;
+      }
+      if(panier.formule==='1J' && panier.complet===false && panier.dateDebut<regle.premiereDatePlanifiable)
+        return {...panier,delaiGarantieDepasse:true};
+    }
     return panier;
   }
   function dialoguePanier(panier,nature) {
@@ -237,7 +254,7 @@
     const compatible=bienfaiteur===panierBienfaiteur;
     const annulable=['en_cours','pret_paiement'].includes(panier.statut);
     const actions=[];
-    if(compatible)actions.push({label:'Reprendre',valeur:'reprendre_panier'});
+    if(compatible&&!panier.delaiGarantieDepasse)actions.push({label:'Reprendre',valeur:'reprendre_panier'});
     if(annulable)actions.push({label:'Annuler le panier',valeur:'annuler_panier'});
     // Conserver l'exception métier déjà appliquée aux commandes bienfaiteur.
     if(!compatible&&!annulable&&bienfaiteur)actions.push({label:'Continuer',valeur:'continuer_panier'});
@@ -247,6 +264,7 @@
     if(!compatible)message=panierBienfaiteur
       ? 'Une commande membre bienfaiteur est en cours sur votre compte.\nReprenez-la depuis la rubrique Devenir membre bienfaiteur.'+(annulable?' Vous pouvez aussi l’annuler.':'')
       : 'Un abonnement est en cours de commande sur votre compte.\n'+(annulable?'Vous pouvez annuler cette commande.':'Vous pouvez reprendre votre démarche de membre bienfaiteur.');
+    if(panier.delaiGarantieDepasse)message='Le délai de planification de la garantie d’accès est dépassé. Vous devez annuler ce panier.';
     return refus('Commande en cours',message,'PANIER_DEJA_OUVERT',{profil:'erreur',panierCommande:panier,actionsPanier:actions});
   }
   function suitePanier(presentation,choix) {
