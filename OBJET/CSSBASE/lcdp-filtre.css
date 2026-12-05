@@ -430,6 +430,24 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-sl
   width: 100%;
 }
 
+/* En-tête de l'objet filtre : titre à gauche, commande de repli à droite.
+   Les deux colonnes restent sur la même rangée dans les vues mois et jour. */
+.lcdp-planifier-legende-autorisations .lcdp-box-legende__contenu > [data-lcdp-repli-entete] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.lcdp-planifier-legende-autorisations [data-lcdp-repli-entete] > .lcdp-box-legende__titre {
+  min-width: 0;
+}
+
+.lcdp-planifier-legende-autorisations [data-lcdp-repli-entete] > .lcdp-button--repli {
+  justify-self: end;
+}
+
 body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-planifier-legende-autorisations .lcdp-box-legende__ligne {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
