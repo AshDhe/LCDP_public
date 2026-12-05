@@ -21,16 +21,16 @@
   <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-menu-burger.css?v=20261201-css-proprietaires-v3" data-site-href="/OBJET/CSSBASE/lcdp-menu-burger.css?v=20261201-css-proprietaires-v3">
   <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-footer.css?v=20261201-css-proprietaires-v3" data-site-href="/OBJET/CSSBASE/lcdp-footer.css?v=20261201-css-proprietaires-v3">
   <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-wrapper.css?v=20261203-tunnels-plein-ecran-v1" data-site-href="/OBJET/CSSBASE/lcdp-wrapper.css?v=20261203-tunnels-plein-ecran-v1">
-  <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-bouton-lien-picto.css?v=20261203-progression-v1" data-site-href="/OBJET/CSSBASE/lcdp-bouton-lien-picto.css?v=20261203-progression-v1">
+  <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-bouton-lien-picto.css?v=20261204-proprietaires-dedup-v1" data-site-href="/OBJET/CSSBASE/lcdp-bouton-lien-picto.css?v=20261204-proprietaires-dedup-v1">
   <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-boite-dialogue.css?v=20261201-css-proprietaires-v3" data-site-href="/OBJET/CSSBASE/lcdp-boite-dialogue.css?v=20261201-css-proprietaires-v3">
-  <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-formulaire.css?v=20261201-css-proprietaires-v3" data-site-href="/OBJET/CSSBASE/lcdp-formulaire.css?v=20261201-css-proprietaires-v3">
+  <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-formulaire.css?v=20261205-consigne-formulaire-v1" data-site-href="/OBJET/CSSBASE/lcdp-formulaire.css?v=20261205-consigne-formulaire-v1">
   <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-box-texte.css?v=20261203-progression-v1" data-site-href="/OBJET/CSSBASE/lcdp-box-texte.css?v=20261203-progression-v1">
   <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-objets-specifiques.css?v=20261203-progression-v1" data-site-href="/OBJET/CSSBASE/lcdp-objets-specifiques.css?v=20261203-progression-v1">
   <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-image.css?v=20261201-css-proprietaires-v3" data-site-href="/OBJET/CSSBASE/lcdp-image.css?v=20261201-css-proprietaires-v3">
   <link rel="stylesheet" href="../OBJET/CSSBASE/lcdp-attente.css?v=20261201-css-proprietaires-v3" data-site-href="/OBJET/CSSBASE/lcdp-attente.css?v=20261201-css-proprietaires-v3">
 </head>
 
-<body class="lcdp-app-page">
+<body class="lcdp-app-page lcdp-formulaire-public-unifie">
   <div class="lcdp-site-page lcdp-app-wrapper lcdp-app-wriper--sans">
 
     <main class="lcdp-site-main">
@@ -53,24 +53,25 @@
                     Mot de passe perdu
                   </h1>
 
-                  <p class="lcdp-box-formulaire__subtitle">
-                    Renseignez l'e-mail de votre compte membre La Clé du Parc
-                  </p>
-                  <p class="lcdp-box-formulaire__note lcdp-box-formulaire__note--intro-center">
-                    Vous recevrez le lien de création / mise à jour de votre mot de passe membre.
-                  </p>
                 </header>
 
-                <div class="lcdp-box-formulaire__fields">
-                  <div class="lcdp-box-champ-formulaire">
+                <div class="lcdp-box-formulaire__intro lcdp-box-formulaire__intro--consigne" id="consigne-mdp-perdu">
+                  <p>Renseignez l’adresse e-mail de votre compte membre La Clé du Parc pour recevoir un lien permettant de créer ou de réinitialiser votre mot de passe.</p>
+                </div>
 
-                    <div class="lcdp-box-champ-formulaire__control">
+                <div class="lcdp-box-formulaire__fields">
+                  <div class="lcdp-box-champ-formulaire" data-lcdp-box-champ-formulaire>
+                    <div class="lcdp-box-champ-formulaire__label-zone" data-lcdp-champ-label-zone>
+                      <label class="lcdp-box-champ-formulaire__label" for="emailmembre">Adresse e-mail</label>
+                    </div>
+                    <div class="lcdp-box-champ-formulaire__control" data-lcdp-champ-control>
                       <input
                         type="email"
                         id="emailmembre"
                         name="emailmembre"
-                        placeholder="E-mail de votre compte membre"
-                        autocomplete="email"
+                        autocomplete="username"
+                        inputmode="email"
+                        aria-describedby="consigne-mdp-perdu"
                         autocapitalize="none"
                         spellcheck="false"
                         required
@@ -83,7 +84,7 @@
                   <button
                     type="submit"
                     id="bouton-valider-formulaire"
-                    class="lcdp-button lcdp-button-primary"
+                    class="lcdp-button lcdp-button-primary lcdp-button--haut-etroit"
                   >
                     Envoyer
                   </button>
