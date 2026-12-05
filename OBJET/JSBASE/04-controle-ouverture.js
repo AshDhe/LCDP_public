@@ -156,7 +156,7 @@
     if (data?.habilitation?.eligible !== true) {
       if (data?.habilitation?.eligible !== false) throw erreur('Impossible de vérifier votre habilitation DUO ACTIF. Veuillez réessayer.');
       return data.habilitation.reason === 'majority_required' ? refus('DUO ACTIF', 'Duo Actif nécessite une majorité attestée ou vérifiée.', 'DUO_MAJORITE') :
-        refus('DUO ACTIF', "Pour utiliser Duo Actif, vous devez avoir déjà effectué un accès complet en tant qu'invité : check-in, présence et check-out avec Ma Clé.", 'DUO_HABILITATION');
+        refus('DUO ACTIF', "Pour utiliser Duo Actif, vous devez avoir déjà effectué un accès complet en tant qu'invité(e) : check-in, présence et check-out avec Ma Clé.", 'DUO_HABILITATION');
     }
     const abonne = boolAbonne(etat?.abonne);
     if (abonne === true) return refus('DUO ACTIF', 'Duo Actif est réservé aux membres sans abonnement en cours.', 'DUO_ABONNEMENT');
