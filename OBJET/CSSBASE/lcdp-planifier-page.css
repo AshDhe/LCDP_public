@@ -1085,3 +1085,22 @@ body.lcdp-page-reserver .lcdp-planifier-wrapper #lcdp-planifier-jour-overlay-slo
 body.lcdp-page-reserver .lcdp-planifier-wrapper #lcdp-planifier-jour-overlay-slot [data-lcdp-calendrier-jour-grid] > .lcdp-planifier-choix-plage {
   min-block-size: var(--lcdp-plage-hauteur-lecture);
 }
+
+/* Le pied du calendrier mensuel conserve les commandes sous sa légende. */
+body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-pied-mois {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lcdp-space-2);
+  width: 100%;
+  min-width: 0;
+  margin-top: var(--lcdp-space-2);
+}
+body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-pied-mois .lcdp-planifier-entete-identite,
+body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-pied-mois .lcdp-planifier-ligne-parc,
+body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-pied-mois .lcdp-planifier-actions-filtres {
+  justify-content: center !important;
+}
+body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-pied-mois .lcdp-planifier-parc-en-tete {
+  text-align: center;
+  justify-content: center;
+}
