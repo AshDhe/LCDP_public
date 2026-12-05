@@ -8719,9 +8719,16 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot
 
 body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-ligne-parc .lcdp-planifier-parc-en-tete.lcdp-ui-badge--green,
 body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-ligne-parc .lcdp-planifier-parc-en-tete.lcdp-ui-badge--green {
-  --lcdp-badge-fond: #deefdf;
-  --lcdp-badge-bordure: #b7d4ba;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--lcdp-color-text);
+  font-family: var(--lcdp-font-main);
   font-size: clamp(.85rem, 3.15vw, 1rem);
+  font-weight: 700;
+  letter-spacing: normal;
+  text-transform: uppercase;
 }
 
 :where(html[data-lcdp-css~="c015"]) .lcdp-page-planning-parc-admin .lcdp-table-lecture-admin__sort-button {
@@ -9265,6 +9272,10 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-sl
   line-height: 1.3;
   letter-spacing: -.025em;
   color: #1e293b;
+}
+
+body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-box-calendrier-mois__month {
+  font-weight: 500;
 }
 
 body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
