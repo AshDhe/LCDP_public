@@ -387,6 +387,12 @@ body.lcdp-page-reserver .lcdp-box-workflow-planning {
   padding: 14px 12px 24px;
 }
 
+/* Le wrapper mensuel occupe toute la largeur utile sous le bandeau. */
+body.lcdp-page-reserver:not(:is(.lcdp-planifier-vue-parcs-active, .lcdp-planifier-vue-jour-active, .lcdp-planifier-vue-fiche-active))
+  .lcdp-planifier-wrapper > .lcdp-site-main > .lcdp-box-workflow-planning:has(#lcdp-planifier-calendrier-slot:not([hidden]) > [data-lcdp-box-calendrier-mois]) {
+  padding-inline: 0;
+}
+
 body.lcdp-page-reserver .lcdp-box-workflow-planning .lcdp-page-content.lcdp-stack-large {
   gap: 10px;
   max-width: none;
