@@ -1789,8 +1789,10 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 .lcdp-carte-dynamique__map-shell {
   position: relative;
   width: 100%;
-  height: min(72vh, 760px);
-  min-height: 520px;
+  box-sizing: border-box;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  min-height: 0;
   overflow: hidden;
   border: 1px solid var(--lcdp-color-border);
   border-radius: var(--lcdp-radius-medium);
@@ -1801,7 +1803,7 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
   display: block;
   width: 100%;
   height: 100%;
-  min-height: 520px;
+  min-height: 0;
   background: #f1f1ee;
   touch-action: none;
   cursor: grab;
@@ -1882,10 +1884,6 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
     grid-template-columns: 1fr;
   }
 
-  .lcdp-carte-dynamique__map-shell,
-.lcdp-carte-dynamique__map {
-    min-height: 430px;
-  }
 }
 
 .lcdp-carte-dynamique__card-slot[hidden] {
@@ -1938,12 +1936,6 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
   display: none !important;
 }
 
-.lcdp-carte-dynamique--fiche-parc .lcdp-carte-dynamique__map-shell,
-.lcdp-carte-dynamique--fiche-parc .lcdp-carte-dynamique__map {
-  min-height: 560px;
-  height: min(72vh, 720px);
-}
-
 .lcdp-carte-dynamique--fiche-parc .lcdp-carte-dynamique__departement.is-selected {
   fill: #fafaf8;
 }
@@ -1972,13 +1964,6 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 }
 
 @media (max-width: 767px) {
-.lcdp-carte-dynamique--fiche-parc .lcdp-carte-dynamique__map-shell,
-.lcdp-carte-dynamique--fiche-parc .lcdp-carte-dynamique__map {
-    min-height: 250px;
-    height: clamp(250px, 78vw, 330px);
-    max-height: 330px;
-  }
-
   .lcdp-carte-dynamique--fiche-parc .lcdp-carte-dynamique__card-slot.is-open {
     width: calc(100% - 20px);
     max-height: calc(100% - 20px);
@@ -2011,11 +1996,6 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
     margin-inline: auto;
   }
 
-  .lcdp-carte-dynamique--fiche-parc .lcdp-carte-dynamique__map-shell,
-.lcdp-carte-dynamique--fiche-parc .lcdp-carte-dynamique__map {
-    height: min(54vh, 540px);
-    min-height: 420px;
-  }
 }
 
 .lcdp-carte-dynamique:not(.lcdp-carte-dynamique--fiche-parc) .lcdp-carte-dynamique__map-shell {
@@ -2045,10 +2025,6 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
   display:none !important;
 }
 
-.lcdp-planifier-parcs-carte .lcdp-carte-dynamique__map-shell {
-  aspect-ratio:1; height:auto; min-height:0; max-height:none; box-sizing:border-box;
-}
-
 .lcdp-planifier-parcs-carte .lcdp-carte-dynamique__map {
   position:absolute; inset:0; width:100%; height:100%; min-height:0; max-height:none;
 }
@@ -2058,13 +2034,6 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 }
 
 @media (min-width: 768px) {
-  .lcdp-carte-dynamique--fiche-parc.lcdp-carte-dynamique--vue-fiche .lcdp-carte-dynamique__map-shell {
-    box-sizing: border-box;
-    aspect-ratio: 1;
-    height: auto;
-    min-height: 0;
-    max-height: none;
-  }
   .lcdp-carte-dynamique--fiche-parc.lcdp-carte-dynamique--vue-fiche .lcdp-carte-dynamique__map {
     position: absolute;
     inset: 0;
@@ -2084,7 +2053,7 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 }
 
 .lcdp-planifier-carte-hote:empty {
-  aspect-ratio:1;
+  aspect-ratio: 16 / 9;
 }
 
 .lcdp-planifier-carte-hote--masque {
