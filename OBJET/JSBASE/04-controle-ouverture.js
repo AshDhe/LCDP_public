@@ -507,14 +507,14 @@
           return 'bloque';
         }
         if(choix==='da'){
-          const sourceMembre = new URL(urlSite('membre','/'),location.href).origin===location.origin && document.querySelector('.lcdp-site-page .lcdp-site-main');
+          const sourceMembre = new URL(urlSite('membre','/'),location.href).origin===location.origin && location.pathname.includes('/ESPACE-MEMBRE/') && document.querySelector('.lcdp-site-page .lcdp-site-main');
           if (sourceMembre) {
             const terminer=commencerAttente('Chargement de la demande de DA');
             liberer(op);
             op.phase='affiche';
             try {
               if (typeof options.ouvrirDa==='function') {
-                await options.ouvrirDa();
+                await options.ouvrirDa(terminer);
               } else {
                 if(typeof window.LCDP_ouvrirPremiereDaMembre!=='function') {
                   await new Promise((resolve,reject)=>{
@@ -529,7 +529,7 @@
                 if(typeof window.LCDP_ouvrirPremiereDaMembre!=='function')throw erreur('Module DA indisponible.');
                 await window.LCDP_ouvrirPremiereDaMembre({origine:options.origine,onAffiche:terminer});
               }
-              return 'autorise';
+              return 'bloque';
             } finally { terminer(); }
           }
           liberer(op);return ouvrir({fonctionnalite:'da',origine:options.origine,destination:urlSite('membre','/ESPACE-MEMBRE/abonnement-membre.html?mode=da')});
