@@ -25,6 +25,7 @@
 
   /**
    * ouvrir({ titre, placeholder, longueurMax, autoValider, verifier }) → Promise<string|null>
+   * hote: conteneur optionnel ; sans hôte, affichage historique dans body.
    * autoValider(code) : retourne true si la saisie doit être soumise.
    * verifier(code) : retourne null/false/"" si valide, sinon un message de refus.
    * notifierRefus(message, profil) : notification optionnelle, sans changer les autres consommateurs.
@@ -33,6 +34,9 @@
    */
   async function ouvrir(options = {}) {
     if (dialogueOuvert) return null;
+    const hote = options.hote ?? document.body;
+    if (!(hote instanceof HTMLElement) || !hote.isConnected) throw new Error("Hôte du Diginum indisponible.");
+    const integre = hote !== document.body;
     dialogueOuvert = true;
     let racine;
     try {
@@ -168,8 +172,10 @@
       ferme = true;
       document.removeEventListener("keydown", clavier, true);
       racine.remove();
-      html.style.overflow = ancienOverflow;
-      corps.style.overflow = ancienOverflowBody;
+      if (!integre) {
+        html.style.overflow = ancienOverflow;
+        corps.style.overflow = ancienOverflowBody;
+      }
       dialogueOuvert = false;
       if (precedentFocus instanceof HTMLElement && document.contains(precedentFocus)) precedentFocus.focus({ preventScroll: true });
       resoudre(valeur);
@@ -241,9 +247,15 @@
           (!verificationEnCours || options.bloquerFermeturePendantVerification !== true)) fermer(null);
     });
     document.addEventListener("keydown", clavier, true);
-    document.body.appendChild(racine);
-    html.style.overflow = "hidden";
-    corps.style.overflow = "hidden";
+    if (!hote.isConnected) {
+      fermer(null);
+      return resultat;
+    }
+    hote.appendChild(racine);
+    if (!integre) {
+      html.style.overflow = "hidden";
+      corps.style.overflow = "hidden";
+    }
     carte.focus({ preventScroll: true });
     return resultat;
   }
