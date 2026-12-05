@@ -144,3 +144,27 @@
   flex: 0 0 auto;
   gap: 12px;
 }
+
+/* En-tête photo de la présentation ; la vue Carte conserve son gabarit. */
+.lcdp-box-fiche-parc--photo-entete .lcdp-box-fiche-parc__photo-entete {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--lcdp-radius-large);
+  background: var(--lcdp-color-surface-soft);
+}
+.lcdp-box-fiche-parc--photo-entete .lcdp-box-fiche-parc__identite {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  box-sizing: border-box;
+  padding: 24px 16px 12px;
+  background: linear-gradient(transparent, rgba(0,0,0,.78));
+}
+.lcdp-box-fiche-parc--photo-entete .lcdp-box-fiche-parc__photo-entete > .lcdp-box-fiche-parc__close {
+  position: absolute;
+  inset: 8px 8px auto auto;
+  float: none;
+  margin: 0;
+}
