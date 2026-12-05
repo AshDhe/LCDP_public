@@ -1,5 +1,5 @@
-/* PLANNING — GRILLE MENSUELLE
- * Seules les déclarations de la grille mensuelle, ses cellules et plages. Les enveloppes, commandes et légendes appartiennent à leurs propriétaires.
+/* PLANNING — grille, cellules, plages et espacement de la composition du planning.
+ * Les gabarits des objets communs restent dans leurs CSS propriétaires.
  */
 
 /* Grille mensuelle : derniers états */
@@ -1258,4 +1258,110 @@ body.lcdp-page-reserver #lcdp-planifier-calendrier-slot
 .lcdp-date-jour-panier__calendrier .lcdp-box-card-jour-in-calendrier-mois:focus-visible {
   outline: 2px solid var(--lcdp-color-espace-accent, #4b6333);
   outline-offset: 1px;
+}
+
+/* Garantie d'accès : résumé compact et progression sur une ligne distincte. */
+body.lcdp-page-reserver :is(#lcdp-planifier-calendrier-slot, #lcdp-planifier-jour-overlay-slot) :is([data-lcdp-mois-suivi], [data-lcdp-jour-suivi]) {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  margin-bottom: 8px;
+}
+body.lcdp-page-reserver :is(#lcdp-planifier-calendrier-slot, #lcdp-planifier-jour-overlay-slot) :is([data-lcdp-mois-suivi], [data-lcdp-jour-suivi]):empty {
+  display: none;
+}
+body.lcdp-page-reserver :is(#lcdp-planifier-calendrier-slot, #lcdp-planifier-jour-overlay-slot) .lcdp-aboreza-resume-planning.lcdp-box-card-abonnement {
+  margin: 0 !important;
+  padding: 4px 8px !important;
+  gap: 0;
+  min-height: 0;
+}
+body.lcdp-page-reserver :is(#lcdp-planifier-calendrier-slot, #lcdp-planifier-jour-overlay-slot) .lcdp-aboreza-resume-planning .lcdp-box-card-abonnement__row--main {
+  align-items: center !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+}
+body.lcdp-page-reserver :is(#lcdp-planifier-calendrier-slot, #lcdp-planifier-jour-overlay-slot) .lcdp-aboreza-resume-planning .lcdp-box-card-abonnement__item {
+  flex-direction: row !important;
+  flex-wrap: wrap;
+  justify-content: center !important;
+  gap: 2px 5px;
+  padding: 0 4px !important;
+  max-width: none;
+  min-height: 0;
+  line-height: 1.2;
+}
+body.lcdp-page-reserver :is(#lcdp-planifier-calendrier-slot, #lcdp-planifier-jour-overlay-slot) .lcdp-aboreza-resume-planning .lcdp-box-card-abonnement__label {
+  width: auto !important;
+  color: var(--lcdp-color-text-muted) !important;
+  font-size: .7rem !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+body.lcdp-page-reserver :is(#lcdp-planifier-calendrier-slot, #lcdp-planifier-jour-overlay-slot) .lcdp-aboreza-resume-planning .lcdp-box-card-abonnement__value {
+  width: auto !important;
+  min-width: 0;
+  color: var(--lcdp-color-orange) !important;
+  font-size: .9rem !important;
+  line-height: 1.2 !important;
+  white-space: nowrap;
+}
+body.lcdp-page-reserver :is(#lcdp-planifier-calendrier-slot, #lcdp-planifier-jour-overlay-slot) :is([data-lcdp-mois-suivi], [data-lcdp-jour-suivi]) > .lcdp-aboreza-suivi--progression {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+body.lcdp-page-reserver :is(#lcdp-planifier-calendrier-slot, #lcdp-planifier-jour-overlay-slot) :is([data-lcdp-mois-suivi], [data-lcdp-jour-suivi]) [data-lcdp-suivi-mois] {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+body.lcdp-page-reserver :is(#lcdp-planifier-calendrier-slot, #lcdp-planifier-jour-overlay-slot) :is([data-lcdp-mois-suivi], [data-lcdp-jour-suivi]) .lcdp-aboreza-suivi__progression {
+  grid-column: 2;
+  grid-row: 1;
+  justify-content: flex-end;
+  align-items: center;
+  margin: 0;
+  font-size: .7rem;
+  line-height: 1.2;
+}
+body.lcdp-page-reserver :is(#lcdp-planifier-calendrier-slot, #lcdp-planifier-jour-overlay-slot) :is([data-lcdp-mois-suivi], [data-lcdp-jour-suivi]) .lcdp-aboreza-suivi__mois-groupe {
+  gap: 0;
+}
+body.lcdp-page-reserver :is(#lcdp-planifier-calendrier-slot, #lcdp-planifier-jour-overlay-slot) :is([data-lcdp-mois-suivi], [data-lcdp-jour-suivi]) > .lcdp-aboreza-suivi--progression > button {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+/* Espace de respiration avant les modes et identité du parc en pied du mois. */
+body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-pied-mois {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lcdp-space-3);
+  width: 100%;
+  min-width: 0;
+  margin-top: 16px;
+}
+body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-pied-mois .lcdp-planifier-entete-identite,
+body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-pied-mois .lcdp-planifier-actions-filtres:not(.lcdp-planifier-ligne-parc) {
+  justify-content: center !important;
+}
+body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-pied-mois .lcdp-planifier-ligne-parc {
+  justify-content: flex-start !important;
+}
+body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-pied-mois .lcdp-planifier-parc-en-tete:not(.lcdp-ui-badge--neutral) {
+  font-size: clamp(1.7rem, 6.3vw, 2rem);
+  line-height: 1.15;
+  text-align: left;
+  justify-content: flex-start;
+  overflow-wrap: anywhere;
 }
