@@ -1,4 +1,19 @@
 <div class="lcdp-selecteur-date-panier lcdp-aboreza-demarrage" data-lcdp-selecteur-date-panier>
+  <template data-lcdp-date-jour-modele>
+    <div class="lcdp-date-jour-panier">
+      <span class="lcdp-box-champ-formulaire__label" id="lcdp-date-jour-panier-label">Date de démarrage choisie</span>
+      <button type="button" class="lcdp-date-jour-panier__declencheur" aria-labelledby="lcdp-date-jour-panier-label lcdp-date-jour-panier-valeur" aria-expanded="false" aria-controls="lcdp-date-jour-panier-calendrier" data-lcdp-date-jour-ouvrir>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg>
+        <span id="lcdp-date-jour-panier-valeur" data-lcdp-date-jour-valeur></span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div id="lcdp-date-jour-panier-calendrier" class="lcdp-date-jour-panier__calendrier" data-lcdp-date-jour-calendrier hidden>
+        <div data-lcdp-date-jour-grille></div>
+        <p class="lcdp-text-muted" data-lcdp-date-jour-apercu aria-live="polite"></p>
+        <div class="lcdp-actions-centrees"><button type="button" class="lcdp-button lcdp-button-primary" data-lcdp-date-jour-valider>Valider la date</button></div>
+      </div>
+    </div>
+  </template>
   <div class="lcdp-selecteur-date-panier__choix" data-lcdp-selecteur-date-choix></div>
   <p class="lcdp-text-muted" data-lcdp-selecteur-date-message hidden></p>
   <div class="lcdp-selecteur-date-panier__recap" data-lcdp-selecteur-date-recap aria-live="polite" hidden>
