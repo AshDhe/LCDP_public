@@ -46,14 +46,18 @@
       const latitude = Math.atan(Math.sinh(Math.PI * (1 - 2 * y / MONDE)));
       const longueur = longueurProjetee(latitude) * pixelsParUnite;
       const x = 12;
-      if (!Number.isFinite(longueur) || longueur <= 0 || x + longueur > largeur - 12) {
-        // Ne pas tronquer une graduation de 10 km si elle dépasse la carte.
-        echelle.setAttribute("hidden", "");
-        return;
-      }
       echelle.setAttribute("viewBox", "0 0 " + largeur + " 32");
-      barre.setAttribute("d", "M " + x + " 19 V 23 H " + (x + longueur) + " V 19");
       libelle.setAttribute("x", String(x));
+      // Ne jamais masquer la légende entière à cause du zoom.
+      // Si dix kilomètres ne tiennent pas, le libellé reste visible sans
+      // dessiner une graduation fausse ou tronquée.
+      if (!Number.isFinite(longueur) || longueur <= 0 || x + longueur > largeur - 12) {
+        barre.removeAttribute("d");
+        libelle.textContent = "10 km (hors cadre)";
+      } else {
+        barre.setAttribute("d", "M " + x + " 19 V 23 H " + (x + longueur) + " V 19");
+        libelle.textContent = "10 km";
+      }
       echelle.removeAttribute("hidden");
     }
 
