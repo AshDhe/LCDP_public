@@ -689,7 +689,7 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-legend
 
 }
 
-/* Commandes permanentes dans la Card Filtre invités, sous les critères repliables. */
+/* Commandes de la Card Filtre invités, dans le contenu repliable. */
 body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-legende-autorisations .lcdp-planifier-modes-filtre,
 body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-jour .lcdp-planifier-legende-autorisations .lcdp-planifier-modes-filtre {
   display: grid !important;
@@ -704,4 +704,14 @@ body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-legende-
 body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-jour .lcdp-planifier-legende-autorisations .lcdp-planifier-modes-filtre > .lcdp-planifier-filtre {
   width: 100% !important;
   min-width: 0 !important;
+}
+
+/* Le filtre suit directement la photo pleine largeur, sans compensation de croix. */
+body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-box-calendrier-mois__card:has(> .lcdp-planifier-entete-photo) .lcdp-planifier-legende-autorisations {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 0 10px;
+}
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-jour:has([data-lcdp-jour-suivi]) .lcdp-planifier-legende-autorisations {
+  margin: 0 !important;
 }

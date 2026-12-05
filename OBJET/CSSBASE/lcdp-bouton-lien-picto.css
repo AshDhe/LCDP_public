@@ -9406,24 +9406,48 @@ html .lcdp-dialogue-ref__bouton.lcdp-button--destructif-discret:is(:hover, :focu
   outline-offset: 2px;
 }
 
-/* Changement de parc en pied du calendrier : pictogramme seul, à l'échelle du titre. */
-body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-pied-mois .lcdp-planifier-ligne-parc > .lcdp-planifier-filtre--parc {
+/* Commandes superposées sur la photo du parc : fermeture et changement. */
+body.lcdp-page-reserver :is(#lcdp-planifier-calendrier-slot, #lcdp-planifier-jour-overlay-slot) .lcdp-planifier-entete-photo .lcdp-planifier-filtre--parc {
+  display: inline-flex !important;
   flex: 0 0 auto !important;
-  align-self: flex-start;
-  font-size: var(--lcdp-planning-parc-taille) !important;
-  width: 1.3em !important;
-  height: 1.15em !important;
-  min-height: 1.15em !important;
-  padding: 0 !important;
-  border: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  color: var(--lcdp-color-logo-green, #55733f) !important;
-  --lcdp-filtre-premier-plan: var(--lcdp-color-logo-green, #55733f);
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: 33px !important;
+  min-height: 33px !important;
+  padding: 0 11px !important;
+  margin: 0 !important;
+  border: 1px solid var(--lcdp-filtre-bordure, #55733f) !important;
+  border-radius: 12px !important;
+  background: var(--lcdp-filtre-fond, var(--lcdp-color-logo-green, #55733f)) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  font-family: var(--lcdp-font-main);
+  font-size: .75rem !important;
+  font-weight: var(--lcdp-button-graisse-action) !important;
+  line-height: 1 !important;
+  white-space: nowrap;
+  pointer-events: auto;
+  cursor: pointer;
 }
-body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-pied-mois .lcdp-planifier-filtre--parc .lcdp-planifier-filtre__picto,
-body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-pied-mois .lcdp-planifier-filtre--parc .lcdp-planifier-filtre__picto svg {
-  width: 1em;
-  height: 1em;
-  flex-basis: 1em;
+body.lcdp-page-reserver :is(#lcdp-planifier-calendrier-slot, #lcdp-planifier-jour-overlay-slot) .lcdp-planifier-entete-photo .lcdp-planifier-filtre--parc .lcdp-planifier-filtre__picto {
+  --lcdp-filtre-premier-plan: #fff;
+}
+body.lcdp-page-reserver :is(#lcdp-planifier-calendrier-slot, #lcdp-planifier-jour-overlay-slot) .lcdp-planifier-entete-photo :is(.lcdp-box-calendrier-mois__close, .lcdp-box-calendrier-jour__close) {
+  position: absolute !important;
+  inset: 9px 9px auto auto !important;
+  z-index: 4;
+  float: none;
+  margin: 0 !important;
+  transform: none !important;
+}
+@media (max-width: 600px) {
+  body.lcdp-page-reserver :is(#lcdp-planifier-calendrier-slot, #lcdp-planifier-jour-overlay-slot) .lcdp-planifier-entete-photo .lcdp-planifier-filtre--parc {
+    height: 29px !important;
+    min-height: 29px !important;
+    padding: 0 7px !important;
+    font-size: .69rem !important;
+  }
 }
