@@ -238,6 +238,21 @@
     const actuel=await lirePanierCommande(contexte.signal);
     if(!actuel||String(actuel.idpanier)!==String(panier.idpanier))throw erreur('Votre panier a changé. Vérifiez votre situation avant de poursuivre.');
     if(!['en_cours','pret_paiement'].includes(actuel.statut))throw erreur('Votre panier a changé. Vérifiez votre situation avant de poursuivre.');
+    // Un bon numéroté ne redevient jamais un brouillon de garantie d'accès.
+    if(actuel.commandeBon){
+      const bon=actuel.commandeBon;
+      const expiration=Date.parse(bon.expireLe||'');
+      if(bon.idpanier!==actuel.idpanier||!Number.isFinite(expiration))
+        throw erreur('Impossible de vérifier votre bon de commande.');
+      if(actuel.statut!=='pret_paiement'||expiration<=Date.now()){
+        return afficherDialogue({
+          profil:'erreur',titre:'Bon de commande expiré',
+          message:'Votre bon de commande n’est plus valable.\nVous devez annuler ce bon avant de recommencer.',
+          panierCommande:actuel,sansResumePanier:true,
+          actionsPanier:[{label:'Annuler mon panier',valeur:'annuler_panier'},{label:'Fermer',valeur:'fermer'}]
+        },contexte);
+      }
+    }
     const regle=donneesValides(await requete('rezabo','/droits',contexte.signal),'Impossible de vérifier la date de votre panier.').droitsPlanning?.accpDl;
     const iso=/^\d{4}-\d{2}-\d{2}$/;
     if(!iso.test(String(regle?.dateParis||'')) || !iso.test(String(regle?.premiereDatePlanifiable||'')) || !iso.test(String(actuel.dateDebut||'')))
