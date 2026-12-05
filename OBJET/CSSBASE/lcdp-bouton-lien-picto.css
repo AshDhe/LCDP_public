@@ -9319,3 +9319,26 @@ html .lcdp-dialogue-ref__bouton.lcdp-button--destructif-discret:is(:hover, :focu
 .lcdp-planifier-parcs-card #bouton-voir-carte.lcdp-ui-badge--amber > img:is([src$="/picto-localiser.svg"], [src$="/picto-galerie-cadre.svg"]) {
   display: none;
 }
+
+/* Commande de sélection de date LCDP, réservée au panier 1J. */
+.lcdp-date-jour-panier__declencheur {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: var(--lcdp-space-2);
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid var(--lcdp-color-espace-accent, #4b6333);
+  border-radius: 12px;
+  background: #f5f7f1;
+  color: var(--lcdp-color-espace-accent, #4b6333);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.lcdp-date-jour-panier__declencheur:focus-visible {
+  outline: 2px solid var(--lcdp-color-espace-accent, #4b6333);
+  outline-offset: 2px;
+}
