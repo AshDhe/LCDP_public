@@ -15,7 +15,7 @@
  *   Un JS source ne peut pas recouvrir un nouveau document avant son chargement.
  * - Les appels de lecture et les adaptateurs reçoivent un AbortSignal.
  * - Une fermeture de dialogue ne déclenche ni lecture, ni navigation, ni attente.
- * - Migrer les consommateurs de LCDP_controleCommande et LCDP_controleDuoActif;
+ * - Migrer les consommateurs de LCDP_controleOuverture et LCDP_controleDuoActif;
  *   les méthodes de calcul ci-dessous permettent une migration sans duplication.
  */
 (() => {
@@ -78,7 +78,7 @@
       const data = await reponse.json().catch(() => null);
       verifierSignal(signal);
       verifierSignal(controleur.signal);
-      if (reponse.status === 401) throw Object.assign(erreur('Votre session membre doit être renouvelée.'), { code: 'SESSION_INACTIVE' });
+      if (reponse.status === 401 || (nom==='index' && reponse.ok && data?.success===true && data?.connected===false)) throw Object.assign(erreur('Votre session membre doit être renouvelée.'), { code: 'SESSION_INACTIVE' });
       return { reponse, data };
     } catch (e) {
       verifierSignal(signal);
@@ -130,7 +130,7 @@
     if (fonctionnalite === 'recherche-nouvelle') {
       if (boolAbonne(etat?.abonne) !== true) return refus('Recherche enregistrée', 'Un abonnement est nécessaire.', 'ABONNEMENT_REQUIS');
     }
-    if (fonctionnalite === 'planifier-ia' && (boolAbonne(etat?.abonne) !== true || !estPermanent(etat))) {
+    if (fonctionnalite === 'planifier-ia' && (boolAbonne(etat?.abonne) !== true || !estPermanent(etat) || vrai(etat?.abonnementAnnuleNonPaye))) {
       return refus('PLANIFIER', 'La recherche IA est réservée aux membres disposant d’un abonnement permanent.', 'IA_ABONNEMENT');
     }
     return null;
@@ -254,7 +254,7 @@
       const blocage = f === 'recherche-nouvelle' ? refusQuotaRecherche(data.alertes,estPermanent(etat)) :
         options.idalerte != null && data.alertes.some(a=>String(a.idalerte)===String(options.idalerte)) ? null : refus('Recherche enregistrée','Recherche enregistrée introuvable.','RECHERCHE_ABSENTE');
       if (blocage) return { refus: blocage };
-    } else if (f === 'ma-cle') {
+    } else if (f === 'ma-cle' && options.defensifMaCle!==true) {
       const rep = await verifierMaCle(etat,options,signal);
       if (rep.refus) return rep;
       data = rep.data;
@@ -263,37 +263,35 @@
   }
 
   // Un seul masque par document, exclusivement avec les classes du CSS de référence.
-  const attentes = new Set();
+  const attentes = new Map();
   let masque = null, pageInerte = null;
-  function commencerAttente(libelle = 'Vérification des conditions d’ouverture') {
-    const jeton = {};
-    if (!masque) {
-      masque = document.createElement('div');
-      masque.className = 'lcdp-attente-plein-ecran';
-      masque.setAttribute('role','status');
-      const roue = document.createElement('span');
-      roue.className = 'lcdp-attente-indicateur';
-      roue.setAttribute('aria-hidden','true');
-      masque.append(roue);
-      document.body.append(masque);
-      const page = document.querySelector('.lcdp-site-page');
-      if (page) { pageInerte = [page,page.inert]; page.inert = true; }
+  function commencerAttente(libelle='Vérification des conditions d’ouverture',{bloquerInteractions=true}={}) {
+    const jeton={};
+    attentes.set(jeton,bloquerInteractions);
+    if(!masque){
+      masque=document.createElement('div');masque.className='lcdp-attente-plein-ecran';masque.setAttribute('role','status');
+      const roue=document.createElement('span');roue.className='lcdp-attente-indicateur';roue.setAttribute('aria-hidden','true');masque.append(roue);document.body.append(masque);
     }
-    masque.setAttribute('aria-label',libelle);
-    attentes.add(jeton);
-    return () => {
-      if (!attentes.delete(jeton) || attentes.size) return;
-      masque?.remove(); masque = null;
-      if (pageInerte) { pageInerte[0].inert = pageInerte[1]; pageInerte = null; }
+    const actualiser=()=>{
+      const bloquer=[...attentes.values()].some(Boolean);
+      if(bloquer&&!pageInerte){const page=document.querySelector('.lcdp-site-page');if(page){pageInerte=[page,page.inert];page.inert=true;}}
+      if(!bloquer&&pageInerte){pageInerte[0].inert=pageInerte[1];pageInerte=null;}
+      if(!attentes.size){masque?.remove();masque=null;}
     };
+    masque.setAttribute('aria-label',libelle);actualiser();
+    return ()=>{if(attentes.delete(jeton))actualiser();};
   }
-  function commencerDestination(libelle = 'Chargement de la fonctionnalité') {
-    return commencerAttente(libelle);
+  function commencerDestination(libelle='Chargement de la fonctionnalité',options={}) {
+    return commencerAttente(libelle,options);
   }
   async function chargerDialogue(p, signal) {
     const profil = p.profil || 'information';
     if (!['information','erreur','abonnement-impaye','compte-ferme','choix'].includes(profil)) throw erreur('Profil de dialogue indisponible.');
-    if (typeof window.LCDP_chargerCssDialogueUneFois === 'function') await window.LCDP_chargerCssDialogueUneFois(urlSite('objet','/CSSBASE/lcdp-boite-dialogue.css'));
+    const css=urlSite('objet','/CSSBASE/lcdp-boite-dialogue.css');
+    if(typeof window.LCDP_chargerCssDialogueUneFois==='function')await window.LCDP_chargerCssDialogueUneFois(css);
+    else if(![...document.querySelectorAll('link[rel="stylesheet"]')].some(l=>l.href===new URL(css,location.href).href)){
+      await new Promise((resolve,reject)=>{const l=document.createElement('link');l.rel='stylesheet';l.href=css;const t=setTimeout(()=>{l.remove();reject(erreur('Styles du dialogue indisponibles.'));},12000);l.onload=()=>{clearTimeout(t);resolve();};l.onerror=()=>{clearTimeout(t);l.remove();reject(erreur('Styles du dialogue indisponibles.'));};document.head.append(l);});
+    }
     verifierSignal(signal);
     const chemin = profil === 'choix' ? '/HTMLBASE/02-dialogue-question-choix.html' : '/HTMLBASE/02-dialogue-reference-'+profil+'.html';
     const rep = await fetch(urlSite('objet',chemin), { credentials:'omit',cache:'no-store',signal:AbortSignal.any([signal,AbortSignal.timeout(12000)]) });
@@ -373,7 +371,7 @@
   const routes = Object.freeze({
     abonnement:'/ESPACE-MEMBRE/reserver-membre.html?mode=aboreza',
     dfa:'/ESPACE-MEMBRE/dfa-membre.html?vue=versement',
-    'duo-actif':'/ESPACE-MEMBRE/reserver-membre.html',
+    'duo-actif':'/ESPACE-MEMBRE/reserver-membre.html?mode=duo-actif',
     'recherche-nouvelle':'/ESPACE-MEMBRE/reserver-membre.html?mode=recherche-enregistree',
     'recherche-modification':'/ESPACE-MEMBRE/reserver-membre.html?mode=recherche-enregistree',
     'ma-cle':'/ESPACE-MEMBRE/lacleduparc.html',
@@ -386,7 +384,7 @@
     const chemin=routes[options.fonctionnalite];
     if(!chemin)return null;
     const url=new URL(urlSite('membre',chemin),location.href);
-    if(options.origine && ['abonnement','dfa','recherche-nouvelle','recherche-modification'].includes(options.fonctionnalite))url.searchParams.set('origine',options.origine);
+    if(options.origine && ['abonnement','dfa','duo-actif','recherche-nouvelle','recherche-modification'].includes(options.fonctionnalite))url.searchParams.set('origine',options.origine);
     if(options.fonctionnalite==='recherche-modification')url.searchParams.set('idalerte',String(options.idalerte));
     return url.href;
   }
@@ -399,6 +397,7 @@
     else if(page==='reserver-membre.html' && mode==='aboreza')requise='abonnement';
     else if(page==='reserver-membre.html' && mode==='recherche-enregistree')requise=u.searchParams.has('idalerte')?'recherche-modification':'recherche-nouvelle';
     else if(page==='reserver-membre.html' && mode==='ia')requise='planifier-ia';
+    else if(page==='reserver-membre.html' && mode==='duo-actif')requise='duo-actif';
     else if(page==='lacleduparc.html')requise='ma-cle';
     if(requise && requise!==fonctionnalite)throw erreur('Le contrôle métier ne correspond pas à la destination.');
   }
@@ -434,13 +433,14 @@
     if(!operation || operation.phase==='navigation' || operation.phase==='deconnexion')return false;
     operation.controleur.abort(aborter());return true;
   }
+  document.addEventListener('keydown',e=>{if(e.key==='Escape' && operation && ['verification','affichage'].includes(operation.phase)){e.preventDefault();e.stopImmediatePropagation();annuler();}},true);
   // Une navigation cross-document est irréversible après assign ; pageshow BFCache nettoie la source.
   window.addEventListener('pagehide',()=>{
     const op=operation;
     if(op){op.controleur.abort(aborter());liberer(op);}
   });
   window.addEventListener('pageshow',e=>{if(e.persisted && operation){operation.controleur.abort(aborter());liberer(operation);}});
-  function attendreAffichage(signal, afficher, contexte) {
+  function attendreAffichage(signal, afficher, contexte, onVisible) {
     return new Promise((resolve,reject)=>{
       let fini=false;
       const achever=(f,v)=>{if(fini)return;fini=true;clearTimeout(timer);signal.removeEventListener('abort',annulation);f(v);};
@@ -448,7 +448,7 @@
       const rendu=new AbortController();
       const timer=setTimeout(()=>{const e=erreur('L’affichage de la fonctionnalité n’a pas été confirmé.');rendu.abort(e);achever(reject,e);},20000);
       signal.addEventListener('abort',annulation,{once:true});
-      Promise.resolve().then(()=>{verifierSignal(signal);return afficher({...contexte,signal:rendu.signal,onAffiche:()=>achever(resolve,true)});})
+      Promise.resolve().then(()=>{verifierSignal(signal);return afficher({...contexte,signal:rendu.signal,onAffiche:()=>{if(!fini){onVisible();achever(resolve,true);}}});})
         .then(r=>{if(r===false || r?.annule===true)achever(resolve,false);},e=>achever(reject,e));
     });
   }
@@ -507,12 +507,13 @@
       }
       if(!resultat.destination && typeof options.afficher==='function'){
         op.phase='affichage';
-        const affiche=await attendreAffichage(signal,options.afficher,{etat:resultat.etat,data:resultat.data,signal});
+        const affiche=await attendreAffichage(signal,options.afficher,{etat:resultat.etat,data:resultat.data,signal},onAffiche);
         verifierSignal(signal);
         if(!affiche)return 'annule';
-        onAffiche();return 'autorise';
+        op.phase='affiche';onAffiche();return 'autorise';
       }
-      const destination=resultat.destination||options.destination||destinationParDefaut(options);
+      const destination=resultat.destination||(typeof options.preparerDestination==='function'?await options.preparerDestination({etat:resultat.etat,data:resultat.data,signal}):null)||options.destination||destinationParDefaut(options);
+      verifierSignal(signal);
       if(!destination)throw erreur('Aucune destination ni vue à afficher n’est définie.');
       verifierRouteMetier(destination,options.fonctionnalite);
       if(options.fonctionnalite==='recherche-modification' && String(new URL(destination,location.href).searchParams.get('idalerte'))!==String(options.idalerte))throw erreur('La recherche à ouvrir ne correspond pas à la recherche vérifiée.');
@@ -528,7 +529,7 @@
     } finally {
       if(op.phase!=='navigation'){
         controleur.abort(aborter());liberer(op);
-        if(op.focus?.isConnected && !operation)op.focus.focus({preventScroll:true});
+        if(op.phase!=='affiche' && op.focus?.isConnected && !operation)op.focus.focus({preventScroll:true});
       }
     }
   }
@@ -550,6 +551,7 @@
       if(mode==='aboreza')return u.searchParams.get('vue')==='dfa'?'commande':'abonnement';
       if(mode==='recherche-enregistree')return u.searchParams.has('idalerte')?'recherche-modification':'recherche-nouvelle';
       if(mode==='ia')return 'planifier-ia';
+      if(mode==='duo-actif')return 'duo-actif';
       return 'planifier';
     }
     if(page==='lacleduparc.html')return 'ma-cle';
