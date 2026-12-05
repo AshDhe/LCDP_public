@@ -129,7 +129,7 @@
   function appliquerSourceImage(image, chemin) {
     const urls = construireUrlsRessource(chemin);
     const urlsImageDefaut = construireUrlsRessource(
-      "/IMAG/PARC/galeriedefaut.jpg"
+      "/IMAG/PARC/cardlogo.webp"
     );
 
     urlsImageDefaut.forEach((url) => {
