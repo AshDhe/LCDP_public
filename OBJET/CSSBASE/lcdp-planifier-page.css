@@ -701,11 +701,17 @@ body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-catalogue-ligh
   grid-template-columns: 32px minmax(0, 1fr) 32px;
   align-items: center;
   column-gap: 6px;
-  row-gap: 6px;
+  row-gap: 3px;
   width: 100%;
   box-sizing: border-box;
-  padding: 0;
-  margin: 0 0 10px;
+  padding: 7px 8px 6px;
+  margin: 0;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  flex: 0 0 auto;
+  background: #fff;
+  border: 0;
 }
 
 body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-catalogue-light .lcdp-planifier-catalogue-entete > .lcdp-planifier-titre-page {
@@ -781,4 +787,59 @@ body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-commande-parcs-labels [d
 body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-commande-parcs-labels [data-lcdp-commande-bar-actions] > .lcdp-ui-badge .lcdp-box-commande-bar__libelle {
   color: inherit;
   font: inherit;
+}
+
+/* Catalogue Light : le header reste dans le flux du wrapper et accompagne le défilement. */
+body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-parcs-card.lcdp-planifier-catalogue-light.lcdp-dialogue-ref__card {
+  padding: 0 !important;
+  gap: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: #fff;
+}
+
+body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-catalogue-entete > #lcdp-commande-bar-reserver-slot {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-catalogue-light > [data-lcdp-dialogue-champ-content] {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  gap: 0;
+}
+
+body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-catalogue-light #lcdp-liste-card-parcs-slot {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  padding: 0 0 4px;
+}
+
+body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-catalogue-light #lcdp-liste-card-parcs-slot .lcdp-box-liste-card__list {
+  width: 100%;
+  max-width: none;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+}
+
+body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-catalogue-light #lcdp-liste-card-parcs-slot .lcdp-card-parc-light {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
