@@ -602,15 +602,21 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-preparation__s
 }
 
 /* Sélection de la date de démarrage : composition de l'étape de commande. */
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-workflow-commande-box.lcdp-aboreza-date-demarrage :is(.lcdp-box-dialogue-bouton__card, .lcdp-box-calendrier-an__header) {
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-workflow-commande-box.lcdp-aboreza-date-demarrage .lcdp-box-calendrier-an__header {
   align-items: center !important;
   text-align: center !important;
   gap: var(--lcdp-space-3, 16px) !important;
+  padding-inline: 42px !important;
+  border-bottom: 0 !important;
 }
 
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-workflow-commande-box.lcdp-aboreza-date-demarrage :is(.lcdp-box-dialogue-bouton__title, .lcdp-box-calendrier-an__title) {
-  margin-block: 0;
-  text-align: center;
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-workflow-commande-box.lcdp-aboreza-date-demarrage .lcdp-box-calendrier-an__title {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0 !important;
+  margin: 0 !important;
+  text-align: center !important;
 }
 
 body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-workflow-commande-box.lcdp-aboreza-date-demarrage .lcdp-aboreza-date-demarrage__identite {
@@ -637,13 +643,6 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-workflow-commande-box.
   color: var(--lcdp-color-text-muted);
 }
 
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-workflow-commande-box.lcdp-aboreza-date-demarrage .lcdp-box-dialogue-bouton__actions {
-  align-items: center;
-  justify-items: center;
-  gap: var(--lcdp-space-3, 16px);
-  margin-inline: auto;
-}
-
 body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-workflow-commande-box.lcdp-aboreza-date-demarrage .lcdp-aboreza-date-demarrage__champ {
   margin: 0 auto var(--lcdp-space-2, 8px);
   text-align: center;
@@ -652,25 +651,6 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-workflow-commande-box.
 body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-workflow-commande-box.lcdp-aboreza-date-demarrage .lcdp-aboreza-date-demarrage__champ :is(.lcdp-box-champ-formulaire__label-zone, .lcdp-box-champ-formulaire__label) {
   text-align: center;
   justify-content: center;
-}
-
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-workflow-commande-box.lcdp-aboreza-date-demarrage .lcdp-box-calendrier-an__header {
-  padding-inline: 42px !important;
-}
-
-/* Démarrage : chevron compact sur la même ligne que le titre, sans séparateur. */
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-date-demarrage .lcdp-box-carousel--progression.lcdp-aboreza-date-demarrage__navigation {
-  border-bottom: 0;
-  background: transparent;
-}
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-date-demarrage__navigation :is(.lcdp-box-dialogue-bouton__title, .lcdp-box-calendrier-an__title) {
-  min-width: 0;
-  padding-inline: 0;
-  margin: 0;
-  text-align: center;
-}
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-workflow-commande-box.lcdp-aboreza-date-demarrage .lcdp-box-calendrier-an__header:has(> .lcdp-aboreza-date-demarrage__navigation) {
-  padding-inline: 12px !important;
 }
 
 /* Catalogue : espacement des commandes et du titre de la première étape. */
