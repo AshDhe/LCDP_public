@@ -1489,6 +1489,7 @@
     });
   }
 
+  let chargementEchelleCarte;
   async function ajouterCarteParc(slot, parc, options = {}) {
     if (!slot) return;
 
@@ -2241,6 +2242,19 @@
     );
 
     appliquerViewBox();
+    let controleurEchelle;
+    try {
+      if (!window.LCDP_carteEchelle) {
+        chargementEchelleCarte ||= chargerScriptUneFois("/OBJET/JSBASE/04-carte-echelle.js").catch(error => {
+          chargementEchelleCarte = null;
+          throw error;
+        });
+        await chargementEchelleCarte;
+      }
+      controleurEchelle = window.LCDP_carteEchelle?.initialiser(carte);
+    } catch (error) {
+      console.warn("Échelle cartographique indisponible.", error);
+    }
     if (options.carteFicheVueDediee) {
       // Premier affichage : le recto du parc actif est déjà visible.
       await ouvrirCardParc(parcCourant || parc);
@@ -2251,6 +2265,7 @@
         numeroCard += 1;
         window.removeEventListener("resize", actualiserTailleElementsCarte);
         observateurDimensionsCarte?.disconnect();
+        controleurEchelle?.detruire();
       }
     };
   }
