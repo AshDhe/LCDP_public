@@ -188,7 +188,10 @@
     if (![boutonPhoto, recto, verso, titre, planning, info, picto, pied].every(Boolean)) throw Error("Objet Card Parc Light incomplet.");
     const nom = options.nom || "Parc";
     card.dataset.idparc = String(options.idparc || "");
-    titre.textContent = options.titre || nom;
+    const titreParc = String(options.titre || nom).trim();
+    titre.textContent = /^parc(?:\s|$)/i.test(titreParc)
+      ? titreParc
+      : "Parc de " + titreParc;
     recto.alt = "Photo du parc " + nom;
     verso.alt = "Deuxième photo du parc " + nom;
     const photoDefaut = sourceSecours(options.photoRecto, options.photoDefaut);
