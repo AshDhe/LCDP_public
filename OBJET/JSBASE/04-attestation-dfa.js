@@ -240,7 +240,7 @@
     });
     parcours.contenu.replaceChildren(box);
     document.addEventListener("keydown",clavier);
-    imprimer.focus({preventScroll:true});
+    const titreFocus=box.querySelector('h1,h2,h3')||box;titreFocus.tabIndex=-1;titreFocus.focus({preventScroll:true});
   }
   window.LCDP_ATTESTATION_DFA=Object.freeze({ouvrir});
 })();

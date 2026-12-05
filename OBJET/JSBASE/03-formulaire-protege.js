@@ -83,7 +83,7 @@
     boutonFermer?.addEventListener('click',()=>fermer(false),{once:true});
     dialog.addEventListener('click',event=>{if(event.target===dialog)fermer(false);});
     document.addEventListener('keydown',clavier);
-    boutonOk.focus();
+    dialog.tabIndex=-1;dialog.focus({preventScroll:true});
    });
   } catch (erreur) {
    zone?.remove();

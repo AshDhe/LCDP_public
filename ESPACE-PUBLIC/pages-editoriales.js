@@ -284,7 +284,7 @@ window.SITE_BASE = window.SITE_CONFIG?.publicBaseUrl || window.SITE_CONFIG?.site
         if (event.target === dialogue) fermer();
       });
       document.addEventListener("keydown", clavier);
-      bouton.focus();
+      dialogue.tabIndex=-1;dialogue.focus({preventScroll:true});
     } catch (error) {
       slot.replaceChildren();
       console.error("Erreur alerte accès public :", error);

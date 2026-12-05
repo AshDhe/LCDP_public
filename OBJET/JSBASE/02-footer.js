@@ -195,7 +195,7 @@
           if (event.target === racine) terminer();
         });
         document.addEventListener('keydown',echap);
-        ok.focus();
+        racine.tabIndex=-1;racine.focus({preventScroll:true});
       });
     } catch (erreur) {
       racine?.remove();

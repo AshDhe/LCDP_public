@@ -777,7 +777,8 @@
       ETAT_BOX_MENTIONS.gestionnaireClavier
     );
 
-    structure.boutonFermer.focus();
+    const titreFocus=structure.overlay.querySelector('h1,h2,h3')||structure.overlay;
+    titreFocus.tabIndex=-1;titreFocus.focus({preventScroll:true});
 
     try {
       if (protection) {

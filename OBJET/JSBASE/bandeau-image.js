@@ -105,7 +105,7 @@
         }
       }else statut('Chargement des images…');
       quota=window.matchMedia('(min-width: 1024px)').matches?6:3;initial=true;
-      dialogue.showModal();document.documentElement.classList.add('lcdp-bandeau-galerie-ouverte');liste.scrollTop=0;fermer.focus();
+      liste.tabIndex=-1;liste.setAttribute('autofocus','');dialogue.showModal();document.documentElement.classList.add('lcdp-bandeau-galerie-ouverte');liste.scrollTop=0;liste.focus({preventScroll:true});
       window.addEventListener('resize',redimensionnement,{passive:true});
       planifier();
     }
