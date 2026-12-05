@@ -320,7 +320,7 @@
     if (compte !== "actif") return {type:compte};
     if (!Object.hasOwn(session, "statuda")) return { type: "inconnu" };
     const statut = String(session.statuda ?? "").trim().toLowerCase();
-    if (statut === "oui") return { type: "validee" };
+    if (!window.LCDP_controleCommande.refusFonctionnalite(session,"abonnement")) return { type: "validee" };
     if (statut === "encours") return { type: "encours" };
     if (statut === "non" || statut === "") return { type: "contexte-da" };
     return { type: "inconnu" };
