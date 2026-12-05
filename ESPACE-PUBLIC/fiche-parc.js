@@ -497,7 +497,7 @@
     if (departementSousTitre) {
       const code = nettoyerDepartement(parc?.dptmt || parc?.departement);
       const libelle = nettoyerTexte(options.nomDepartement || parc?.nomDepartement || parc?.nomdepartement);
-      departementSousTitre.textContent = libelle ? `${libelle} (${code})` : code;
+      departementSousTitre.textContent = libelle || (code ? "Département " + code : "");
       departementSousTitre.hidden = !(libelle || code);
       const sousTitreCarte = fiche.querySelector("[data-lcdp-fiche-parc-map-departement]");
       if (sousTitreCarte) {
@@ -615,8 +615,37 @@
       ) || "Présentation non renseignée."
     );
 
-    await ajouterGalerieParc(galerieSlot, parc, options);
+    // La première photographie devient l'en-tête, sans répétition dans la galerie.
     const editorialPublic = await obtenirEditorialPublicParc(parc);
+    const photoPrincipale = fiche.querySelector("[data-lcdp-fiche-parc-photo-principale]");
+    const photoEntete = photoPrincipale?.closest(".lcdp-box-fiche-parc__photo-entete");
+    if (photoPrincipale && photoEntete) {
+      fiche.classList.add("lcdp-box-fiche-parc--photo-entete");
+      const editorial = editorialPublic.photoseditorial?.["card1.webp"] || {};
+      photoPrincipale.alt = String(editorial.alt || "Photographie du parc " + nom);
+      const secours = construireUrlObjetFiche(options, "/IMAG/PARC/cardlogo.webp");
+      photoPrincipale.addEventListener("error", () => {
+        if (photoPrincipale.getAttribute("src") === secours) return;
+        photoPrincipale.alt = "Image d’illustration par défaut";
+        photoPrincipale.src = secours;
+      });
+      photoPrincipale.src = construireUrlImageCardParcFiche(options, parc);
+      photoPrincipale.hidden = false;
+      if (boutonFermer) photoEntete.appendChild(boutonFermer);
+      // Conserver les textes éditoriaux associés à la première photo, après la présentation.
+      if (presentation && [editorial.titre, editorial.legende, editorial.texte].some(valeur => String(valeur || "").trim())) {
+        const complement = document.createElement("div");
+        complement.className = "lcdp-box-fiche-parc__box-text";
+        for (const valeur of [editorial.titre, editorial.legende, editorial.texte]) {
+          if (!String(valeur || "").trim()) continue;
+          const paragraphe = document.createElement("p");
+          paragraphe.textContent = String(valeur).trim();
+          complement.appendChild(paragraphe);
+        }
+        presentation.after(complement);
+      }
+    }
+    await ajouterGalerieParc(galerieSlot, parc, options, photoPrincipale ? 2 : 1, 4);
     const parcAvecAccesFiche = editorialPublic.accesfiche
       ? { ...parc, accesfiche: editorialPublic.accesfiche }
       : parc;
