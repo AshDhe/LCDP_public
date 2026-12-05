@@ -1543,19 +1543,6 @@
 
     slot.innerHTML = "";
 
-    if (!window.LCDP_carteEchelle?.pointParcApproximatif) {
-      chargementEchelleCarte ||= chargerScriptUneFois(construireUrlObjetFiche(options, "/JSBASE/04-carte-echelle.js")).catch(error => {
-        chargementEchelleCarte = null;
-        throw error;
-      });
-      await chargementEchelleCarte;
-    }
-    const moteurCarteCommun = window.LCDP_carteEchelle;
-    if (typeof moteurCarteCommun?.pointParcApproximatif !== "function" ||
-        typeof moteurCarteCommun?.rayonMarqueurParc !== "function") {
-      throw new Error("Module de localisation approximative indisponible.");
-    }
-
     const [fragment, reponseGeojson, fragmentRecto] = await Promise.all([
       chargerFragmentObjetFiche(options, "/HTMLBASE/04-carte-dynamique.html"),
       fetch(construireUrlObjetFiche(options, "/DATA/04-carte-dynamique.geojson"), {
@@ -1697,7 +1684,6 @@
       const largeurMesuree = rectangle.width || svg.clientWidth || 800;
       const hauteurMesuree = rectangle.height || svg.clientHeight || 450;
       // preserveAspectRatio="meet" : l’axe limitant détermine l’échelle réelle.
-      // Zones de parc : diamètre 36 px ; actif 46,8 px.
       const uniteEcran = Math.max(
         viewBoxCourante[2] / Math.max(1, largeurMesuree),
         viewBoxCourante[3] / Math.max(1, hauteurMesuree)
@@ -1706,14 +1692,6 @@
       const carteMobile = largeurMesuree <= 520;
       const tailleLibelle = Math.max(0.12, uniteEcran * (carteMobile ? 12.5 : 11));
       const decalageLibelle = Math.max(0.08, uniteEcran * (carteMobile ? 10 : 7));
-
-      coucheParcs
-        .querySelectorAll(".lcdp-carte-dynamique__marker")
-        .forEach((marker) => {
-          const estParcActif = marker.classList.contains("lcdp-carte-dynamique__marker--parc-actif");
-          const rayon = moteurCarteCommun.rayonMarqueurParc(uniteEcran, estParcActif);
-          marker.setAttribute("r", String(rayon));
-        });
 
       // Taille et couleurs volontairement identiques sur la carte du diaporama
       // et sur la fiche parc, sans dépendre des règles CSS contextuelles.
@@ -2215,7 +2193,8 @@
         longitude == null || latitude == null ||
         String(longitude).trim() === "" || String(latitude).trim() === ""
       )) return;
-      const point = moteurCarteCommun.pointParcApproximatif(longitude, latitude);
+      const rayonKm = Number(svg.dataset.lcdpCarteRayonZoneKm || 5);
+      const point = projeterCoordonnee(longitude, latitude, rayonKm);
 
       if (!point) return;
 
@@ -2226,7 +2205,7 @@
       const marker = creerElementSvg("circle");
       marker.setAttribute("cx", String(point.x));
       marker.setAttribute("cy", String(point.y));
-      marker.setAttribute("r", "0.1");
+      marker.setAttribute("r", String(point.rayonZone));
       marker.setAttribute("class", "lcdp-carte-dynamique__marker");
       marker.dataset.idparc = idparc;
       marker.dataset.statut = nettoyerTexte(parcCarte.statut).toLowerCase();
@@ -2243,7 +2222,7 @@
         marker.setAttribute("tabindex", "0");
         marker.removeAttribute("aria-hidden");
         marker.setAttribute("role", "button");
-        marker.setAttribute("aria-label", "Afficher " + (parcCarte.nom || parcCarte.nomparc || "le parc") + " — localisation approximative");
+        marker.setAttribute("aria-label", "Afficher " + (parcCarte.nom || parcCarte.nomparc || "le parc") + " — zone indicative de localisation");
         marker.addEventListener("keydown", (event) => {
           if (event.key !== "Enter" && event.key !== " ") return;
           event.preventDefault();
@@ -2304,7 +2283,14 @@
     appliquerViewBox();
     let controleurEchelle;
     try {
-      controleurEchelle = moteurCarteCommun.initialiser(carte);
+      if (!window.LCDP_carteEchelle) {
+        chargementEchelleCarte ||= chargerScriptUneFois(construireUrlObjetFiche(options, "/JSBASE/04-carte-echelle.js")).catch(error => {
+          chargementEchelleCarte = null;
+          throw error;
+        });
+        await chargementEchelleCarte;
+      }
+      controleurEchelle = window.LCDP_carteEchelle?.initialiser(carte);
     } catch (error) {
       console.warn("Échelle cartographique indisponible.", error);
     }
@@ -2353,11 +2339,13 @@
     return construireUrlSite("/OBJET" + (chemin || "/IMAG/PARC/cardlogo.webp"));
   }
 
-  function projeterCoordonnee(longitude, latitude) {
+  function projeterCoordonnee(longitude, latitude, rayonKm = 0) {
     const lon = Number(longitude);
     const lat = Number(latitude);
 
-    if (!Number.isFinite(lon) || !Number.isFinite(lat)) {
+    if (longitude == null || latitude == null ||
+        String(longitude).trim() === "" || String(latitude).trim() === "" ||
+        !Number.isFinite(lon) || !Number.isFinite(lat)) {
       return null;
     }
 
@@ -2367,7 +2355,9 @@
 
     return {
       x: ((lon + 180) / 360) * 1000,
-      y: (0.5 - Math.log((1 + sinus) / (1 - sinus)) / (4 * Math.PI)) * 1000
+      y: (0.5 - Math.log((1 + sinus) / (1 - sinus)) / (4 * Math.PI)) * 1000,
+      // Rayon en unités Mercator, indépendant du zoom et de la sélection.
+      rayonZone: rayonKm * 1000 / (2 * Math.PI * 6371.0088 * Math.cos(latitudeRadians))
     };
   }
 
