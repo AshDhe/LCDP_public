@@ -818,6 +818,21 @@ body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-commande-parcs-labels [d
   box-shadow: none;
 }
 
+/* Trois commandes de même largeur, sans passage à la ligne sur mobile. */
+body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-commande-parcs-veille [data-lcdp-commande-bar-actions] {
+  flex-wrap: nowrap;
+}
+body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-commande-parcs-veille [data-lcdp-commande-bar-actions] > .lcdp-ui-badge {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  max-width: 96px;
+  padding-inline: 5px;
+}
+body.lcdp-page-reserver #lcdp-commande-bar-reserver-slot #bouton-veille[hidden] {
+  display: none !important;
+}
+
 body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-commande-parcs-labels [data-lcdp-commande-bar-actions] > .lcdp-ui-badge .lcdp-box-commande-bar__icone {
   width: 14px;
   height: 14px;
