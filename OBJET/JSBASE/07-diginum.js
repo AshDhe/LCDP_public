@@ -122,6 +122,31 @@
       carte.appendChild(creer("lcdp-box-diginum__cancel", "Fermer", () => fermer(null)));
     }
 
+    // La dernière case du pavé de PLANIFIER reçoit une commande de sortie.
+    if (!modeMontant && hote.id === "lcdp-planifier-dialogues-slot") {
+      const boutonFermer = document.createElement("button");
+      boutonFermer.type = "button";
+      boutonFermer.className = "lcdp-box-diginum__touche lcdp-box-diginum__touche--fermer";
+      boutonFermer.setAttribute("aria-label", "Fermer");
+      const croix = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      croix.setAttribute("viewBox", "0 0 24 24");
+      croix.setAttribute("width", "20");
+      croix.setAttribute("height", "20");
+      croix.setAttribute("aria-hidden", "true");
+      croix.setAttribute("focusable", "false");
+      const trait = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      trait.setAttribute("d", "M6 6l12 12M18 6L6 18");
+      trait.setAttribute("fill", "none");
+      trait.setAttribute("stroke", "currentColor");
+      trait.setAttribute("stroke-width", "2.5");
+      trait.setAttribute("stroke-linecap", "round");
+      croix.appendChild(trait);
+      boutonFermer.appendChild(croix);
+      boutonFermer.addEventListener("click", () => fermer(null));
+      racine.querySelector(".lcdp-box-diginum__touches").appendChild(boutonFermer);
+      boutons.push(boutonFermer);
+    }
+
     // Touches optionnelles : aucun changement aux autres usages du Diginum.
     const codesSpeciaux = Array.isArray(options.codesSpeciaux)
       ? [...new Set(options.codesSpeciaux.map(valeur => String(valeur).toUpperCase())
