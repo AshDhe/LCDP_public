@@ -1204,3 +1204,24 @@ body.lcdp-page-reserver #lcdp-planifier-calendrier-slot
 [data-lcdp-card-jour-mois-number] {
   color: #172e45 !important;
 }
+
+/* Répartition dynamique du planning : les valeurs géométriques sont des données SVG. */
+.lcdp-plage-fermee { visibility: hidden; }
+.lcdp-planning-visuel {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+.lcdp-planning-visuel__gris-moyen { fill: #9ca09e; }
+.lcdp-planning-visuel__bleu-clair { fill: #cfe3f7; }
+.lcdp-planning-visuel__bleu-fonce { fill: #2f6fb3; }
+.lcdp-planning-visuel__violet { fill: #7b5aa6; }
+.lcdp-planning-visuel__orange-clair { fill: #ffd8a8; }
+.lcdp-planning-visuel__orange-fonce { fill: var(--lcdp-color-orange); }
+.lcdp-planning-visuel__vide { fill: var(--lcdp-color-surface); }
+.lcdp-planifier-heure--reservation > .lcdp-planning-visuel,
+.lcdp-planifier-heure--invitation > .lcdp-planning-visuel { display: none; }
