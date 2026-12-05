@@ -498,30 +498,6 @@
   margin-top: 0.9rem;
 }
 
-/* Fiche Parc : composant partagé, styles de base. */
-.lcdp-box-fiche-parc .lcdp-box-fiche-parc__card--organisee > .lcdp-box-fiche-parc__section > h3 {
-      margin: 0 0 12px;
-      padding-bottom: 9px;
-      border-bottom: 1px solid #edf0ea;
-      color: #23372a;
-      font-size: 1rem;
-      line-height: 1.3;
-      font-weight: 600;
-      letter-spacing: 0.025em;
-      text-transform: uppercase;
-    }
-
-.lcdp-box-fiche-parc .lcdp-box-fiche-parc__card--organisee .lcdp-box-fiche-parc__box-text {
-      padding: 0;
-      border: 0;
-      border-radius: 0;
-      background: transparent;
-      box-shadow: none;
-      color: #4d5a51;
-      font-size: .94rem;
-      line-height: 1.65;
-    }
-
 /* BOX TEXTE — contenu éditorial standard, titres, paragraphes et variantes. */
 .lcdp-boxtext {
   width: 100%;
@@ -1424,80 +1400,6 @@ body.lcdp-security-tunnel #preparation-contenu { text-align: left; }
   margin: 8px auto 0;
   border-radius: 2px;
   background: var(--lcdp-title-accent);
-}
-
-/* Fiche Parc intégrée : variantes partagées, anciennes feuilles dédiées. */
-:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) .lcdp-box-fiche-parc__section h3 {
-  font-size: .93rem !important;
-  line-height: 1.25;
-  margin: 0 0 7px;
-}
-
-:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) .lcdp-box-fiche-parc__box-text {
-  padding: 10px;
-  font-size: .82rem !important;
-  line-height: 1.46;
-  border-radius: 11px;
-}
-
-:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) .lcdp-box-fiche-parc__box-text p,
-:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) .lcdp-box-fiche-parc__section p {
-  font-size: .82rem !important;
-  line-height: 1.46;
-}
-
-:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
-.lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"] .lcdp-box-fiche-parc__card > .lcdp-box-fiche-parc__section > h3 {
-  margin: 0 0 12px !important;
-  padding: 8px 10px !important;
-  border-bottom: 0 !important;
-  border-radius: var(--lcdp-radius-medium, 8px);
-  background: var(--lcdp-fiche-parc-titre-fond, var(--lcdp-color-logo-green));
-  color: var(--lcdp-fiche-parc-titre-texte, #fff) !important;
-  font-size: .86rem !important;
-  font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: .045em;
-}
-
-:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
-.lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"] .lcdp-box-fiche-parc__box-text {
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  font-size: .88rem !important;
-  line-height: 1.58 !important;
-  color: #4a584d;
-}
-
-:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
-.lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"] .lcdp-box-fiche-parc__section p {
-  line-height: 1.55 !important;
-}
-
-@media (min-width: 768px) {
-:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
-  .lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"] .lcdp-box-fiche-parc__box-text {
-    font-size: .95rem !important;
-  }
-
-}
-
-.lcdp-box-fiche-parc__section:is([aria-label="Immersion dans le parc"], [aria-label="Immersion"]) {
-  --lcdp-fiche-parc-titre-fond: #f5d547;
-  --lcdp-fiche-parc-titre-texte: var(--lcdp-color-text);
-}
-
-.lcdp-box-fiche-parc__section:is([aria-label="Espace accessible au club"], [aria-label="Espace réservé"], [aria-label="La Clé du Parc"], [aria-label="Accès Ma Clé"]) {
-  --lcdp-fiche-parc-titre-fond: var(--lcdp-color-blue);
-}
-
-.lcdp-box-fiche-parc__section:is([aria-label="Ouverture en cours"], [aria-label="Ouverture du parc"]) {
-  --lcdp-fiche-parc-titre-fond: var(--lcdp-color-orange);
-  --lcdp-fiche-parc-titre-texte: var(--lcdp-color-text);
 }
 
 /* Audit transversal — lot 6, origine : lcdp-objets-specifiques.css */
@@ -4519,114 +4421,64 @@ body.lcdp-mes-acces-page .lcdp-mes-acces-entree__texte {
   overflow-wrap:anywhere;
 }
 
-/* FICHE PARC — textes transférés de la feuille des objets spécifiques. */
-.lcdp-box-fiche-parc .lcdp-box-fiche-parc__card--organisee .lcdp-box-fiche-parc__title {
-      font-size: clamp(1.45rem, 4vw, 2rem);
-      line-height: 1.18;
-      letter-spacing: -0.02em;
-      color: #23372a;
-      overflow-wrap: anywhere;
-    }
-
-.lcdp-box-fiche-parc .lcdp-box-fiche-parc__card--organisee .lcdp-box-fiche-parc__departement {
-      color: #667367;
-    }
-
+/* Fiche parc : propriétaire unique de la typographie et des bandeaux. */
 .lcdp-box-fiche-parc__title {
   margin: 0;
-  font-size: clamp(1.7rem, 7vw, 2.6rem);
-  line-height: 1.08;
+  color: var(--lcdp-color-text);
+  font-size: clamp(1.18rem, 4vw, 1.6rem);
+  line-height: 1.16;
   font-weight: 700;
-  color: var(--lcdp-color-text);
-}
-
-.lcdp-box-fiche-parc__section h3 {
-  margin: 0 0 var(--lcdp-space-2);
-  font-size: 1.35rem;
-  line-height: 1.2;
-  color: var(--lcdp-color-text);
-}
-
-.lcdp-box-fiche-parc__box-text p {
-  margin: 0;
-}
-
-@media (min-width: 768px) {
-
-.lcdp-box-fiche-parc__section h3 {
-    font-size: 1.755rem;
-  }
-
-.lcdp-box-fiche-parc__box-text,
-  .lcdp-box-fiche-parc__section p {
-    font-size: 1.125rem;
-  }
-
-}
-
-.lcdp-box-fiche-parc__box-text p.lcdp-box-fiche-parc__actualisation {
-  font-size: 0.88em;
-  font-style: italic;
-}
-
-.lcdp-box-fiche-parc--planifier-tunnel .lcdp-box-fiche-parc__departement {
-  margin: 5px 0 2px; font-size: .82rem; line-height: 1.3; font-weight: 400;
-  color: var(--lcdp-color-text-muted, #606b60);
-}
-
-.lcdp-box-fiche-parc__departement {
-  margin:5px 0 2px; font-size:.82rem; line-height:1.3;
-  font-weight:400; color:var(--lcdp-color-text-muted,#606b60);
-}
-
-.lcdp-box-fiche-parc__box-text {
-  width: 100%;
-  padding: var(--lcdp-space-3);
-  border: 1px solid var(--lcdp-color-border);
-  border-radius: var(--lcdp-radius-medium);
-  background: var(--lcdp-color-surface);
-  color: var(--lcdp-color-text-muted);
-  font-size: 1rem;
-  box-sizing: border-box;
-  line-height: 1.55;
-}
-
-.lcdp-box-fiche-parc__box-text p + p {
-  margin-top: var(--lcdp-space-3);
-}
-
-:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) .lcdp-box-fiche-parc__title {
-  font-size: clamp(1.2rem, 4.5vw, 1.48rem) !important;
-  line-height: 1.14;
-}
-
-:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) .lcdp-box-fiche-parc__departement {
-  font-size: .76rem;
-  line-height: 1.3;
-  margin: 3px 0 1px;
-}
-
-:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
-.lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"] .lcdp-box-fiche-parc__title {
-  font-size: clamp(1.18rem, 4vw, 1.55rem) !important;
-  line-height: 1.16 !important;
   letter-spacing: -.02em;
   overflow-wrap: anywhere;
 }
-
-@media (min-width: 768px) {
-
-:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
-  .lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"] .lcdp-box-fiche-parc__title {
-    font-size: 1.6rem !important;
-  }
-
+.lcdp-box-fiche-parc__departement {
+  margin: 3px 0 1px;
+  color: var(--lcdp-color-text-muted);
+  font-size: .82rem;
+  line-height: 1.3;
 }
-
-/* Fiche Parc : libellé de contact commun. */
-.lcdp-box-fiche-parc__contact-label {
-  text-decoration: underline;
-  text-underline-offset: 2px;
+.lcdp-box-fiche-parc__section > h3 {
+  margin: 0 0 var(--lcdp-space-2);
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--lcdp-radius-small);
+  background: var(--lcdp-fiche-parc-titre-fond, var(--lcdp-color-logo-green));
+  color: var(--lcdp-fiche-parc-titre-texte, #fff);
+  font-size: .86rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+}
+.lcdp-box-fiche-parc__section[aria-label="Immersion dans le parc"] {
+  --lcdp-fiche-parc-titre-fond: #f5d547;
+  --lcdp-fiche-parc-titre-texte: var(--lcdp-color-text);
+}
+.lcdp-box-fiche-parc__section:is([aria-label="Espace accessible au club"], [aria-label="La Clé du Parc"], [aria-label="Accès Ma Clé"]) {
+  --lcdp-fiche-parc-titre-fond: var(--lcdp-color-blue);
+}
+.lcdp-box-fiche-parc__section[aria-label="Ouverture en cours"] {
+  --lcdp-fiche-parc-titre-fond: var(--lcdp-color-orange);
+  --lcdp-fiche-parc-titre-texte: var(--lcdp-color-text);
+}
+.lcdp-box-fiche-parc__box-text {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--lcdp-color-text-muted);
+  font-size: .88rem;
+  line-height: 1.58;
+  overflow-wrap: anywhere;
+}
+.lcdp-box-fiche-parc__box-text p { margin: 0; font-size: inherit; line-height: inherit; }
+.lcdp-box-fiche-parc__box-text p + p { margin-top: var(--lcdp-space-2); }
+.lcdp-box-fiche-parc__actualisation { font-style: italic; }
+.lcdp-box-fiche-parc__contact-label { text-decoration: underline; text-underline-offset: 2px; }
+@media (min-width: 768px) {
+  .lcdp-box-fiche-parc__box-text { font-size: .95rem; }
 }
 
 /* Règles propriétaires transférées de cssbase.css. */
