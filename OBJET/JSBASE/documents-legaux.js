@@ -833,8 +833,31 @@
     true
   );
 
+  // Une publication est une référence métier d'opt-in, pas un second gabarit.
+  async function chargerReglementPublication(code, idPublication) {
+    if (!["reglement-app", "reglement-club"].includes(code) ||
+        !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(idPublication || "")) {
+      throw new Error("Publication du règlement introuvable.");
+    }
+    const cfg = window.SITE_CONFIG || {};
+    const endpoint = String(cfg.workerFormInscriptionMembreUrl || cfg.WORKER_FORM_INSCRIPTION_MEMBRE_URL || "").replace(/\/+$/, "");
+    if (!endpoint) throw new Error("Service de publication non configuré.");
+    const url = endpoint + "/reglement-publication?id=" + encodeURIComponent(idPublication);
+    const response = await fetch(url, {
+      method: "GET", credentials: "omit", cache: "no-store",
+      headers: { Accept: "application/json" }
+    });
+    const data = await response.json().catch(() => null);
+    if (!response.ok || data?.success !== true || data.document !== code ||
+        data.idpublication !== idPublication || !Array.isArray(data.blocs) || !data.blocs.length) {
+      throw new Error("Le règlement correspondant à cette publication est indisponible.");
+    }
+    return { titre: String(data.titre || ""), blocs: data.blocs };
+  }
+
   window.LCDP_DOCUMENTS_LEGAUX = Object.freeze({
     nettoyerHtml,
+    chargerReglementPublication,
     ouvrirMentionsLegales: () => ouvrirBoxMentions(),
     ouvrirProtectionMineurs: () => ouvrirBoxMentions(true),
     fermerMentionsLegales: fermerBoxMentions,
