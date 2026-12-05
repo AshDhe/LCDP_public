@@ -60,12 +60,10 @@ html[data-lcdp-css~="c085"] body.public-home .public-home__main::before {
 }
 
 html[data-lcdp-css~="c085"] body.public-home .public-home__bandeau-reserve {
-
   flex: 0 0 auto;
   min-width: 0;
-  width: 100%;
-
-  margin: .25rem 0 .75rem;
+  width: calc(100% + 2 * var(--lcdp-accueil-retrait-lateral, 0px));
+  margin: .25rem calc(-1 * var(--lcdp-accueil-retrait-lateral, 0px)) .75rem;
 }
 
 html[data-lcdp-css~="c085"] body.public-home .public-home__editorial-links {
