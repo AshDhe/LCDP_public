@@ -9291,11 +9291,17 @@ html .lcdp-dialogue-ref__bouton.lcdp-button--destructif-discret:is(:hover, :focu
   color: var(--lcdp-button-destructif-hover, #be123c);
 }
 
-/* FRANCE : couleur du bouton primaire de référence, dimensions du label conservées. */
+/* FRANCE : aplat du bouton primaire et contour compact net. */
 body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-commande-parcs-labels #bouton-changer-departement.lcdp-ui-badge--green {
   --lcdp-badge-fond: var(--lcdp-color-espace-accent, var(--lcdp-color-logo-green));
   --lcdp-badge-bordure: var(--lcdp-badge-fond);
   --lcdp-badge-texte: #fff;
+  appearance: none;
+  border-radius: 7px;
+  background-clip: border-box;
+  box-shadow: none;
+  text-shadow: none;
+  white-space: nowrap;
 }
 body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-commande-parcs-labels #bouton-changer-departement.lcdp-ui-badge--green:hover {
   --lcdp-badge-fond: var(--lcdp-color-espace-accent-hover, var(--lcdp-color-primary));
@@ -9427,6 +9433,8 @@ body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-commande-parcs-labels #b
 
 /* Commandes superposées sur la photo du parc : fermeture et changement. */
 body.lcdp-page-reserver :is(#lcdp-planifier-calendrier-slot, #lcdp-planifier-jour-overlay-slot) .lcdp-planifier-entete-photo .lcdp-planifier-filtre--parc {
+  box-sizing: border-box;
+  appearance: none;
   display: inline-flex !important;
   flex: 0 0 auto !important;
   align-items: center !important;
@@ -9438,9 +9446,13 @@ body.lcdp-page-reserver :is(#lcdp-planifier-calendrier-slot, #lcdp-planifier-jou
   min-height: 33px !important;
   padding: 0 11px !important;
   margin: 0 !important;
-  border: 1px solid var(--lcdp-filtre-bordure, #55733f) !important;
-  border-radius: 12px !important;
-  background: var(--lcdp-filtre-fond, var(--lcdp-color-logo-green, #55733f)) !important;
+  --lcdp-filtre-fond: var(--lcdp-color-espace-accent, var(--lcdp-color-logo-green, #55733f));
+  border: 1px solid var(--lcdp-filtre-fond) !important;
+  border-radius: 7px !important;
+  background: var(--lcdp-filtre-fond) !important;
+  background-clip: border-box !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
   font-family: var(--lcdp-font-main);
