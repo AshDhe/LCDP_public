@@ -1267,7 +1267,7 @@ body.lcdp-page-reserver :is(#lcdp-planifier-calendrier-slot, #lcdp-planifier-jou
   gap: 12px;
   width: 100%;
   min-width: 0;
-  margin-bottom: 8px;
+  margin-bottom: 4px;
 }
 body.lcdp-page-reserver :is(#lcdp-planifier-calendrier-slot, #lcdp-planifier-jour-overlay-slot) :is([data-lcdp-mois-suivi], [data-lcdp-jour-suivi]):empty {
   display: none;
@@ -1356,12 +1356,21 @@ body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-pied-moi
   justify-content: center !important;
 }
 body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-pied-mois .lcdp-planifier-ligne-parc {
+  --lcdp-planning-parc-taille: clamp(1.7rem, 6.3vw, 2rem);
   justify-content: flex-start !important;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-pied-mois .lcdp-planifier-parc-en-tete {
+  display: block;
+  flex: 0 1 auto;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-pied-mois .lcdp-planifier-parc-en-tete:not(.lcdp-ui-badge--neutral) {
-  font-size: clamp(1.7rem, 6.3vw, 2rem);
+  font-size: var(--lcdp-planning-parc-taille);
   line-height: 1.15;
   text-align: left;
-  justify-content: flex-start;
-  overflow-wrap: anywhere;
 }
