@@ -47,30 +47,13 @@
   min-width: 130px;
 }
 
-.lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"]
-  .lcdp-box-shift-detail-parc__close {
-  position: absolute;
-  top: var(--lcdp-space-4);
-  right: var(--lcdp-space-4);
-  float: none;
-  margin: 0;
-}
-
 .lcdp-box-shift-detail-parc
   .lcdp-box-calendrier-mois--shift-detail
   .lcdp-fiche-parc__commande-detail {
   margin-top: 12px !important;
 }
 
-@media (min-width: 768px) {
 
-.lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"]
-    .lcdp-box-shift-detail-parc__close {
-    top: var(--lcdp-space-5);
-    right: var(--lcdp-space-5);
-  }
-
-}
 
 /* Lot 8 bis — conteneur générique de boutons, extrait de lcdp-menu-burger.css. */
 :where(html) .lcdp-box-menu-bouton__list {
@@ -1971,38 +1954,6 @@ body.lcdp-page-hello > dialog.lcdp-contact-info[data-lcdp-contact-info="juridiqu
   opacity: .55;
   cursor: wait;
 }
-
-/* Fiche Parc publique — commandes lcdp-fiche-parc-wrapper.css */
-
-body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot .lcdp-box-shift-detail-parc__close {
-  position: absolute;
-  top: 11px;
-  right: 11px;
-  z-index: 5;
-}
-
-body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot
-[data-lcdp-box-shift-detail-parc][data-lcdp-shift-vue="fiche"] > .lcdp-box-shift-detail-parc__card
-> .lcdp-box-shift-detail-parc__close {
-  position: absolute !important;
-  top: 28px !important;
-  right: 21px !important;
-  width: 32px;
-  height: 32px;
-  margin: 0 !important;
-  float: none !important;
-}
-
-/* Fiche Parc publique — commandes lcdp-fiche-parc-vue-carte.css */
-
-/* Fiche Parc publique — dimension du picto de fermeture du gabarit organisé */
-
-:where(html:has(> body.lcdp-fiche-parc-publique)) .lcdp-box-fiche-parc .lcdp-box-fiche-parc__card--organisee .lcdp-box-fiche-parc__close {
-      width: 32px;
-      height: 32px;
-      font-size: 1.35rem;
-      color: #546354;
-    }
 
 /* Stripe — retour / abandon du paiement DFA et impayé */
 
@@ -4935,6 +4886,26 @@ button.lcdp-dactif-portrait:disabled { cursor: default; }
   opacity: .55;
   cursor: default;
 }
+
+/* Fermeture commune des vues intégrées de la fiche, de la carte et du planning. */
+:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) .lcdp-box-shift-detail-parc__close {
+  position: absolute;
+  top: var(--lcdp-space-2);
+  right: var(--lcdp-space-2);
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  float: none;
+  z-index: 5;
+  font-size: 1.35rem;
+}
+.lcdp-carte-dynamique--fiche-parc .lcdp-carte-dynamique__marker { pointer-events: all; }
+.lcdp-carte-dynamique--fiche-parc .lcdp-carte-dynamique__localite-marker {
+  fill: #202020;
+  stroke: #202020;
+  stroke-width: 2px;
+}
+.lcdp-carte-dynamique__photo-statique { cursor: default; }
 
 /* Commandes compactes de la fiche parc : une définition pour les deux vues. */
 .lcdp-box-fiche-parc__actions-barre > .lcdp-card-action {
@@ -8101,21 +8072,7 @@ body.lcdp-page-reserver .lcdp-planifier-dialogue-etat .lcdp-box-dialogue-bouton_
   cursor: wait;
 }
 
-:where(html:not(:has(> body.lcdp-fiche-parc-publique))):where(html[data-lcdp-css~="c075"]) .lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"] .lcdp-box-shift-detail-parc__close {
-  position: absolute;
-  top: var(--lcdp-space-4);
-  right: var(--lcdp-space-4);
-  float: none;
-  margin: 0;
-}
 
-@media (min-width: 768px) {
-:where(html:not(:has(> body.lcdp-fiche-parc-publique))):where(html[data-lcdp-css~="c075"]) .lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"] .lcdp-box-shift-detail-parc__close {
-    top: var(--lcdp-space-5);
-    right: var(--lcdp-space-5);
-  }
-
-}
 :where(html[data-lcdp-css~="c058"]) .lcdp-card-recto-verso__face--verso .lcdp-planifier-picto-planning {
   width: 15px;
   height: 15px;
