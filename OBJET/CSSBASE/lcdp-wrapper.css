@@ -964,21 +964,6 @@ html.lcdp-compte-bloque body>*:not(#lcdp-compte-bloque) {
   padding-top: var(--lcdp-space-3);
 }
 
-@media (min-width: 768px) {
-.lcdp-box-calendrier-mois,
-.lcdp-box-calendrier-jour,
-.lcdp-box-workflow-reservation {
-    padding: var(--lcdp-space-4);
-  }
-
-.lcdp-box-calendrier-mois__card,
-.lcdp-box-calendrier-jour__card,
-.lcdp-box-workflow-reservation__card {
-    max-height: calc(100vh - (var(--lcdp-space-4) * 2));
-    padding: var(--lcdp-space-5);
-  }
-}
-
 .lcdp-box-calendrier-mois.lcdp-box-calendrier-mois--mes-acces {
   position: static;
   inset: auto;
@@ -1208,6 +1193,21 @@ body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :i
   max-height: calc(100vh - (var(--lcdp-space-3) * 2));
   background: rgba(255, 255, 255, 0.97);
   transition: none;
+}
+
+@media (min-width: 768px) {
+.lcdp-box-calendrier-mois,
+.lcdp-box-calendrier-jour,
+.lcdp-box-workflow-reservation {
+    padding: var(--lcdp-space-4);
+  }
+
+.lcdp-box-calendrier-mois__card,
+.lcdp-box-calendrier-jour__card,
+.lcdp-box-workflow-reservation__card {
+    max-height: calc(100vh - (var(--lcdp-space-4) * 2));
+    padding: var(--lcdp-space-5);
+  }
 }
 
 .lcdp-box-workflow-reservation--calendrier-mois .lcdp-box-workflow-reservation__card {
