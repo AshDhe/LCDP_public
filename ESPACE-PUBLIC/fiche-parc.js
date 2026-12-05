@@ -2067,12 +2067,12 @@
         else titre.textContent = titreClassique;
       }
       // Modèle de cartouche identique à PLANIFIER, quel que soit l'espace :
-      // photo et nom court, sans second contenu divergent pour le public.
+      // photo et nom complet en majuscules, préfixe compris.
       if (media) {
         media.classList.add("lcdp-box-card-parc__media--avec-nom");
         const nomImage = card.querySelector("[data-lcdp-card-parc-nom-image]");
         if (nomImage) {
-          nomImage.textContent = nomParcAffiche(titreClassique);
+          nomImage.textContent = titreClassique;
         }
         card.querySelector(".lcdp-box-card-parc__body")?.remove();
       }
