@@ -47,3 +47,32 @@
 .lcdp-wrapper-panier__offres .lcdp-box-liste-card__header {
   gap: 0;
 }
+
+/* Écran de démarrage : uniquement la composition des objets. */
+.lcdp-wrapper-panier__identite,
+.lcdp-selecteur-date-panier,
+.lcdp-selecteur-date-panier__choix {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lcdp-space-3);
+  width: 100%;
+  min-width: 0;
+}
+.lcdp-wrapper-panier__identite {
+  align-items: center;
+  text-align: center;
+  gap: var(--lcdp-space-1);
+}
+.lcdp-wrapper-panier__identite > p,
+.lcdp-selecteur-date-panier__recap > p {
+  margin: 0;
+}
+.lcdp-selecteur-date-panier__recap {
+  text-align: center;
+}
+.lcdp-selecteur-date-panier__choix > .lcdp-box-champ-formulaire {
+  align-self: center;
+}
+.lcdp-wrapper-panier__content > .lcdp-dialogue-ref__actions {
+  margin-top: 0;
+}
