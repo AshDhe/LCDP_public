@@ -329,7 +329,8 @@ body.lcdp-mes-acces-page .lcdp-box-liste-card--mes-acces .lcdp-mes-acces-filtres
 
 /* Dégagement sous le titre et sa commande de repli, uniquement ouvert. */
 .lcdp-planifier-legende-autorisations .lcdp-box-legende__contenu > [data-lcdp-repli-contenu]:not([hidden]) {
-  padding-block-start: 10px;
+  margin-block-start: 16px;
+  padding-block-start: 0;
 }
 
 :is(#lcdp-lightbox-slot, #lcdp-planifier-calendrier-slot) [data-lcdp-box-calendrier-mois]
@@ -425,7 +426,7 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-sl
   padding: 7px 11px 8px !important;
   background: #fff;
   border: 1px solid #edf0f4;
-  border-radius: 20px;
+  border-radius: 12px;
   box-shadow: 0 2px 5px rgba(15,23,42,.07);
   overflow: visible;
 }
@@ -438,11 +439,13 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-sl
 /* En-tête de l'objet filtre : titre à gauche, commande de repli à droite.
    Les deux colonnes restent sur la même rangée dans les vues mois et jour. */
 .lcdp-planifier-legende-autorisations .lcdp-box-legende__contenu > [data-lcdp-repli-entete] {
-  display: grid;
+  display: grid !important;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
+  gap: 8px;
   width: 100%;
   min-width: 0;
+  padding: 0;
 }
 
 .lcdp-planifier-legende-autorisations [data-lcdp-repli-entete] > .lcdp-box-legende__titre {
@@ -524,7 +527,7 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-legend
   margin: 9px 0 0;
   padding: 7px 10px 8px;
   border: 1px solid #edf0f4;
-  border-radius: 16px;
+  border-radius: 12px;
   background: white;
   box-shadow: 0 2px 5px rgba(15,23,42,.07);
   box-sizing: border-box;
