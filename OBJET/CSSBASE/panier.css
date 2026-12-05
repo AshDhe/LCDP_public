@@ -126,9 +126,20 @@
   min-width: 0;
   font-size: clamp(1rem, 4vw, 1.4rem);
 }
+.lcdp-date-jour-panier__calendrier .lcdp-box-calendrier-mois__body {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 290px;
+  margin-inline: auto;
+}
+.lcdp-date-jour-panier__calendrier .lcdp-box-calendrier-mois__weekdays,
+.lcdp-date-jour-panier__calendrier .lcdp-box-calendrier-mois__grid {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
 .lcdp-date-jour-panier__calendrier .lcdp-box-calendrier-mois__grid {
   min-height: 0;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-auto-rows: 34px;
 }
 .lcdp-date-jour-panier__calendrier > p {
   margin: 0;
