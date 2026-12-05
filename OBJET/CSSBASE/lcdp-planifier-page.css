@@ -387,10 +387,35 @@ body.lcdp-page-reserver .lcdp-box-workflow-planning {
   padding: 14px 12px 24px;
 }
 
-/* Le wrapper mensuel occupe toute la largeur utile sous le bandeau. */
+/* Mensuel : occuper toute la largeur utile du wrapper, sans décentrage
+   dû à la gouttière de défilement sur ordinateur. */
 body.lcdp-page-reserver:not(:is(.lcdp-planifier-vue-parcs-active, .lcdp-planifier-vue-jour-active, .lcdp-planifier-vue-fiche-active))
   .lcdp-planifier-wrapper > .lcdp-site-main > .lcdp-box-workflow-planning:has(#lcdp-planifier-calendrier-slot:not([hidden]) > [data-lcdp-box-calendrier-mois]) {
   padding-inline: 0;
+}
+
+@media (min-width: 768px) {
+  body.lcdp-page-reserver:not(:is(.lcdp-planifier-vue-parcs-active, .lcdp-planifier-vue-jour-active, .lcdp-planifier-vue-fiche-active))
+    .lcdp-planifier-wrapper > .lcdp-site-main:has(> .lcdp-box-workflow-planning:not([hidden]) #lcdp-planifier-calendrier-slot:not([hidden]) > [data-lcdp-box-calendrier-mois]) {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-gutter: stable both-edges;
+  }
+
+  body.lcdp-page-reserver:not(:is(.lcdp-planifier-vue-parcs-active, .lcdp-planifier-vue-jour-active, .lcdp-planifier-vue-fiche-active))
+    .lcdp-planifier-wrapper > .lcdp-site-main > .lcdp-box-workflow-planning:not([hidden]):has(#lcdp-planifier-calendrier-slot:not([hidden]) > [data-lcdp-box-calendrier-mois]),
+  body.lcdp-page-reserver:not(:is(.lcdp-planifier-vue-parcs-active, .lcdp-planifier-vue-jour-active, .lcdp-planifier-vue-fiche-active))
+    .lcdp-planifier-wrapper > .lcdp-site-main > .lcdp-box-workflow-planning:not([hidden]) :is(.lcdp-page-container, .lcdp-page-content, #lcdp-planifier-calendrier-slot, [data-lcdp-box-calendrier-mois]) {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: auto;
+    max-height: none;
+    margin-inline: auto;
+  }
 }
 
 body.lcdp-page-reserver .lcdp-box-workflow-planning .lcdp-page-content.lcdp-stack-large {
