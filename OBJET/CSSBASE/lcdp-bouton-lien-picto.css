@@ -9369,3 +9369,44 @@ html .lcdp-dialogue-ref__bouton.lcdp-button--destructif-discret:is(:hover, :focu
   width: 22px;
   height: 22px;
 }
+
+/* Fiche parc : pictogrammes blancs autonomes du bandeau de présentation. */
+.lcdp-box-fiche-parc__actions-bandeau > .lcdp-box-fiche-parc__picto-bandeau {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 2px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  border-radius: 6px;
+}
+.lcdp-box-fiche-parc__actions-bandeau > .lcdp-box-fiche-parc__picto-bandeau > img {
+  display: block;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  pointer-events: none;
+}
+.lcdp-box-fiche-parc__actions-bandeau > [data-lcdp-fiche-parc-action-carte] > img {
+  border: 2px solid #fff;
+  border-radius: 5px;
+  padding: 2px;
+  width: 23px;
+  height: 23px;
+}
+.lcdp-box-fiche-parc__actions-bandeau > .lcdp-box-fiche-parc__picto-bandeau:is(:hover, :focus-visible) {
+  background: rgba(255,255,255,.16);
+}
+.lcdp-box-fiche-parc__actions-bandeau > .lcdp-box-fiche-parc__picto-bandeau:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}

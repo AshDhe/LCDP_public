@@ -524,6 +524,24 @@
 
     if (titrePresentation) {
       titrePresentation.textContent = "Le parc";
+      const actionsBandeau = document.createElement("span");
+      actionsBandeau.className = "lcdp-box-fiche-parc__actions-bandeau";
+      [carteDansVueDediee ? boutonCarte : null, boutonPartager].forEach((action) => {
+        if (!action) return;
+        action.className = "lcdp-box-fiche-parc__picto-bandeau";
+        action.querySelector(".lcdp-card-action-libelle")?.remove();
+        actionsBandeau.append(action);
+      });
+      if (actionsBandeau.childElementCount) {
+        titrePresentation.classList.add("lcdp-box-fiche-parc__titre-avec-actions");
+        // Le titre reste un h3 ; les commandes interactives sont ses voisines.
+        const bandeau = document.createElement("div");
+        bandeau.className = "lcdp-box-fiche-parc__bandeau-presentation";
+        titrePresentation.before(bandeau);
+        bandeau.append(titrePresentation, actionsBandeau);
+      }
+      const actionsEntete = fiche.querySelector("[data-lcdp-fiche-parc-actions]");
+      if (actionsEntete && !actionsEntete.childElementCount) actionsEntete.remove();
     }
 
     if (boutonPartager) {
