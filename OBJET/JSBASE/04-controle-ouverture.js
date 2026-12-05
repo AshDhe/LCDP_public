@@ -227,7 +227,7 @@
       const contexte=donneesValides(await requete('da','/contexte',signal,{delai:20000}),'Impossible de vérifier le droit d’abonnement.',d=>d?.ok===true||d?.success===true);
       const statut=situationOuvertureDa(contexte);
       if(statut==='inconnu'||(statut==='validee'&&r))return {refus:refus('Droit d’abonnement','Le droit d’abonnement ne peut pas être vérifié. Veuillez réessayer.','DA_INCONNUE')};
-      if(statut==='absente'||statut==='renouvelable')return {refus:refus('Droit d’abonnement (DA) nécessaire',statut==='absente'?'Vous ne disposez pas encore d’un droit d’abonnement. Vous pouvez faire votre demande de DA.':'Votre précédente demande de DA n’a pas été accordée. Vous pouvez faire une nouvelle demande.','DA_INVALIDE',{proposerDa:true})};
+      if(statut==='absente'||statut==='renouvelable')return {refus:refus('Droit d’abonnement (DA) nécessaire','Un droit d’abonnement (DA) valide est nécessaire pour s’abonner.','DA_INVALIDE',{proposerDa:true})};
       if(statut==='encours')return {refus:refus('Demande de DA en cours','Votre demande de DA est à l’étude.','DA_EN_COURS')};
       if(statut==='refusee'){const date=Date.parse(contexte.datenext);return {refus:refus('Droit d’abonnement non accordé',Number.isFinite(date)?'Vous pouvez faire une nouvelle demande à partir du '+new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris'}).format(new Date(date))+'.':'Vous ne pouvez pas faire de nouvelle demande actuellement.','DA_REFUSEE')};}
     }
@@ -330,7 +330,7 @@
           b.className='lcdp-dialogue-ref__bouton lcdp-dialogue-ref__bouton--principal lcdp-button--compact lcdp-button--foret';
           b.textContent=label;
           bouton.className='lcdp-dialogue-ref__bouton lcdp-dialogue-ref__bouton--secondaire lcdp-button--compact lcdp-button--neutre';
-          bouton.textContent='Annuler';
+          bouton.textContent='Fermer';
           zone.prepend(b); actions.unshift([b,valeur]);
         } else {
           b.className='lcdp-dialogue-ref__bouton lcdp-dialogue-ref__bouton--secondaire'; b.textContent=label; zone.append(b); actions.push([b,valeur]);
