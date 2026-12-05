@@ -282,7 +282,7 @@
       const erreur = verifierFormulaire(form);
 
       if (erreur) {
-        await afficherAlerte(erreur);
+        await afficherAlerte(erreur, "", "saisie");
         return;
       }
 
@@ -322,7 +322,7 @@
             ? result.erreurs[0]
             : result?.message || "Erreur lors de l’envoi du formulaire.";
 
-          await afficherAlerte(expliciterErreurIdentite(messageErreur, data));
+          await afficherAlerte(expliciterErreurIdentite(messageErreur, data), "", profilRefusInscription(response.status, result));
 
           if(result?.reason==="reglements_modifies") {
             // Aucun consentement n'est reporté vers une version nouvelle.
@@ -518,6 +518,12 @@
     return String(email||"").length<=254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || "").trim());
   }
 
+  function profilRefusInscription(statut, result) {
+    return ((statut === 400 || statut === 422) && Array.isArray(result?.erreurs) && result.erreurs.length > 0)
+      || (statut >= 400 && statut < 500 && result?.reason === "reglements_modifies")
+      || statut === 429 ? "saisie" : null;
+  }
+
   async function afficherAlerte(message, redirectUrl = "", profil = null) {
     const slot = document.getElementById("lcdp-lightbox-slot");
     const alerteObligatoire = Boolean(redirectUrl);
@@ -536,7 +542,8 @@
     slot.innerHTML = "";
 
     try {
-      const information = profil === "information";
+      const inscriptionEnregistree = profil === "information";
+      const information = inscriptionEnregistree || profil === "saisie";
       const fragment = await window.LCDP_chargerFragmentObjet(information
         ? "/HTMLBASE/02-dialogue-reference-information.html"
         : "/HTMLBASE/02-dialogue-reference-erreur.html");
@@ -555,9 +562,9 @@
         throw new Error("Structure du dialogue incomplète.");
       }
 
-      titre.textContent = information ? "Inscription enregistrée" : "Erreur";
+      titre.textContent = inscriptionEnregistree ? "Inscription enregistrée" : information ? "Information" : "Erreur";
       messageElement.textContent = texteMessage;
-      boutonOk.textContent = information ? "Continuer" : "Fermer";
+      boutonOk.textContent = inscriptionEnregistree ? "Continuer" : "Fermer";
 
       await new Promise((resolve) => {
         let termine = false;
