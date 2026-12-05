@@ -135,7 +135,7 @@
   }
 
   // Même contexte et mêmes conditions d'éligibilité que le worker DA.
-  // Ne jamais assimiler une session absente ou une erreur réseau à une DA absente.
+  // Ne jamais assimiler une session absente ou une erreur réseau à un DA absent.
   function determinerSituationDa(data, maintenant = Date.now()) {
     if (!data || !Object.hasOwn(data, "statuda") || !Object.hasOwn(data, "daactive")) return { type: "inconnu" };
     const statut = String(data.statuda ?? "").trim().toLowerCase();
@@ -371,7 +371,7 @@
     }
     if (situation.type === "contexte-da") {
       situation = await lireSituationDaSouscription();
-      // Une divergence entre deux lectures n'est jamais présentée comme une DA en cours.
+      // Une divergence entre deux lectures n'est jamais présentée comme une demande de DA en cours.
       if (situation.type === "encours" || situation.type === "validee") situation = { type: "inconnu" };
     }
     const destination = bouton === carteAbonnement ? bouton.dataset.lcdpDestinationAbonnement : bouton.getAttribute("href") ? bouton.href : null;
