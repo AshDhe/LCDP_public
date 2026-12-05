@@ -308,6 +308,12 @@
   overflow-wrap: break-word;
 }
 
+/* Le titre occupe l’espace entre le numéro de chapitre et la commande de repli. */
+:where(html[data-lcdp-css~="c083"]) .lcdp-page-document-legal .lcdp-document-legal__content [data-lcdp-rubrique-repliable] > .lcdp-boxtext__title > span {
+  flex: 1 1 0%;
+  text-align: left;
+}
+
 :where(html[data-lcdp-css~="c083"]) .lcdp-page-document-legal .lcdp-document-legal__content .lcdp-boxtext__content, :where(html[data-lcdp-css~="c083"]) .lcdp-legal-lightbox__section .lcdp-boxtext__content {
   box-sizing: border-box;
   display: block;
