@@ -143,7 +143,7 @@
     if (cssDialogueReference) return cssDialogueReference;
     cssDialogueReference = (async () => {
       for (const nom of ['lcdp-bouton-lien-picto.css', 'lcdp-boite-dialogue.css']) {
-        const href = urlObjet('/CSSBASE/' + nom + '?v=20261201-css-proprietaires-v3');
+        const href = urlObjet('/CSSBASE/' + nom);
         if ([...document.querySelectorAll('link[rel="stylesheet"][href]')].some(lien => { const actuel = new URL(lien.href, document.baseURI); const cible = new URL(href, document.baseURI); return actuel.origin === cible.origin && (actuel.pathname === cible.pathname || actuel.pathname.endsWith('/lcdp-central-mobile-first.css')); })) continue;
         await new Promise((resolve, reject) => {
           const lien = document.createElement('link');

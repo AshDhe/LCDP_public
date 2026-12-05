@@ -21,7 +21,7 @@
 
   async function chargerRessources() {
     const [html, geo, rows] = await Promise.all([
-      charger(urlObjet("HTMLBASE/01-box-carte-nationale.html?v=20261202-carte-nationale-v1"), { cache: "no-cache" }, false),
+      charger(urlObjet("HTMLBASE/01-box-carte-nationale.html"), { cache: "no-cache" }, false),
       charger(window.SITE_CONFIG.objetUrl("/DATA/04-carte-dynamique.geojson"), undefined, true),
       charger(projectUrl + "/rest/v1/dptmt?select=code,presence&order=code", {
         headers: { apikey: publishableKey, Accept: "application/json" },

@@ -309,7 +309,7 @@ window.SITE_BASE = window.SITE_CONFIG?.publicBaseUrl || window.SITE_CONFIG?.site
       return {
         titre: carrousel.titre,
         images: carrousel.images.map((im,index) => ({
-          src: "/OBJET/IMAG/CARROUSEL/" + carrousel.dossier + "/IMAG_" + (index+1) + ".webp?v=" + encodeURIComponent(data.revision),
+          src: "/OBJET/IMAG/CARROUSEL/" + carrousel.dossier + "/IMAG_" + (index+1) + ".webp",
           alt: String(im.alt || ""), texte: String(im.titre || ""), legende: String(im.legende || "")
         }))
       };

@@ -4,7 +4,7 @@
   async function chargerModele() {
     if (!modeleEnCours) {
       modeleEnCours = (async () => {
-        const url = window.SITE_CONFIG.objetUrl("/HTMLBASE/04-card-abo-standard-detail.html?v=20261203-card-abo-v3");
+        const url = window.SITE_CONFIG.objetUrl("/HTMLBASE/04-card-abo-standard-detail.html");
         const r = await fetch(url, {cache:"no-cache",credentials:"omit",signal:AbortSignal.timeout(15000)});
         if (!r.ok) throw Error("Carte abonnement standard détail indisponible.");
         const doc = new DOMParser().parseFromString(await r.text(),"text/html");

@@ -7,7 +7,7 @@
   function chargerModele() {
     if (!modelePromesse) {
       modelePromesse = (async () => {
-        const url = new URL("../HTMLBASE/01-box-accordeon.html?v=20261202-accordeon-v1", scriptUrl).href;
+        const url = new URL("../HTMLBASE/01-box-accordeon.html", scriptUrl).href;
         const reponse = await fetch(url, { cache: "no-cache" });
         if (!reponse.ok) throw new Error("Gabarit accordéon indisponible.");
         const template = document.createElement("template");

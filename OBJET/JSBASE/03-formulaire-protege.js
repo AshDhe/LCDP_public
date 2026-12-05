@@ -22,7 +22,7 @@
    const base = String(config.objetBaseUrl || config.OBJET_BASE || ((window.SITE_BASE || '') + '/OBJET')).replace(/\/$/,'');
    const objet = chemin => base ? base + chemin : '../OBJET' + chemin;
    for (const nom of ['lcdp-bouton-lien-picto.css', 'lcdp-boite-dialogue.css']) {
-      const css = objet('/CSSBASE/' + nom + '?v=20261201-css-proprietaires-v3');
+      const css = objet('/CSSBASE/' + nom);
       if ([...document.querySelectorAll('link[rel="stylesheet"][href]')].some(lien => { const actuel = new URL(lien.href, document.baseURI); const cible = new URL(css, document.baseURI); return actuel.origin === cible.origin && (actuel.pathname === cible.pathname || actuel.pathname.endsWith('/lcdp-central-mobile-first.css')); })) continue;
       await new Promise((resolve, reject) => {
         const lien = document.createElement('link');
@@ -112,7 +112,7 @@
   if(contactProtege){
    const c=window.SITE_CONFIG||{};
    const base=String(c.objetBaseUrl||c.OBJET_BASE||((window.SITE_BASE||'..')+'/OBJET')).replace(/\/+$/,'');
-   const href=typeof c.objetUrl==='function'?c.objetUrl('/CSSBASE/lcdp-attente.css?v=20261126-v1'):base+'/CSSBASE/lcdp-attente.css?v=20261126-v1';
+   const href=typeof c.objetUrl==='function'?c.objetUrl('/CSSBASE/lcdp-attente.css'):base+'/CSSBASE/lcdp-attente.css';
    if(!document.querySelector('link[data-lcdp-attente-css]')){
     const lien=document.createElement('link');lien.rel='stylesheet';lien.href=href;lien.setAttribute('data-lcdp-attente-css','');document.head.appendChild(lien);
    }

@@ -35,7 +35,7 @@
     const focusInitial = document.activeElement;
     try {
       for (const nom of ['lcdp-bouton-lien-picto.css', 'lcdp-boite-dialogue.css']) {
-        const hrefCss = objetUrl('/CSSBASE/' + nom + '?v=20261201-css-proprietaires-v3');
+        const hrefCss = objetUrl('/CSSBASE/' + nom);
         if ([...document.querySelectorAll('link[rel="stylesheet"][href]')].some(lien => { const actuel = new URL(lien.href, document.baseURI); const cible = new URL(hrefCss, document.baseURI); return actuel.origin === cible.origin && (actuel.pathname === cible.pathname || actuel.pathname.endsWith('/lcdp-central-mobile-first.css')); })) continue;
         await new Promise((resolve, reject) => {
           const feuille = document.createElement('link');

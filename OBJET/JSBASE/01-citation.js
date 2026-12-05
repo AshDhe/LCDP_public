@@ -6,7 +6,7 @@
   let modelePromesse;
 
   async function chargerModele() {
-    const reponse = await fetch(urlObjet("HTMLBASE/01-box-citation.html?v=20261202-citation-v1"), { cache: "no-cache" });
+    const reponse = await fetch(urlObjet("HTMLBASE/01-box-citation.html"), { cache: "no-cache" });
     if (!reponse.ok) throw new Error("Fragment citation indisponible.");
     const template = document.createElement("template");
     template.innerHTML = (await reponse.text()).trim();
@@ -46,7 +46,7 @@
     const listes = document.querySelectorAll("[data-lcdp-citations-editoriales]");
     if (!listes.length) return;
     try {
-      const reponse = await fetch(urlObjet("DATA/01-citations-editoriales.json?v=20261202-citation-v1"), { cache: "no-cache" });
+      const reponse = await fetch(urlObjet("DATA/01-citations-editoriales.json"), { cache: "no-cache" });
       if (!reponse.ok) throw new Error("Citations éditoriales indisponibles.");
       const data = await reponse.json();
       if (data.schema !== 1 || !Array.isArray(data.citations)) throw new Error("Données de citations invalides.");

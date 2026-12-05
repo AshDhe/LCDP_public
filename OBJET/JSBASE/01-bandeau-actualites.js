@@ -9,7 +9,7 @@
   let gabaritsEnCours;
   function preparer(){
     if(!gabaritsEnCours)gabaritsEnCours=(async()=>{
-      const chemin='/HTMLBASE/01-box-bandeau-actualites.html?v=20261202-bandeau-actualites-v1';
+      const chemin='/HTMLBASE/01-box-bandeau-actualites.html';
       const r=await fetch(typeof cfg.objetUrl==='function'?cfg.objetUrl(chemin):url('/OBJET'+chemin),{cache:'no-cache'});
       if(!r.ok)throw Error('Gabarit du bandeau actualités indisponible');
       const modele=document.createElement('template');modele.innerHTML=await r.text();

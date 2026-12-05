@@ -306,7 +306,7 @@
       // Distinguer les deux points d'entrée publics du même workflow.
       const source = bouton === bienfaiteur && /\/membre-bienfaiteur\.html$/.test(window.location.pathname)
         ? "membre-bienfaiteur" : "boutique";
-      const destination = urlMembre("/ESPACE-MEMBRE/reserver-membre.html?mode=aboreza&origine=" + source + "&vue=" + (bouton === bienfaiteur ? "dfa&v=20261204-information-reference-v5" : "abonnement"));
+      const destination = urlMembre("/ESPACE-MEMBRE/reserver-membre.html?mode=aboreza&origine=" + source + "&vue=" + (bouton === bienfaiteur ? "dfa" : "abonnement"));
       if (bouton === carteAbonnement) bouton.dataset.lcdpDestinationAbonnement = destination;
       else bouton.href = destination;
     } catch (error) {
