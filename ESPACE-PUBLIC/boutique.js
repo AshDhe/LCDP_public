@@ -316,11 +316,11 @@
   }
 
   function situationSouscriptionDepuisIndex(session) {
-    const compte = window.LCDP_controleCommande?.situation(session) || "inconnu";
+    const compte = window.LCDP_controleOuverture?.situation(session) || "inconnu";
     if (compte !== "actif") return {type:compte};
     if (!Object.hasOwn(session, "statuda")) return { type: "inconnu" };
     const statut = String(session.statuda ?? "").trim().toLowerCase();
-    if (!window.LCDP_controleCommande.refusFonctionnalite(session,"abonnement")) return { type: "validee" };
+    if (!window.LCDP_controleOuverture.refusFonctionnalite(session,"abonnement")) return { type: "validee" };
     if (statut === "encours") return { type: "encours" };
     if (statut === "non" || statut === "") return { type: "contexte-da" };
     return { type: "inconnu" };
@@ -346,7 +346,7 @@
   }
 
   async function autoriserCommandeBoutique(session) {
-    const type = window.LCDP_controleCommande?.situation(session) || "inconnu";
+    const type = window.LCDP_controleOuverture?.situation(session) || "inconnu";
     if (type === "actif") return true;
     const situation = {type:type === "inconnu" ? "session-inconnue" : type};
     if (type === "compte-ferme") situation.dateLimite = await lireDateLimiteFermetureBoutique();
@@ -354,33 +354,24 @@
     return false;
   }
 
-  for (const bouton of boutonsSouscription) protegerActionBoutique(bouton, async session => {
-    if (!await autoriserCommandeBoutique(session)) return false;
-    if (bouton === bienfaiteur) {
-      // Aucun contrôle de DA pour ce parcours.
-      if (!bouton.hasAttribute("href")) {
-        await ouvrirDialogueBoutique({type:"session-inconnue"});
-        return false;
-      }
-      window.location.assign(bouton.href);
-      return true;
-    }
-    let situation = situationSouscriptionDepuisIndex(session);
-    if (situation.type === "compte-ferme") {
-      situation.dateLimite = await lireDateLimiteFermetureBoutique();
-    }
-    if (situation.type === "contexte-da") {
-      situation = await lireSituationDaSouscription();
-      // Une divergence entre deux lectures n'est jamais présentée comme une demande de DA en cours.
-      if (situation.type === "encours" || situation.type === "validee") situation = { type: "inconnu" };
-    }
-    const destination = bouton === carteAbonnement ? bouton.dataset.lcdpDestinationAbonnement : bouton.getAttribute("href") ? bouton.href : null;
-    if (situation.type === "validee" && destination) {
-      window.location.assign(destination);
-      return true;
-    }
-    await ouvrirDialogueBoutique(situation.type === "validee" ? {type: "inconnu"} : situation);
-  }, true);
+  function protegerCommandeBoutique(bouton,fonctionnalite,destination){
+    if(!bouton)return;
+    actionsReservees.add(bouton);
+    bouton.addEventListener('click',async event=>{
+      event.preventDefault();
+      if(controleBoutiqueEnCours)return;
+      controleBoutiqueEnCours=true;
+      try{
+        const controle=window.LCDP_controleOuverture;
+        if(!controle)throw new Error('Contrôleur indisponible.');
+        if(!destination)throw new Error('Destination indisponible.');
+        const resultat=await controle.ouvrir({fonctionnalite,destination,origine:/\/membre-bienfaiteur\.html$/.test(location.pathname)?'membre-bienfaiteur':'boutique',retourSessionInactive:true});
+        if(resultat==='non_connecte')await ouvrirDialogueBoutique({type:'connexion'});
+      }catch(e){console.error(e);await ouvrirDialogueBoutique({type:'session-inconnue'});}
+      finally{controleBoutiqueEnCours=false;}
+    });
+  }
+  for(const bouton of boutonsSouscription)protegerCommandeBoutique(bouton,bouton===bienfaiteur?'commande':'abonnement',bouton===carteAbonnement?bouton.dataset.lcdpDestinationAbonnement:bouton.getAttribute('href')?bouton.href:null);
 
   // Les accessoires ne sont pas encore commercialisés, quel que soit l'état de connexion.
   listes.forEach(lien => {
@@ -489,16 +480,7 @@
 
   // La DFA individuelle conserve son propre tunnel ; les deux boutons
   // de souscription utilisent le même contrôle et la même entrée ABO-RÉZA.
-  if (don && etatDon) protegerActionBoutique(don, async session => {
-    if (!await autoriserCommandeBoutique(session)) return false;
-    const situation = await lireSituationDaSouscription();
-    if (situation.type !== "validee") {
-      await ouvrirDialogueBoutique(situation);
-      return;
-    }
-    window.location.assign(urlMembre("/ESPACE-MEMBRE/dfa-membre.html?origine=boutique&vue=versement"));
-    return true;
-  }, true);
+  if(don&&etatDon)protegerCommandeBoutique(don,'dfa',urlMembre('/ESPACE-MEMBRE/dfa-membre.html?origine=boutique&vue=versement'));
 
   const journee = document.getElementById("lcdp-boutique-journee-benevole") || document.querySelector('a[href$="/journee-benevole.html"]');
   if (journee) protegerActionBoutique(journee, () => {
