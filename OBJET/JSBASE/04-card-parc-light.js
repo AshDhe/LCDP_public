@@ -169,7 +169,7 @@
     const afficher = actif => {
       for (const [bouton, bulle] of infobulles) bulle.hidden = bouton !== actif;
     };
-    pied.addEventListener("pointerleave", () => afficher(document.activeElement));
+    pied.addEventListener("pointerleave", () => afficher(null));
     for (const [bouton, texte] of [[planning, disponible ? "Planning" : "Ouverture de ce parc prochainement."], [info, "Informations"]]) {
       bouton.removeAttribute("title");
       const bulle = document.createElement("span");
@@ -185,10 +185,19 @@
       }
       bouton.setAttribute("aria-describedby", bulle.id);
       infobulles.set(bouton, bulle);
-      bouton.addEventListener("pointerenter", () => afficher(bouton));
-      bouton.addEventListener("focus", () => afficher(bouton));
+      bouton.addEventListener("pointerenter", event => {
+        if (event.pointerType !== "touch") afficher(bouton);
+      });
+      bouton.addEventListener("focus", () => {
+        if (bouton.matches(":focus-visible")) afficher(bouton);
+      });
       bouton.addEventListener("blur", () => afficher(null));
-      bouton.addEventListener("keydown", event => { if (event.key === "Escape") afficher(null); });
+      // Une activation ouvre la fonctionnalité, jamais une infobulle persistante.
+      bouton.addEventListener("pointerdown", () => afficher(null));
+      bouton.addEventListener("click", () => afficher(null));
+      bouton.addEventListener("keydown", event => {
+        if (["Escape", "Enter", " "].includes(event.key)) afficher(null);
+      });
       pied.appendChild(bulle);
     }
   }
