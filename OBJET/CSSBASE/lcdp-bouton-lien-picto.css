@@ -672,7 +672,7 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__ferm
   font-family: var(--lcdp-font-main);
   font-size: 0.95rem;
   line-height: 1.2;
-  font-weight: 600;
+  font-weight: var(--lcdp-button-graisse-action);
   text-align: center;
   text-decoration: none;
   white-space: normal;
@@ -715,9 +715,12 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__ferm
 }
 
 .lcdp-button-primary {
+  --lcdp-button-graisse-fond-colore: var(--lcdp-button-graisse-action);
   background: var(--lcdp-color-espace-accent, var(--lcdp-color-logo-green));
   border-color: var(--lcdp-color-espace-accent, var(--lcdp-color-logo-green));
   color: #ffffff;
+
+  font-weight: var(--lcdp-button-graisse-action);
 }
 
 .lcdp-button-primary:hover {
@@ -740,10 +743,13 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__ferm
 }
 
 .lcdp-button-orange, .lcdp-dialogue-ref__bouton--orange {
+  --lcdp-button-graisse-fond-colore: var(--lcdp-button-graisse-action);
   background: var(--lcdp-color-orange);
   border-color: var(--lcdp-color-orange);
   color: #000;
   -webkit-text-fill-color: currentColor;
+
+  font-weight: var(--lcdp-button-graisse-action);
 }
 
 .lcdp-button-orange:hover, .lcdp-dialogue-ref__bouton--orange:hover {
@@ -778,9 +784,12 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__ferm
 }
 
 .lcdp-button-filtre-abonnement-actif {
+  --lcdp-button-graisse-fond-colore: var(--lcdp-button-graisse-action);
   background: var(--lcdp-color-orange);
   border-color: var(--lcdp-color-orange);
   color: #ffffff;
+
+  font-weight: var(--lcdp-button-graisse-action);
 }
 
 .lcdp-button-filtre-abonnement-actif:hover {
@@ -865,7 +874,7 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__ferm
   border-width: 3px;
   font-size: clamp(1.45rem, 7vw, 2rem);
   line-height: 1.05;
-  font-weight: 800;
+  font-weight: var(--lcdp-button-graisse-action);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   box-shadow: 0 14px 30px rgba(31, 42, 36, 0.16);
@@ -877,6 +886,7 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__ferm
 }
 
 .lcdp-button-accueil-orange {
+  --lcdp-button-graisse-fond-colore: var(--lcdp-button-graisse-action);
   background: var(--lcdp-color-orange);
   border: 1px solid var(--lcdp-color-orange);
   appearance: none;
@@ -884,6 +894,8 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__ferm
   text-shadow: none;
   color: #fff;
   -webkit-text-fill-color: currentColor;
+
+  font-weight: var(--lcdp-button-graisse-action);
 }
 
 .lcdp-button-accueil-orange:hover {
@@ -894,12 +906,15 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__ferm
 }
 
 :is(.lcdp-button-accueil-green,.lcdp-button--foret,.lcdp-dialogue-ref__bouton--principal) {
+  --lcdp-button-graisse-fond-colore: var(--lcdp-button-graisse-action);
   background: var(--lcdp-color-espace-accent, var(--lcdp-color-logo-green));
   border: 1px solid var(--lcdp-color-espace-accent, var(--lcdp-color-logo-green));
   color: #ffffff;
   text-shadow: none;
   appearance: none;
   -webkit-appearance: none;
+
+  font-weight: var(--lcdp-button-graisse-action);
 }
 
 :is(.lcdp-button-accueil-green,.lcdp-button--foret,.lcdp-dialogue-ref__bouton--principal):hover {
@@ -909,12 +924,15 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__ferm
 }
 
 .lcdp-button-accueil-blue {
+  --lcdp-button-graisse-fond-colore: var(--lcdp-button-graisse-action);
   background: var(--lcdp-color-blue);
   border: 1px solid var(--lcdp-color-blue);
   color: #ffffff;
   text-shadow: none;
   appearance: none;
   -webkit-appearance: none;
+
+  font-weight: var(--lcdp-button-graisse-action);
 }
 
 .lcdp-button-accueil-blue:hover {
@@ -1149,7 +1167,7 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__ferm
 .public-home__action-label {
   font-size: .75rem;
   line-height: 1rem;
-  font-weight: 700;
+  font-weight: var(--lcdp-button-graisse-action);
   letter-spacing: .1em;
   text-transform: uppercase;
 }
@@ -1169,6 +1187,7 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__ferm
 
 :root {
   --lcdp-button-haut-etroit-width: clamp(140px, calc(50vw - 42px), 180px);
+  --lcdp-button-graisse-action: 600;
 }
 
 .lcdp-app-wrapper :is(.lcdp-actions-centrees,.lcdp-box-formulaire__actions) > :is(a,button).lcdp-button.lcdp-button--haut-etroit,
@@ -1247,7 +1266,7 @@ html .lcdp-app-wrapper :is(.lcdp-button,.lcdp-dialogue-ref__bouton):is(.lcdp-but
   max-width: 100%;
   font-size: .8125rem;
   line-height: 1.28;
-  font-weight: 900;
+  font-weight: var(--lcdp-button-graisse-action);
   letter-spacing: .015em;
   color: #fff;
   text-transform: uppercase;
@@ -1259,7 +1278,7 @@ html .lcdp-app-wrapper :is(.lcdp-button,.lcdp-dialogue-ref__bouton):is(.lcdp-but
 html .lcdp-app-wrapper :is(.lcdp-button,.lcdp-dialogue-ref__bouton):is(.lcdp-button--deux-niveaux,[data-lcdp-boutique-liste],#lcdp-boutique-bienfaiteur):has(> span > br):has(> span > strong) > span {
   font-size: .625rem;
   line-height: 1.6;
-  font-weight: 700;
+  font-weight: var(--lcdp-button-graisse-action);
   letter-spacing: .055em;
   color: var(--lcdp-button-fleche-color);
   -webkit-text-fill-color: var(--lcdp-button-fleche-color);
@@ -1268,7 +1287,7 @@ html .lcdp-app-wrapper :is(.lcdp-button,.lcdp-dialogue-ref__bouton):is(.lcdp-but
 html .lcdp-app-wrapper :is(.lcdp-button,.lcdp-dialogue-ref__bouton):is(.lcdp-button--deux-niveaux,[data-lcdp-boutique-liste],#lcdp-boutique-bienfaiteur):has(> span > br) > span > strong {
   font-size: .8125rem;
   line-height: 1.28;
-  font-weight: 900;
+  font-weight: var(--lcdp-button-graisse-action);
   letter-spacing: .015em;
   color: #fff;
   -webkit-text-fill-color: #fff;
@@ -1295,9 +1314,12 @@ html .lcdp-app-wrapper :is(.lcdp-button,.lcdp-dialogue-ref__bouton):is(.lcdp-but
 }
 
 .lcdp-button.lcdp-button-compte {
+  --lcdp-button-graisse-fond-colore: var(--lcdp-button-graisse-action);
   background: var(--lcdp-compte-color);
   border-color: var(--lcdp-compte-color);
   color: #fff;
+
+  font-weight: var(--lcdp-button-graisse-action);
 }
 
 .lcdp-button.lcdp-button-compte:hover,.lcdp-button.lcdp-button-compte:focus-visible {
@@ -1387,7 +1409,7 @@ html .lcdp-app-wrapper :is(.lcdp-button,.lcdp-dialogue-ref__bouton):is(.lcdp-but
   background:#e7e5e4;color:var(--lcdp-modal-ink);
 }
 
-[data-lcdp-paiement-cb-dialogue] [data-lcdp-paiement-cb-payer] {min-height:64px;padding:14px 18px;font-size:15px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;background:#4b6333;background-image:linear-gradient(to bottom right,#4e6838,#3d522c);border-color:#4b6333;color:#fff;box-shadow:0 4px 10px rgb(75 99 51 / 15%);}
+[data-lcdp-paiement-cb-dialogue] [data-lcdp-paiement-cb-payer] {min-height:64px;padding:14px 18px;font-size:15px;font-weight:var(--lcdp-button-graisse-action);letter-spacing:.04em;text-transform:uppercase;background:#4b6333;background-image:linear-gradient(to bottom right,#4e6838,#3d522c);border-color:#4b6333;color:#fff;box-shadow:0 4px 10px rgb(75 99 51 / 15%);}
 
 [data-lcdp-paiement-cb-dialogue] [data-lcdp-paiement-cb-payer]:hover:not(:disabled) {background:#3d5129;}
 
@@ -1562,7 +1584,7 @@ body.lcdp-page-hello > dialog.lcdp-contact-info[data-lcdp-contact-info="juridiqu
   border-radius: var(--lcdp-radius-medium);
   font-size: 1.25rem;
   line-height: 1;
-  font-weight: 800;
+  font-weight: var(--lcdp-button-graisse-fond-colore, 800);
   letter-spacing: 0.05em;
 }
 
@@ -1578,6 +1600,7 @@ body.lcdp-page-hello > dialog.lcdp-contact-info[data-lcdp-contact-info="juridiqu
 }
 
 .lcdp-cle-action--checkout {
+  --lcdp-button-graisse-fond-colore: var(--lcdp-button-graisse-action);
   background: var(--lcdp-color-blue);
   border-color: var(--lcdp-color-blue);
   color: #ffffff;
@@ -1603,7 +1626,7 @@ body.lcdp-page-hello > dialog.lcdp-contact-info[data-lcdp-contact-info="juridiqu
 
 /* Commandes — actions complémentaires du formulaire Stripe Elements. */
 
-.lcdp-stripe-page .lcdp-stripe__payer {display:block;width:100%;margin:22px 0 0;padding:15px 18px;background:#4b6333;color:#fff;border:1px solid #4b6333;border-radius:16px;cursor:pointer;font-family:inherit;font-size:15px;font-weight:600;box-shadow:0 3px 7px #1c19171a}
+.lcdp-stripe-page .lcdp-stripe__payer {display:block;width:100%;margin:22px 0 0;padding:15px 18px;background:#4b6333;color:#fff;border:1px solid #4b6333;border-radius:16px;cursor:pointer;font-family:inherit;font-size:15px;font-weight:var(--lcdp-button-graisse-action);box-shadow:0 3px 7px #1c19171a}
 
 .lcdp-stripe-page .lcdp-stripe__payer:hover:not(:disabled) {background:#3d5129}
 
@@ -1699,7 +1722,7 @@ body.lcdp-page-hello > dialog.lcdp-contact-info[data-lcdp-contact-info="juridiqu
   gap: 8px;
   font-size: clamp(0.9072rem, 4.32vw, 1.0584rem);
   line-height: 1.12;
-  font-weight: 700;
+  font-weight: var(--lcdp-button-graisse-fond-colore, 700);
   letter-spacing: 0.01em;
   text-align: center;
   text-transform: none;
@@ -1722,9 +1745,12 @@ body.lcdp-page-hello > dialog.lcdp-contact-info[data-lcdp-contact-info="juridiqu
 
 .lcdp-card--commandes
   .lcdp-card-action--vert-plein {
+  --lcdp-button-graisse-fond-colore: var(--lcdp-button-graisse-action);
   border-color: var(--lcdp-color-espace-accent, var(--lcdp-color-logo-green));
   background: var(--lcdp-color-espace-accent, var(--lcdp-color-logo-green));
   color: #ffffff;
+
+  font-weight: var(--lcdp-button-graisse-action);
 }
 
 .lcdp-card--commandes
@@ -1750,9 +1776,12 @@ body.lcdp-page-hello > dialog.lcdp-contact-info[data-lcdp-contact-info="juridiqu
 
 .lcdp-card--commandes
   .lcdp-card-action--orange-plein {
+  --lcdp-button-graisse-fond-colore: var(--lcdp-button-graisse-action);
   border-color: var(--lcdp-color-orange);
   background: var(--lcdp-color-orange);
   color: #ffffff;
+
+  font-weight: var(--lcdp-button-graisse-action);
 }
 
 .lcdp-card--commandes
@@ -3821,7 +3850,7 @@ body.lcdp-formulaire-unifie .lcdp-box-formulaire__actions .lcdp-button-primary:w
   font: inherit;
   font-size: 12px;
   line-height: 1.3;
-  font-weight: 600;
+  font-weight: var(--lcdp-button-graisse-action);
   text-align: center;
   white-space: normal;
   overflow-wrap: anywhere;
@@ -3838,7 +3867,7 @@ body.lcdp-formulaire-unifie .lcdp-box-formulaire__actions .lcdp-button-primary:w
 
 /* Les boutons d’action compacts reprennent la typographie standard. */
 :is(.lcdp-button--compact,.lcdp-dialogue-ref__bouton):is(.lcdp-button-accueil-orange,.lcdp-button-accueil-blue,.lcdp-button-accueil-green,.lcdp-button--foret,.lcdp-dialogue-ref__bouton--principal) {
-  font-weight: 600;
+  font-weight: var(--lcdp-button-graisse-action);
 }
 
 :is(.lcdp-button--neutre,.lcdp-dialogue-ref__bouton--secondaire) {
@@ -3851,10 +3880,13 @@ body.lcdp-formulaire-unifie .lcdp-box-formulaire__actions .lcdp-button-primary:w
 :is(.lcdp-button--neutre,.lcdp-dialogue-ref__bouton--secondaire):hover { background: #fafaf9; color: #1c1917; }
 
 :is(.lcdp-button--destructif,.lcdp-dialogue-ref__bouton--suppression) {
+  --lcdp-button-graisse-fond-colore: var(--lcdp-button-graisse-action);
   background: var(--lcdp-button-destructif,#e90046);
   border: 1px solid var(--lcdp-button-destructif,#e90046);
   color: #fff;
   box-shadow: 0 1px 2px rgba(0,0,0,.05);
+
+  font-weight: var(--lcdp-button-graisse-action);
 }
 
 :is(.lcdp-button--destructif,.lcdp-dialogue-ref__bouton--suppression):hover { background: var(--lcdp-button-destructif-hover,#be123c); border-color: var(--lcdp-button-destructif-hover,#be123c); }
@@ -3882,7 +3914,7 @@ html [data-lcdp-dialogue-reference="choix"] [data-lcdp-dialogue-action="confirme
   border: 1px solid var(--lcdp-form-action-background);
   color: #fff;
   -webkit-text-fill-color: currentColor;
-  font-weight: 600;
+  font-weight: var(--lcdp-button-graisse-action);
 }
 
 html [data-lcdp-box-dialogue-champ]:not(.lcdp-dialogue-ref--suppression,.lcdp-dialogue-ref--erreur,.lcdp-dialogue-ref--alerte) [data-lcdp-dialogue-champ-submit]:not(.lcdp-button--destructif,.lcdp-dialogue-ref__bouton--suppression):is(:hover,:focus-visible):not(:disabled),
@@ -4416,8 +4448,11 @@ html[data-lcdp-css~="c085"] .lcdp-boutique-services > .public-home__action {
 
 #lcdp-mes-acces-slot .lcdp-card-acces-planifie
       .lcdp-acces-verso-ligne-acces .lcdp-acces-verso-acces-bouton {
+  --lcdp-button-graisse-fond-colore: var(--lcdp-button-graisse-action);
       background:#4b6333!important;border-color:#4b6333!important;color:#fff!important;
-    }
+    
+  font-weight: var(--lcdp-button-graisse-action);
+}
 
 #lcdp-mes-acces-slot .lcdp-card-acces-planifie
       .lcdp-acces-verso-ligne-acces .lcdp-acces-verso-acces-bouton:hover {
@@ -4876,11 +4911,14 @@ html[data-lcdp-css~="c085"] body.public-home :is(.public-home__editorial-links, 
 /* Boutons communs des cartes Parc (dont les cartes de MES ACCÈS).
    Une même variante impose les mêmes couleurs et le même pictogramme sur toutes les cartes. */
 .lcdp-card-actions--reserver > .lcdp-card-action--vert-plein {
+  --lcdp-button-graisse-fond-colore: var(--lcdp-button-graisse-action);
   background: var(--lcdp-color-espace-accent, var(--lcdp-color-logo-green)) !important;
   border-color: var(--lcdp-color-espace-accent, var(--lcdp-color-logo-green)) !important;
   color: #fff !important;
   opacity: 1 !important;
   filter: none !important;
+
+  font-weight: var(--lcdp-button-graisse-action);
 }
 .lcdp-card-actions--reserver > .lcdp-card-action--vert-plein:hover {
   background: var(--lcdp-color-espace-accent-hover, var(--lcdp-color-primary)) !important;
@@ -5004,7 +5042,7 @@ button.lcdp-dactif-portrait:disabled { cursor: default; }
   font-family: var(--lcdp-font-main) !important;
   font-size: .82rem !important;
   line-height: 1.15 !important;
-  font-weight: 700 !important;
+  font-weight: var(--lcdp-button-graisse-action) !important;
   letter-spacing: 0 !important;
   white-space: nowrap !important;
 }
@@ -5055,7 +5093,7 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) :is(#lcdp-planifier-fiche-ove
   font-family: var(--lcdp-font-main) !important;
   font-size: 0.82rem !important;
   line-height: 1.15 !important;
-  font-weight: 700 !important;
+  font-weight: var(--lcdp-button-graisse-fond-colore, 700) !important;
   letter-spacing: 0 !important;
   text-align: center !important;
   white-space: nowrap !important;
@@ -5295,7 +5333,7 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) :is(#lcdp-planifier-fiche-ove
   font-family: var(--lcdp-font-main);
   font-size: 0.95rem;
   line-height: 1.1;
-  font-weight: 700;
+  font-weight: var(--lcdp-button-graisse-fond-colore, 700);
   text-decoration: none;
 
 }
@@ -5315,20 +5353,26 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) :is(#lcdp-planifier-fiche-ove
 .lcdp-box-fiche-parc__action-reserver:hover,
 .lcdp-fiche-parc__commande-detail .lcdp-box-calendrier-mois__action-reserver,
 .lcdp-fiche-parc__commande-detail .lcdp-box-calendrier-mois__action-reserver:hover {
+  --lcdp-button-graisse-fond-colore: var(--lcdp-button-graisse-action);
   border-color: #3C71B1 !important;
   border-radius: var(--lcdp-radius-button) !important;
   background: #3C71B1 !important;
   color: #ffffff !important;
+
+  font-weight: var(--lcdp-button-graisse-action);
 }
 
 .lcdp-box-fiche-parc__action-planning,
 .lcdp-box-fiche-parc__action-planning:hover,
 .lcdp-fiche-parc__commande-detail .lcdp-button-primary,
 .lcdp-fiche-parc__commande-detail .lcdp-button-primary:hover {
+  --lcdp-button-graisse-fond-colore: var(--lcdp-button-graisse-action);
   border-color: #EBA042 !important;
   border-radius: var(--lcdp-radius-button) !important;
   background: #EBA042 !important;
   color: #ffffff !important;
+
+  font-weight: var(--lcdp-button-graisse-action);
 }
 
 .lcdp-box-fiche-parc__partage,
@@ -5390,7 +5434,7 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) :is(#lcdp-planifier-fiche-ove
   font-family: var(--lcdp-font-main);
   font-size: 0.95rem;
   line-height: 1.1;
-  font-weight: 700;
+  font-weight: var(--lcdp-button-graisse-action);
   text-decoration: none;
   white-space: nowrap;
 }
@@ -5417,7 +5461,7 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) :is(#lcdp-planifier-fiche-ove
   box-sizing: border-box;
   font-size: 0.95rem !important;
   line-height: 1.1 !important;
-  font-weight: 700 !important;
+  font-weight: var(--lcdp-button-graisse-fond-colore, 700) !important;
   letter-spacing: 0 !important;
   white-space: nowrap;
 }
@@ -5536,7 +5580,7 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) :is(#lcdp-planifier-fiche-ove
   flex: 0 0 auto !important;
   font-size: clamp(0.9072rem, 4.32vw, 1.0584rem) !important;
   line-height: 1.12 !important;
-  font-weight: 700 !important;
+  font-weight: var(--lcdp-button-graisse-fond-colore, 700) !important;
   letter-spacing: 0.01em !important;
   text-align: center !important;
   text-transform: none !important;
@@ -6577,7 +6621,7 @@ body.lcdp-page-reserver .lcdp-paiement-refonte .lcdp-box-card-recaporder__action
   font-family: var(--lcdp-font-main);
   font-size: 0.86rem;
   line-height: 1;
-  font-weight: 700;
+  font-weight: var(--lcdp-button-graisse-fond-colore, 700);
   letter-spacing: 0.045em;
   text-align: center;
   text-decoration: none !important;
@@ -6823,7 +6867,7 @@ body.lcdp-page-reserver .lcdp-paiement-refonte .lcdp-box-card-recaporder__action
   font-family: var(--lcdp-font-main);
   font-size: 0.86rem;
   line-height: 1;
-  font-weight: 700;
+  font-weight: var(--lcdp-button-graisse-fond-colore, 700);
   letter-spacing: 0.045em;
   text-align: center;
   text-decoration: none !important;
@@ -7625,7 +7669,7 @@ body.lcdp-page-reserver .lcdp-aboreza-suivi__case--faite {
   border-radius: var(--lcdp-radius-button);
   font-family: var(--lcdp-font-main);
   font-size: 0.73rem;
-  font-weight: 700;
+  font-weight: var(--lcdp-button-graisse-fond-colore, 700);
   line-height: 1.05;
   letter-spacing: 0;
   white-space: normal;
@@ -7904,7 +7948,7 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete
   -webkit-text-fill-color: var(--lcdp-filtre-premier-plan, var(--lcdp-filtre-texte)) !important;
   font-family: var(--lcdp-font-main);
   font-size: .75rem !important;
-  font-weight: 800 !important;
+  font-weight: var(--lcdp-button-graisse-action) !important;
   line-height: 1 !important;
   letter-spacing: .025em !important;
   white-space: nowrap;
@@ -8339,11 +8383,14 @@ body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-commande-parcs-modes [da
 
 body.lcdp-page-reserver .lcdp-planifier-parcs-diaporama
 .lcdp-card-actions--reserver .lcdp-card-action--orange-plein {
+  --lcdp-button-graisse-fond-colore: var(--lcdp-button-graisse-action);
   background: var(--lcdp-color-logo-green) !important;
   border-color: var(--lcdp-color-logo-green) !important;
   color: #fff !important;
   opacity: 1 !important;
   filter: none !important;
+
+  font-weight: var(--lcdp-button-graisse-action);
 }
 
 body.lcdp-page-reserver .lcdp-planifier-parcs-diaporama
@@ -8485,7 +8532,7 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot
   gap: 8px;
   font-size: clamp(0.9072rem, 4.32vw, 1.0584rem);
   line-height: 1.12;
-  font-weight: 700;
+  font-weight: var(--lcdp-button-graisse-fond-colore, 700);
   letter-spacing: 0.01em;
   text-align: center;
   text-transform: none;
@@ -8507,9 +8554,12 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot
 }
 
 :where(html:not(:has(> body.lcdp-fiche-parc-publique))):where(html[data-lcdp-css~="c059"]) .lcdp-card--commandes .lcdp-card-action--vert-plein {
+  --lcdp-button-graisse-fond-colore: var(--lcdp-button-graisse-action);
   border-color: var(--lcdp-color-espace-accent, var(--lcdp-color-logo-green));
   background: var(--lcdp-color-espace-accent, var(--lcdp-color-logo-green));
   color: #ffffff;
+
+  font-weight: var(--lcdp-button-graisse-action);
 }
 
 :where(html:not(:has(> body.lcdp-fiche-parc-publique))):where(html[data-lcdp-css~="c059"]) .lcdp-card--commandes .lcdp-card-action--vert-plein:hover {
@@ -8531,9 +8581,12 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot
 }
 
 :where(html:not(:has(> body.lcdp-fiche-parc-publique))):where(html[data-lcdp-css~="c059"]) .lcdp-card--commandes .lcdp-card-action--orange-plein {
+  --lcdp-button-graisse-fond-colore: var(--lcdp-button-graisse-action);
   border-color: var(--lcdp-color-orange);
   background: var(--lcdp-color-orange);
   color: #ffffff;
+
+  font-weight: var(--lcdp-button-graisse-action);
 }
 
 :where(html:not(:has(> body.lcdp-fiche-parc-publique))):where(html[data-lcdp-css~="c059"]) .lcdp-card--commandes .lcdp-card-action--orange-plein:hover {
