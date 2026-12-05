@@ -1342,51 +1342,82 @@ body.lcdp-page-reserver :is(#lcdp-planifier-calendrier-slot, #lcdp-planifier-jou
   justify-self: center;
 }
 
-/* Espace de respiration avant les modes et identité du parc en pied du mois. */
-body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-pied-mois {
+/* En-tête photographique du planning : mêmes proportions que la Card Parc Light. */
+body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-page-header.lcdp-planifier-entete-photo,
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-photo {
+  display: block;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0 0 4px;
+  padding: 0;
+}
+body.lcdp-page-reserver :is(#lcdp-planifier-calendrier-slot, #lcdp-planifier-jour-overlay-slot) .lcdp-planifier-entete-photo > .lcdp-box-card-parc__media {
+  border-radius: var(--lcdp-radius-large, 16px);
+  isolation: isolate;
+}
+body.lcdp-page-reserver :is(#lcdp-planifier-calendrier-slot, #lcdp-planifier-jour-overlay-slot) .lcdp-planifier-photo-titres {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: var(--lcdp-space-3);
-  width: 100%;
-  min-width: 0;
-  margin-top: 16px;
-}
-body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-pied-mois .lcdp-planifier-entete-identite,
-body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-pied-mois .lcdp-planifier-actions-filtres:not(.lcdp-planifier-ligne-parc) {
-  justify-content: center !important;
-}
-body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-pied-mois .lcdp-planifier-ligne-parc {
-  --lcdp-planning-parc-taille: clamp(1.7rem, 6.3vw, 2rem);
-  justify-content: flex-start !important;
   align-items: flex-start;
-  flex-wrap: nowrap;
-  gap: 8px;
+  gap: 4px;
+  padding: 10px 52px 24px 20px;
+  background: linear-gradient(rgba(0,0,0,.62), transparent);
 }
-body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-pied-mois .lcdp-planifier-parc-en-tete {
+body.lcdp-page-reserver :is(#lcdp-planifier-calendrier-slot, #lcdp-planifier-jour-overlay-slot) .lcdp-planifier-photo-titres > .lcdp-planifier-titre-page {
+  margin: 0;
+  padding: 0;
+  color: #fff;
+  text-align: left;
+  font-size: clamp(1.25rem, 5vw, 1.75rem);
+  line-height: 1.15;
+}
+body.lcdp-page-reserver :is(#lcdp-planifier-calendrier-slot, #lcdp-planifier-jour-overlay-slot) .lcdp-planifier-photo-titres > :is(#mention-statut-membre, .lcdp-planifier-jour-statut) {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 !important;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: #e2e8f0;
+  color: #475569;
+  font-size: .75rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: left !important;
+}
+body.lcdp-page-reserver :is(#lcdp-planifier-calendrier-slot, #lcdp-planifier-jour-overlay-slot) .lcdp-planifier-entete-photo .lcdp-planifier-ligne-parc {
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  gap: 8px;
+  padding: 8px 12px 5px 20px;
+}
+body.lcdp-page-reserver :is(#lcdp-planifier-calendrier-slot, #lcdp-planifier-jour-overlay-slot) .lcdp-planifier-entete-photo .lcdp-planifier-ligne-parc .lcdp-box-card-parc__nom-image {
   display: block;
-  flex: 0 1 auto;
+  flex: 1 1 0;
   min-width: 0;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-size: clamp(1.25rem, 3.4vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
   white-space: normal;
   overflow-wrap: anywhere;
 }
-body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-pied-mois .lcdp-planifier-parc-en-tete:not(.lcdp-ui-badge--neutral) {
-  font-size: var(--lcdp-planning-parc-taille);
-  line-height: 1.15;
-  text-align: left;
+body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-box-calendrier-mois__card:has(> .lcdp-planifier-entete-photo) > .lcdp-box-calendrier-mois__header {
+  padding: 0 !important;
 }
-
-/* En-tête compact du planning de garantie : conserver le statut et le suivi. */
-body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-box-calendrier-mois__card:has(> [data-lcdp-mois-suivi]:not(:empty)) > .lcdp-page-header {
-  margin: 0 0 2px !important;
-  padding-block: 0;
-  gap: 0;
-}
-body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-box-calendrier-mois__card:has(> [data-lcdp-mois-suivi]:not(:empty)) #mention-statut-membre {
-  margin: 2px auto !important;
-}
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-box-calendrier-jour__header:has([data-lcdp-jour-suivi]:not(:empty)) .lcdp-planifier-jour-statut {
-  margin: 1px 0 !important;
-}
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-jour:has([data-lcdp-jour-suivi]:not(:empty)) {
-  row-gap: 2px;
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-jour:has([data-lcdp-jour-suivi]) {
+  gap: 4px;
 }
