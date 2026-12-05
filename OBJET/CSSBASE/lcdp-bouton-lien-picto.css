@@ -1877,7 +1877,7 @@ body.lcdp-page-hello > dialog.lcdp-contact-info[data-lcdp-contact-info="juridiqu
 
 .lcdp-box-fiche-parc--publique [data-lcdp-fiche-parc-action-partager],
 .lcdp-box-fiche-parc--publique [data-lcdp-fiche-parc-action-planning] {
-  background:#f2a23a !important; border-color:#f2a23a !important; color:#fff !important;
+  background-color:var(--lcdp-color-orange) !important; border-color:var(--lcdp-color-orange) !important; color:#fff !important;
 }
 
 .lcdp-box-fiche-parc--publique [data-lcdp-fiche-parc-action-partager] .lcdp-card-action-icone,
@@ -5018,20 +5018,19 @@ button.lcdp-dactif-portrait:disabled { cursor: default; }
 .lcdp-box-fiche-parc__actions-barre :is([data-lcdp-fiche-parc-action-partager], [data-lcdp-fiche-parc-action-carte]),
 :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
 .lcdp-box-shift-detail-parc[data-lcdp-shift-vue="carte"]
-.lcdp-box-fiche-parc__actions-barre [data-lcdp-fiche-parc-action-partager] {
+.lcdp-box-fiche-parc__actions-barre :is([data-lcdp-fiche-parc-action-partager], [data-lcdp-fiche-parc-action-le-parc]) {
   box-sizing: border-box;
   display: inline-flex !important;
   flex: 0 0 auto !important;
-  width: auto !important;
+  width: var(--lcdp-button-haut-etroit-width) !important;
   min-width: 0 !important;
   max-width: 100% !important;
   min-height: 40px !important;
-  height: auto !important;
+  height: 40px !important;
   padding: 7px 12px !important;
   margin: 0 !important;
-  border: 1px solid #e59834 !important;
+  border: 1px solid transparent !important;
   border-radius: 8px !important;
-  background: #e59834 !important;
   color: #fff !important;
   align-items: center !important;
   justify-content: center !important;
@@ -5045,7 +5044,7 @@ button.lcdp-dactif-portrait:disabled { cursor: default; }
 }
 
 :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
-.lcdp-box-shift-detail-parc :is([data-lcdp-fiche-parc-action-partager], [data-lcdp-fiche-parc-action-carte])
+.lcdp-box-shift-detail-parc :is([data-lcdp-fiche-parc-action-partager], [data-lcdp-fiche-parc-action-carte], [data-lcdp-fiche-parc-action-le-parc])
 .lcdp-card-action-icone {
   width: 20px !important;
   height: 20px !important;
