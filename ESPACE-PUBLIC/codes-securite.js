@@ -29,7 +29,7 @@
     let operation = "creation";
     async function erreurSaisie(detail) {
       enCours=true;
-      try { await afficherInformation("", "Votre code n’est pas conforme à ce qui est demandé. " + detail, "erreur"); }
+      try { await afficherInformation("", detail, "information"); }
       finally { enCours=false; saisie[0].focus(); }
     }
     etat(false);
@@ -52,19 +52,24 @@
       if (!resultat) throw new Error("Le service est momentanément indisponible.");
       return { reponse, resultat };
     }
-    if (!endpoint || !/^[a-f0-9]{64}$/.test(token) || !["coda","codr"].includes(type)) {
-      await afficherInformation("", "Ouvrez cette page depuis le lien reçu par e-mail.", "erreur"); return;
+    if (!endpoint || !["coda","codr"].includes(type)) {
+      await afficherInformation("", "Le service de sécurisation est indisponible. Réessayez.", "erreur"); return;
+    }
+    if (!/^[a-f0-9]{64}$/.test(token)) {
+      await afficherInformation("", "Ouvrez cette page depuis le lien reçu par e-mail.", "information"); return;
     }
     afficherAttente(true, "Vérification de votre parcours…");
     try {
       if(flow) {
         const state=await appeler("flow-state");
-        if(!state.reponse.ok||!state.resultat.success) throw new Error("Parcours expiré.");
+        if(!state.reponse.ok||!state.resultat.success) {
+          await afficherInformation("",state.resultat.message || "Reprenez votre parcours depuis le lien reçu par e-mail.", [400, 401, 403, 409, 410, 422, 429].includes(state.reponse.status) ? "information" : "erreur"); return;
+        }
         if(state.resultat.stage!==type) { window.location.replace(state.resultat.nextUrl); redirectionEnCours = true; return; }
       }
       const { reponse, resultat } = await appeler("setup-status");
       if (!reponse.ok || !resultat.success) {
-        await afficherInformation("", resultat.message || "Le lien est invalide ou expiré.", "erreur"); return;
+        await afficherInformation("", resultat.message || "Le lien n’est pas utilisable. Rouvrez le lien reçu par e-mail.", [400, 401, 403, 409, 410, 422, 429].includes(reponse.status) ? "information" : "erreur"); return;
       }
       operation = resultat.operation || "creation";
       // Un lien autonome valide conserve le même CSS ; seul son libellé change.
@@ -110,7 +115,7 @@
       try {
         const { reponse, resultat } = await appeler("setup-save", type === "coda" ? { coda: valeurs.join("") } : { mots: valeurs });
         if (!reponse.ok || !resultat.success) {
-          await afficherInformation("",resultat.message || "Le code n’a pas pu être enregistré.","erreur");
+          await afficherInformation("",resultat.message || "Le code n’a pas pu être enregistré.",[400, 401, 403, 409, 410, 422, 429].includes(reponse.status) ? "information" : "erreur");
           if (![400,409,503].includes(reponse.status)) etat(true);
           else autorise = false;
           return;

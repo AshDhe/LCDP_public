@@ -95,7 +95,7 @@
         afficherInformation(
           "Identifiant manquant",
           "Veuillez renseigner votre email.",
-          "erreur"
+          "information"
         );
         return;
       }
@@ -104,7 +104,7 @@
         afficherInformation(
           "Mot de passe manquant",
           "Veuillez renseigner votre mot de passe.",
-          "erreur"
+          "information"
         );
         return;
       }
@@ -158,8 +158,8 @@
         if (!response.ok || !data || data.success !== true) {
           afficherInformation(
             "Connexion impossible",
-            data?.message || "Identifiant ou mot de passe incorrect.",
-            "erreur"
+            data?.message || "Vérifiez votre identifiant et votre mot de passe.",
+            [400, 401, 403, 409, 410, 422, 429].includes(response.status) ? "information" : "erreur"
           );
 
           envoiEnCours = false;

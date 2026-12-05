@@ -29,7 +29,7 @@
     ? config.objetUrl(path)
     : String(config.objetBaseUrl || config.OBJET_BASE || 'https://lacleduparc.fr/OBJET').replace(/\/+$/, '') + path;
 
-  async function message(t) {
+  async function message(t, information = false) {
     if (!slot) { window.alert(t); return; }
     let zone;
     const focusInitial = document.activeElement;
@@ -46,19 +46,20 @@
           document.head.appendChild(feuille);
         });
       }
-      const response = await fetch(objetUrl('/HTMLBASE/02-dialogue-reference-erreur.html'), { cache: 'no-cache' });
+      const profil = information ? 'information' : 'erreur';
+      const response = await fetch(objetUrl('/HTMLBASE/02-dialogue-reference-' + profil + '.html'), { cache: 'no-cache' });
       if (!response.ok) throw new Error('Dialogue ERREUR indisponible.');
       const template = document.createElement('template');
       template.innerHTML = (await response.text()).trim();
       zone = document.createElement('div');
       zone.append(template.content.cloneNode(true));
       slot.append(zone);
-      const dialogue = zone.querySelector('[data-lcdp-dialogue-reference="erreur"]');
+      const dialogue = zone.querySelector('[data-lcdp-dialogue-reference="' + profil + '"]');
       const titre = zone.querySelector('[data-lcdp-dialogue-titre]');
       const texte = zone.querySelector('[data-lcdp-dialogue-message]');
-      const bouton = zone.querySelector('[data-lcdp-dialogue-action="fermer"]');
+      const bouton = zone.querySelector('[data-lcdp-dialogue-action="' + (information ? 'compris' : 'fermer') + '"]');
       if (!dialogue || !titre || !texte || !bouton) throw new Error('Dialogue ERREUR incomplet.');
-      titre.textContent = 'Connexion impossible';
+      titre.textContent = information ? 'Information' : 'Connexion impossible';
       texte.textContent = t;
       bouton.textContent = 'Fermer';
       await new Promise(resolve => {
@@ -91,7 +92,7 @@
     if (button.disabled) return;
     const e = email.value.trim().toLowerCase(), pwd = password.value;
     if (!e || !pwd) {
-      await message('Renseignez votre adresse e-mail et votre mot de passe.');
+      await message('Renseignez votre adresse e-mail et votre mot de passe.', true);
       return;
     }
     button.disabled = true;
@@ -103,7 +104,7 @@
         body: JSON.stringify({ emailcoach: e, mdpcoach: pwd })
       });
       const data = await r.json().catch(() => null);
-      if (!r.ok || data?.success !== true) throw Error(data?.message || 'Connexion impossible.');
+      if (!r.ok || data?.success !== true) throw Object.assign(Error(data?.message || 'Connexion impossible.'), { information: Boolean(data && [400, 401, 403, 409, 410, 422, 429].includes(r.status)) });
 
       const controle = await fetch(endpoint + '/session', {
         method: 'GET', credentials: 'include', cache: 'no-store',
@@ -116,7 +117,7 @@
       password.value = '';
       window.location.assign(dest);
     } catch (err) {
-      await message(err.message || 'Connexion impossible.');
+      await message(err.message || 'Connexion impossible.', err.information === true);
       button.disabled = false;
       button.setAttribute('aria-label', 'Connexion');
     }

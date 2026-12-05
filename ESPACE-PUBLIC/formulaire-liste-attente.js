@@ -250,7 +250,7 @@
       const erreur = validerPayloadListeAttente(payload);
 
       if (erreur) {
-        await afficherInformationListeAttente("", erreur, "erreur");
+        await afficherInformationListeAttente("", erreur, "information");
         return;
       }
 
@@ -276,7 +276,7 @@
           await afficherInformationListeAttente(
             "Inscription non enregistrée",
             data?.message || "Votre inscription n'a pas pu être enregistrée.",
-            "erreur"
+            data && [400, 409, 422, 429].includes(response.status) ? "information" : "erreur"
           );
 
           renouvelerProtection();
@@ -349,13 +349,10 @@
   }
 
   function validerPayloadListeAttente(payload) {
-    if (!nomValideListe(payload.nom)) {
-      return "Vérifiez votre nom (120 caractères maximum).";
-    }
-
-    if (!nomValideListe(payload.prenom)) {
-      return "Vérifiez votre prénom (120 caractères maximum).";
-    }
+    const erreurNom = erreurIdentiteListe(payload.nom, "nom");
+    if (erreurNom) return erreurNom;
+    const erreurPrenom = erreurIdentiteListe(payload.prenom, "prénom");
+    if (erreurPrenom) return erreurPrenom;
 
     if (!payload.departement) {
       return "Vous n'avez pas indiqué de département.";
@@ -373,7 +370,7 @@
         payload.age > 100
       )
     ) {
-      return "Votre âge n'est pas conforme.";
+      return "Indiquez un âge compris entre 18 et 100 ans, ou laissez ce champ vide.";
     }
 
     if (!payload.email) {
@@ -389,6 +386,13 @@
   }
 
   function nomValideListe(value){return value.length>0&&value.length<=120&&/^[\p{L}\p{M}][\p{L}\p{M} .’'\-]*$/u.test(value.normalize("NFC"));}
+  function erreurIdentiteListe(value, champ) {
+    if (!value) return "Renseignez votre " + champ + ".";
+    if (value.length > 120) return "Votre " + champ + " ne doit pas dépasser 120 caractères.";
+    if (/\p{N}/u.test(value)) return "Votre " + champ + " ne doit pas contenir de chiffres.";
+    if (!nomValideListe(value)) return "Votre " + champ + " doit commencer par une lettre et ne contenir que des lettres, des espaces, des apostrophes, des points ou des traits d’union.";
+    return "";
+  }
   async function chargerTurnstileListe(){
     if(window.turnstile)return;
     const existant=document.querySelector('script[src^="https://challenges.cloudflare.com/turnstile/v0/api.js"]');
@@ -589,7 +593,7 @@
         throw new Error("Structure du dialogue incomplète.");
       }
 
-      elementTitre.textContent = titre || (information ? "Demande enregistrée" : "Erreur");
+      elementTitre.textContent = titre || (type === "validation" ? "Demande enregistrée" : information ? "Information" : "Erreur");
       messageElement.textContent = message || "";
       boutonOk.textContent = "Fermer";
 

@@ -46,7 +46,7 @@
         await afficherMessage(
           "Adresse e-mail manquante",
           "Veuillez saisir votre adresse e-mail.",
-          { type: "erreur" }
+          { type: "information" }
         );
         return;
       }
@@ -55,7 +55,7 @@
         await afficherMessage(
           "Adresse e-mail invalide",
           "L’adresse e-mail saisie n’est pas valide.",
-          { type: "erreur" }
+          { type: "information" }
         );
         return;
       }
@@ -82,7 +82,7 @@
           await afficherMessage(
             "Demande impossible",
             data?.message || "La demande n’a pas pu être enregistrée.",
-            { type: "erreur" }
+            { type: data && [400, 409, 422, 429].includes(response.status) ? "information" : "erreur" }
           );
 
           envoiEnCours = false;
@@ -180,7 +180,7 @@
     slot.innerHTML = "";
 
     try {
-      const information = options.type === "validation";
+      const information = options.type === "validation" || options.type === "information";
       const fragment = await chargerFragmentObjet(information
         ? "/HTMLBASE/02-dialogue-reference-information.html"
         : "/HTMLBASE/02-dialogue-reference-erreur.html");
