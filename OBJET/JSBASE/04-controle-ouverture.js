@@ -23,6 +23,7 @@
 
   const API = Object.freeze({
     index: ['workerIndexMembreUrl', 'WORKER_INDEX_MEMBRE_URL', 'index-membre-api'],
+    panier: ['workerAboRezaUrl', 'WORKER_ABOREZA_URL', 'aboreza-api'],
     da: ['workerDaMembreUrl', 'WORKER_DA_MEMBRE_URL', 'da-membre-api'],
     dfa: ['workerDfaUrl', 'WORKER_DFA_URL', 'dfa-api'],
     duo: ['workerMonCompteMembreUrl', 'WORKER_MON_COMPTE_MEMBRE_URL', 'mon-compte-membre-api'],
@@ -213,6 +214,72 @@
     }
     return { refus: refus('Ouvrir MA CLÉ', message, 'CLE_INACTIVE') };
   }
+  // Le panier est lu sur le serveur avant toute autorisation d'ouverture du tunnel.
+  function natureCommande(options) {
+    if(options.fonctionnalite==='abonnement')return 'abonnement';
+    if(options.fonctionnalite==='commande' && options.destination){
+      const u=new URL(options.destination,location.href);
+      if(u.pathname.endsWith('/reserver-membre.html')&&u.searchParams.get('mode')==='aboreza'&&u.searchParams.get('vue')==='dfa')return 'bienfaiteur';
+    }
+    return null;
+  }
+  async function lirePanierCommande(signal) {
+    const rep=await requete('panier','/panier',signal);
+    if(!rep.reponse.ok||rep.data?.ok!==true||!Object.hasOwn(rep.data,'panier'))throw erreur('Impossible de vérifier votre panier. Veuillez réessayer.');
+    const panier=rep.data.panier;
+    if(panier===null)return null;
+    if(!panier||typeof panier!=='object'||Array.isArray(panier)||!String(panier.idpanier??'').trim()||!String(panier.statut??'').trim())throw erreur('Impossible de vérifier votre panier. Veuillez réessayer.');
+    return panier;
+  }
+  function dialoguePanier(panier,nature) {
+    const bienfaiteur=nature==='bienfaiteur', panierBienfaiteur=panier.origine==='bienfaiteur';
+    const compatible=bienfaiteur===panierBienfaiteur;
+    const annulable=['en_cours','pret_paiement'].includes(panier.statut);
+    const actions=[];
+    if(compatible)actions.push({label:'Reprendre',valeur:'reprendre_panier'});
+    if(annulable)actions.push({label:'Annuler le panier',valeur:'annuler_panier'});
+    // Conserver l'exception métier déjà appliquée aux commandes bienfaiteur.
+    if(!compatible&&!annulable&&bienfaiteur)actions.push({label:'Continuer',valeur:'continuer_panier'});
+    actions.push({label:'Fermer',valeur:'fermer'});
+    let message='Un panier est déjà en cours sur votre compte.\nReprenez-le ou annulez-le.';
+    if(compatible&&!annulable)message='Un panier est déjà en cours sur votre compte.\nReprenez-le.';
+    if(!compatible)message=panierBienfaiteur
+      ? 'Une commande membre bienfaiteur est en cours sur votre compte.\nReprenez-la depuis la rubrique Devenir membre bienfaiteur.'+(annulable?' Vous pouvez aussi l’annuler.':'')
+      : 'Un abonnement est en cours de commande sur votre compte.\n'+(annulable?'Vous pouvez annuler cette commande.':'Vous pouvez reprendre votre démarche de membre bienfaiteur.');
+    return refus('Commande en cours',message,'PANIER_DEJA_OUVERT',{panierCommande:panier,actionsPanier:actions});
+  }
+  function suitePanier(presentation,choix) {
+    if(!presentation.actionsPanier.some(a=>a.valeur===choix))return 'stop';
+    return choix==='reprendre_panier'?'reprendre':choix==='annuler_panier'?'recommencer':choix==='continuer_panier'?'nouvelle':'stop';
+  }
+  // A l'arrivée ou pour une ouverture locale, relire le panier. L'intention
+  // transmise n'est jamais un droit : elle doit correspondre au panier courant.
+  async function controlerPanierCommande({bienfaiteur=false,intention=null,onAffiche}={}) {
+    if(operation)return {suite:'stop'};
+    const c=new AbortController();
+    const nature=bienfaiteur?'bienfaiteur':'abonnement';
+    const terminer=commencerAttente('Vérification de votre panier');
+    const op={controleur:c,phase:'verification',terminer,focus:document.activeElement};
+    operation=op;
+    const visible=()=>{op.phase='refus';terminer();onAffiche?.();};
+    try {
+      const panier=await lirePanierCommande(c.signal);
+      if(!panier){
+        if(!intention)return {suite:'nouvelle',panier:null};
+        await afficherDialogue(refus('Commande','Ce panier n’est plus en cours sur votre compte.','PANIER_ABSENT'),{signal:c.signal,onAffiche:visible,focus:document.activeElement});
+        return {suite:'stop'};
+      }
+      const p=dialoguePanier(panier,nature);
+      let choix=null;
+      if(intention&&String(panier.idpanier)===String(intention.idpanier)&&p.actionsPanier.some(a=>a.valeur===intention.action))choix=intention.action;
+      if(!choix)choix=await afficherDialogue(p,{signal:c.signal,onAffiche:visible,focus:document.activeElement});
+      return {suite:suitePanier(p,choix),panier};
+    } catch(e) {
+      if(c.signal.aborted||e?.name==='AbortError')return {suite:'stop'};
+      throw e;
+    } finally { c.abort(); liberer(op); }
+  }
+
   async function evaluer(options, signal) {
     const f = options.fonctionnalite;
     if (!FONCTIONS.includes(f)) throw erreur('Fonctionnalité non référencée : ouverture non autorisée.');
@@ -233,6 +300,11 @@
       if(statut==='refusee'){const date=Date.parse(contexte.datenext);return {refus:refus('Droit d’abonnement non accordé',Number.isFinite(date)?'Vous pouvez faire une nouvelle demande à partir du '+new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris'}).format(new Date(date))+'.':'Vous ne pouvez pas faire de nouvelle demande actuellement.','DA_REFUSEE')};}
     }
     if (r) return { refus: r };
+    const nature=natureCommande(options);
+    if(nature){
+      const panier=await lirePanierCommande(signal);
+      if(panier)return {refus:dialoguePanier(panier,nature)};
+    }
     let data = null;
     if (f === 'dfa') {
       const resultat = await requete('dfa', '/contexte', signal);
@@ -317,11 +389,26 @@
     if (!boite || !titre || !message || !bouton || (profil==='choix'&&!annuler)) throw erreur('Structure du dialogue de référence indisponible.');
     boite.dataset.lcdpDialogueContext = 'conteneur';
     if (p.titre) titre.textContent=p.titre;
-    if (p.message != null) message.textContent=p.message;
+    if (p.message != null) {
+      if(p.actionsPanier)message.replaceChildren(...String(p.message).split('\n').flatMap((ligne,i)=>i?[document.createElement('br'),document.createTextNode(ligne)]:[document.createTextNode(ligne)]));
+      else message.textContent=p.message;
+    }
     if (p.libelleAction) bouton.textContent=p.libelleAction;
     if (annuler && p.libelleAnnuler) annuler.textContent=p.libelleAnnuler;
     const actions = [[bouton,p.valeurAction || 'fermer']];
     if (annuler) actions.push([annuler,'fermer']);
+    if(p.actionsPanier){
+      const zone=boite.querySelector('.lcdp-dialogue-ref__actions');
+      if(!zone)throw erreur('Actions du dialogue indisponibles.');
+      zone.replaceChildren();
+      actions.length=0;
+      for(const [i,a] of p.actionsPanier.entries()){
+        const b=bouton.cloneNode(false);
+        b.removeAttribute('id');b.removeAttribute('data-lcdp-dialogue-action');
+        b.className='lcdp-dialogue-ref__bouton lcdp-button--compact '+(i===0&&['reprendre_panier','continuer_panier'].includes(a.valeur)?'lcdp-dialogue-ref__bouton--principal lcdp-button--foret':'lcdp-dialogue-ref__bouton--secondaire lcdp-button--neutre');
+        b.textContent=a.label;zone.append(b);actions.push([b,a.valeur]);
+      }
+    }
     if (p.proposerPlanifier || p.proposerAbonnement || p.proposerTransfert || p.proposerDa) {
       const zone=boite.querySelector('.lcdp-dialogue-ref__actions');
       if (!zone) throw erreur('Actions du dialogue indisponibles.');
@@ -507,6 +594,18 @@
         op.phase='refus';
         const choix=await afficherDialogue(resultat.refus,contexte);
         verifierSignal(signal);
+        // Une reprise explicite ouvre directement le panier choisi, jamais une seconde boîte récapitulative.
+        if(resultat.refus.actionsPanier){
+          if(suitePanier(resultat.refus,choix)==='stop')return 'bloque';
+          const destination=options.destination||destinationParDefaut(options);
+          if(!destination)throw erreur('La page de commande est indisponible.');
+          verifierRouteMetier(destination,options.fonctionnalite);
+          const cible=new URL(destination,location.href);
+          cible.searchParams.set('actionPanier',choix);
+          cible.searchParams.set('panierControle',String(resultat.refus.panierCommande.idpanier));
+          op.terminer=commencerAttente('Chargement de votre commande');
+          naviguer(op,cible.href);return 'autorise';
+        }
         // Le simple bouton Fermer/Échap ne fait strictement rien après retrait du dialogue.
         if(choix==='payer'||choix==='rouvrir'){
           op.terminer=commencerAttente('Chargement de la page');
@@ -665,5 +764,5 @@
     const terminer=commencerAttente(libelle);
     try{return await operation();}finally{terminer();}
   }
-  window.LCDP_controleOuverture=Object.freeze({ouvrir,ouvrirDestination,annuler,verifier,verifierOuverture,afficherInformation,verifierDuoActif,pendantVerification,commencerDestination,situation,lireIndex,presentation,refusFonctionnalite,refusQuotaRecherche,estPermanent,situationOuvertureDa,refusDuoActif,fonctionnaliteDestination});
+  window.LCDP_controleOuverture=Object.freeze({ouvrir,ouvrirDestination,annuler,verifier,verifierOuverture,afficherInformation,verifierDuoActif,pendantVerification,commencerDestination,situation,lireIndex,controlerPanierCommande,presentation,refusFonctionnalite,refusQuotaRecherche,estPermanent,situationOuvertureDa,refusDuoActif,fonctionnaliteDestination});
 })();
