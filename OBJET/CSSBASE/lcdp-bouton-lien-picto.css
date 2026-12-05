@@ -1,3 +1,9 @@
+/* Boutons, liens et commandes tactiles : suppression de la surbrillance native, sans toucher au focus clavier. */
+:root,
+:where(a, button, input[type="button"], input[type="submit"], input[type="reset"], [role="button"], [role="link"]) {
+  -webkit-tap-highlight-color: transparent;
+}
+
 /* SHIFT DÉTAIL — boutons de fermeture et commandes. */
 .lcdp-box-shift-detail-parc__close {
   position: sticky;
@@ -487,10 +493,7 @@ body.lcdp-connexion-membre #lcdp-bandeau-slot .lcdp-box-bandeau-nav__logo-link {
   align-items: flex-start;
 }
 
-/* Commandes du footer commun sans surbrillance tactile native. */
-.lcdp-box-footer .lcdp-box-footer__inner > :is(a, button) {
-  -webkit-tap-highlight-color: transparent;
-}
+
 .lcdp-box-footer .lcdp-box-footer__inner > :is(a, button):active,
 .lcdp-box-footer .lcdp-box-footer__inner > :is(a, button):focus:not(:focus-visible) {
   background: transparent;
@@ -2222,7 +2225,6 @@ body.lcdp-fiche-parc-publique #lcdp-fiche-parc-slot
   font-weight: 650;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
 
@@ -6694,7 +6696,6 @@ body.lcdp-page-reserver .lcdp-paiement-refonte .lcdp-box-card-recaporder__action
 }
 
 .lcdp-page-reserver [data-lcdp-calendrier-mois-close] {
-  -webkit-tap-highlight-color: transparent;
   -webkit-touch-callout: none;
 }
 
@@ -6716,7 +6717,6 @@ body.lcdp-page-reserver .lcdp-paiement-refonte .lcdp-box-card-recaporder__action
 }
 
 :where(html[data-lcdp-css~="c077"]) .lcdp-page-reserver [data-lcdp-calendrier-mois-close] {
-  -webkit-tap-highlight-color: transparent;
   -webkit-touch-callout: none;
 }
 
@@ -8864,17 +8864,13 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-ligne-
   color: #fff;
 }
 
-:where(html[data-lcdp-css~="c085"]) :is(.lcdp-page-accueil-public, .lcdp-page-accueil-membre) :is(button, a, [role="button"]) {
-  -webkit-tap-highlight-color: transparent;
-}
+
 
 :where(html[data-lcdp-css~="c085"]) :is(.lcdp-page-accueil-public, .lcdp-page-accueil-membre) :is(button, a, [role="button"]):focus:not(:focus-visible) {
   outline: none;
 }
 
-:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach :is(button, a, [role="button"]) {
-  -webkit-tap-highlight-color: transparent;
-}
+
 
 :where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-coach :is(button, a, [role="button"]):focus:not(:focus-visible) {
   outline: none;
@@ -8920,18 +8916,14 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-ligne-
   flex: 0 0 15px;
 }
 
-/* Règles propriétaires transférées de cssbase.css. */
-:where(html:not([data-lcdp-css~="c085"])) :is(.lcdp-page-accueil-public, .lcdp-page-accueil-membre)
-  :is(button, a, [role="button"]) {
-  -webkit-tap-highlight-color: transparent;
-}
+
 
 :where(html:not([data-lcdp-css~="c085"])) :is(.lcdp-page-accueil-public, .lcdp-page-accueil-membre)
   :is(button, a, [role="button"]):focus:not(:focus-visible) {
   outline: none;
 }
 
-:where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-coach :is(button, a, [role="button"]) { -webkit-tap-highlight-color: transparent; }
+
 
 :where(html:not([data-lcdp-css~="c085"])) .lcdp-page-accueil-coach :is(button, a, [role="button"]):focus:not(:focus-visible) { outline: none; }
 
