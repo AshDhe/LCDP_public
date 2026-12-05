@@ -1,102 +1,56 @@
-/* LCDP — objet FICHE PARC mutualisé : composition des sections et variantes d’intégration.
-   Ce fichier n’est pas une feuille de page publique. Enveloppe Shift : lcdp-wrapper.css.
-   Images : lcdp-image.css ; textes : lcdp-box-texte.css ; boutons : lcdp-bouton-lien-picto.css.
-   Card Parc et carte géographique : objets spécifiques ; calendriers : lcdp-planning.css. */
+/* Fiche parc : composition commune aux espaces Membre et Public.
+   Les enveloppes appartiennent au wrapper, les commandes aux boutons,
+   les textes et photographies à leurs propriétaires respectifs. */
 
-/* Composition de l'objet : les sections restent dans le flux, sans carte décorative. */
-.lcdp-box-fiche-parc .lcdp-box-fiche-parc__card--organisee {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: var(--lcdp-space-2);
-  background: transparent;
+.lcdp-box-fiche-parc {
+  position: static;
+  display: block;
   box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
 }
 
-.lcdp-box-fiche-parc .lcdp-box-fiche-parc__card--organisee > .lcdp-box-fiche-parc__header,
-.lcdp-box-fiche-parc .lcdp-box-fiche-parc__card--organisee > .lcdp-box-fiche-parc__section {
-  flex: 0 0 auto;
-  order: initial;
+.lcdp-box-fiche-parc__card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: var(--lcdp-space-2);
+  gap: var(--lcdp-space-3);
+}
+
+.lcdp-box-fiche-parc__card > :is(.lcdp-box-fiche-parc__header, .lcdp-box-fiche-parc__section) {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
   margin: 0;
   padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-body.lcdp-mes-acces-page #lcdp-mes-acces-fiche-slot .lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"] .lcdp-box-fiche-parc__actions-barre {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  width: 100% !important;
-  gap: 8px !important;
-}
-
-.lcdp-box-fiche-parc {
-  position: fixed;
-  inset: 0;
-  z-index: 5000;
-  padding: var(--lcdp-space-3);
-  background: rgba(31, 42, 36, 0.46);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.lcdp-box-fiche-parc__card {
-  position: relative;
-  width: 100%;
-  max-width: 900px;
-  max-height: calc(100vh - (var(--lcdp-space-3) * 2));
-  overflow: auto;
-  padding: var(--lcdp-space-4);
-  border: 1px solid var(--lcdp-color-border);
-  border-radius: var(--lcdp-radius-large);
-  background: var(--lcdp-color-surface);
-  box-shadow: 0 18px 50px rgba(31, 42, 36, 0.18);
 }
 
 .lcdp-box-fiche-parc__header {
   padding-right: 44px;
-  padding-bottom: var(--lcdp-space-3);
-  border-bottom: 1px solid var(--lcdp-color-border);
 }
 
-.lcdp-box-fiche-parc__section {
-  width: 100%;
-  padding: var(--lcdp-space-3) 0;
-  border-bottom: 1px solid var(--lcdp-color-border);
+.lcdp-box-fiche-parc__actions-barre {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: var(--lcdp-space-1);
+  margin-top: var(--lcdp-space-1);
+  max-width: 368px;
 }
 
-.lcdp-box-fiche-parc__section:last-child {
-  border-bottom: 0;
-  padding-bottom: 0;
-}
+.lcdp-box-fiche-parc__map { width: 100%; }
 
-.lcdp-box-fiche-parc__actions {
-  width: 100%;
-  margin-top: var(--lcdp-space-3);
-}
+.lcdp-fiche-card-visible { display: block; }
+.lcdp-fiche-slot-invisible { visibility: hidden; }
+.lcdp-fiche-transition { overflow-anchor: none; }
 
-@media (min-width: 768px) {
-
-.lcdp-box-fiche-parc {
-    padding: var(--lcdp-space-4);
-  }
-
-.lcdp-box-fiche-parc__card {
-    max-height: calc(100vh - (var(--lcdp-space-4) * 2));
-    padding: var(--lcdp-space-5);
-  }
-
-.lcdp-box-fiche-parc__section {
-    padding: var(--lcdp-space-4) 0;
-  }
-
-}
-
+/* Les fiches de détail de commande utilisent ces groupes distincts. */
 .lcdp-box-fiche-parc__actions-list {
   width: 100%;
   display: flex;
@@ -153,172 +107,9 @@ body.lcdp-mes-acces-page #lcdp-mes-acces-fiche-slot .lcdp-box-shift-detail-parc[
 
 }
 
-.lcdp-box-fiche-parc__actions-barre {
-  width: 100%;
-  display: flex !important;
-  flex-direction: row !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
-  flex-wrap: wrap !important;
-  gap: var(--lcdp-space-2) !important;
-}
 
-.lcdp-fiche-parc__commande-detail
-  .lcdp-box-fiche-parc__actions-barre {
-  width: 100% !important;
-  display: flex !important;
-  justify-content: flex-start !important;
-}
-
-@media (max-width: 767px) {
-
-.lcdp-box-fiche-parc__actions-barre {
-    display: grid !important;
-    grid-template-columns: repeat(2, max-content) !important;
-    align-items: center !important;
-    justify-content: start !important;
-    gap: var(--lcdp-space-2) !important;
-  }
-
-.lcdp-box-fiche-parc__card {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-content: start;
-  }
-
-.lcdp-box-fiche-parc__header { order: 0; min-width: 0; }
-
-.lcdp-box-fiche-parc__section[aria-label="Présentation du parc"] { order: 2; }
-
-.lcdp-box-fiche-parc__section--map { order: 4; }
-
-.lcdp-box-fiche-parc__section[aria-label="Ouverture du parc"] { order: 6; }
-
-.lcdp-box-fiche-parc__section[aria-label="Extérieur"] { order: 7; }
-
-.lcdp-box-fiche-parc__section[aria-label="Accès Ma Clé"] { order: 9; }
-
-.lcdp-box-fiche-parc__section[aria-label="Espace accessible au club"] { order: 10; }
-
-}
-
-.lcdp-box-fiche-parc__section[aria-label="Accès Ma Clé"] {
-  margin-top: var(--lcdp-space-3);
-}
-
-@media (max-width: 767px) {
-
-.lcdp-box-fiche-parc__section--galerie-suite {
-    order: 11;
-    min-width: 0;
-  }
-
-}
-
-.lcdp-box-shift-detail-parc .lcdp-box-fiche-parc {
-  position: static;
-  inset: auto;
-  z-index: auto;
-  width: 100%;
-  padding: 0;
-  background: transparent;
-  display: block;
-  align-items: initial;
-  justify-content: initial;
-}
-
-.lcdp-box-shift-detail-parc .lcdp-box-fiche-parc__card {
-  width: 100%;
-  max-width: none;
-  max-height: none;
-  overflow: visible;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-.lcdp-box-shift-detail-parc .lcdp-box-fiche-parc__header {
-  padding-right: 44px;
-}
-
-/* Fiche et Carte : composition unique, sans coque ni habillage supplémentaire. */
-:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
-.lcdp-box-shift-detail-parc :is(.lcdp-box-fiche-parc__card--organisee) {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: stretch;
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  max-width: none;
-  max-height: none;
-  margin: 0;
-  padding: var(--lcdp-space-2) !important;
-  gap: var(--lcdp-space-3);
-  overflow: visible;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
-.lcdp-box-fiche-parc__card--organisee > :is(.lcdp-box-fiche-parc__header, .lcdp-box-fiche-parc__section) {
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  order: initial;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-/* La place de la croix appartient à l'en-tête, pas à une coquille. */
-:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
-.lcdp-box-fiche-parc__card--organisee > .lcdp-box-fiche-parc__header {
-  padding-right: 44px;
-}
-
-#lcdp-mes-acces-fiche-slot [data-lcdp-shift-vue="carte"] [data-lcdp-fiche-parc-actions] {
-  display: none !important;
-}
-
-.lcdp-box-fiche-parc__map {
-  width: 100%;
-}
-
-/* Espacement de la barre d’actions dans les trois parcours. */
-:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) .lcdp-box-fiche-parc__actions {
-  margin-top: 8px;
-}
-
-.lcdp-fiche-card-visible {
-  display: block;
-}
-
-.lcdp-fiche-slot-invisible {
-  visibility: hidden;
-}
-
-.lcdp-fiche-transition {
-  overflow-anchor: none;
-}
-
-/* Règles internes à cet objet ou parcours, extraites du Wrapper. */
-.lcdp-fiche-parc-page-content {
-  width: 100%;
-  max-width: 1060px;
-  margin-inline: auto;
-}
-
-.lcdp-box-shift-detail-parc--planning-jour
-  .lcdp-fiche-parc__planning-jour-box
-  .lcdp-box-calendrier-jour {
+/* Intégration du calendrier journalier dans le flux de la fiche. */
+.lcdp-fiche-parc__planning-jour-box .lcdp-box-calendrier-jour {
   position: static;
   inset: auto;
   width: 100%;
@@ -326,53 +117,16 @@ body.lcdp-mes-acces-page #lcdp-mes-acces-fiche-slot .lcdp-box-shift-detail-parc[
   background: transparent;
   display: block;
 }
-
-.lcdp-box-shift-detail-parc--planning-jour
-  .lcdp-fiche-parc__planning-jour-box
-  .lcdp-box-calendrier-jour__card {
+.lcdp-fiche-parc__planning-jour-box .lcdp-box-calendrier-jour__card {
   width: 100%;
   max-width: none;
   max-height: none;
   min-height: 0;
   overflow: visible;
-  padding: clamp(0.95rem, 2.4vw, 1.25rem);
+  padding: var(--lcdp-space-2);
   border: 0;
   border-radius: 0;
   background: transparent;
   box-shadow: none;
 }
-
-.lcdp-box-shift-detail-parc--planning-jour
-  .lcdp-fiche-parc__planning-jour-box
-  .lcdp-box-calendrier-jour__header {
-  gap: 0.45rem;
-}
-
-.lcdp-fiche-parc__planning-jour-box
-  .lcdp-box-calendrier-jour {
-  position: static;
-  inset: auto;
-  width: 100%;
-  padding: 0;
-  background: transparent;
-  display: block;
-}
-
-.lcdp-fiche-parc__planning-jour-box
-  .lcdp-box-calendrier-jour__card {
-  width: 100%;
-  max-width: none;
-  max-height: none;
-  min-height: 0;
-  overflow: visible;
-  padding: clamp(0.95rem, 2.4vw, 1.25rem);
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-.lcdp-fiche-parc__planning-jour-box
-  .lcdp-box-calendrier-jour__header {
-  gap: 0.45rem;
-}
+.lcdp-fiche-parc__planning-jour-box .lcdp-box-calendrier-jour__header { gap: .45rem; }
