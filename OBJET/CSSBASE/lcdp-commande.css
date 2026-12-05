@@ -658,6 +658,21 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-workflow-commande-box.
   padding-inline: 42px !important;
 }
 
+/* Démarrage : chevron compact sur la même ligne que le titre, sans séparateur. */
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-date-demarrage .lcdp-box-carousel--progression.lcdp-aboreza-date-demarrage__navigation {
+  border-bottom: 0;
+  background: transparent;
+}
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-date-demarrage__navigation :is(.lcdp-box-dialogue-bouton__title, .lcdp-box-calendrier-an__title) {
+  min-width: 0;
+  padding-inline: 0;
+  margin: 0;
+  text-align: center;
+}
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-workflow-commande-box.lcdp-aboreza-date-demarrage .lcdp-box-calendrier-an__header:has(> .lcdp-aboreza-date-demarrage__navigation) {
+  padding-inline: 12px !important;
+}
+
 /* Catalogue : espacement des commandes et du titre de la première étape. */
 body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-catalogue .lcdp-box-dialogue-bouton__title {
   margin: 0 0 4px !important;
