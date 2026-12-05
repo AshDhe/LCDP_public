@@ -688,20 +688,26 @@ body.lcdp-page-reserver :is(#lcdp-planifier-calendrier-slot, #lcdp-planifier-jou
   margin: 0 !important;
 }
 
-/* Navigation du planning : deux chevrons du carrousel seuls, sous le contenu. */
+/* Navigation du planning : date centrée entre les deux chevrons du carrousel. */
 body.lcdp-page-reserver .lcdp-planifier-navigation-carrousel.lcdp-box-carousel--progression {
   border: 0;
 }
-body.lcdp-page-reserver .lcdp-planifier-navigation-carrousel .lcdp-box-carousel__navigation {
-  display: flex;
-  justify-content: center;
+body.lcdp-page-reserver :is(#lcdp-planifier-calendrier-slot, #lcdp-planifier-jour-overlay-slot) .lcdp-planifier-navigation-carrousel .lcdp-box-carousel__navigation {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 36px;
+  justify-content: center !important;
   align-items: center;
-  gap: 20px;
+  gap: 6px;
   width: 100%;
   box-sizing: border-box;
   margin: 0;
   padding: 0;
   border: 0;
+}
+body.lcdp-page-reserver .lcdp-planifier-navigation-carrousel .lcdp-box-carousel__navigation > :nth-child(2) {
+  min-width: 0;
+  width: 100%;
+  text-align: center;
 }
 body.lcdp-page-reserver .lcdp-planifier-navigation-carrousel .lcdp-box-carousel__navigation > .lcdp-box-carousel__button {
   width: 36px;
@@ -1043,7 +1049,7 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-jour-f
 body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-navigation-carrousel {
   width: 100%;
 }
-body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-heure-entete-date {
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-navigation-carrousel .lcdp-planifier-heure-entete-date {
   text-align: center;
   /* Deux lignes réservées : les jours et mois longs ne changent pas l'axe. */
   width: 100%;
