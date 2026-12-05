@@ -135,19 +135,10 @@
 .lcdp-boite-dialogue[hidden] { display: none !important; }
 
 .lcdp-box-dialogue-bouton__actions .lcdp-button {
-  width: min(100%, 220px);
-  min-width: 0;
-  max-width: 220px;
   margin: 0 auto;
 }
 
-@media (min-width: 768px) {
-.lcdp-box-dialogue-bouton__actions .lcdp-button {
-  width: 200px;
-  max-width: 200px;
-}
 
-}
 .lcdp-box-alerte__close {
   position: absolute;
   top: 10px;
@@ -161,8 +152,6 @@
 }
 
 .lcdp-box-dialogue-champ-inviter__actions .lcdp-button {
-  width: 100%;
-  max-width: 320px;
   margin-top: 0;
 }
 
@@ -173,20 +162,10 @@
 }
 
 .lcdp-box-dialogue-upload-img__actions .lcdp-button {
-  width: min(100%, 210px);
-  min-width: 0;
-  max-width: 210px;
   margin: 0 auto;
 }
 
-@media (min-width: 768px) {
-.lcdp-box-dialogue-upload-img__actions .lcdp-button {
-  width: auto;
-  min-width: 160px;
-  max-width: 210px;
-}
 
-}
 .lcdp-box-dialogue-bouton__close {
   position: absolute;
   top: 10px;
@@ -195,9 +174,6 @@
 }
 
 .lcdp-box-alerte__card .lcdp-button {
-  width: min(100%, 190px);
-  max-width: 190px;
-  min-width: 0;
   margin-inline: auto;
 }
 
@@ -224,8 +200,6 @@
 
 :is(.lcdp-box-alerte, .lcdp-box-dialogue-bouton:not([data-lcdp-connexion]), .lcdp-box-dialogue-champ-inviter,
     .lcdp-box-dialogue-upload-img) .lcdp-button:not(.lcdp-button-logo) {
-  min-width: 0;
-  max-width: 100%;
   margin: 0;
 }
 
@@ -238,22 +212,10 @@
     .lcdp-box-dialogue-upload-img)
   :is(.lcdp-dialogue-actions, .lcdp-box-dialogue-bouton__actions, .lcdp-box-dialogue-champ-inviter__actions,
       .lcdp-box-dialogue-upload-img__actions) > .lcdp-button {
-  flex: 0 1 auto;
-  width: min(100%, 190px);
-  max-width: 190px;
-  min-width: 108px;
   margin: 0;
 }
 
-@media (max-width: 350px) {
-:is(.lcdp-box-alerte, .lcdp-box-dialogue-bouton:not([data-lcdp-connexion]), .lcdp-box-dialogue-champ-inviter,
-      .lcdp-box-dialogue-upload-img) :is(.lcdp-dialogue-actions,
-      .lcdp-box-dialogue-bouton__actions,
-      .lcdp-box-dialogue-champ-inviter__actions, .lcdp-box-dialogue-upload-img__actions) > .lcdp-button {
-  flex: 1 1 100%;
-}
 
-}
 
 /* Structures et variantes des dialogues. */
 .lcdp-box-alerte {
