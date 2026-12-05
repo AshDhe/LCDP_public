@@ -655,3 +655,40 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-ligne-
   text-transform: uppercase;
   overflow-wrap: anywhere;
 }
+
+/* PLANIFIER : titre de page, modes exclusifs, parc et navigation commune. */
+body.lcdp-page-reserver .lcdp-planifier-wrapper .lcdp-page-header > .lcdp-planifier-titre-page {
+  width: 100%;
+  margin: 0;
+  text-align: center;
+}
+
+body.lcdp-page-reserver :is(#lcdp-planifier-calendrier-slot, #lcdp-planifier-jour-overlay-slot) .lcdp-planifier-ligne-parc {
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+}
+
+body.lcdp-page-reserver :is(#lcdp-planifier-calendrier-slot, #lcdp-planifier-jour-overlay-slot) .lcdp-planifier-ligne-parc .lcdp-planifier-parc-en-tete {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+body.lcdp-page-reserver :is(#lcdp-planifier-calendrier-slot, #lcdp-planifier-jour-overlay-slot) .lcdp-planifier-entete-filtres .lcdp-planifier-entete-identite > .lcdp-planifier-actions-filtres {
+  gap: 6px;
+  margin: 0 !important;
+}
+
+body.lcdp-page-reserver .lcdp-planifier-navigation-carrousel .lcdp-box-carousel__navigation {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 24px;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+body.lcdp-page-reserver .lcdp-planifier-navigation-carrousel .lcdp-box-carousel__navigation > :nth-child(2) {
+  min-width: 0;
+  width: 100%;
+  text-align: center;
+}
