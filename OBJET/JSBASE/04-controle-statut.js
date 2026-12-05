@@ -40,6 +40,8 @@
     const slot = document.getElementById("lcdp-lightbox-slot");
     if (!slot || slot.childElementCount) throw Error("Dialogue de commande indisponible.");
     const cfg = window.SITE_CONFIG || {};
+    const objet=chemin=>typeof window.LCDP_urlObjet==="function"?window.LCDP_urlObjet(chemin):cfg.objetUrl(chemin);
+    if(typeof window.LCDP_chargerCssDialogueUneFois==="function")await window.LCDP_chargerCssDialogueUneFois(objet("/CSSBASE/lcdp-boite-dialogue.css"));
     const chemin = "/HTMLBASE/02-dialogue-reference-" + p.profil + ".html";
     const url = typeof window.LCDP_urlObjet === "function" ? window.LCDP_urlObjet(chemin) : cfg.objetUrl(chemin);
     const r = await fetch(url,{cache:"no-store",credentials:"omit",signal:AbortSignal.timeout(12000)});
@@ -95,12 +97,20 @@
     }
     return null;
   }
+  function estPermanent(etat) {
+    return ["1A","11M","10M"].includes(String(etat?.typeabo||etat?.abonnementEnCours?.typeabo||etat?.abonnementEnCours?.typeaboPrix||"").trim().toUpperCase());
+  }
+  function refusQuotaRecherche(alertes, permanent) {
+    if(!Array.isArray(alertes))throw Error("Vérification des recherches indisponible.");
+    return alertes.length >= (permanent?2:1)
+      ? {titre:"Recherche enregistrée",message:"Le quota de recherches enregistrées est atteint. Modifiez-les depuis MON COMPTE."} : null;
+  }
   // Même attente visuelle que PLANIFIER, sans temporisation de retour ni navigation.
   function commencerAttente(libelle="Vérification des conditions d’ouverture") {
     const masque=document.createElement("div");
     masque.className="lcdp-attente-plein-ecran";
     masque.setAttribute("role","status");masque.setAttribute("aria-label",libelle);
-    masque.innerHTML='<div class="lcdp-loading-spinner" aria-hidden="true"><svg class="lcdp-loading-spinner__track" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><svg class="lcdp-loading-spinner__arc" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="75"/></svg><span class="lcdp-loading-spinner__dot"></span></div>';
+    const roue=document.createElement("span");roue.className="lcdp-attente-indicateur";roue.setAttribute("aria-hidden","true");masque.append(roue);
     const page=document.querySelector(".lcdp-site-page");
     const inert=page?.inert; if(page)page.inert=true;
     document.body.append(masque);
@@ -133,5 +143,15 @@
     window.location.replace(url);
     return "navigation_sortie";
   }
-  window.LCDP_controleCommande = Object.freeze({situation,lireIndex,presentation,afficherInformation,verifierOuverture,refusFonctionnalite,pendantVerification});
+  let navigationEnCours=false;
+  async function ouvrirDestination(destination,options={}){
+    if(navigationEnCours)return "en_cours";
+    navigationEnCours=true;
+    try{
+      const resultat=await verifierOuverture({attente:true,...options});
+      if(resultat==="autorise")window.location.assign(destination);
+      return resultat;
+    }finally{navigationEnCours=false;}
+  }
+  window.LCDP_controleCommande = Object.freeze({situation,lireIndex,presentation,afficherInformation,verifierOuverture,refusFonctionnalite,pendantVerification,ouvrirDestination,estPermanent,refusQuotaRecherche});
 })();
