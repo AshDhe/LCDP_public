@@ -321,6 +321,7 @@ body.lcdp-app-page {
 }
 
 .lcdp-app-wrapper > .public-home__main {
+  --lcdp-accueil-retrait-lateral: 1.5rem;
   display: flex;
   flex: 1 1 auto;
   min-width: 0;
@@ -328,7 +329,7 @@ body.lcdp-app-page {
   flex-direction: column;
   justify-content: flex-start;
   gap: 0;
-  padding: 1.5rem;
+  padding: 1.5rem var(--lcdp-accueil-retrait-lateral);
   background: var(--lcdp-color-surface);
 }
 
@@ -352,7 +353,7 @@ body.lcdp-app-page {
 
 @media (max-height: 720px) {
 .lcdp-app-wrapper > .public-home__main {
-  padding: .75rem 1.5rem;
+  padding: .75rem var(--lcdp-accueil-retrait-lateral);
   }
 }
 
