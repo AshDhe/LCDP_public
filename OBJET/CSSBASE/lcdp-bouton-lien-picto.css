@@ -1684,9 +1684,9 @@ body.lcdp-page-hello > dialog.lcdp-contact-info[data-lcdp-contact-info="juridiqu
 
 #dfa-page .dfa-amount svg {width:calc(var(--spacing,.25rem)*6);height:calc(var(--spacing,.25rem)*6);flex-shrink:0;color:#4e6838;}
 
-.lcdp-box-diginum[data-lcdp-montant] .lcdp-box-diginum__validate {margin-top:calc(var(--spacing,0.25rem)*3);min-height:calc(var(--spacing,0.25rem)*12);width:100%;cursor:pointer;border-radius:var(--radius-xl,0.75rem);padding-inline:calc(var(--spacing,0.25rem)*4);padding-block:calc(var(--spacing,0.25rem)*3);font:inherit;font-weight:650;background:var(--lcdp-color-primary,#234438);color:white;border:0;}
 
-.lcdp-box-diginum[data-lcdp-montant] .lcdp-box-diginum__cancel {margin-top:calc(var(--spacing,0.25rem)*2);min-height:calc(var(--spacing,0.25rem)*12);width:100%;cursor:pointer;border-radius:var(--radius-xl,0.75rem);padding-inline:calc(var(--spacing,0.25rem)*4);padding-block:calc(var(--spacing,0.25rem)*3);font:inherit;font-weight:650;background:white;color:var(--lcdp-color-primary,#234438);border:1px solid var(--lcdp-color-primary,#234438);}
+
+
 
 /* Compatibilité Ma Clé — variante historique Brighta */
 
@@ -2010,23 +2010,9 @@ body.lcdp-page-hello > dialog.lcdp-contact-info[data-lcdp-contact-info="juridiqu
   outline-offset: 2px;
 }
 
-#lcdp-rdv-da-dialogue [data-rdv-da-actions] button {
-  box-sizing: border-box;
-  min-height: 42px;
-  padding: 8px 13px;
-  border: 1px solid #4e6838;
-  border-radius: 999px;
-  background: #fff;
-  color: #4e6838;
-  font: inherit;
-  font-size: .9rem;
-  cursor: pointer;
-}
 
-#lcdp-rdv-da-dialogue [data-rdv-da-actions] button[type=submit] {
-  background: #4e6838;
-  color: white;
-}
+
+
 
 #lcdp-rdv-da-dialogue [data-rdv-da-actions] button:disabled {
   opacity: .55;
@@ -3936,8 +3922,14 @@ body.lcdp-formulaire-unifie .lcdp-box-formulaire__actions .lcdp-button-primary:w
       margin-right: auto;
     }
 
-/* Boutons compacts génériques : dimensions communes, couleurs indépendantes du contenu. */
-:is(.lcdp-button--compact,.lcdp-dialogue-ref__bouton) {
+/* Gabarit unique des commandes de décision (référence : Modifier mon e-mail).
+   Les sélecteurs historiques ci-dessous réutilisent ce même composant, sans dimension locale. */
+:is(.lcdp-button--compact,.lcdp-dialogue-ref__bouton),
+.lcdp-panier-existant .lcdp-box-dialogue-bouton__actions .lcdp-button,
+.planning-shell .planning-confirmation__actions button,
+.lcdp-box-diginum[data-lcdp-montant] :is(.lcdp-box-diginum__validate,.lcdp-box-diginum__cancel),
+#lcdp-rdv-da-dialogue [data-rdv-da-actions] button {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3947,12 +3939,16 @@ body.lcdp-formulaire-unifie .lcdp-box-formulaire__actions .lcdp-button-primary:w
   max-width: 100%;
   min-width: 0;
   min-height: 48px;
+  height: auto;
   padding: 12px 10px;
   border-radius: 16px;
   font: inherit;
   font-size: 12px;
   line-height: 1.3;
   font-weight: 800;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
   cursor: pointer;
   transition: background-color .15s ease, color .15s ease, transform .15s ease;
 }
@@ -3986,6 +3982,59 @@ body.lcdp-formulaire-unifie .lcdp-box-formulaire__actions .lcdp-button-primary:w
 }
 
 :is(.lcdp-button--destructif,.lcdp-dialogue-ref__bouton--suppression):hover { background: var(--lcdp-button-destructif-hover,#be123c); border-color: var(--lcdp-button-destructif-hover,#be123c); }
+
+/* Palette unique des décisions : confirmer en vert, renoncer en blanc.
+   Les pictogrammes d'alerte gardent leur rôle ; aucune couleur ne dépend d'une page. */
+[data-lcdp-box-dialogue-champ] [data-lcdp-dialogue-champ-submit],
+[data-lcdp-dialogue-reference] [data-lcdp-dialogue-action]:is([data-lcdp-dialogue-action="confirmer"],[data-lcdp-dialogue-action="supprimer"]),
+.lcdp-panier-existant .lcdp-box-dialogue-bouton__actions .lcdp-button-primary,
+.planning-confirmation__actions :is(.planning-confirmation__valider,.planning-sortie-danger),
+.lcdp-box-diginum[data-lcdp-montant] .lcdp-box-diginum__validate,
+#lcdp-rdv-da-dialogue [data-rdv-da-actions] button[type=submit] {
+  --lcdp-button-texture: linear-gradient(to bottom right, var(--lcdp-form-action-background), var(--lcdp-form-action-hover));
+  --lcdp-button-texture-shadow: rgb(16 185 129 / 10%);
+  background: var(--lcdp-form-action-background);
+  background-image: var(--lcdp-button-texture);
+  border: 1px solid var(--lcdp-form-action-background);
+  color: #fff;
+  -webkit-text-fill-color: currentColor;
+  font-weight: 600;
+}
+
+[data-lcdp-box-dialogue-champ] [data-lcdp-dialogue-champ-submit]:is(:hover,:focus-visible):not(:disabled),
+[data-lcdp-dialogue-reference] [data-lcdp-dialogue-action]:is([data-lcdp-dialogue-action="confirmer"],[data-lcdp-dialogue-action="supprimer"]):is(:hover,:focus-visible):not(:disabled),
+.lcdp-panier-existant .lcdp-box-dialogue-bouton__actions .lcdp-button-primary:is(:hover,:focus-visible):not(:disabled),
+.planning-confirmation__actions :is(.planning-confirmation__valider,.planning-sortie-danger):is(:hover,:focus-visible):not(:disabled),
+.lcdp-box-diginum[data-lcdp-montant] .lcdp-box-diginum__validate:is(:hover,:focus-visible):not(:disabled),
+#lcdp-rdv-da-dialogue [data-rdv-da-actions] button[type=submit]:is(:hover,:focus-visible):not(:disabled) {
+  background-color: var(--lcdp-form-action-hover);
+  border-color: var(--lcdp-form-action-hover);
+  color: #fff;
+}
+
+[data-lcdp-box-dialogue-champ] [data-lcdp-dialogue-champ-cancel],
+[data-lcdp-dialogue-reference] [data-lcdp-dialogue-action]:is([data-lcdp-dialogue-action="annuler"],[data-lcdp-dialogue-action="conserver"]),
+.lcdp-panier-existant .lcdp-box-dialogue-bouton__actions .lcdp-button-secondary,
+.planning-confirmation__actions button:not(.planning-confirmation__valider,.planning-sortie-danger),
+.lcdp-box-diginum[data-lcdp-montant] .lcdp-box-diginum__cancel,
+#lcdp-rdv-da-dialogue [data-rdv-da-actions] button:not([type=submit]) {
+  background: #fff;
+  background-image: none;
+  border: 1px solid #e7e5e4;
+  color: #57534e;
+  -webkit-text-fill-color: currentColor;
+  font-weight: 700;
+}
+
+[data-lcdp-box-dialogue-champ] [data-lcdp-dialogue-champ-cancel]:is(:hover,:focus-visible):not(:disabled),
+[data-lcdp-dialogue-reference] [data-lcdp-dialogue-action]:is([data-lcdp-dialogue-action="annuler"],[data-lcdp-dialogue-action="conserver"]):is(:hover,:focus-visible):not(:disabled),
+.lcdp-panier-existant .lcdp-box-dialogue-bouton__actions .lcdp-button-secondary:is(:hover,:focus-visible):not(:disabled),
+.planning-confirmation__actions button:not(.planning-confirmation__valider,.planning-sortie-danger):is(:hover,:focus-visible):not(:disabled),
+.lcdp-box-diginum[data-lcdp-montant] .lcdp-box-diginum__cancel:is(:hover,:focus-visible):not(:disabled),
+#lcdp-rdv-da-dialogue [data-rdv-da-actions] button:not([type=submit]):is(:hover,:focus-visible):not(:disabled) {
+  background: #fafaf9;
+  color: #1c1917;
+}
 
 :is(.lcdp-button--compact,.lcdp-dialogue-ref__bouton):active { transform: scale(.98); }
 
@@ -4525,15 +4574,15 @@ html[data-lcdp-css~="c085"] .lcdp-boutique-services > .public-home__action {
 
 .lcdp-panier-existant__icone {display:grid;place-items:center;box-sizing:border-box;width:60px;height:60px;margin:0 auto 9px;border:1px solid #c7dcc3;border-radius:20px;background:#f0f7ef;color:#4e6838}
 
-.lcdp-panier-existant .lcdp-box-dialogue-bouton__actions .lcdp-button {box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-width:0;max-width:none;margin:0;padding:15px 12px;border-radius:18px;font-family:inherit;line-height:1.3;cursor:pointer}
 
-.lcdp-panier-existant .lcdp-box-dialogue-bouton__actions .lcdp-button-primary {min-height:58px;border:1px solid #4b6333;background:#4b6333;color:#fff;box-shadow:0 3px 6px #0002;font-size:15px;font-weight:850}
 
-.lcdp-panier-existant .lcdp-box-dialogue-bouton__actions .lcdp-button-primary:hover {background:#3d5129;border-color:#3d5129}
 
-.lcdp-panier-existant .lcdp-box-dialogue-bouton__actions .lcdp-button-secondary {min-height:50px;border:1px solid #e7e5e4;background:#fff;color:#57534e;box-shadow:none;font-size:12px;font-weight:750}
 
-.lcdp-panier-existant .lcdp-box-dialogue-bouton__actions .lcdp-button-secondary:hover {background:#fff1f2;border-color:#fecdd3;color:#be123c}
+
+
+
+
+
 
 .lcdp-panier-existant .lcdp-button:focus-visible,.lcdp-panier-existant .lcdp-box-dialogue-bouton__close:focus-visible {outline:2px solid #4b6333;outline-offset:3px}
 
@@ -6147,13 +6196,7 @@ html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-hom
   background: #f8fafc;
   border-color: var(--lcdp-color-espace-accent,#4e6838);
 }
-.lcdp-box-formulaire--lecture-compacte .lcdp-box-formulaire__actions > .lcdp-dialogue-ref__bouton {
-  width: auto;
-  max-width: 100%;
-  min-height: 36px;
-  padding: 8px 20px;
-  border-radius: 12px;
-}
+
 .lcdp-box-formulaire--lecture-compacte .lcdp-box-formulaire__actions > .lcdp-dialogue-ref__bouton--suppression {
   color: #be123c;
   background: #fff;
@@ -8827,30 +8870,16 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot
   font-size: 22px;
 }
 
-:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-shell .planning-confirmation__actions button {
-  padding: 11px 15px;
-  font-size: 14px;
-  font-weight: 600;
-  border-radius: 8px;
-}
 
-:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-shell .planning-confirmation__actions .planning-confirmation__valider {
-  background: #294f3d;
-  color: #fff;
-  border-color: #294f3d;
-}
+
+
 
 :where(html[data-lcdp-css~="p929bc4e76737"]) .planning-shell .planning-confirmation__actions button:focus-visible {
   outline: 3px solid #d4a24d;
   outline-offset: 3px;
 }
 
-@media (max-width:480px) {
-:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-confirmation__actions button {
-    width: 100%;
-  }
 
-}
 :where(html[data-lcdp-css~="p929bc4e76737"]) .planning-confirmation__symbole {
   background: #fff0d8 !important;
   color: #9b6016 !important;
@@ -8948,29 +8977,13 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-ligne-
   color: var(--lcdp-color-blue);
 }
 
-:where(html[data-lcdp-css~="c021"], html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-page-cle-du-parc [data-lcdp-dialogue-champ-cancel] {
-  border-color: var(--lcdp-color-blue);
-  color: var(--lcdp-color-blue);
-}
 
-:where(html[data-lcdp-css~="c021"], html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-page-cle-du-parc [data-lcdp-dialogue-champ-cancel]:hover,
-:where(html[data-lcdp-css~="c021"], html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-page-cle-du-parc [data-lcdp-dialogue-champ-cancel]:focus-visible {
-  border-color: var(--lcdp-color-blue-hover);
-  color: var(--lcdp-color-blue-hover);
-}
 
-:where(html[data-lcdp-css~="c021"], html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-page-cle-du-parc [data-lcdp-dialogue-champ-submit] {
-  background: var(--lcdp-color-blue);
-  border-color: var(--lcdp-color-blue);
-  color: #ffffff;
-}
 
-:where(html[data-lcdp-css~="c021"], html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-page-cle-du-parc [data-lcdp-dialogue-champ-submit]:hover,
-:where(html[data-lcdp-css~="c021"], html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-page-cle-du-parc [data-lcdp-dialogue-champ-submit]:focus-visible {
-  background: var(--lcdp-color-blue-hover);
-  border-color: var(--lcdp-color-blue-hover);
-  color: #ffffff;
-}
+
+
+
+
 
 :where(html[data-lcdp-css~="c021"], html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-page-cle-du-parc [data-lcdp-alerte-ok] {
   background: var(--lcdp-color-blue);
@@ -9644,11 +9657,7 @@ body.lcdp-planifier-origine-alerte #lcdp-commande-bar-reserver-slot .lcdp-box-co
   font-weight: 700;
 }
 
-:where(html[data-lcdp-css~="p929bc4e76737"]) .planning-confirmation__actions .planning-sortie-danger {
-  color: #a34626;
-  border-color: #c99b8c;
-  background: #fff7f3;
-}
+
 
 :where(html[data-lcdp-css~="p929bc4e76737"]) #nouvelle-base {
   display: none !important;
