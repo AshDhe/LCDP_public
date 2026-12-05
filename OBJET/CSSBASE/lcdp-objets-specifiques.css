@@ -4118,7 +4118,7 @@ body.lcdp-page-reserver .lcdp-aboreza-suivi__champ + .lcdp-aboreza-suivi__champ 
 
 .lcdp-aboreza-suivi {border:2px solid #4e6838!important;border-radius:18px!important;box-sizing:border-box!important;margin-top:8px!important;}
 
-body.lcdp-page-reserver .lcdp-box-calendrier-mois__card > .lcdp-aboreza-suivi {
+body.lcdp-page-reserver :is(.lcdp-box-calendrier-mois__card, .lcdp-box-calendrier-jour__card) > .lcdp-aboreza-suivi {
   box-sizing: border-box;
   width: 100%;
   margin: 4px 0 8px;
@@ -4131,9 +4131,25 @@ body.lcdp-page-reserver .lcdp-box-calendrier-mois__card > .lcdp-aboreza-suivi {
 }
 
 @media (max-width: 420px) {
-body.lcdp-page-reserver .lcdp-box-calendrier-mois__card > .lcdp-aboreza-suivi {
+body.lcdp-page-reserver :is(.lcdp-box-calendrier-mois__card, .lcdp-box-calendrier-jour__card) > .lcdp-aboreza-suivi {
     padding: 10px 12px 9px;
   }
+}
+
+/* Garantie d'accès : le chemin de progression et le résumé sont deux objets distincts. */
+body.lcdp-page-reserver :is(.lcdp-box-calendrier-mois__card, .lcdp-box-calendrier-jour__card) > .lcdp-aboreza-suivi--progression {
+  border: 0 !important;
+  background: transparent;
+  padding-right: 36px;
+}
+
+body.lcdp-page-reserver .lcdp-aboreza-suivi--progression .lcdp-aboreza-suivi__progression {
+  margin-top: 0;
+}
+
+body.lcdp-page-reserver .lcdp-aboreza-suivi--abonnement .lcdp-aboreza-suivi__details {
+  border-bottom: 0;
+  padding: 0;
 }
 
 /* CARTES PARC ET ACCÈS — structures et variantes autonomes */
