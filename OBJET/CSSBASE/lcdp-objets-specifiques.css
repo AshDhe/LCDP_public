@@ -1,37 +1,15 @@
+@import url("./lcdp-liste-card.css?v=20261205-objets-planifier-v1");
+@import url("./lcdp-card-parc.css?v=20261205-objets-planifier-v1");
+@import url("./lcdp-card-jour.css?v=20261205-objets-planifier-v1");
 @import url("./parc.css?v=20261204-fiche-parc-v1");
 
 /* Fiche Parc : composition dans parc.css, enveloppe Shift dans lcdp-wrapper.css. */
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /* OBJETS SPÉCIFIQUES — sections par objet ; commandes, dialogues et formulaires dans leurs propriétaires. */
 
 /* OBJET : ILLUSTRATION ÉDITORIALE */
 
-
 /* OBJET : GALERIE */
-
-
-
-
-
-
-
-
-
-
-
 
 /* OBJET : CARROUSEL — structure, cadres, diapositives et navigation.
    Images : lcdp-image.css ; textes : lcdp-box-texte.css ; commandes : lcdp-bouton-lien-picto.css. */
@@ -150,12 +128,12 @@
   border-radius: 0;
   padding: 0;
 }
+
 .lcdp-box-carousel[data-lcdp-box-carousel].lcdp-box-carousel--progression .lcdp-box-carousel__navigation {
   margin-top: 0;
   border: 0;
   padding-top: 0;
 }
-
 
 .lcdp-box-carousel[data-lcdp-box-carousel] .lcdp-box-carousel__dots {
   gap: 8px;
@@ -231,6 +209,7 @@
 .lcdp-box-carousel__viewport {
     border-radius: calc(var(--lcdp-radius-button) + 8px);
   }
+
 .lcdp-box-carousel__dots {
     min-height: 18px;
     gap: 9px;
@@ -264,6 +243,7 @@
   width: 100%;
   min-width: 0;
 }
+
 :where(html[data-lcdp-css~="c024"]) .lcdp-app-wrapper .lcdp-faq > .lcdp-faq__item,
 .lcdp-app-wrapper .lcdp-accordeon > .lcdp-accordeon__item {
   box-sizing: border-box;
@@ -279,17 +259,20 @@
   overflow: hidden;
   transition: border-color .2s, background-color .2s, box-shadow .2s;
 }
+
 :where(html[data-lcdp-css~="c024"]) .lcdp-app-wrapper .lcdp-faq > .lcdp-faq__item:hover,
 :where(html[data-lcdp-css~="c024"]) .lcdp-app-wrapper .lcdp-faq > .lcdp-faq__item:has(.lcdp-faq__question[aria-expanded="true"]),
 .lcdp-app-wrapper .lcdp-accordeon > .lcdp-accordeon__item:hover,
 .lcdp-app-wrapper .lcdp-accordeon > .lcdp-accordeon__item:has(.lcdp-accordeon__question[aria-expanded="true"]) {
   border-color: #4f6342;
 }
+
 :where(html[data-lcdp-css~="c024"]) .lcdp-app-wrapper .lcdp-faq > .lcdp-faq__item:has(.lcdp-faq__question[aria-expanded="true"]),
 .lcdp-app-wrapper .lcdp-accordeon > .lcdp-accordeon__item:has(.lcdp-accordeon__question[aria-expanded="true"]) {
   background: #f6f8f5;
   box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
 }
+
 :where(html[data-lcdp-css~="c024"]) .lcdp-app-wrapper .lcdp-faq .lcdp-faq__heading,
 .lcdp-app-wrapper .lcdp-accordeon .lcdp-accordeon__heading {
   width: 100%;
@@ -297,10 +280,13 @@
   padding: 0;
   font-size: 1rem;
 }
+
 :where(html[data-lcdp-css~="c024"]) .lcdp-faq__panel,
 .lcdp-accordeon__panel { overflow: hidden; }
+
 :where(html[data-lcdp-css~="c024"]) .lcdp-faq__panel[hidden],
 .lcdp-accordeon__panel[hidden] { display: none; }
+
 :where(html[data-lcdp-css~="c024"]) .lcdp-app-wrapper .lcdp-faq .lcdp-faq__reponse,
 .lcdp-app-wrapper .lcdp-accordeon .lcdp-accordeon__reponse {
   padding: 4px 20px 16px;
@@ -309,31 +295,20 @@
   line-height: 1.625;
   overflow-wrap: anywhere;
 }
+
 :where(html[data-lcdp-css~="c024"]) .lcdp-faq__reponse > :first-child,
 .lcdp-accordeon__reponse > :first-child { margin-top: 0; }
+
 :where(html[data-lcdp-css~="c024"]) .lcdp-faq__reponse > :last-child,
 .lcdp-accordeon__reponse > :last-child { margin-bottom: 0; }
+
 :where(html[data-lcdp-css~="c024"]) .lcdp-faq__item,
 .lcdp-accordeon__item { scroll-margin-top: 110px; }
+
 @media (prefers-reduced-motion: reduce) {
 :where(html[data-lcdp-css~="c024"]) .lcdp-app-wrapper .lcdp-faq .lcdp-faq__item,
 .lcdp-app-wrapper .lcdp-accordeon .lcdp-accordeon__item { transition: none; }
 }
-
-/* OBJET : LISTE CARTE — structure commune (parcs, accès planifiés et autres cartes). */
-.lcdp-box-liste-card,
-.lcdp-box-liste-card__header {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: var(--lcdp-space-3);
-}
-
-.lcdp-box-liste-card__heading {
-  width: 100%;
-}
-
-
 
 .lcdp-box-liste-card__tools {
   width: 100%;
@@ -343,32 +318,11 @@
   background: var(--lcdp-color-surface-soft);
 }
 
-
-
-
-
-.lcdp-box-liste-card__list {
-  width: 100%;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--lcdp-space-3);
-}
-
-@media (min-width: 768px) {
-  .lcdp-box-liste-card__header {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-}
-
-
 /* Variante : liste d’accès, gabarit commun et état vide. */
 #lcdp-mes-acces-slot .lcdp-box-workflow-reservation--mes-acces,
-      #lcdp-mes-acces-slot .lcdp-box-workflow-reservation__card,
-      #lcdp-mes-acces-slot .lcdp-box-workflow-reservation__content,
-      #lcdp-mes-acces-slot .lcdp-box-liste-card--mes-acces {
+#lcdp-mes-acces-slot .lcdp-box-workflow-reservation__card,
+#lcdp-mes-acces-slot .lcdp-box-workflow-reservation__content,
+#lcdp-mes-acces-slot .lcdp-box-liste-card--mes-acces {
         box-sizing:border-box !important;min-width:0 !important;
         width:100% !important;max-width:100% !important;
       }
@@ -395,7 +349,7 @@
       }
 
 #lcdp-mes-acces-slot .lcdp-mes-acces-navigation-permanente,
-      #lcdp-mes-acces-slot .lcdp-mes-acces-navigation-permanente.lcdp-box-liste-card--mode-agenda {
+#lcdp-mes-acces-slot .lcdp-mes-acces-navigation-permanente.lcdp-box-liste-card--mode-agenda {
         display:flex !important;
         flex-direction:column !important;
         box-sizing:border-box !important;
@@ -457,60 +411,7 @@
 #lcdp-mes-acces-slot .lcdp-mes-acces-vide__souscription[hidden] {
   display: none;
 }
-
-/* OBJET : CARTE PARC */
-.lcdp-box-card-parc {
-  width: 100%;
-  overflow: hidden;
-  border: 1px solid var(--lcdp-color-border);
-  border-radius: var(--lcdp-radius-large);
-  background: var(--lcdp-color-surface);
-  box-shadow: 0 12px 30px rgba(31, 42, 36, 0.08);
-  display: flex;
-  flex-direction: column;
-}
-
-
-
-.lcdp-box-card-parc__body {
-  width: 100%;
-  padding: var(--lcdp-space-3);
-  display: flex;
-  flex-direction: column;
-  gap: var(--lcdp-space-3);
-}
-
-.lcdp-box-card-parc__text {
-  display: flex;
-  flex-direction: column;
-  gap: var(--lcdp-space-1);
-}
-
-
-
-
-
-
-
-@media (min-width: 768px) {
-  .lcdp-box-card-parc {
-    flex-direction: row;
-    align-items: stretch;
-  }
-
-  
-
-  .lcdp-box-card-parc__body {
-    flex: 1;
-    padding: var(--lcdp-space-4);
-    justify-content: space-between;
-  }
-
-  
-}/* Ajustement typographie desktop — texte de lecture uniquement. */
-
-
-
+/* Ajustement typographie desktop — texte de lecture uniquement. */
 
 /* OBJET : CARTE ACCÈS PARC */
 .lcdp-box-card-acces-parc {
@@ -546,8 +447,6 @@
   padding-right: 44px;
 }
 
-
-
 .lcdp-box-card-acces-parc__bloc {
   width: 100%;
   padding: var(--lcdp-space-3);
@@ -556,12 +455,6 @@
   background: var(--lcdp-color-surface);
   box-sizing: border-box;
 }
-
-
-
-
-
-
 
 /* OBJET : CARTE ACCÈS PLANIFIÉ */
 .lcdp-box-card-reservation-membre {
@@ -603,24 +496,17 @@ display: flex;
     0 0 0 1px rgba(242, 162, 58, 0.18);
 }
 
-
-
-
-
 .lcdp-box-card-reservation-membre__body {
 min-width: 0;
   display: flex;
   flex-direction: column;
-  
-  
+
 gap: var(--lcdp-space-2);
 flex: 1;
   width: 100%;
   padding: var(--lcdp-space-3);
   justify-content: space-between;
 }
-
-
 
 .lcdp-box-card-reservation-membre__content {
 display: flex;
@@ -640,14 +526,14 @@ gap: var(--lcdp-space-2);
   min-width: 0;
 }
 
-
-
-
-
 /* LISTE CARTE — variante diaporama. */
 .lcdp-box-liste-card-diaporama { width:100%; }
+
 .lcdp-box-liste-card-diaporama__list { display:grid; grid-template-columns:minmax(0,1fr); gap:var(--lcdp-space-3); }
-@media (min-width:768px) { .lcdp-box-liste-card-diaporama__list { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+@media (min-width:768px) {
+.lcdp-box-liste-card-diaporama__list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
 
 /* OBJET : CARTE / LISTE D-ACTIF */
 .lcdp-dactif-page {box-sizing:border-box;max-width:650px;margin:20px auto;padding:18px 14px;background:#fff;border:1px solid #d7ddd5;border-radius:16px;}
@@ -662,16 +548,12 @@ gap: var(--lcdp-space-2);
 
 .lcdp-dactif-ligne {display:flex;align-items:center;gap:13px;padding:9px;border:1px solid #d7ddd5;border-radius:12px;cursor:pointer;}
 
-
 .lcdp-dactif-nom {flex:1;min-width:0;font-weight:650;overflow-wrap:anywhere;}
 
 /* LISTE CARTE — état vide traité dans BOX-TEXTE. */
 
-
-
 /* OBJET : CARTE LISTE INVITÉS — titre en consultation. */
 #lcdp-listinvites-lecture-title {font-size:24px;font-weight:800;}
-
 
 /* Carte invité : raccordement de la liste au gabarit commun. */
 .lcdp-app-wrapper > .lcdp-site-main > [data-lcdp-invitation-vue-page] {
@@ -706,6 +588,7 @@ gap: var(--lcdp-space-2);
 
 /* OBJET : LISTE DE CARTES — variante échéances à régler. */
 .lcdp-box-liste-card.lcdp-box-liste-card--impayes {box-sizing:border-box;min-width:0;gap:16px;color:var(--lcdp-color-text,#1c1917);font:400 14px/1.5 var(--lcdp-font-main);}
+
 .lcdp-box-liste-card--impayes > .lcdp-box-liste-card__list {gap:16px;min-width:0;}
 
 /* OBJET : CARTE IMPAYÉ — commande existante et échéances. */
@@ -748,8 +631,9 @@ gap: var(--lcdp-space-2);
 .lcdp-box-card-impaye__ligne span {
   font-size:15px; font-weight:700;
 }
+
 @media(max-width:350px) {
-  .lcdp-box-card-impaye__ligne {grid-template-columns:1fr;}
+.lcdp-box-card-impaye__ligne {grid-template-columns:1fr;}
 }
 
 /* OBJET : CITATION — gabarit 01-box-citation.html, variantes membre, coach, parc. */
@@ -839,9 +723,8 @@ body.lcdp-page-reserver .lcdp-planifier-wrapper .lcdp-page-header
   white-space: normal;
 }
 
-/* Identification du parc dans PLANIFIER : +15 % sur les écrans mobiles. */
 @media (max-width: 600px) {
-  body.lcdp-page-reserver .lcdp-planifier-wrapper .lcdp-page-header
+body.lcdp-page-reserver .lcdp-planifier-wrapper .lcdp-page-header
   .lcdp-planifier-parc-en-tete.lcdp-ui-badge {
     font-size: .874rem;
     padding: 7px 16px;
@@ -851,9 +734,6 @@ body.lcdp-page-reserver .lcdp-planifier-wrapper .lcdp-page-header
 /* OBJET : CARTE D’ACCÈS */
 /* LCDP — Objet générique : recto d'une carte d'accès sur photo.
    Les classes ne dépendent d'aucun espace applicatif. */
-
-
-
 
 /* Pictogramme de localisation décoratif, sans modifier la structure des cartes. */
 
@@ -873,12 +753,7 @@ body.lcdp-page-reserver .lcdp-planifier-wrapper .lcdp-page-header
   backdrop-filter: blur(8px);
 }
 
-
 /* Recto : reprendre l'indicateur rose du verso uniquement pour les invitations reçues. */
-
-
-
-
 
 /* Carte d’accès : verso et contenu de la vignette. */
 .lcdp-card-acces-planifie {
@@ -892,14 +767,12 @@ body.lcdp-page-reserver .lcdp-planifier-wrapper .lcdp-page-header
         display: flex; flex-direction: column; width: 100%; height: 100%;
       }
 
-
 .lcdp-card-acces-planifie .lcdp-box-card-reservation-membre {
         display: flex; flex-direction: column; gap: 10px;
         width: 100%; min-width: 0; max-width: 100%;
         margin: 0; padding: 0; border: 0 !important; box-shadow: none !important;
         background: transparent;
       }
-
 
 .lcdp-card-acces-planifie .lcdp-box-card-reservation-membre__date-label {
         font-size: .95rem; line-height: 1.35; font-weight: 750;
@@ -923,8 +796,8 @@ body.lcdp-page-reserver .lcdp-planifier-wrapper .lcdp-page-header
       }
 
 .lcdp-card-acces-planifie.is-retourne,
-      .lcdp-card-acces-planifie.is-retourne .lcdp-card-recto-verso__scene,
-      .lcdp-card-acces-planifie.is-retourne .lcdp-card-recto-verso__faces {
+.lcdp-card-acces-planifie.is-retourne .lcdp-card-recto-verso__scene,
+.lcdp-card-acces-planifie.is-retourne .lcdp-card-recto-verso__faces {
         perspective:none !important;transform:none !important;transform-style:flat !important;overflow:visible !important;
       }
 
@@ -951,8 +824,8 @@ body.lcdp-page-reserver .lcdp-planifier-wrapper .lcdp-page-header
       }
 
 .lcdp-card-acces-planifie.is-retourne .lcdp-box-card-reservation-membre,
-      .lcdp-card-acces-planifie.is-retourne .lcdp-box-card-reservation-membre__body,
-      .lcdp-card-acces-planifie.is-retourne .lcdp-box-card-reservation-membre__content {
+.lcdp-card-acces-planifie.is-retourne .lcdp-box-card-reservation-membre__body,
+.lcdp-card-acces-planifie.is-retourne .lcdp-box-card-reservation-membre__content {
         position:static !important;box-sizing:border-box !important;
         width:100% !important;min-width:0 !important;height:auto !important;min-height:0 !important;
         max-height:none !important;padding:0 !important;margin:0 !important;overflow:visible !important;
@@ -971,12 +844,13 @@ body.lcdp-page-reserver .lcdp-planifier-wrapper .lcdp-page-header
       }
 
 .lcdp-card-acces-planifie.is-retourne .lcdp-box-card-reservation-membre__place,
-      .lcdp-card-acces-planifie.is-retourne .lcdp-box-card-reservation-membre__date {
+.lcdp-card-acces-planifie.is-retourne .lcdp-box-card-reservation-membre__date {
         display:flex !important;flex-wrap:wrap !important;align-items:center !important;
         gap:6px !important;width:100% !important;
         box-sizing:border-box !important;height:auto !important;
         padding:0 !important;margin:0 !important;overflow:visible !important;line-height:1.35 !important;
       }
+
 .lcdp-card-acces-planifie.is-retourne .lcdp-box-card-reservation-membre__date {
   justify-content:flex-start !important;
   min-height:0 !important;
@@ -992,7 +866,7 @@ body.lcdp-page-reserver .lcdp-planifier-wrapper .lcdp-page-header
       }
 
 .lcdp-card-acces-planifie.is-retourne .lcdp-box-card-reservation-membre__date-label,
-      .lcdp-card-acces-planifie.is-retourne .lcdp-box-card-reservation-membre__park {
+.lcdp-card-acces-planifie.is-retourne .lcdp-box-card-reservation-membre__park {
         display:block !important;max-width:100% !important;height:auto !important;min-height:0 !important;
         padding:0 !important;margin:0 !important;overflow:visible !important;
         white-space:normal !important;text-overflow:clip !important;overflow-wrap:anywhere !important;
@@ -1044,8 +918,8 @@ body.lcdp-page-reserver .lcdp-planifier-wrapper .lcdp-page-header
 
 /* OBJET : CONSULTATION DES ACCÈS D’UNE JOURNÉE */
 #lcdp-lightbox-slot .lcdp-acces-jour-vues,
-      #lcdp-lightbox-slot .lcdp-acces-jour-liste,
-      #lcdp-lightbox-slot .lcdp-acces-jour-item {
+#lcdp-lightbox-slot .lcdp-acces-jour-liste,
+#lcdp-lightbox-slot .lcdp-acces-jour-item {
         box-sizing:border-box;min-width:0;width:100%;
       }
 
@@ -1085,8 +959,8 @@ body.lcdp-page-reserver .lcdp-planifier-wrapper .lcdp-page-header
       }
 
 #lcdp-mes-acces-slot .lcdp-acces-jour-workflow-inline .lcdp-box-workflow-reservation__content,
-      #lcdp-mes-acces-slot .lcdp-acces-jour-workflow-inline .lcdp-acces-reservation-vues,
-      #lcdp-mes-acces-slot .lcdp-acces-jour-workflow-inline .lcdp-box-liste-card-diaporama {
+#lcdp-mes-acces-slot .lcdp-acces-jour-workflow-inline .lcdp-acces-reservation-vues,
+#lcdp-mes-acces-slot .lcdp-acces-jour-workflow-inline .lcdp-box-liste-card-diaporama {
         box-sizing:border-box;width:100%;max-width:100%;min-width:0;
         padding:0;margin:0;
       }
@@ -1101,9 +975,6 @@ body.lcdp-page-reserver .lcdp-planifier-wrapper .lcdp-page-header
       }
 
 /* OBJET : VUE INTÉGRÉE DANS LE WRAPPER */
-
-
-
 
 :where(body.lcdp-mes-acces-page) .lcdp-page-content:has(> .lcdp-page-header > #mention-statut-membre) #mention-statut-membre {
         margin:0;
@@ -1129,20 +1000,11 @@ body.lcdp-mes-acces-page .lcdp-app-wrapper > .lcdp-site-main > .lcdp-mes-acces-v
   display: none !important;
 }
 
-
 :where(html[data-lcdp-css~="c032"]) .lcdp-setup-flow {
   text-align: center;
 }
 
-
-
-
-
 /* OBJET : QR CODE — conteneur de présentation ; image dans IMAGE, consignes dans BOX-TEXTE. */
-
-
-
-
 
 body.lcdp-security-tunnel :is(#preparation-qr,.lcdp-qr-code) {
   margin-top: 12px;
@@ -1156,55 +1018,27 @@ body.lcdp-security-tunnel :is(#preparation-qr,.lcdp-qr-code) {
 body.lcdp-security-tunnel #preparation-qr[hidden],
 .lcdp-qr-code[hidden] { display: none !important; }
 
-
-
-#preparation-qr[hidden],#identification-actualisation[hidden],#consignes-qr[hidden],#consigne-retour-connexion[hidden],#confirmation-telephone[hidden],#actions-autorisation[hidden] {display:none!important;}
+#preparation-qr[hidden],
+#identification-actualisation[hidden],
+#consignes-qr[hidden],
+#consigne-retour-connexion[hidden],
+#confirmation-telephone[hidden],
+#actions-autorisation[hidden] {display:none!important;}
 
 /* Tunnel inscription et états associés — règles transférées, mobile-first conservé. */
-:where(html[data-lcdp-css~="c032"]) .lcdp-setup-flow__qr-panel[hidden], :where(html[data-lcdp-css~="c032"]) .lcdp-setup-flow__identification[hidden], :where(html[data-lcdp-css~="c032"]) .lcdp-setup-flow__phone-check[hidden] {
+:where(html[data-lcdp-css~="c032"]) .lcdp-setup-flow__qr-panel[hidden],
+:where(html[data-lcdp-css~="c032"]) .lcdp-setup-flow__identification[hidden],
+:where(html[data-lcdp-css~="c032"]) .lcdp-setup-flow__phone-check[hidden] {
   display: none !important;
 }
 
 /* Composants communs extraits de l'ancienne feuille centrale ; mêmes règles et adaptations responsive. */
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* Accueil public autonome — règles historiques transférées du central, sans refonte graphique. */
-
 
 @keyframes lcdp-actu-remonte {from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 
-
 @keyframes lcdp-actu-liste-apparition {from{opacity:0}to{opacity:1}}
-
-
-
 
 .lcdp-actu-header {
   display: flex;
@@ -1214,7 +1048,8 @@ body.lcdp-security-tunnel #preparation-qr[hidden],
   flex-wrap: wrap;
 }
 
-.lcdp-actu-header h1,.lcdp-actu-header h2 {
+.lcdp-actu-header h1,
+.lcdp-actu-header h2 {
   margin: 0;
 }
 
@@ -1252,27 +1087,31 @@ body.lcdp-security-tunnel #preparation-qr[hidden],
 }
 
 @media (prefers-reduced-motion:reduce) {
-  .lcdp-actu-bandeau.is-changing a {
+.lcdp-actu-bandeau.is-changing a {
     animation: none;
   }
 }
 
-.lcdp-actualite-groupe,.lcdp-actualite-lien-groupe {
+.lcdp-actualite-groupe,
+.lcdp-actualite-lien-groupe {
   --actu-groupe: var(--lcdp-color-parc,#d64b68);
   --actu-fond: var(--lcdp-color-parc-soft,#fff1f4);
 }
 
-.lcdp-actualite-groupe[data-groupe="CLUB"],.lcdp-actualite-lien-groupe[data-groupe="CLUB"] {
+.lcdp-actualite-groupe[data-groupe="CLUB"],
+.lcdp-actualite-lien-groupe[data-groupe="CLUB"] {
   --actu-groupe: var(--lcdp-color-membre,#57754c);
   --actu-fond: var(--lcdp-color-membre-soft,#f2f5ef);
 }
 
-.lcdp-actualite-groupe[data-groupe="COACHS"],.lcdp-actualite-lien-groupe[data-groupe="COACHS"] {
+.lcdp-actualite-groupe[data-groupe="COACHS"],
+.lcdp-actualite-lien-groupe[data-groupe="COACHS"] {
   --actu-groupe: var(--lcdp-color-coach,#8660c8);
   --actu-fond: var(--lcdp-color-coach-soft,#f7f3fc);
 }
 
-.lcdp-actualite-groupe[data-groupe="ASSO"],.lcdp-actualite-lien-groupe[data-groupe="ASSO"] {
+.lcdp-actualite-groupe[data-groupe="ASSO"],
+.lcdp-actualite-lien-groupe[data-groupe="ASSO"] {
   --actu-groupe: var(--lcdp-color-orange,#f2a23a);
   --actu-fond: #fff7e9;
 }
@@ -1356,11 +1195,12 @@ body.lcdp-security-tunnel #preparation-qr[hidden],
 }
 
 @media (max-width:600px) {
-  .lcdp-actu-liste .lcdp-actualite-lien-groupe {
+.lcdp-actu-liste .lcdp-actualite-lien-groupe {
     height: 132px;
     padding: 16px 12px;
     column-gap: 10px;
   }
+
   .lcdp-actu-liste-titre {
     -webkit-line-clamp: 4;
     line-clamp: 4;
@@ -1373,12 +1213,14 @@ body.lcdp-security-tunnel #preparation-qr[hidden],
 }
 
 @media (prefers-reduced-motion:reduce) {
-  .lcdp-actu-liste {
+.lcdp-actu-liste {
     animation: none;
   }
 }
 
-.lcdp-actu-liste .lcdp-actualite-lien-groupe,.lcdp-actu-liste .lcdp-actualite-lien-groupe:hover,.lcdp-actu-liste .lcdp-actualite-lien-groupe:focus-visible {
+.lcdp-actu-liste .lcdp-actualite-lien-groupe,
+.lcdp-actu-liste .lcdp-actualite-lien-groupe:hover,
+.lcdp-actu-liste .lcdp-actualite-lien-groupe:focus-visible {
   background: #fff;
   border-color: var(--actu-groupe);
   color: var(--lcdp-color-primary,#234438);
@@ -1390,13 +1232,10 @@ body.lcdp-security-tunnel #preparation-qr[hidden],
   color: inherit;
 }
 
-
-
 @media (max-width:600px) {
-  .lcdp-actu-liste .lcdp-actualite-lien-groupe {
+.lcdp-actu-liste .lcdp-actualite-lien-groupe {
     grid-template-columns: 64px minmax(0,1fr);
   }
-
 }
 
 .lcdp-actu-article-titre .lcdp-actualite-groupe {
@@ -1416,8 +1255,6 @@ body.lcdp-security-tunnel #preparation-qr[hidden],
   color: var(--lcdp-color-text-muted,#5f6861);
   overflow-wrap: anywhere;
 }
-
-
 
 /* OBJET : BANDEAU ACTUALITÉS — structure, états et animations ; textes et commandes dans leurs propriétaires. */
 #lcdp-actualite-bandeau {
@@ -1459,7 +1296,6 @@ body.lcdp-security-tunnel #preparation-qr[hidden],
   min-width: 0;
   max-width: 100%;
 }
-
 
 #lcdp-actualite-bandeau .lcdp-actu-bandeau-ligne .lcdp-actualite-groupe {
   display: inline-flex;
@@ -1503,7 +1339,8 @@ body.lcdp-security-tunnel #preparation-qr[hidden],
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #lcdp-actualite-bandeau .lcdp-actu-texte-anime,#lcdp-actualite-bandeau .lcdp-actu-lettre {
+#lcdp-actualite-bandeau .lcdp-actu-texte-anime,
+#lcdp-actualite-bandeau .lcdp-actu-lettre {
     transition: none;
 }
 }
@@ -1513,7 +1350,7 @@ body.lcdp-security-tunnel #preparation-qr[hidden],
 }
 
 @media (min-width: 768px) {
-  #lcdp-actualite-bandeau .lcdp-actu-bandeau-ligne {
+#lcdp-actualite-bandeau .lcdp-actu-bandeau-ligne {
     gap: 10px;
 }
 }
@@ -1562,14 +1399,12 @@ body.lcdp-security-tunnel #preparation-qr[hidden],
   padding: 0;
 }
 
-
 :where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau .lcdp-actu-bandeau-ligne .lcdp-actualite-groupe[data-groupe] {
   display: block;
   min-height: 0;
   margin: 0;
   padding: 0;
 }
-
 
 :where(html[data-lcdp-css~="c085"]) #lcdp-actualite-bandeau .lcdp-actu-bandeau-texte {
   display: flex;
@@ -1661,13 +1496,14 @@ html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-hom
 }
 
 @media (prefers-reduced-motion:reduce) {
-  html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-home__phrase.is-entering,
-  html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-home__phrase.is-leaving {
+html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-home__phrase.is-entering,
+html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-home__phrase.is-leaving {
  animation: none; 
 }
 }
 
-:where(html[data-lcdp-css~="c085"]) .public-home__actualite .lcdp-page-container, :where(html[data-lcdp-css~="c085"]) .public-home__actualite .lcdp-page-content {
+:where(html[data-lcdp-css~="c085"]) .public-home__actualite .lcdp-page-container,
+:where(html[data-lcdp-css~="c085"]) .public-home__actualite .lcdp-page-content {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
@@ -1681,47 +1517,84 @@ html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-hom
    commandes dans lcdp-bouton-lien-picto.css. La galerie plein écran appartient à cet objet. */
 .lcdp-bandeau-image,
 .lcdp-bandeau-image__fenetre { min-width:0; width:100%; }
+
 .lcdp-bandeau-image { box-sizing:border-box; max-width:100%; flex:0 0 auto; --lcdp-bandeau-taille:clamp(42px,12vw,72px); --lcdp-bandeau-espace:8px; }
+
 .lcdp-bandeau-image[hidden] { display:none !important; }
+
 .lcdp-bandeau-image__fenetre { overflow:hidden; }
+
 .lcdp-bandeau-image__piste,
 .lcdp-bandeau-image__groupe { display:flex; }
+
 .lcdp-bandeau-image__piste { width:max-content; will-change:transform; animation:lcdp-bandeau-image-glisse var(--lcdp-bandeau-duree,40s) linear infinite; }
+
 .lcdp-bandeau-image__groupe { flex:none; gap:var(--lcdp-bandeau-espace); padding-inline-end:var(--lcdp-bandeau-espace); box-sizing:content-box; }
+
 .lcdp-bandeau-image[data-pause="true"] .lcdp-bandeau-image__piste,
 .lcdp-bandeau-image[data-chargement="true"] .lcdp-bandeau-image__piste { animation-play-state:paused; }
+
 .lcdp-bandeau-image__commandes { display:flex; justify-content:flex-end; margin-top:4px; }
+
 @keyframes lcdp-bandeau-image-glisse { to { transform:translateX(-50%); } }
+
 /* Bandeaux des pages publiques hors accueil : dimensions majorées de 20 %. */
 body:not(.public-home) .lcdp-bandeau-image[data-lcdp-bandeau-image-public] { --lcdp-bandeau-taille:clamp(50.4px,14.4vw,86.4px); }
-@media(max-height:610px){
-  .lcdp-bandeau-image { --lcdp-bandeau-taille:clamp(32px,9vh,52px); }
+
+@media(max-height:610px) {
+.lcdp-bandeau-image { --lcdp-bandeau-taille:clamp(32px,9vh,52px); }
+
   body:not(.public-home) .lcdp-bandeau-image[data-lcdp-bandeau-image-public] { --lcdp-bandeau-taille:clamp(38.4px,10.8vh,62.4px); }
 }
-@media(prefers-reduced-motion:reduce){ .lcdp-bandeau-image:not([data-mouvement="true"]) .lcdp-bandeau-image__piste { animation:none; will-change:auto; } .lcdp-bandeau-image:not([data-mouvement="true"]) .lcdp-bandeau-image__fenetre { overflow-x:auto; } .lcdp-bandeau-image:not([data-mouvement="true"]) .lcdp-bandeau-image__groupe[aria-hidden="true"] { display:none; } }
+
+@media(prefers-reduced-motion:reduce) {
+.lcdp-bandeau-image:not([data-mouvement="true"]) .lcdp-bandeau-image__piste { animation:none; will-change:auto; }
+ .lcdp-bandeau-image:not([data-mouvement="true"]) .lcdp-bandeau-image__fenetre { overflow-x:auto; }
+ .lcdp-bandeau-image:not([data-mouvement="true"]) .lcdp-bandeau-image__groupe[aria-hidden="true"] { display:none; }
+}
+
 /* Galerie optionnelle : enveloppe native plein écran et disposition du contenu. */
 html.lcdp-bandeau-galerie-ouverte { overflow:hidden; }
+
 dialog.lcdp-bandeau-image__galerie { box-sizing:border-box; position:fixed; inset:0; margin:0; padding:0; width:100%; max-width:none; height:100%; height:100dvh; max-height:none; border:0; border-radius:0; background:#fff; color:#1f2a24; overflow:hidden; }
+
 dialog.lcdp-bandeau-image__galerie:not([open]) { display:none; }
+
 dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; }
+
 .lcdp-bandeau-image__galerie::backdrop { background:#fff; }
 
 .lcdp-bandeau-image__commandes:has(.lcdp-bandeau-image__galerie-bouton) { position:relative; justify-content:center; align-items:center; min-height:36px; }
+
 .lcdp-bandeau-image__galerie-entete,
 .lcdp-bandeau-image__galerie-titres { display:flex; }
+
 .lcdp-bandeau-image__galerie-entete { box-sizing:border-box; align-items:center; justify-content:space-between; flex:none; gap:clamp(3px,1vw,12px); padding: max(12px,env(safe-area-inset-top)) 16px 10px; border-bottom:1px solid #e5e7e3; }
+
 .lcdp-bandeau-image__galerie-titres { flex:1 1 auto; min-width:0; align-items:center; justify-content:flex-start; text-align:left; flex-wrap:nowrap; gap:clamp(3px,1vw,12px); white-space:nowrap; font-family:var(--lcdp-font-main); }
+
 .lcdp-bandeau-image__galerie-separateur { flex:none; align-self:center; width:1px; height:1rem; background:#d2d7cf; }
-@media(max-width:400px){ .lcdp-bandeau-image__galerie-entete { padding-inline:8px; gap:4px; } }
+
+@media(max-width:400px) {
+.lcdp-bandeau-image__galerie-entete { padding-inline:8px; gap:4px; }
+}
+
 .lcdp-bandeau-image__galerie-liste { flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; display:grid; grid-template-columns:minmax(0,1fr); grid-auto-rows:max-content; align-content:start; gap:12px; padding:12px 12px max(16px,env(safe-area-inset-bottom)); }
+
 .lcdp-bandeau-image__galerie-emplacement { box-sizing:border-box; aspect-ratio:1672 / 941; min-width:0; overflow:hidden; border-radius:6px; background:#f5f6f3; display:grid; place-items:center; }
+
 .lcdp-bandeau-image__galerie-etat { grid-column:1 / -1; text-align:center; margin:1rem 0; }
-@media(min-width:640px){
-  .lcdp-bandeau-image__galerie-entete,
-  .lcdp-bandeau-image__galerie-liste { width:min(100%,1200px); margin-inline:auto; }
+
+@media(min-width:640px) {
+.lcdp-bandeau-image__galerie-entete,
+.lcdp-bandeau-image__galerie-liste { width:min(100%,1200px); margin-inline:auto; }
+
   .lcdp-bandeau-image__galerie-liste { grid-template-columns:repeat(2,minmax(0,1fr)); padding:16px; }
 }
-@media(min-width:1024px){ .lcdp-bandeau-image__galerie-liste { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+
+@media(min-width:1024px) {
+.lcdp-bandeau-image__galerie-liste { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
 
 /* Galerie dans le wrapper : le scroll reste celui du contenu principal. */
 .lcdp-galerie-defilante { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; width:100%; min-width:0; }
@@ -1747,6 +1620,7 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
   border-radius: 16px;
   box-shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 1px 3px rgba(15, 23, 42, .04);
 }
+
 .lcdp-page-document-legal .lcdp-section-sommeil__icone {
   box-sizing: border-box;
   display: flex;
@@ -1762,12 +1636,14 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
   border-radius: 16px;
   animation: lcdp-section-sommeil-flotte 3s infinite;
 }
+
 .lcdp-page-document-legal .lcdp-section-sommeil__icone svg {
   display: block;
   width: 32px;
   height: 32px;
   flex: 0 0 32px;
 }
+
 .lcdp-page-document-legal .lcdp-section-sommeil__titre {
   margin: 0;
   padding: 0;
@@ -1778,6 +1654,7 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
   letter-spacing: .025em;
   text-transform: uppercase;
 }
+
 .lcdp-page-document-legal .lcdp-section-sommeil__texte {
   max-width: 220px;
   margin: 4px 0 0;
@@ -1787,12 +1664,14 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
   font-weight: 400;
   line-height: 1.5;
 }
+
 @keyframes lcdp-section-sommeil-flotte {
   0%, 100% { transform: translateY(-6px); animation-timing-function: cubic-bezier(.8, 0, 1, 1); }
   50% { transform: translateY(0); animation-timing-function: cubic-bezier(0, 0, .2, 1); }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  .lcdp-page-document-legal .lcdp-section-sommeil__icone { animation: none; }
+.lcdp-page-document-legal .lcdp-section-sommeil__icone { animation: none; }
 }
 
 /* OBJET : CARTE NATIONALE — carte de présence non interactive. */
@@ -1804,6 +1683,7 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
   max-width: 520px;
   margin: 16px auto 0;
 }
+
 .lcdp-carte-nationale__svg {
   display: block;
   width: 100%;
@@ -1816,7 +1696,9 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
   pointer-events: none;
   user-select: none;
 }
+
 .lcdp-carte-nationale__svg[hidden] { display: none; }
+
 .lcdp-carte-nationale__svg path {
   fill: #f8faf8;
   stroke: #9ba59a;
@@ -1826,8 +1708,11 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
   stroke-linecap: round;
   fill-rule: evenodd;
 }
+
 .lcdp-carte-nationale__svg path[data-presence="oui"] { fill: #4e6838; }
+
 .lcdp-carte-nationale__svg path[data-presence="en cours"] { fill: #bbd4a4; }
+
 .lcdp-carte-nationale__statut {
   position: absolute;
   width: 1px;
@@ -1983,17 +1868,17 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 }
 
 @media (max-width: 760px) {
-  .lcdp-carte-dynamique {
+.lcdp-carte-dynamique {
     padding: 12px;
     border-radius: 14px;
   }
-  
+
   .lcdp-carte-dynamique__filters {
     grid-template-columns: 1fr;
   }
-  
+
   .lcdp-carte-dynamique__map-shell,
-  .lcdp-carte-dynamique__map {
+.lcdp-carte-dynamique__map {
     min-height: 430px;
   }
 }
@@ -2018,23 +1903,14 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
   box-shadow: 0 12px 32px rgba(31, 42, 36, 0.22);
 }
 
-.lcdp-carte-dynamique__card-slot .lcdp-box-card-parc {
-  flex-direction: column;
-  box-shadow: none;
-}
-
 .lcdp-carte-dynamique__card-slot .lcdp-card-actions {
   display: grid;
   grid-template-columns: 1fr;
   gap: 8px;
 }
 
-.lcdp-carte-dynamique__card-slot .lcdp-box-card-parc__body {
-  padding: 12px;
-}
-
 @media (max-width: 760px) {
-  .lcdp-carte-dynamique__card-slot {
+.lcdp-carte-dynamique__card-slot {
     right: 8px;
     bottom: 8px;
     width: calc(100% - 16px);
@@ -2091,18 +1967,18 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 }
 
 @media (max-width: 767px) {
-  .lcdp-carte-dynamique--fiche-parc .lcdp-carte-dynamique__map-shell,
-  .lcdp-carte-dynamique--fiche-parc .lcdp-carte-dynamique__map {
+.lcdp-carte-dynamique--fiche-parc .lcdp-carte-dynamique__map-shell,
+.lcdp-carte-dynamique--fiche-parc .lcdp-carte-dynamique__map {
     min-height: 250px;
     height: clamp(250px, 78vw, 330px);
     max-height: 330px;
   }
-  
+
   .lcdp-carte-dynamique--fiche-parc .lcdp-carte-dynamique__card-slot.is-open {
     width: calc(100% - 20px);
     max-height: calc(100% - 20px);
   }
-  
+
   .lcdp-carte-dynamique--fiche-parc .lcdp-carte-dynamique__map-shell {
     box-sizing: border-box;
     padding-inline: 20px;
@@ -2112,7 +1988,7 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
     isolation: isolate;
     touch-action: pan-y;
   }
-  
+
   .lcdp-carte-dynamique--fiche-parc .lcdp-carte-dynamique__map {
     display: block;
     box-sizing: border-box;
@@ -2121,19 +1997,17 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
     border-radius: 0;
     touch-action: none;
   }
-  
-  
 }
 
 @media (min-width: 768px) {
-  .lcdp-carte-dynamique--fiche-parc {
+.lcdp-carte-dynamique--fiche-parc {
     width: 75%;
     max-width: 75%;
     margin-inline: auto;
   }
-  
+
   .lcdp-carte-dynamique--fiche-parc .lcdp-carte-dynamique__map-shell,
-  .lcdp-carte-dynamique--fiche-parc .lcdp-carte-dynamique__map {
+.lcdp-carte-dynamique--fiche-parc .lcdp-carte-dynamique__map {
     height: min(54vh, 540px);
     min-height: 420px;
   }
@@ -2146,13 +2020,13 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 }
 
 @media (max-width: 767px) {
-  .lcdp-carte-dynamique:not(.lcdp-carte-dynamique--fiche-parc) .lcdp-carte-dynamique__map-shell {
+.lcdp-carte-dynamique:not(.lcdp-carte-dynamique--fiche-parc) .lcdp-carte-dynamique__map-shell {
     padding-inline: 20px;
     touch-action: pan-y;
     background-clip: padding-box;
     isolation: isolate;
   }
-  
+
   .lcdp-carte-dynamique:not(.lcdp-carte-dynamique--fiche-parc) .lcdp-carte-dynamique__map {
     box-sizing: border-box;
     width: 100%;
@@ -2179,14 +2053,14 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 }
 
 @media (min-width: 768px) {
-  :is(#lcdp-planifier-fiche-overlay-slot,#lcdp-fiche-parc-slot,#lcdp-mes-acces-fiche-slot) .lcdp-box-fiche-parc__section--map .lcdp-carte-dynamique--fiche-parc .lcdp-carte-dynamique__map-shell {
+:is(#lcdp-planifier-fiche-overlay-slot,#lcdp-fiche-parc-slot,#lcdp-mes-acces-fiche-slot) .lcdp-box-fiche-parc__section--map .lcdp-carte-dynamique--fiche-parc .lcdp-carte-dynamique__map-shell {
     box-sizing: border-box;
     aspect-ratio: 1 / 1 !important;
     height: auto !important;
     min-height: 0 !important;
     max-height: none !important;
   }
-  
+
   :is(#lcdp-planifier-fiche-overlay-slot,#lcdp-fiche-parc-slot,#lcdp-mes-acces-fiche-slot) .lcdp-box-fiche-parc__section--map .lcdp-carte-dynamique--fiche-parc .lcdp-carte-dynamique__map {
     position: absolute !important;
     inset: 0;
@@ -2241,13 +2115,6 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
   box-sizing: border-box;
 }
 
-
-
-
-
-
-
-
 .lcdp-box-commande-bar__actions > :first-child,
 .lcdp-box-commande-bar__actions > :last-child {
   margin: 0 !important;
@@ -2264,46 +2131,6 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
   width: min(100%, 660px);
   margin-inline: auto;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 .lcdp-box-card-map-parc {
   width: 100%;
@@ -2373,457 +2200,7 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
     min-height: 240px;
     padding: var(--lcdp-space-4);
   }
-
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 .lcdp-box-legende-host {
   margin-bottom: 0;
@@ -2913,10 +2290,6 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 
 .lcdp-box-legende__carre--gris-fonce { background: #343836; border-color: #343836; }
 
-
-
-
-
 .lcdp-box-legende__carre--duo {
   background: var(--lcdp-color-orange, #f2a23a);
   border-color: #d98b24;
@@ -2937,260 +2310,13 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
   border-color: #216743;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 @media (max-width: 767px) {
 .lcdp-planifier-parcs-card .lcdp-box-commande-bar__actions { flex-direction: column; align-items: stretch; }
-
 
 .lcdp-planifier-parcs-card .lcdp-card-actions--reserver {
         display: flex; flex-direction: row; flex-wrap: nowrap; gap: 6px; align-items: stretch;
       }
-
-
-
-
-
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 .lcdp-box-card-listemails__list {
   margin: 0;
@@ -3218,11 +2344,6 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
   gap: var(--lcdp-space-2);
   justify-items: center;
 }
-
-
-
-
-
 
 .lcdp-index-stage {
   position: relative;
@@ -3287,8 +2408,6 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
   gap: var(--lcdp-space-3);
 }
 
-
-
 .lcdp-box-affiche__slot {
   width: 100%;
 }
@@ -3313,13 +2432,10 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
     gap: var(--lcdp-space-2);
   }
 
-
-
 .lcdp-box-affiche__slot[data-lcdp-affiche-carrousel-slot],
 .lcdp-box-affiche__slot[data-lcdp-affiche-text-slot] {
     margin-top: var(--lcdp-space-1);
   }
-
 }
 
 @media (min-width: 768px) {
@@ -3340,35 +2456,7 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
     gap: var(--lcdp-space-3);
     overflow-y: auto;
   }
-
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 .lcdp-box-card-listemails-item {
   display: grid;
@@ -3379,10 +2467,6 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
   border-radius: var(--lcdp-radius-medium);
   background: var(--lcdp-color-surface-soft);
 }
-
-
-
-
 
 .lcdp-box-card-listemails-item__actions {
   display: flex;
@@ -3396,12 +2480,9 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
     grid-template-columns: 1fr auto;
     align-items: center;
   }
-
 }
 
 .lcdp-card-recto-verso { min-width: 0; perspective: 1200px; }
-
-
 
 .lcdp-card-recto-verso__faces { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
 
@@ -3413,22 +2494,11 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 
 .lcdp-card-recto-verso__face { position: absolute; inset: 0; overflow: hidden; border: 1px solid var(--lcdp-color-border); border-radius: var(--lcdp-radius-large); background: var(--lcdp-color-surface); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 
-
-
-
-
 .lcdp-card-recto-verso__contenu { width: 100%; min-width: 0; }
-
-
-
-
 
 @media (prefers-reduced-motion: reduce) {
 .lcdp-card-recto-verso__face { transition: none; }
-
 }
-
-
 
 .lcdp-card-recto-verso.is-ready .lcdp-card-recto-verso__face--recto,
 .lcdp-card-recto-verso.is-ready .lcdp-card-recto-verso__face--verso {
@@ -3437,8 +2507,7 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 
 @media (prefers-reduced-motion: reduce) {
 .lcdp-card-recto-verso.is-ready .lcdp-card-recto-verso__face--recto,
-  .lcdp-card-recto-verso.is-ready .lcdp-card-recto-verso__face--verso { transition: none; }
-
+.lcdp-card-recto-verso.is-ready .lcdp-card-recto-verso__face--verso { transition: none; }
 }
 
 .lcdp-card-recto-verso__scene {
@@ -3455,80 +2524,11 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
   padding: var(--lcdp-space-3);
 }
 
-
-
-
-
-
-
-.lcdp-card-recto-verso__face--verso,
-.lcdp-card-recto-verso__face--verso .lcdp-box-card-parc__body,
-.lcdp-card-recto-verso__face--verso .lcdp-box-card-parc__text {
+.lcdp-card-recto-verso__face--verso {
   overflow: hidden;
 }
 
-.lcdp-card-recto-verso__face--verso .lcdp-box-card-parc__body {
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  min-width: 0;
-  gap: var(--lcdp-space-3);
-  height: 100%;
-  justify-content: flex-start;
-}
-
 .lcdp-planifier-parcs-diaporama[hidden] { display:none !important; }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 .lcdp-card-recto-verso .lcdp-card-recto-verso__scene,
 .lcdp-card-recto-verso.is-retourne .lcdp-card-recto-verso__scene {
@@ -3538,43 +2538,9 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 
 .lcdp-card-recto-verso .lcdp-card-recto-verso__face--recto { padding: 0 !important; }
 
-
-
-
-
 /* Structure de Fiche Parc intégrée : voir parc.css. */
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* Audit transversal — lot 6 bis : solde des trois groupes. */
-
-
-
 
 /* Audit transversal — lot 6 bis : règles par objet cible. */
 /* Origine : lcdp-central-mobile-first.css, ligne 529 */
@@ -3614,105 +2580,17 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
   font-weight: 700;
 }
 
-/* Origine : lcdp-central-mobile-first.css, ligne 863 */
-
-
-
-
-/* Origine : lcdp-central-mobile-first.css, ligne 3457 */
-
-
-/* Origine : lcdp-central-mobile-first.css, ligne 3472 */
-
-
-/* Origine : lcdp-central-mobile-first.css, ligne 3510 */
-
-
-/* Origine : lcdp-central-mobile-first.css, ligne 3614 */
-
-
-
-
-/* Origine : lcdp-central-mobile-first.css, ligne 8357 */
-
-
-/* Origine : lcdp-central-mobile-first.css, ligne 8368 */
-
-
-/* Origine : lcdp-central-mobile-first.css, ligne 8398 */
-
-
-/* Origine : lcdp-central-mobile-first.css, ligne 8465 */
-
-
-
-
-/* Origine : lcdp-central-mobile-first.css, ligne 11994 */
-
-
-/* Origine : lcdp-central-mobile-first.css, ligne 12005 */
-
-
-/* Origine : lcdp-central-mobile-first.css, ligne 12062 */
-
-
-/* Origine : lcdp-central-mobile-first.css, ligne 12224 */
-
-
-
-
-/* Variantes des objets ALERTE PLANIFIER et DA intégrées au socle propriétaire de MON COMPTE.
-   Activation limitée à la page migrée ; feuilles historiques conservées pour les autres consommateurs. */
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* OBJET : BON DE COMMANDE — composition des rubriques et lignes de prix. */
 @media (min-width: 768px) {
-  .lcdp-box-card-recaporder__row { align-items: start; }
+.lcdp-box-card-recaporder__row { align-items: start; }
 }
+
 .lcdp-box-card-recaporder__list {
   margin: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--lcdp-space-2);
 }
+
 .lcdp-box-card-recaporder__row {
   display: grid;
   grid-template-columns: 1fr;
@@ -3723,14 +2601,15 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
   border-radius: var(--lcdp-radius-medium);
   background: var(--lcdp-color-surface-soft);
 }
+
 .lcdp-box-card-recaporder__row--total {
   border-color: var(--lcdp-color-border-strong);
   grid-column: 1 / -1;
 }
+
 .lcdp-box-card-recaporder__row--wide {
   grid-column: 1 / -1;
 }
-
 
 /* FACTURE ET AVOIR — composition des rubriques et géométrie du document, écran et impression. */
 .lcdp-box-facture__card {
@@ -3745,14 +2624,13 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 }
 
 @media (min-width: 720px) {
-  .lcdp-box-facture__card {
+.lcdp-box-facture__card {
     padding: 1.35rem;
   }
-
 }
 
 @media print {
-  body.lcdp-print-facture-active .lcdp-box-facture__card {
+body.lcdp-print-facture-active .lcdp-box-facture__card {
     width: 198mm !important;
     max-width: 198mm !important;
     height: auto !important;
@@ -3807,7 +2685,7 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 }
 
 @media print {
-  .lcdp-box-card-coordonnees-facture {
+.lcdp-box-card-coordonnees-facture {
     padding: 3mm !important;
     border-radius: 3mm !important;
     border-width: 0.35pt !important;
@@ -3835,7 +2713,6 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
     line-height: 1.18 !important;
     font-weight: 400 !important;
   }
-
 }
 
 .lcdp-box-card-mentions-facture {
@@ -3853,7 +2730,7 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 }
 
 @media print {
-  .lcdp-box-card-mentions-facture {
+.lcdp-box-card-mentions-facture {
     padding: 2mm 2.4mm !important;
     border-radius: 2.4mm !important;
     border-width: 0.3pt !important;
@@ -3862,7 +2739,6 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
     page-break-inside: avoid !important;
     break-inside: avoid !important;
   }
-
 }
 
 .lcdp-box-card-paiement-in-facture .lcdp-box-card-facture__row dt,
@@ -3887,10 +2763,10 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 }
 
 @media print {
-  .lcdp-box-card-paiement-in-facture__title,
-  .lcdp-box-card-facture__section-title,
-  .lcdp-box-card-prix-in-facture__title,
-  .lcdp-box-card-produit-in-facture__title {
+.lcdp-box-card-paiement-in-facture__title,
+.lcdp-box-card-facture__section-title,
+.lcdp-box-card-prix-in-facture__title,
+.lcdp-box-card-produit-in-facture__title {
     margin-bottom: 1.3mm !important;
     font-size: 9pt !important;
     font-weight: 650 !important;
@@ -3898,22 +2774,21 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
   }
 
   .lcdp-box-card-paiement-in-facture .lcdp-box-card-facture__row dt,
-  .lcdp-box-card-paiement-in-facture .lcdp-box-card-facture__row dd,
-  .lcdp-box-card-paiement-in-facture__row span,
-  .lcdp-box-card-paiement-in-facture__row strong,
-  .lcdp-box-card-paiement-in-facture__rib span,
-  .lcdp-box-card-paiement-in-facture__rib strong,
-  .lcdp-box-card-prix-in-facture .lcdp-box-card-facture__row dt,
-  .lcdp-box-card-prix-in-facture .lcdp-box-card-facture__row dd,
-  .lcdp-box-card-prix-in-facture__row dt,
-  .lcdp-box-card-prix-in-facture__row span,
-  .lcdp-box-card-prix-in-facture__row dd,
-  .lcdp-box-card-prix-in-facture__row strong {
+.lcdp-box-card-paiement-in-facture .lcdp-box-card-facture__row dd,
+.lcdp-box-card-paiement-in-facture__row span,
+.lcdp-box-card-paiement-in-facture__row strong,
+.lcdp-box-card-paiement-in-facture__rib span,
+.lcdp-box-card-paiement-in-facture__rib strong,
+.lcdp-box-card-prix-in-facture .lcdp-box-card-facture__row dt,
+.lcdp-box-card-prix-in-facture .lcdp-box-card-facture__row dd,
+.lcdp-box-card-prix-in-facture__row dt,
+.lcdp-box-card-prix-in-facture__row span,
+.lcdp-box-card-prix-in-facture__row dd,
+.lcdp-box-card-prix-in-facture__row strong {
     font-size: 8.6pt !important;
     line-height: 1.2 !important;
     font-weight: 400 !important;
   }
-
 }
 
 .lcdp-box-card-prix-in-facture .lcdp-box-card-facture__row dd,
@@ -3932,13 +2807,12 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 }
 
 @media print {
-  .lcdp-box-card-produit-in-facture .lcdp-box-card-facture__row dt,
-  .lcdp-box-card-produit-in-facture .lcdp-box-card-facture__row dd {
+.lcdp-box-card-produit-in-facture .lcdp-box-card-facture__row dt,
+.lcdp-box-card-produit-in-facture .lcdp-box-card-facture__row dd {
     font-size: 8.8pt !important;
     line-height: 1.22 !important;
     font-weight: 400 !important;
   }
-
 }
 
 .lcdp-page-facture-a4__message {
@@ -3972,7 +2846,7 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 }
 
 @media print {
-  .lcdp-box-facture-a4__title {
+.lcdp-box-facture-a4__title {
     font-size: 24pt !important;
     line-height: 1 !important;
     font-weight: 680 !important;
@@ -3981,7 +2855,6 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
   .lcdp-box-facture-a4__date {
     font-size: 9pt !important;
   }
-
 }
 
 .lcdp-box-facture__print-zone {
@@ -4007,7 +2880,7 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 }
 
 @media print {
-  body.lcdp-print-facture-active .lcdp-box-facture__title {
+body.lcdp-print-facture-active .lcdp-box-facture__title {
     font-size: 16pt !important;
     line-height: 0.95 !important;
     font-weight: 700 !important;
@@ -4019,7 +2892,6 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
     font-size: 7.4pt !important;
     line-height: 1.1 !important;
   }
-
 }
 
 .lcdp-box-facture .lcdp-box-card-facture__row dd,
@@ -4030,7 +2902,6 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 .lcdp-box-facture .lcdp-box-card-paiement-in-facture__rib strong {
   font-weight: 400;
 }
-
 
 .lcdp-box-card-facture {
   display: grid;
@@ -4054,15 +2925,14 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 }
 
 @media (min-width: 760px) {
-  .lcdp-box-card-facture__bottom {
+.lcdp-box-card-facture__bottom {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: start;
   }
-
 }
 
 @media print {
-  .lcdp-box-card-facture {
+.lcdp-box-card-facture {
     gap: 3mm !important;
     padding: 3mm !important;
     margin: 0 0 3mm !important;
@@ -4079,7 +2949,6 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
     page-break-inside: avoid !important;
     break-inside: avoid !important;
   }
-
 }
 
 .lcdp-box-card-paiement-in-facture,
@@ -4134,8 +3003,8 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 }
 
 @media print {
-  .lcdp-box-card-paiement-in-facture,
-  .lcdp-box-card-prix-in-facture {
+.lcdp-box-card-paiement-in-facture,
+.lcdp-box-card-prix-in-facture {
     padding: 2.4mm !important;
     border-radius: 2.5mm !important;
     border-width: 0.35pt !important;
@@ -4144,27 +3013,27 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
   }
 
   .lcdp-box-card-paiement-in-facture .lcdp-box-card-facture__row,
-  .lcdp-box-card-paiement-in-facture__row,
-  .lcdp-box-card-paiement-in-facture__rib,
-  .lcdp-box-card-prix-in-facture .lcdp-box-card-facture__row,
-  .lcdp-box-card-prix-in-facture__row,
-  .lcdp-box-card-produit-in-facture .lcdp-box-card-facture__row {
+.lcdp-box-card-paiement-in-facture__row,
+.lcdp-box-card-paiement-in-facture__rib,
+.lcdp-box-card-prix-in-facture .lcdp-box-card-facture__row,
+.lcdp-box-card-prix-in-facture__row,
+.lcdp-box-card-produit-in-facture .lcdp-box-card-facture__row {
     gap: 3mm !important;
     border-bottom: 0.25pt solid rgba(31, 44, 36, 0.12) !important;
   }
 
   .lcdp-box-card-paiement-in-facture .lcdp-box-card-facture__row,
-  .lcdp-box-card-paiement-in-facture__row,
-  .lcdp-box-card-paiement-in-facture__rib,
-  .lcdp-box-card-prix-in-facture .lcdp-box-card-facture__row,
-  .lcdp-box-card-prix-in-facture__row {
+.lcdp-box-card-paiement-in-facture__row,
+.lcdp-box-card-paiement-in-facture__rib,
+.lcdp-box-card-prix-in-facture .lcdp-box-card-facture__row,
+.lcdp-box-card-prix-in-facture__row {
     padding: 1.05mm 0 !important;
   }
 
   .lcdp-box-card-paiement-in-facture .lcdp-box-card-facture__row,
-  .lcdp-box-card-paiement-in-facture__row,
-  .lcdp-box-card-paiement-in-facture__rib,
-  .lcdp-box-card-produit-in-facture .lcdp-box-card-facture__row {
+.lcdp-box-card-paiement-in-facture__row,
+.lcdp-box-card-paiement-in-facture__rib,
+.lcdp-box-card-produit-in-facture .lcdp-box-card-facture__row {
     grid-template-columns: 32mm minmax(0, 1fr) !important;
   }
 
@@ -4174,7 +3043,6 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
     border-top: 0.35pt solid rgba(31, 44, 36, 0.2) !important;
     border-bottom: 0 !important;
   }
-
 }
 
 .lcdp-box-card-prix-in-facture .lcdp-box-card-facture__row,
@@ -4195,8 +3063,8 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 }
 
 @media print {
-  .lcdp-box-card-prix-in-facture .lcdp-box-card-facture__row,
-  .lcdp-box-card-prix-in-facture__row {
+.lcdp-box-card-prix-in-facture .lcdp-box-card-facture__row,
+.lcdp-box-card-prix-in-facture__row {
     grid-template-columns: minmax(0, 1fr) 24mm !important;
   }
 
@@ -4205,7 +3073,6 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
     padding-top: 1mm !important;
     border-top: 0.35pt solid rgba(31, 44, 36, 0.2) !important;
   }
-
 }
 
 .lcdp-box-card-produit-in-facture .lcdp-box-card-facture__row {
@@ -4218,21 +3085,19 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 }
 
 @media (max-width: 560px) {
-  .lcdp-box-card-paiement-in-facture .lcdp-box-card-facture__row,
-  .lcdp-box-card-paiement-in-facture__row,
-  .lcdp-box-card-paiement-in-facture__rib,
-  .lcdp-box-card-produit-in-facture .lcdp-box-card-facture__row {
+.lcdp-box-card-paiement-in-facture .lcdp-box-card-facture__row,
+.lcdp-box-card-paiement-in-facture__row,
+.lcdp-box-card-paiement-in-facture__rib,
+.lcdp-box-card-produit-in-facture .lcdp-box-card-facture__row {
     grid-template-columns: 1fr;
     gap: 0.12rem;
   }
-
 }
 
 @media print {
-  .lcdp-box-card-produit-in-facture .lcdp-box-card-facture__row {
+.lcdp-box-card-produit-in-facture .lcdp-box-card-facture__row {
     padding: 1.15mm 0 !important;
   }
-
 }
 
 .lcdp-box-facture-a4 {
@@ -4265,15 +3130,14 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 }
 
 @media (min-width: 720px) {
-  .lcdp-box-facture-a4__coordonnees,
-  .lcdp-box-facture__coordonnees {
+.lcdp-box-facture-a4__coordonnees,
+.lcdp-box-facture__coordonnees {
     grid-template-columns: 1fr 1fr;
   }
-
 }
 
 @media print {
-  .lcdp-box-facture-a4 {
+.lcdp-box-facture-a4 {
     width: 194mm !important;
     max-width: 194mm !important;
     min-height: 0 !important;
@@ -4312,7 +3176,6 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
   .lcdp-box-facture-a4 * {
     box-sizing: border-box !important;
   }
-
 }
 
 .lcdp-box-facture__header {
@@ -4329,7 +3192,7 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 }
 
 @media print {
-  body.lcdp-print-facture-active .lcdp-box-facture__print-zone {
+body.lcdp-print-facture-active .lcdp-box-facture__print-zone {
     width: 198mm !important;
     max-width: 198mm !important;
     max-height: 283mm !important;
@@ -4360,7 +3223,6 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
     page-break-inside: avoid !important;
     break-inside: avoid !important;
   }
-
 }
 
 .lcdp-box-facture .lcdp-box-card-facture__row,
@@ -4373,40 +3235,62 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
 /* OBJET : AVOIR — variante sémantique du document commun ; aucun style dupliqué. */
 
 /* FAQ — exemples de coût des abonnements. */
-#lcdp-exemples-abonnements .lcdp-cout-abonnement__libelle{display:flex;flex-direction:column;gap:3px;min-width:0;text-align:left;line-height:1.35;}
-#lcdp-exemples-abonnements .lcdp-cout-abonnement__reference{font-size:.82rem;font-weight:600;}
-#lcdp-exemples-abonnements .lcdp-cout-abonnement__nom{font-size:1rem;font-weight:700;overflow-wrap:anywhere;}
-#lcdp-exemples-abonnements .lcdp-faq__reponse p{margin:0 0 .75rem;padding:0;}
-#lcdp-exemples-abonnements .lcdp-faq__reponse p:last-child{margin-bottom:0;}
-section[aria-labelledby="lcdp-cout-titre"] > .lcdp-cout-abonnement__intro{margin:-8px 0 0;font-size:.8125rem;font-weight:400;line-height:1.4;color:#6b7280;text-align:center;}
+#lcdp-exemples-abonnements .lcdp-cout-abonnement__libelle {display:flex;flex-direction:column;gap:3px;min-width:0;text-align:left;line-height:1.35;}
+
+#lcdp-exemples-abonnements .lcdp-cout-abonnement__reference {font-size:.82rem;font-weight:600;}
+
+#lcdp-exemples-abonnements .lcdp-cout-abonnement__nom {font-size:1rem;font-weight:700;overflow-wrap:anywhere;}
+
+#lcdp-exemples-abonnements .lcdp-faq__reponse p {margin:0 0 .75rem;padding:0;}
+
+#lcdp-exemples-abonnements .lcdp-faq__reponse p:last-child {margin-bottom:0;}
+
+section[aria-labelledby="lcdp-cout-titre"] > .lcdp-cout-abonnement__intro {margin:-8px 0 0;font-size:.8125rem;font-weight:400;line-height:1.4;color:#6b7280;text-align:center;}
 
 /* LCDP — objet spécifique TABLOABO : cartouches des abonnements et grille de privilèges.
    Textes, dialogues, commandes et attente dans leurs propriétaires respectifs. */
-.lcdp-offre-abonnement{
+.lcdp-offre-abonnement {
   width:100%;max-width:32rem;min-width:0;margin-inline:auto;padding:.25rem 1rem .25rem;
   font-size:1rem;line-height:1.5;text-align:left;color:#111827;
 }
-.lcdp-offre-abonnement__scroll{width:100%;min-width:0;max-height:none;overflow:visible;}
-.lcdp-offre-abonnement__scroll[hidden]{display:none!important;}
-.lcdp-offre-abonnement__liste{overflow:hidden;gap:.5rem;}
-.lcdp-offre-abonnement__abonnement{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:1px;min-width:0;}
-.lcdp-offre-abonnement__identite{display:flex;align-items:center;flex-wrap:wrap;gap:1px 3px;min-width:0;}
-.lcdp-offre-abonnement__meta{display:flex;align-items:center;flex-wrap:wrap;gap:2px 5px;margin-bottom:2px;}
-.lcdp-offre-abonnement__demarrage{min-width:0;margin-bottom:.25rem;}
-.lcdp-offre-abonnement__privileges{min-width:0;padding-top:.25rem;border-top:1px solid #f3f4f6;}
-/* Tableau natif : chaque rangée comporte exactement cinq cellules. */
-table.lcdp-tabloabo__grille{width:100%;table-layout:fixed;border-collapse:collapse;border-spacing:0;}
-.lcdp-tabloabo__grille col:first-child{width:34%;}
-.lcdp-tabloabo__grille col:not(:first-child){width:16.5%;}
-.lcdp-tabloabo__grille :is(th,td){padding:1px;text-align:center;vertical-align:middle;overflow-wrap:normal;}
-.lcdp-tabloabo__grille tr > :first-child{text-align:left;}
-.lcdp-tabloabo__grille tbody th[scope="row"]{padding-inline-start:7px;}
-.lcdp-tabloabo__grille thead th{white-space:normal;}
-.lcdp-tabloabo__grille .lcdp-offre-abonnement__autre > :is(th,td){padding-top:5px;vertical-align:top;}
-/* Même origine horizontale pour le premier Oui et le contenu de la ligne Autre. */
-.lcdp-tabloabo__grille tbody :is(tr:not(.lcdp-offre-abonnement__autre) > td.lcdp-offre-abonnement__extension:nth-child(2),.lcdp-offre-abonnement__autre > td){text-align:left;padding-inline-start:max(1px,calc(8.25% - .8em));}
-.lcdp-tabloabo__grille .lcdp-offre-abonnement__autre > td{white-space:normal;overflow-wrap:normal;}
 
+.lcdp-offre-abonnement__scroll {width:100%;min-width:0;max-height:none;overflow:visible;}
+
+.lcdp-offre-abonnement__scroll[hidden] {display:none!important;}
+
+.lcdp-offre-abonnement__liste {overflow:hidden;gap:.5rem;}
+
+.lcdp-offre-abonnement__abonnement {display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:1px;min-width:0;}
+
+.lcdp-offre-abonnement__identite {display:flex;align-items:center;flex-wrap:wrap;gap:1px 3px;min-width:0;}
+
+.lcdp-offre-abonnement__meta {display:flex;align-items:center;flex-wrap:wrap;gap:2px 5px;margin-bottom:2px;}
+
+.lcdp-offre-abonnement__demarrage {min-width:0;margin-bottom:.25rem;}
+
+.lcdp-offre-abonnement__privileges {min-width:0;padding-top:.25rem;border-top:1px solid #f3f4f6;}
+
+/* Tableau natif : chaque rangée comporte exactement cinq cellules. */
+table.lcdp-tabloabo__grille {width:100%;table-layout:fixed;border-collapse:collapse;border-spacing:0;}
+
+.lcdp-tabloabo__grille col:first-child {width:34%;}
+
+.lcdp-tabloabo__grille col:not(:first-child) {width:16.5%;}
+
+.lcdp-tabloabo__grille :is(th,td) {padding:1px;text-align:center;vertical-align:middle;overflow-wrap:normal;}
+
+.lcdp-tabloabo__grille tr > :first-child {text-align:left;}
+
+.lcdp-tabloabo__grille tbody th[scope="row"] {padding-inline-start:7px;}
+
+.lcdp-tabloabo__grille thead th {white-space:normal;}
+
+.lcdp-tabloabo__grille .lcdp-offre-abonnement__autre > :is(th,td) {padding-top:5px;vertical-align:top;}
+
+/* Même origine horizontale pour le premier Oui et le contenu de la ligne Autre. */
+.lcdp-tabloabo__grille tbody :is(tr:not(.lcdp-offre-abonnement__autre) > td.lcdp-offre-abonnement__extension:nth-child(2),.lcdp-offre-abonnement__autre > td) {text-align:left;padding-inline-start:max(1px,calc(8.25% - .8em));}
+
+.lcdp-tabloabo__grille .lcdp-offre-abonnement__autre > td {white-space:normal;overflow-wrap:normal;}
 
 /* OBJET : CARTE ABONNEMENT — structure, états et disposition responsive. */
 
@@ -4449,14 +3333,6 @@ table.lcdp-tabloabo__grille{width:100%;table-layout:fixed;border-collapse:collap
   margin: 0;
   color: var(--lcdp-color-text);
 }
-
-
-
-
-
-
-
-
 
 .lcdp-box-card-abonnement__mention[hidden] {
   display: none;
@@ -4503,21 +3379,13 @@ table.lcdp-tabloabo__grille{width:100%;table-layout:fixed;border-collapse:collap
 .lcdp-box-card-abonnement__row--links {
     align-items: center;
   }
-
 }
 
-
-
-
-
 @media (min-width: 768px) {
-
-
 .lcdp-box-card-abonnement__item--date .lcdp-box-card-abonnement__value {
     min-width: 110px;
     text-align: right;
   }
-
 }
 
 @media (min-width: 768px) {
@@ -4528,7 +3396,6 @@ table.lcdp-tabloabo__grille{width:100%;table-layout:fixed;border-collapse:collap
 .lcdp-box-card-abonnement__row--periode .lcdp-box-card-abonnement__actions {
     align-self: center;
   }
-
 }
 
 .lcdp-workflow-commande-box--emails-famille .lcdp-box-card-listemails__title {
@@ -4542,83 +3409,20 @@ table.lcdp-tabloabo__grille{width:100%;table-layout:fixed;border-collapse:collap
   display: none;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* PAIEMENT — règles transférées du tunnel, sélecteurs et valeurs conservés. */
 .lcdp-stripe-page .lcdp-stripe__resume {padding:16px;background:#fafaf9;border:1px solid #e7e5e4;border-radius:17px;display:grid;gap:12px}
+
 .lcdp-stripe-page .lcdp-stripe__resume>div {display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 
-.lcdp-stripe-page .lcdp-stripe__detail{margin-top:12px;padding:15px 16px;border:1px solid #e7e5e4;border-radius:15px;background:#fafaf9;font-size:15px}
+.lcdp-stripe-page .lcdp-stripe__detail {margin-top:12px;padding:15px 16px;border:1px solid #e7e5e4;border-radius:15px;background:#fafaf9;font-size:15px}
 
-.lcdp-stripe-page .lcdp-stripe__detail dl{margin:0;display:grid;gap:9px}
-.lcdp-stripe-page .lcdp-stripe__detail dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.lcdp-stripe-page .lcdp-stripe__detail dl {margin:0;display:grid;gap:9px}
 
-.lcdp-stripe-page .lcdp-stripe__detail .lcdp-stripe__detail-total{padding-top:9px;border-top:1px solid #d6d3d1}
-.lcdp-stripe-page .lcdp-stripe__detail-reference{display:flex;justify-content:space-between;gap:12px;margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid #e7e5e4;font-size:15px}
+.lcdp-stripe-page .lcdp-stripe__detail dl>div {display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+
+.lcdp-stripe-page .lcdp-stripe__detail .lcdp-stripe__detail-total {padding-top:9px;border-top:1px solid #d6d3d1}
+
+.lcdp-stripe-page .lcdp-stripe__detail-reference {display:flex;justify-content:space-between;gap:12px;margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid #e7e5e4;font-size:15px}
 
 [data-lcdp-paiement-elements-main] .lcdp-stripe__resume > div > strong {min-width:0;}
 
@@ -4645,43 +3449,66 @@ table.lcdp-tabloabo__grille{width:100%;table-layout:fixed;border-collapse:collap
 }
 
 @media (max-width: 360px) {
-  .lcdp-box-diginum__card {
+.lcdp-box-diginum__card {
     padding: 10px 8px 12px; border-radius: 15px;
   }
 }
 
 @media (max-height: 590px) {
-  .lcdp-box-diginum__card {
+.lcdp-box-diginum__card {
     padding-top: 9px; padding-bottom: 9px;
   }
 }
 
 /* OBJET : CARTE DFA — variantes de la dotation et confirmation de paiement. */
 #dfa-page [hidden] {display:none!important;}
+
 #dfa-page .dfa-value {font-size:1rem;font-weight:600;font-variant-numeric:tabular-nums;}
+
 #dfa-page .dfa-status.dfa-error {color:#991b1b;}
+
 .lcdp-box-diginum[data-lcdp-montant] .lcdp-box-diginum__card {width:min(100%,290px);padding:16px;}
+
 .lcdp-box-diginum[data-lcdp-montant] .lcdp-box-diginum__touches {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--spacing,0.25rem)*2);}
+
 .lcdp-box-diginum[data-lcdp-montant] .lcdp-box-diginum__touche {aspect-ratio:auto;min-height:48px;}
 
 /* Validation DFA : animation proposée, sans incidence sur le spinner de chargement. */
 #dfa-page #dfa-statut.dfa-confirmation-centree {white-space:pre-line;}
+
 #dfa-page #dfa-statut.dfa-confirmation-centree,
 #dfa-page #dfa-confirmation-mail,
 #dfa-page #dfa-confirmation-mail p {text-align:center;}
-#dfa-page .dfa-validation[hidden], #dfa-page #dfa-accueil[hidden], #dfa-page #dfa-retour[hidden] {display:none!important;}
+
+#dfa-page .dfa-validation[hidden],
+#dfa-page #dfa-accueil[hidden],
+#dfa-page #dfa-retour[hidden] {display:none!important;}
+
 #dfa-page .dfa-validation {position:relative;display:flex;align-items:center;justify-content:center;width:80px;height:80px;margin:8px auto 16px;}
+
 #dfa-page .dfa-validation__halo {position:absolute;inset:0;border-radius:50%;background:#4f6342;opacity:0;}
+
 #dfa-page .dfa-validation__cercle {position:relative;display:flex;align-items:center;justify-content:center;width:80px;height:80px;border-radius:50%;background:#4f6342;color:#fff;box-shadow:0 6px 16px rgb(79 99 66 / 30%);}
+
 #dfa-page .dfa-validation__cercle svg {width:40px;height:40px;display:block;}
+
 #dfa-page .dfa-validation__coche {stroke-dasharray:30;stroke-dashoffset:0;}
+
 #lcdp-attente-page-membre[hidden] ~ .lcdp-app-wrapper #dfa-validation:not([hidden]) .dfa-validation__halo {animation:lcdp-dfa-pulse 1s ease-out 1 both;}
+
 #lcdp-attente-page-membre[hidden] ~ .lcdp-app-wrapper #dfa-validation:not([hidden]) .dfa-validation__cercle {animation:lcdp-dfa-scale .4s ease-out 1 both;}
+
 #lcdp-attente-page-membre[hidden] ~ .lcdp-app-wrapper #dfa-validation:not([hidden]) .dfa-validation__coche {animation:lcdp-dfa-check .45s .25s ease-out 1 both;}
+
 @keyframes lcdp-dfa-pulse {from {transform:scale(1);opacity:.2;} to {transform:scale(1.7);opacity:0;}}
+
 @keyframes lcdp-dfa-scale {0% {transform:scale(.5);opacity:0;} 70% {transform:scale(1.08);opacity:1;} 100% {transform:scale(1);opacity:1;}}
+
 @keyframes lcdp-dfa-check {from {stroke-dashoffset:30;} to {stroke-dashoffset:0;}}
-@media(prefers-reduced-motion:reduce) {#dfa-page .dfa-validation * {animation:none!important;}}
+
+@media(prefers-reduced-motion:reduce) {
+#dfa-page .dfa-validation * {animation:none!important;}
+}
 
 /* OBJETS : BON DE COMMANDE, CARTE ABONNEMENT, PANIER ET CATALOGUE — variantes ABO-RÉZA */
 .lcdp-aboreza-catalogue__liens-privileges {
@@ -4692,8 +3519,6 @@ table.lcdp-tabloabo__grille{width:100%;table-layout:fixed;border-collapse:collap
       margin-top: 5px;
       white-space: nowrap;
     }
-
-
 
 .lcdp-aboreza-catalogue__option--indisponible .lcdp-aboreza-catalogue__option-ligne {
       flex-wrap: wrap;
@@ -4716,29 +3541,9 @@ table.lcdp-tabloabo__grille{width:100%;table-layout:fixed;border-collapse:collap
 
 .lcdp-panier-existant__progres-ligne {display:flex;justify-content:space-between;gap:10px;font-size:13px;line-height:1.4}
 
-
-
-
-
 @media(max-width:480px) {
 .lcdp-panier-existant__recap {padding:14px 14px}
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 .lcdp-aboreza-selection {
   display: grid;
@@ -5086,7 +3891,6 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__acces-parc {
 
 body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__entete {
       padding: 13px 18px 8px !important;
-    
 
       position: relative;
       padding-right: 52px !important;
@@ -5103,14 +3907,10 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__priv
       row-gap: 2px;
     }
 
-
-
-
 body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__acces-ligne {
       padding: 5px 9px !important;
       column-gap: 7px !important;
       line-height: 1.3 !important;
-    
 
       display: flex !important;
       flex-direction: row !important;
@@ -5126,7 +3926,6 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__acce
       font-size: clamp(.64rem, 1.7vw, .72rem) !important;
     }
 
-
 body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__echeance {
       display: block;
       line-height: 1.4;
@@ -5137,7 +3936,6 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__ente
         padding: 12px 13px 7px !important;
       }
 }
-
 
 @media(max-width:560px) {
 body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__acces-ligne {
@@ -5270,9 +4068,6 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__prix .lcdp-box-card-recaporder__
   align-items: center;
 }
 
-
-
-
 #lcdp-lightbox-slot [data-lcdp-box-calendrier-mois] .lcdp-aboreza-bandeau {
   display: grid;
   gap: 10px;
@@ -5341,7 +4136,6 @@ body.lcdp-page-reserver .lcdp-box-calendrier-mois__card > .lcdp-aboreza-suivi {
   color: #292524;
   font-family: var(--lcdp-font-main);
 }
-
 
 @media (max-width: 420px) {
 body.lcdp-page-reserver .lcdp-box-calendrier-mois__card > .lcdp-aboreza-suivi {
@@ -5662,26 +4456,18 @@ body.lcdp-page-reserver .lcdp-box-calendrier-mois__card > .lcdp-aboreza-suivi {
   }
 }
 
-
-
 @media (min-width: 768px) {
 .lcdp-box-card-reservation-membre__date,
-  .lcdp-box-card-reservation-membre__place {
+.lcdp-box-card-reservation-membre__place {
     justify-content: flex-start;
   }
 }
-
-
-
-
 
 @media (max-width: 420px) {
 .lcdp-box-card-reservation-membre__body {
     gap: var(--lcdp-space-2);
   }
 }
-
-
 
 @media (min-width: 768px) {
 .lcdp-box-card-reservation-membre__place {
@@ -5696,7 +4482,7 @@ body.lcdp-page-reserver .lcdp-box-calendrier-mois__card > .lcdp-aboreza-suivi {
 
 @media (min-width: 768px) {
 .lcdp-box-card-reservation-membre,
-  .lcdp-box-card-reservation-membre--avec-image {
+.lcdp-box-card-reservation-membre--avec-image {
     flex-direction: row;
     align-items: stretch;
   }
@@ -5708,46 +4494,6 @@ body.lcdp-page-reserver .lcdp-box-calendrier-mois__card > .lcdp-aboreza-suivi {
   padding: var(--lcdp-space-4);
 }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 :where(html[data-lcdp-css~="c058"]) .lcdp-card-recto-verso__scene {
   aspect-ratio: 1 / 1;
@@ -5775,25 +4521,12 @@ body.lcdp-page-reserver .lcdp-box-calendrier-mois__card > .lcdp-aboreza-suivi {
   border-top: 3px solid #526a40;
 }
 
-
-
 :where(html[data-lcdp-css~="c058"]) .lcdp-card-recto-verso__contenu {
   height: 100%;
 }
 
-:where(html[data-lcdp-css~="c058"]) .lcdp-card-recto-verso__face--verso .lcdp-box-card-parc__body {
-  box-sizing: border-box;
-  gap: 8px;
-}
-
-:where(html[data-lcdp-css~="c058"]) .lcdp-card-recto-verso__face--verso .lcdp-box-card-parc__text {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  gap: 2px;
-}
-
-:where(html[data-lcdp-css~="c058"]) .lcdp-card-recto-verso.is-ready .lcdp-card-recto-verso__face--recto, :where(html[data-lcdp-css~="c058"]) .lcdp-card-recto-verso.is-ready .lcdp-card-recto-verso__face--verso {
+:where(html[data-lcdp-css~="c058"]) .lcdp-card-recto-verso.is-ready .lcdp-card-recto-verso__face--recto,
+:where(html[data-lcdp-css~="c058"]) .lcdp-card-recto-verso.is-ready .lcdp-card-recto-verso__face--verso {
   transition: transform 420ms ease, visibility 420ms step-end;
 }
 
@@ -5902,16 +4635,10 @@ body.lcdp-page-reserver .lcdp-box-calendrier-mois__card > .lcdp-aboreza-suivi {
   align-items: start;
 }
 
-
-
-
-
 .lcdp-planifier-parcs-diaporama .lcdp-card-recto-verso__face {
   box-sizing: border-box;
   border-radius: 12px;
 }
-
-
 
 .lcdp-planifier-parcs-diaporama .lcdp-card-recto-verso__contenu {
   box-sizing: border-box;
@@ -5920,10 +4647,6 @@ body.lcdp-page-reserver .lcdp-box-calendrier-mois__card > .lcdp-aboreza-suivi {
   height: auto !important;
   overflow: visible !important;
 }
-
-
-
-
 
 .lcdp-planifier-parcs-diaporama .lcdp-card-recto-verso__face--verso .lcdp-card-actions--reserver {
   display: grid !important;
@@ -5957,7 +4680,6 @@ body.lcdp-page-reserver .lcdp-box-calendrier-mois__card > .lcdp-aboreza-suivi {
   min-height: 0;
   aspect-ratio: auto;
 }
-
 
 .lcdp-planifier-parcs-diaporama .lcdp-box-liste-card-diaporama__list {
   gap: 10px !important;
@@ -6003,22 +4725,6 @@ body.lcdp-page-reserver .lcdp-box-calendrier-mois__card > .lcdp-aboreza-suivi {
   min-height: 100%;
 }
 
-.lcdp-planifier-parcs-diaporama .lcdp-card-recto-verso__face--verso .lcdp-box-card-parc__body {
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  overflow: visible !important;
-  align-items: stretch;
-  padding: 0 !important;
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: center !important;
-  gap: 9px !important;
-  flex: 1 1 auto;
-  min-height: 100%;
-  height: auto !important;
-}
-
 @media (max-width: 767px) {
 .lcdp-planifier-parcs-diaporama .lcdp-card-recto-verso__face--verso .lcdp-card-actions--reserver {
   display: grid !important;
@@ -6028,8 +4734,8 @@ body.lcdp-page-reserver .lcdp-box-calendrier-mois__card > .lcdp-aboreza-suivi {
   min-width: 0;
   gap: 5px !important;
 }
-
 }
+
 body.lcdp-page-reserver .lcdp-planifier-carte-cartouche.lcdp-planifier-parcs-diaporama
 .lcdp-card-recto-verso__scene,
 body.lcdp-page-reserver .lcdp-planifier-carte-cartouche.lcdp-planifier-parcs-diaporama
@@ -6043,13 +4749,6 @@ body.lcdp-page-reserver .lcdp-planifier-carte-cartouche.lcdp-planifier-parcs-dia
 body.lcdp-page-reserver .lcdp-planifier-carte-cartouche.lcdp-planifier-parcs-diaporama
 .lcdp-card-recto-verso__face--verso {
   padding: 16px 14px !important;
-}
-
-body.lcdp-page-reserver .lcdp-planifier-carte-cartouche.lcdp-planifier-parcs-diaporama
-.lcdp-card-recto-verso__face--verso .lcdp-box-card-parc__body {
-  justify-content: flex-start !important;
-  min-height: 0 !important;
-  gap: 13px !important;
 }
 
 body.lcdp-page-reserver .lcdp-planifier-parcs-diaporama .lcdp-card-recto-verso__scene,
@@ -6152,8 +4851,8 @@ body.lcdp-page-reserver .lcdp-planifier-parcs-diaporama .lcdp-card-recto-verso.i
 .lcdp-box-workflow-reservation--detail-acces .lcdp-box-card-acces-parc--inline .lcdp-box-card-acces-parc__card {
     padding: var(--lcdp-space-5);
   }
-
 }
+
 .lcdp-box-workflow-reservation--detail-acces .lcdp-box-card-acces-parc--inline {
   box-sizing: border-box;
 }
@@ -6171,8 +4870,8 @@ body.lcdp-page-reserver .lcdp-planifier-parcs-diaporama .lcdp-card-recto-verso.i
     max-height: none !important;
     overflow-x: hidden !important;
   }
-
 }
+
 .lcdp-box-workflow-reservation--detail-acces .lcdp-box-card-acces-parc--inline .lcdp-box-card-acces-parc__retour-row {
   width: 100% !important;
   max-width: 100% !important;
@@ -6222,7 +4921,7 @@ body.lcdp-page-reserver .lcdp-planifier-parcs-diaporama .lcdp-card-recto-verso.i
 }
 
 @media (min-width: 620px) {
-  .lcdp-box-card-listinvites-oui-non__actions {
+.lcdp-box-card-listinvites-oui-non__actions {
     flex-direction: row;
     justify-content: flex-end;
   }
@@ -6247,14 +4946,22 @@ body.lcdp-page-reserver .lcdp-planifier-parcs-diaporama .lcdp-card-recto-verso.i
 /* CARD-MEMBRE — composition commune ; variantes intégrées, sans feuille dédiée. */
 .lcdp-box-card-membre:not(:where(.lcdp-box-card-membre--compacte,.lcdp-box-card-membre--invitation,.lcdp-box-card-membre--choix,.lcdp-box-card-membre--dactif)),
 [data-lcdp-duoactif-zone] .lcdp-duoactif-ligne { display:flex;align-items:center;gap:10px;min-width:0;padding:9px;border:1px solid var(--lcdp-color-border,#d7ddd5);border-radius:11px;background:var(--lcdp-color-surface,#fff); }
+
 .lcdp-box-card-membre:not(:where(.lcdp-box-card-membre--compacte,.lcdp-box-card-membre--invitation,.lcdp-box-card-membre--choix,.lcdp-box-card-membre--dactif)) > .lcdp-box-card-membre__identite,
 [data-lcdp-duoactif-zone] .lcdp-duoactif-identite { flex:1;min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:2px; }
+
 @media (max-width:390px) {
-  .lcdp-box-card-membre:not(:where(.lcdp-box-card-membre--compacte,.lcdp-box-card-membre--invitation,.lcdp-box-card-membre--choix,.lcdp-box-card-membre--dactif)), [data-lcdp-duoactif-zone] .lcdp-duoactif-ligne { flex-wrap:wrap; }
-  .lcdp-box-card-membre:not(:where(.lcdp-box-card-membre--compacte,.lcdp-box-card-membre--invitation,.lcdp-box-card-membre--choix,.lcdp-box-card-membre--dactif)) > .lcdp-box-card-membre__identite, [data-lcdp-duoactif-zone] .lcdp-duoactif-identite { flex-basis:calc(100% - 55px); }
+.lcdp-box-card-membre:not(:where(.lcdp-box-card-membre--compacte,.lcdp-box-card-membre--invitation,.lcdp-box-card-membre--choix,.lcdp-box-card-membre--dactif)),
+[data-lcdp-duoactif-zone] .lcdp-duoactif-ligne { flex-wrap:wrap; }
+
+  .lcdp-box-card-membre:not(:where(.lcdp-box-card-membre--compacte,.lcdp-box-card-membre--invitation,.lcdp-box-card-membre--choix,.lcdp-box-card-membre--dactif)) > .lcdp-box-card-membre__identite,
+[data-lcdp-duoactif-zone] .lcdp-duoactif-identite { flex-basis:calc(100% - 55px); }
 }
+
 .lcdp-box-card-membre--choix { display:flex; flex-direction:column; align-items:center; gap:2px; min-width:0; }
-.lcdp-box-card-membre > [hidden], .lcdp-box-card-membre__identite > [hidden] { display:none !important; }
+
+.lcdp-box-card-membre > [hidden],
+.lcdp-box-card-membre__identite > [hidden] { display:none !important; }
 
 /* MA CLÉ — variantes transférées du parcours et compatibilité historique. */
 :where(html[data-lcdp-css~="c007"]) .lcdp-cle-suivi__carte {
@@ -6302,10 +5009,9 @@ body.lcdp-page-reserver .lcdp-planifier-parcs-diaporama .lcdp-card-recto-verso.i
 }
 
 @media (max-width: 359px) {
-  :where(html[data-lcdp-css~="c021"], html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-acces {
+:where(html[data-lcdp-css~="c021"], html[data-lcdp-css~="macle"], html:has(body.lcdp-page-cle-du-parc)) .lcdp-acces {
     padding-left: 18px; padding-right: 18px;
   }
-
 }
 
 /* Rationalisation : QUESTIONNAIRE et ALERTE PLANIFIER — règles existantes, sans changement de valeurs. */
@@ -6352,13 +5058,13 @@ body.lcdp-page-reserver .lcdp-planifier-parcs-diaporama .lcdp-card-recto-verso.i
 }
 
 @media (max-width: 480px) {
-  .lcdp-box-questionnaire__entete {
+.lcdp-box-questionnaire__entete {
       padding-right: 30px;
     }
 }
 
 @media (max-width: 480px) {
-  .lcdp-box-questionnaire__section {
+.lcdp-box-questionnaire__section {
       padding: 15px 13px;
     }
 }
@@ -6456,7 +5162,6 @@ body.lcdp-mes-acces-page .lcdp-mes-acces-vue-secondaire .lcdp-mes-acces-entree {
   border-bottom: 0;
 }
 
-
 .lcdp-table-lecture__status {
   margin: 0;
   padding: var(--lcdp-space-2);
@@ -6494,7 +5199,7 @@ body.lcdp-mes-acces-page .lcdp-mes-acces-vue-secondaire .lcdp-mes-acces-entree {
 }
 
 @media (min-width: 600px) {
-  .lcdp-table-lecture__scroll {
+.lcdp-table-lecture__scroll {
     overflow-x: auto;
     overscroll-behavior-inline: contain;
     -webkit-overflow-scrolling: touch;
@@ -6506,7 +5211,7 @@ body.lcdp-mes-acces-page .lcdp-mes-acces-vue-secondaire .lcdp-mes-acces-entree {
   }
 
   .lcdp-table-lecture__table th,
-  .lcdp-table-lecture__table td {
+.lcdp-table-lecture__table td {
     width: auto !important;
     padding: 10px 12px;
     overflow-wrap: normal;
@@ -6516,8 +5221,6 @@ body.lcdp-mes-acces-page .lcdp-mes-acces-vue-secondaire .lcdp-mes-acces-entree {
     font-size: 0.82rem;
     white-space: nowrap;
   }
-
-  
 
   .lcdp-table-lecture__month-navigation {
     grid-template-columns: 46px minmax(0, 1fr) 46px;
@@ -6531,24 +5234,29 @@ body.lcdp-mes-acces-page .lcdp-mes-acces-vue-secondaire .lcdp-mes-acces-entree {
 }
 
 @media (min-width: 900px) {
-  .lcdp-table-lecture__table {
+.lcdp-table-lecture__table {
     font-size: 0.92rem;
   }
-
-  
 }
 
 /* Lecture compacte de l’offre et des privilèges dans le wrapper. */
 :where(html[data-lcdp-css~="c080"]) .lcdp-table-lecture__table:is([data-lcdp-table-lecture="offre-abonnements"],[data-lcdp-table-lecture="privileges-abonnements"]) { table-layout: fixed; font-size: .8125rem; line-height: 1.45; }
-:where(html[data-lcdp-css~="c080"]) .lcdp-table-lecture__table:is([data-lcdp-table-lecture="offre-abonnements"],[data-lcdp-table-lecture="privileges-abonnements"]) :is(th,td) { padding: 10px 5px; vertical-align: top; white-space: normal; overflow-wrap: break-word; }
-:where(html[data-lcdp-css~="c080"]) .lcdp-table-lecture__table:is([data-lcdp-table-lecture="offre-abonnements"],[data-lcdp-table-lecture="privileges-abonnements"]) th { font-size: .8125rem; }
-:where(html[data-lcdp-css~="c080"]) .lcdp-table-lecture__table[data-lcdp-table-lecture="offre-abonnements"] :is(th,td):nth-child(1) { width: 36% !important; }
-:where(html[data-lcdp-css~="c080"]) .lcdp-table-lecture__table[data-lcdp-table-lecture="offre-abonnements"] :is(th,td):nth-child(2) { width: 46% !important; }
-:where(html[data-lcdp-css~="c080"]) .lcdp-table-lecture__table[data-lcdp-table-lecture="offre-abonnements"] :is(th,td):nth-child(3) { width: 18% !important; text-align: center; }
-:where(html[data-lcdp-css~="c080"]) .lcdp-table-lecture__table[data-lcdp-table-lecture="privileges-abonnements"] :is(th,td):nth-child(1) { width: 24% !important; }
-:where(html[data-lcdp-css~="c080"]) .lcdp-table-lecture__table[data-lcdp-table-lecture="privileges-abonnements"] :is(th,td):nth-child(2) { width: 40% !important; }
-:where(html[data-lcdp-css~="c080"]) .lcdp-table-lecture__table[data-lcdp-table-lecture="privileges-abonnements"] :is(th,td):nth-child(3) { width: 36% !important; }
 
+:where(html[data-lcdp-css~="c080"]) .lcdp-table-lecture__table:is([data-lcdp-table-lecture="offre-abonnements"],[data-lcdp-table-lecture="privileges-abonnements"]) :is(th,td) { padding: 10px 5px; vertical-align: top; white-space: normal; overflow-wrap: break-word; }
+
+:where(html[data-lcdp-css~="c080"]) .lcdp-table-lecture__table:is([data-lcdp-table-lecture="offre-abonnements"],[data-lcdp-table-lecture="privileges-abonnements"]) th { font-size: .8125rem; }
+
+:where(html[data-lcdp-css~="c080"]) .lcdp-table-lecture__table[data-lcdp-table-lecture="offre-abonnements"] :is(th,td):nth-child(1) { width: 36% !important; }
+
+:where(html[data-lcdp-css~="c080"]) .lcdp-table-lecture__table[data-lcdp-table-lecture="offre-abonnements"] :is(th,td):nth-child(2) { width: 46% !important; }
+
+:where(html[data-lcdp-css~="c080"]) .lcdp-table-lecture__table[data-lcdp-table-lecture="offre-abonnements"] :is(th,td):nth-child(3) { width: 18% !important; text-align: center; }
+
+:where(html[data-lcdp-css~="c080"]) .lcdp-table-lecture__table[data-lcdp-table-lecture="privileges-abonnements"] :is(th,td):nth-child(1) { width: 24% !important; }
+
+:where(html[data-lcdp-css~="c080"]) .lcdp-table-lecture__table[data-lcdp-table-lecture="privileges-abonnements"] :is(th,td):nth-child(2) { width: 40% !important; }
+
+:where(html[data-lcdp-css~="c080"]) .lcdp-table-lecture__table[data-lcdp-table-lecture="privileges-abonnements"] :is(th,td):nth-child(3) { width: 36% !important; }
 
 /* Variantes des objets utilisées dans le parcours abonnement. */
 /* Catalogue : listes structurées et commande de validation en bas du bloc. */
@@ -6564,7 +5272,6 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-catalogue .lcd
   padding: 0 !important;
   gap: 0 !important;
 }
-
 
 body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-catalogue__validation {
   flex: 0 0 auto;
@@ -6587,6 +5294,7 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-preparation__r
 body.lcdp-page-reserver .lcdp-paiement-refonte__paiement {
   gap: 12px;
 }
+
 body.lcdp-page-reserver .lcdp-paiement-refonte .lcdp-workflow-paiement {
   display: flex !important;
   flex-direction: column !important;
@@ -6595,14 +5303,13 @@ body.lcdp-page-reserver .lcdp-paiement-refonte .lcdp-workflow-paiement {
   width: 100%;
 }
 
-
 body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   padding: 15px 30px 24px;
   border-top: 1px solid #f0efed;
 }
 
 @media (max-width: 560px) {
-  body.lcdp-page-reserver .lcdp-paiement-refonte__pied { padding: 12px 19px 20px; }
+body.lcdp-page-reserver .lcdp-paiement-refonte__pied { padding: 12px 19px 20px; }
 }
 
 /* CARD ABONNEMENT SOUSCRIT / CARD DFA — identité d'un produit et informations associées. */
@@ -6626,6 +5333,7 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   box-shadow: none;
   text-align: left;
 }
+
 .lcdp-box-card-abo-souscrit--mise-en-avant,
 .lcdp-box-card-dfa--mise-en-avant {
   border-color: #fcd873;
@@ -6633,6 +5341,7 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   background: #fffbeb;
   color: #92400e;
 }
+
 .lcdp-box-card-produit__ligne {
   display: flex;
   flex-wrap: wrap;
@@ -6641,6 +5350,7 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   gap: var(--lcdp-space-1);
   min-width: 0;
 }
+
 /* CARD IDENTITE / CARD E-MAIL — même champ de lecture dans MON COMPTE et COMMANDE.
    La surface neutre est la valeur par défaut ; le contexte sécurité du compte
    conserve ses tokens de surface et de bordure. Le picto relève du champ générique. */
@@ -6663,6 +5373,7 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   min-width: 0;
   overflow-wrap: anywhere;
 }
+
 .lcdp-box-card-produit__valeur,
 .lcdp-box-card-paiement__echeance,
 .lcdp-box-card-prix__row dd,
@@ -6672,6 +5383,7 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   min-width: 0;
   overflow-wrap: anywhere;
 }
+
 .lcdp-box-formulaire--lecture-compacte .lcdp-box-card-consultation__titre-rubrique {
   color: #64748b;
   font: 500 13px/1.35 var(--lcdp-font-main);
@@ -6695,12 +5407,14 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   font-size: 13px;
   line-height: 1.5;
 }
+
 .lcdp-box-card-abo-souscrit:not(.lcdp-box-card-abo-souscrit--mise-en-avant),
 .lcdp-box-card-dfa--produit:not(.lcdp-box-card-dfa--mise-en-avant) {
   background: #fcfcfd;
   border: 1px solid #edf0f2;
   border-radius: 12px;
 }
+
 /* Attente locale dans CARD ABONNEMENT, sans écran de chargement global. */
 .lcdp-box-card-abo-souscrit__attente {
   display: grid;
@@ -6708,6 +5422,7 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   min-height: 48px;
   width: 100%;
 }
+
 .lcdp-box-card-abo-souscrit__entete,
 .lcdp-box-card-dfa--produit > .lcdp-box-card-produit__ligne:first-child {
   display: flex;
@@ -6716,6 +5431,7 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   flex-wrap: wrap;
   gap: 8px;
 }
+
 .lcdp-box-card-abo-souscrit__periode,
 .lcdp-box-card-dfa--produit > .lcdp-box-card-produit__ligne:last-child {
   display: flex;
@@ -6738,9 +5454,11 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   font-size: 13px;
   line-height: 1.5;
 }
+
 .lcdp-box-card-paiement__titre {
   margin: 0;
 }
+
 .lcdp-box-card-paiement__echeances {
   display: flex;
   flex-direction: column;
@@ -6751,6 +5469,7 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   font-size: .76rem;
   line-height: 1.35;
 }
+
 .lcdp-box-card-paiement__echeance {
   color: #64748b;
   font: 400 12px/1.35 var(--lcdp-font-main);
@@ -6768,12 +5487,14 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   background: #fcfcfd;
   color: #57534e;
 }
+
 .lcdp-box-card-prix__list {
   display: flex;
   flex-direction: column;
   gap: 3px;
   margin: 0;
 }
+
 .lcdp-box-card-prix__row {
   display: flex;
   justify-content: space-between;
@@ -6783,12 +5504,14 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   font-size: .76rem;
   line-height: 1.35;
 }
+
 .lcdp-box-card-prix__row dt {
   flex: 1 1 auto;
   min-width: 0;
   overflow-wrap: anywhere;
   text-transform: none;
 }
+
 .lcdp-box-card-prix__row dd {
   flex: 0 0 auto;
   margin: 0;
@@ -6796,6 +5519,7 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+
 .lcdp-box-card-prix__row dt strong,
 .lcdp-box-card-prix__row dd strong {
   font-weight: inherit;
@@ -6820,6 +5544,7 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   color: #475569;
   overflow-wrap: anywhere;
 }
+
 .lcdp-box-card-membre.lcdp-box-card-membre--identite > .lcdp-box-card-membre__identite {
   display: flex;
   flex: 1;
@@ -6829,18 +5554,22 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   gap: 0 5px;
   min-width: 0;
 }
+
 .lcdp-box-card-membre__liste-identite {
   list-style: none;
   padding: 0;
   margin: 0;
 }
+
 .lcdp-box-card-membre__identite:has(> .lcdp-box-card-membre__prenom) > .lcdp-box-card-membre__nom {
   text-transform: uppercase;
 }
+
 .lcdp-box-card-membre--identite .lcdp-box-card-membre__nom {
   font: inherit;
   color: inherit;
 }
+
 :is(.lcdp-box-card-membre--identite,.lcdp-box-card-adresse-groupe) .lcdp-box-card-membre__action {
   --lcdp-champ-modifiable-action-size: 24px;
   --lcdp-champ-modifiable-icon-size: 12px;
@@ -6850,16 +5579,19 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   align-self: center;
   margin: 0 0 0 auto;
 }
+
 .lcdp-box-card-adresse-groupe {
   display: flex;
   align-items: center;
   gap: 8px;
   min-width: 0;
 }
+
 .lcdp-box-card-adresse-groupe > .lcdp-box-formulaire__fields {
   flex: 1;
   min-width: 0;
 }
+
 .lcdp-box-card-membre--identite .lcdp-box-card-membre__portrait {
   flex: 0 0 42px;
   width: 42px;
@@ -6869,6 +5601,7 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   object-fit: cover;
   margin-right: 8px;
 }
+
 .lcdp-box-card-membre--identite .lcdp-box-card-membre__prenom,
 .lcdp-box-card-mail__valeur {
   font: inherit;
@@ -6883,10 +5616,12 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   align-content: center;
   align-items: center;
 }
+
 .lcdp-box-formulaire--lecture-compacte .lcdp-box-card-adresse > .lcdp-box-champ-formulaire__control {
   align-self: center;
   align-items: center;
 }
+
 .lcdp-box-formulaire--lecture-compacte .lcdp-box-card-adresse .lcdp-box-champ-formulaire__lecture {
   align-self: center;
 }
@@ -6899,11 +5634,13 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   letter-spacing: normal;
   text-transform: none;
 }
+
 .lcdp-box-card-prix--total .lcdp-box-card-prix__row:first-child :is(dt,dd) {
   color: #000;
   font-size: 15px;
   font-weight: 700;
 }
+
 .lcdp-box-card-produit__nom {
   color: var(--lcdp-card-produit-nom-color, #475569);
 }
@@ -6925,6 +5662,7 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   border-radius: 12px;
   text-align: left;
 }
+
 .lcdp-box-card-document-financier__ligne {
   display: flex;
   flex-wrap: wrap;
@@ -6933,17 +5671,20 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   gap: 2px 8px;
   min-width: 0;
 }
+
 .lcdp-box-card-document-financier__ligne > :first-child {
   flex: 1 1 0;
   min-width: 0;
   overflow-wrap: anywhere;
 }
+
 .lcdp-box-card-document-financier__montant {
   flex: 0 0 auto;
   font: 700 13px/1.5 var(--lcdp-font-main);
   color: var(--lcdp-color-text);
   font-variant-numeric: tabular-nums;
 }
+
 .lcdp-box-card-document-financier__ligne > .lcdp-ui-badge--action {
   flex: 0 0 auto;
 }
@@ -6988,7 +5729,6 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
       minmax(180px, 0.72fr);
     align-items: stretch;
   }
-
 }
 
 /* Règles propriétaires transférées de Central Mobile First. */
@@ -7035,7 +5775,8 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   line-height: 1.25;
 }
 
-:where(html[data-lcdp-css~="c009"]) .lcdp-table-lecture-admin__table th,:where(html[data-lcdp-css~="c009"]) .lcdp-table-lecture-admin__table td {
+:where(html[data-lcdp-css~="c009"]) .lcdp-table-lecture-admin__table th,
+:where(html[data-lcdp-css~="c009"]) .lcdp-table-lecture-admin__table td {
   padding: 8px 10px;
   border-bottom: 1px solid var(--lcdp-color-border);
   text-align: left;
@@ -7079,12 +5820,10 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
 }
 
 @media (min-width: 700px) {
-
 :where(html[data-lcdp-css~="c009"]) .lcdp-table-lecture-admin__pagination {
     flex-direction: row;
     justify-content: space-between;
   }
-
 }
 
 :where(html[data-lcdp-css~="c009"]) .lcdp-table-lecture-admin {
@@ -7116,7 +5855,8 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   line-height: 1.25;
 }
 
-:where(html[data-lcdp-css~="c005"]) .lcdp-table-lecture-admin__table th,:where(html[data-lcdp-css~="c005"]) .lcdp-table-lecture-admin__table td {
+:where(html[data-lcdp-css~="c005"]) .lcdp-table-lecture-admin__table th,
+:where(html[data-lcdp-css~="c005"]) .lcdp-table-lecture-admin__table td {
   padding: 8px 10px;
   border-bottom: 1px solid var(--lcdp-color-border);
   text-align: left;
@@ -7160,12 +5900,10 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
 }
 
 @media (min-width: 700px) {
-
 :where(html[data-lcdp-css~="c005"]) .lcdp-table-lecture-admin__pagination {
     flex-direction: row;
     justify-content: space-between;
   }
-
 }
 
 :where(html[data-lcdp-css~="c013"]) .lcdp-reglement-app-admin__entete {
@@ -7316,13 +6054,11 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
 }
 
 @media (min-width: 760px) {
-
 :where(html[data-lcdp-css~="c011"]) .lcdp-listpoints__entete {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
   }
-
 }
 
 :where(html[data-lcdp-css~="c017"]) .lcdp-inscrit-admin__entete {
@@ -7367,11 +6103,9 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
 }
 
 @media (min-width: 760px) {
-
 :where(html[data-lcdp-css~="c017"]) .lcdp-inscrit-admin__fiche-donnees {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
 }
 
 :where(html[data-lcdp-css~="c019"]) .lcdp-suspension-admin__entete {
@@ -7416,11 +6150,9 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
 }
 
 @media (min-width: 760px) {
-
 :where(html[data-lcdp-css~="c019"]) .lcdp-suspension-admin__fiche-donnees {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
 }
 
 :where(html[data-lcdp-css~="c019"]) .lcdp-suspension-admin__resultats {
@@ -7495,7 +6227,8 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
   line-height: 1.25;
 }
 
-:where(html[data-lcdp-css~="c001"]) .lcdp-table-lecture-admin__table th,:where(html[data-lcdp-css~="c001"]) .lcdp-table-lecture-admin__table td {
+:where(html[data-lcdp-css~="c001"]) .lcdp-table-lecture-admin__table th,
+:where(html[data-lcdp-css~="c001"]) .lcdp-table-lecture-admin__table td {
   padding: 8px 10px;
   border-bottom: 1px solid var(--lcdp-color-border);
   text-align: left;
@@ -7551,11 +6284,9 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
 }
 
 @media (max-width: 700px) {
-
 :where(html[data-lcdp-css~="c001"]) .lcdp-nouveauparc-ligne {
     grid-template-columns: 1fr;
   }
-
 }
 
 :where(html[data-lcdp-css~="p1b69c481a97b"]) .lcdp-card-parc-admin {
@@ -7591,11 +6322,9 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
 }
 
 @media (max-width: 767px) {
-
 :where(html[data-lcdp-css~="p1b69c481a97b"]) .lcdp-card-parc-admin {
     padding: var(--lcdp-space-3);
   }
-
 }
 
 /* Règles des composants transférées de Central Mobile First. */
@@ -7656,12 +6385,10 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
 }
 
 @media (min-width: 768px) {
-
 :where(html[data-lcdp-css~="c055"]) .lcdp-box-card-map-parc__placeholder {
     min-height: 240px;
     padding: var(--lcdp-space-4);
   }
-
 }
 
 :where(html[data-lcdp-css~="c030"]) .lcdp-index-stage {
@@ -7734,7 +6461,6 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
 }
 
 @media (max-width: 480px) {
-
 :where(html[data-lcdp-css~="c030"]) .lcdp-box-affiche {
     padding: var(--lcdp-space-2);
   }
@@ -7749,11 +6475,9 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
 :where(html[data-lcdp-css~="c030"]) .lcdp-box-affiche__slot[data-lcdp-affiche-text-slot] {
     margin-top: var(--lcdp-space-1);
   }
-
 }
 
 @media (min-width: 768px) {
-
 :where(html[data-lcdp-css~="c030"]) .lcdp-box-affiche {
     align-items: center;
     padding: var(--lcdp-space-5);
@@ -7767,7 +6491,6 @@ body.lcdp-page-reserver .lcdp-paiement-refonte__pied {
     gap: var(--lcdp-space-3);
     overflow-y: auto;
   }
-
 }
 
 .lcdp-admin-actu-table-spacing {

@@ -1,0 +1,113 @@
+/* OBJET SPÉCIFIQUE : LISTE CARD
+ * Distribution des cartes : largeur, colonnes et espacements. Les cartes conservent leurs propres styles.
+ */
+
+.lcdp-box-liste-card,
+.lcdp-box-liste-card__header {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--lcdp-space-3);
+}
+
+.lcdp-box-liste-card__heading {
+  width: 100%;
+}
+
+.lcdp-box-liste-card__list {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--lcdp-space-3);
+}
+
+@media (min-width: 768px) {
+.lcdp-box-liste-card__header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.lcdp-box-shift-detail-parc--planning-jour
+  .lcdp-fiche-parc__planning-jour-box
+  .lcdp-box-calendrier-jour__grid {
+  width: min(100%, 340px);
+  margin-inline: auto;
+  gap: 0.42rem;
+}
+
+.lcdp-box-calendrier-jour__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+.lcdp-box-calendrier-jour__grid {
+    grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+    gap: 10px;
+  }
+}
+
+.lcdp-box-calendrier-jour--planning-lecture
+.lcdp-box-calendrier-jour__grid {
+  width: 100%;
+  max-width: 420px;
+  margin-inline: auto;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.lcdp-fiche-parc__planning-jour-box
+  .lcdp-box-calendrier-jour__grid {
+  width: min(100%, 320px);
+  margin-inline: auto;
+  gap: 0.42rem;
+}
+
+.lcdp-fiche-parc__planning-jour-box .lcdp-box-calendrier-jour__grid { margin-top: 1.25rem; }
+
+.lcdp-box-workflow-commande--aboreza-continu .lcdp-aboreza-choix-horaire .lcdp-box-calendrier-jour__grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  border-top: 1px solid #e1e7df;
+  padding-top: 15px;
+}
+
+@media (max-width: 767px) {
+.lcdp-box-workflow-commande--aboreza-continu .lcdp-aboreza-choix-horaire .lcdp-box-calendrier-jour__grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+
+#lcdp-planifier-jour-overlay-slot.lcdp-aboreza-choix-jour .lcdp-box-calendrier-jour__grid {
+  margin-bottom: 0;
+}
+
+.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-box-calendrier-jour__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 142px), 1fr));
+      gap: 10px;
+    }
+
+@media (max-width: 480px) {
+.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-box-calendrier-jour__grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+}
+
+body.lcdp-page-reserver .lcdp-planifier-wrapper #lcdp-planifier-jour-overlay-slot .lcdp-box-calendrier-jour__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+}
+
+.lcdp-planifier-parcs-card .lcdp-box-liste-card { text-align:left; }
