@@ -997,13 +997,32 @@ body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-catalogue-ligh
 body.lcdp-page-reserver.lcdp-planifier-vue-jour-active .lcdp-planifier-wrapper .lcdp-page-header {
   display: none !important;
 }
-/* Même retrait extérieur et même cadre que le mois. Le défilement reste
-   celui du wrapper, mais les changements de contenu ne déplacent pas l'ancre. */
-body.lcdp-page-reserver.lcdp-planifier-vue-jour-active .lcdp-planifier-wrapper > .lcdp-site-main {
-  overflow-anchor: none;
+/* Les deux vues du parc partagent le cadre haut, sans bandeau ni footer.
+   Le catalogue et le calendrier général conservent leur cadre de navigation. */
+body.lcdp-page-reserver:is(.lcdp-planifier-vue-jour-active, :not(.lcdp-planifier-vue-parcs-active, .lcdp-planifier-vue-fiche-active):has(#lcdp-planifier-calendrier-slot:not([hidden]) .lcdp-planifier-entete-photo[data-lcdp-parc-selectionne])) .lcdp-planifier-wrapper > :is(#lcdp-bandeau-slot, #lcdp-footer-slot) {
+  display: none !important;
 }
-body.lcdp-page-reserver.lcdp-planifier-vue-jour-active .lcdp-planifier-wrapper > .lcdp-site-main > .lcdp-box-workflow-planning {
-  padding: 14px 0 24px;
+body.lcdp-page-reserver:is(.lcdp-planifier-vue-jour-active, :not(.lcdp-planifier-vue-parcs-active, .lcdp-planifier-vue-fiche-active):has(#lcdp-planifier-calendrier-slot:not([hidden]) .lcdp-planifier-entete-photo[data-lcdp-parc-selectionne])) .lcdp-planifier-wrapper > .lcdp-site-main {
+  padding: 0 !important;
+  overflow-anchor: none;
+  background: #fff;
+}
+body.lcdp-page-reserver:is(.lcdp-planifier-vue-jour-active, :not(.lcdp-planifier-vue-parcs-active, .lcdp-planifier-vue-fiche-active):has(#lcdp-planifier-calendrier-slot:not([hidden]) .lcdp-planifier-entete-photo[data-lcdp-parc-selectionne])) .lcdp-planifier-wrapper > .lcdp-site-main > .lcdp-box-workflow-planning,
+body.lcdp-page-reserver:is(.lcdp-planifier-vue-jour-active, :not(.lcdp-planifier-vue-parcs-active, .lcdp-planifier-vue-fiche-active):has(#lcdp-planifier-calendrier-slot:not([hidden]) .lcdp-planifier-entete-photo[data-lcdp-parc-selectionne])) .lcdp-planifier-wrapper > .lcdp-site-main > .lcdp-box-workflow-planning > .lcdp-page-container,
+body.lcdp-page-reserver:is(.lcdp-planifier-vue-jour-active, :not(.lcdp-planifier-vue-parcs-active, .lcdp-planifier-vue-fiche-active):has(#lcdp-planifier-calendrier-slot:not([hidden]) .lcdp-planifier-entete-photo[data-lcdp-parc-selectionne])) .lcdp-planifier-wrapper > .lcdp-site-main > .lcdp-box-workflow-planning > .lcdp-page-container > .lcdp-page-content {
+  box-sizing: border-box;
+  min-height: 100%;
+  width: 100%;
+  padding: 0 !important;
+  margin: 0;
+}
+body.lcdp-page-reserver:is(.lcdp-planifier-vue-jour-active, :not(.lcdp-planifier-vue-parcs-active, .lcdp-planifier-vue-fiche-active):has(#lcdp-planifier-calendrier-slot:not([hidden]) .lcdp-planifier-entete-photo[data-lcdp-parc-selectionne])) .lcdp-planifier-wrapper :is(#lcdp-planifier-calendrier-slot, #lcdp-planifier-jour-overlay-slot) :is(.lcdp-box-calendrier-mois__card, .lcdp-box-calendrier-jour__card) {
+  padding: 9px 8px 13px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow-anchor: none;
 }
 body.lcdp-page-reserver .lcdp-planifier-wrapper #lcdp-planifier-jour-overlay-slot .lcdp-box-calendrier-jour__card {
   display: block;
