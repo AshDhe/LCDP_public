@@ -53,7 +53,7 @@
     if(!plusieurs)return;
     function label(){
       phrase.setAttribute('aria-pressed',String(paused));
-      phrase.title=paused?'Reprendre le défilement des phrases':'Mettre les phrases en pause';
+      phrase.setAttribute('data-lcdp-tooltip',paused?'Reprendre le défilement des phrases':'Mettre les phrases en pause');
     }
     function reset(){
       clearTimeout(timer);

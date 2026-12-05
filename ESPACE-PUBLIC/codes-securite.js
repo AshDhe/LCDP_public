@@ -85,7 +85,7 @@
         if (note) note.textContent = "Gardez ce code personnel et confidentiel.";
         bouton.querySelector("span").textContent = "Enregistrer";
         bouton.setAttribute("aria-label", "Enregistrer le " + nom);
-        bouton.title = "Enregistrer le " + nom;
+        bouton.setAttribute("data-lcdp-tooltip", "Enregistrer le " + nom);
       }
       if (operation === "modification") {
         const titre=document.querySelector(".lcdp-box-formulaire__title");

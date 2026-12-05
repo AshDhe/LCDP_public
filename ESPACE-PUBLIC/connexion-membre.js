@@ -70,7 +70,7 @@
       bouton.disabled = enCours;
       bouton.classList.toggle("is-loading", enCours);
       bouton.setAttribute("aria-label", enCours ? "Connexion en cours" : "Connexion");
-      bouton.setAttribute("title", enCours ? "Connexion en cours" : "Connexion");
+      bouton.setAttribute("data-lcdp-tooltip", enCours ? "Connexion en cours" : "Connexion");
     }
 
     definirEtatBoutonConnexion(false);
