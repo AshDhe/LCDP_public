@@ -510,6 +510,50 @@
 
   window.LCDP_actualiserRepli = actualiserRepli;
 
+  // Commande générique de repli d'un objet titré. Les nœuds de contenu
+  // restent en place dans le DOM : valeurs, écouteurs et filtres sont conservés.
+  // Une copie DOM (par exemple une autre vue du même objet) est réinitialisable.
+  const zonesRepliables = new WeakMap();
+  let sequenceRepli = 0;
+  function rendreZoneRepliable(zone, titre, { deployee, libelle = "le contenu" } = {}) {
+    if (!zone || !titre || !zone.contains(titre)) return;
+    if (zonesRepliables.has(zone)) return zonesRepliables.get(zone);
+    let entete = zone.querySelector(":scope > [data-lcdp-repli-entete]");
+    let contenu = zone.querySelector(":scope > [data-lcdp-repli-contenu]");
+    if (!entete || !contenu) {
+      entete = document.createElement("div");
+      entete.className = "lcdp-box-formulaire__options";
+      entete.setAttribute("data-lcdp-repli-entete", "");
+      contenu = document.createElement("div");
+      contenu.className = "lcdp-box-formulaire__contenu-repliable";
+      contenu.setAttribute("data-lcdp-repli-contenu", "");
+      const elements = Array.from(zone.childNodes).filter(element => element !== titre);
+      entete.appendChild(titre);
+      contenu.append(...elements);
+      zone.append(entete, contenu);
+    }
+    let bouton = entete.querySelector(":scope > .lcdp-button--repli");
+    if (!bouton) {
+      bouton = document.createElement("button");
+      bouton.type = "button";
+      bouton.className = "lcdp-button--repli";
+      entete.appendChild(bouton);
+    }
+    let id;
+    do { id = "lcdp-zone-repli-" + (++sequenceRepli); }
+    while (document.getElementById(id));
+    contenu.id = id;
+    bouton.setAttribute("aria-controls", id);
+    const actualiser = (ouvert, conserverPosition = false) =>
+      actualiserRepli(bouton, contenu, ouvert, libelle, conserverPosition);
+    actualiser(deployee === undefined ? !contenu.hidden : deployee === true);
+    bouton.addEventListener("click", () => actualiser(contenu.hidden, true));
+    zonesRepliables.set(zone, bouton);
+    return bouton;
+  }
+
+  window.LCDP_rendreZoneRepliable = rendreZoneRepliable;
+
   // Objet de consultation indépendant : conserve les champs et leurs écouteurs.
   function rendreRubriqueRepliable(rubrique, { deployee = false } = {}) {
     if (!rubrique || rubrique.hasAttribute("data-lcdp-rubrique-repliable")) return;
