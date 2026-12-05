@@ -705,7 +705,7 @@ body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-catalogue-ligh
   row-gap: 3px;
   width: 100%;
   box-sizing: border-box;
-  padding: 7px 8px 6px;
+  padding: 7px 8px 14px;
   margin: 0;
   position: sticky;
   top: 0;
@@ -769,8 +769,12 @@ body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-commande-parcs-labels [d
 }
 
 body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-commande-parcs-labels [data-lcdp-commande-bar-actions] > .lcdp-ui-badge {
-  flex: 0 0 auto;
-  width: fit-content;
+  flex: 0 0 96px;
+  box-sizing: border-box;
+  width: 96px;
+  min-width: 96px;
+  max-width: 96px;
+  justify-content: center;
   min-height: 30px;
   gap: 5px;
   padding: 5px 12px;
@@ -861,4 +865,39 @@ body.lcdp-page-reserver .lcdp-planifier-choix-jour .lcdp-box-dialogue-bouton__te
 }
 body.lcdp-page-reserver .lcdp-planifier-choix-jour .lcdp-box-dialogue-bouton__actions {
   margin-top: 8px;
+}
+
+/* Catalogue Light : même largeur utile pour la carte et les photos de parc. */
+body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-catalogue-light .lcdp-planifier-parcs-carte :is(.lcdp-planifier-carte-hote, .lcdp-carte-dynamique--navigation, .lcdp-carte-dynamique__map-shell, .lcdp-planifier-carte-cartouche) {
+  box-sizing: border-box;
+  width: 100% !important;
+  min-width: 0;
+  max-width: none !important;
+  margin-inline: 0 !important;
+  padding-inline: 0 !important;
+}
+
+body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-catalogue-light .lcdp-planifier-parcs-carte .lcdp-carte-dynamique__map-shell {
+  aspect-ratio: 1;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  border-radius: var(--lcdp-radius-large);
+}
+
+body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-catalogue-light .lcdp-planifier-parcs-carte .lcdp-carte-dynamique__map {
+  width: 100%;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+}
+
+body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-planifier-catalogue-light .lcdp-planifier-carte-cartouche .lcdp-card-parc-light {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--lcdp-radius-large);
+  box-shadow: none;
 }
