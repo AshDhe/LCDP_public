@@ -8,6 +8,28 @@
   const MONDE = 1000;
   const instances = new WeakMap();
 
+  // Les marqueurs représentent une zone indicative, jamais le point GPS exact.
+  // Maille stable de 0,1° : le zoom ne révèle pas de décimales supplémentaires.
+  function pointParcApproximatif(longitude, latitude) {
+    if (longitude == null || latitude == null ||
+        String(longitude).trim() === "" || String(latitude).trim() === "") return null;
+    const lon = Number(longitude);
+    const lat = Number(latitude);
+    if (!Number.isFinite(lon) || !Number.isFinite(lat) ||
+        Math.abs(lon) > 180 || Math.abs(lat) > 90) return null;
+    const lonZone = Math.round(lon * 10) / 10;
+    const latZone = Math.max(-85.05112878, Math.min(85.05112878, Math.round(lat * 10) / 10));
+    const phi = latZone * Math.PI / 180;
+    return {
+      x: (lonZone + 180) * MONDE / 360,
+      y: (0.5 - Math.asinh(Math.tan(phi)) / (2 * Math.PI)) * MONDE
+    };
+  }
+
+  function rayonMarqueurParc(uniteEcran, actif = false) {
+    return 18 * uniteEcran * (actif ? 1.3 : 1);
+  }
+
   function longueurProjetee(latitude) {
     const cos = Math.cos(latitude);
     const rapport = Math.sin(DISTANCE_KM / (2 * RAYON_TERRE_KM)) / cos;
@@ -80,5 +102,5 @@
     actualiser();
     return controleur;
   }
-  window.LCDP_carteEchelle = Object.freeze({ initialiser });
+  window.LCDP_carteEchelle = Object.freeze({ initialiser, pointParcApproximatif, rayonMarqueurParc });
 })();
