@@ -2264,7 +2264,7 @@
     let controleurEchelle;
     try {
       if (!window.LCDP_carteEchelle) {
-        chargementEchelleCarte ||= chargerScriptUneFois("/OBJET/JSBASE/04-carte-echelle.js").catch(error => {
+        chargementEchelleCarte ||= chargerScriptUneFois(construireUrlObjetFiche(options, "/JSBASE/04-carte-echelle.js")).catch(error => {
           chargementEchelleCarte = null;
           throw error;
         });
