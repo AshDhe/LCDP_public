@@ -129,12 +129,17 @@
     ]
   };
 
-  function sourcesVerso(photoRecto) {
+  function sourceSecours(photoRecto, photoDefaut) {
+    if (photoDefaut) return new URL(photoDefaut, document.baseURI).href;
     const recto = new URL(photoRecto, document.baseURI);
     const racine = recto.pathname.lastIndexOf("/IMAG/PARC/");
-    const defaut = racine >= 0
-      ? new URL(recto.pathname.slice(0, racine) + "/IMAG/PARC/galeriedefaut.jpg", recto).href
-      : new URL("galeriedefaut.jpg", recto).href;
+    return racine >= 0
+      ? new URL(recto.pathname.slice(0, racine) + "/IMAG/PARC/cardlogo.webp", recto).href
+      : new URL("cardlogo.webp", recto).href;
+  }
+
+  function sourcesVerso(photoRecto, photoDefaut) {
+    const recto = new URL(photoRecto, document.baseURI);
     const candidates = [];
     if (recto.pathname.endsWith("/card1.webp")) {
       const cle = recto.pathname.split("/").slice(-3,-1).map(decodeURIComponent).join("/");
@@ -142,8 +147,8 @@
         new URL("../../" + chemin.split("/").map(encodeURIComponent).join("/"), recto).href);
       candidates.push(new URL("card2.webp", recto).href, ...existantes);
     }
-    // Même image de secours que la galerie de la fiche parc.
-    return [...new Set([...candidates, defaut])].filter(url => url !== recto.href);
+    // Une seule image de secours panoramique pour les deux faces de la carte.
+    return [...new Set([...candidates, photoDefaut])].filter(url => url !== recto.href);
   }
 
   function chargerImage(image, url) {
@@ -186,7 +191,13 @@
     titre.textContent = options.titre || nom;
     recto.alt = "Photo du parc " + nom;
     verso.alt = "Deuxième photo du parc " + nom;
-    recto.addEventListener("error", () => { if (options.photoDefaut) recto.src = options.photoDefaut; }, {once:true});
+    const photoDefaut = sourceSecours(options.photoRecto, options.photoDefaut);
+    recto.addEventListener("error", () => {
+      if (recto.src !== photoDefaut) {
+        recto.alt = "Image d’illustration par défaut";
+        recto.src = photoDefaut;
+      }
+    }, {once:true});
     recto.src = options.photoRecto;
     picto.src = options.pictoPlanning;
     for (const action of [planning,info]) action.dataset.idparc = card.dataset.idparc;
@@ -196,7 +207,7 @@
       planning.setAttribute("aria-disabled", "true");
     }
     installerInfobulles(planning, info, options.planningDisponible);
-    const candidats = sourcesVerso(options.photoRecto);
+    const candidats = sourcesVerso(options.photoRecto, photoDefaut);
     let versoPret = false, chargement = false;
     function afficherFace(retournee) {
       boutonPhoto.setAttribute("aria-pressed", String(retournee));
@@ -215,7 +226,7 @@
       try {
         for (const url of candidats) {
           if (await chargerImage(verso, url)) {
-            verso.alt = new URL(url).pathname.endsWith("/galeriedefaut.jpg")
+            verso.alt = url === photoDefaut
               ? "Image d’illustration par défaut"
               : "Deuxième photo du parc " + nom;
             versoPret = true;
