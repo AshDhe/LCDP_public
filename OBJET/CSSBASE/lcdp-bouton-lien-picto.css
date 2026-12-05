@@ -9405,3 +9405,25 @@ html .lcdp-dialogue-ref__bouton.lcdp-button--destructif-discret:is(:hover, :focu
   outline: 2px solid #fff;
   outline-offset: 2px;
 }
+
+/* Changement de parc en pied du calendrier : pictogramme seul, à l'échelle du titre. */
+body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-pied-mois .lcdp-planifier-ligne-parc > .lcdp-planifier-filtre--parc {
+  flex: 0 0 auto !important;
+  align-self: flex-start;
+  font-size: var(--lcdp-planning-parc-taille) !important;
+  width: 1.3em !important;
+  height: 1.15em !important;
+  min-height: 1.15em !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--lcdp-color-logo-green, #55733f) !important;
+  --lcdp-filtre-premier-plan: var(--lcdp-color-logo-green, #55733f);
+}
+body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-pied-mois .lcdp-planifier-filtre--parc .lcdp-planifier-filtre__picto,
+body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-pied-mois .lcdp-planifier-filtre--parc .lcdp-planifier-filtre__picto svg {
+  width: 1em;
+  height: 1em;
+  flex-basis: 1em;
+}
