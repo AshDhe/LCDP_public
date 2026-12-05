@@ -15,8 +15,7 @@
  *   Un JS source ne peut pas recouvrir un nouveau document avant son chargement.
  * - Les appels de lecture et les adaptateurs reçoivent un AbortSignal.
  * - Une fermeture de dialogue ne déclenche ni lecture, ni navigation, ni attente.
- * - Migrer les consommateurs de LCDP_controleOuverture et LCDP_controleDuoActif;
- *   les méthodes de calcul ci-dessous permettent une migration sans duplication.
+ * - Les vérifications défensives utilisent les mêmes méthodes de calcul.
  */
 (() => {
   'use strict';
@@ -223,6 +222,15 @@
     // Ma Clé : le Worker /access décide pour un droit indépendant d'un abonnement impayé.
     if (type !== 'actif' && !(f === 'ma-cle' && type === 'impaye')) return { refus: presentation(type) };
     const r = refusFonctionnalite(etat, f);
+    if (f==='abonnement' && (r || options.verifierContexteDa===true)) {
+      if(r?.code==='DA_INCONNUE')return {refus:r};
+      const contexte=donneesValides(await requete('da','/contexte',signal,{delai:20000}),'Impossible de vérifier le droit d’abonnement.',d=>d?.ok===true||d?.success===true);
+      const statut=situationOuvertureDa(contexte);
+      if(statut==='inconnu'||(statut==='validee'&&r))return {refus:refus('Droit d’abonnement','Le droit d’abonnement ne peut pas être vérifié. Veuillez réessayer.','DA_INCONNUE')};
+      if(statut==='absente'||statut==='renouvelable')return {refus:refus('Droit d’abonnement (DA) nécessaire',statut==='absente'?'Vous ne disposez pas encore d’un droit d’abonnement. Vous pouvez faire votre demande de DA.':'Votre précédente demande de DA n’a pas été accordée. Vous pouvez faire une nouvelle demande.','DA_INVALIDE',{proposerDa:true})};
+      if(statut==='encours')return {refus:refus('Demande de DA en cours','Votre demande de DA est à l’étude.','DA_EN_COURS')};
+      if(statut==='refusee'){const date=Date.parse(contexte.datenext);return {refus:refus('Droit d’abonnement non accordé',Number.isFinite(date)?'Vous pouvez faire une nouvelle demande à partir du '+new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris'}).format(new Date(date))+'.':'Vous ne pouvez pas faire de nouvelle demande actuellement.','DA_REFUSEE')};}
+    }
     if (r) return { refus: r };
     let data = null;
     if (f === 'dfa') {
@@ -312,10 +320,10 @@
     if (annuler && p.libelleAnnuler) annuler.textContent=p.libelleAnnuler;
     const actions = [[bouton,p.valeurAction || 'fermer']];
     if (annuler) actions.push([annuler,'fermer']);
-    if (p.proposerPlanifier || p.proposerAbonnement || p.proposerTransfert) {
+    if (p.proposerPlanifier || p.proposerAbonnement || p.proposerTransfert || p.proposerDa) {
       const zone=boite.querySelector('.lcdp-dialogue-ref__actions');
       if (!zone) throw erreur('Actions du dialogue indisponibles.');
-      for (const [proposer,label,valeur] of [[p.proposerPlanifier,'PLANIFIER','planifier'],[p.proposerAbonnement,'M’abonner','abonnement'],[p.proposerTransfert,'Utiliser ce navigateur à la place','transfert']]) {
+      for (const [proposer,label,valeur] of [[p.proposerPlanifier,'PLANIFIER','planifier'],[p.proposerAbonnement,'M’abonner','abonnement'],[p.proposerTransfert,'Utiliser ce navigateur à la place','transfert'],[p.proposerDa,'Faire ma demande','da']]) {
         if (!proposer) continue;
         const b=bouton.cloneNode(false); b.removeAttribute('id'); b.removeAttribute('data-lcdp-dialogue-action');
         b.className='lcdp-dialogue-ref__bouton lcdp-dialogue-ref__bouton--secondaire'; b.textContent=label; zone.append(b); actions.push([b,valeur]);
@@ -487,6 +495,9 @@
           // L'adaptateur doit rester en attente jusqu'à la fermeture du parcours.
           await options.ouvrirTransfert({signal});
           return 'bloque';
+        }
+        if(choix==='da'){
+          liberer(op);return ouvrir({fonctionnalite:'da',origine:options.origine,destination:urlSite('membre','/ESPACE-MEMBRE/abonnement-membre.html?mode=da')});
         }
         if(choix==='planifier'||choix==='abonnement'){
           // Une nouvelle demande explicite passe par un nouveau contrôle complet.

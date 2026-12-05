@@ -364,13 +364,14 @@
       try{
         const controle=window.LCDP_controleOuverture;
         if(!controle)throw new Error('Contrôleur indisponible.');
-        const resultat=await controle.ouvrir({fonctionnalite,destination,origine:'boutique',retourSessionInactive:true});
+        if(!destination)throw new Error('Destination indisponible.');
+        const resultat=await controle.ouvrir({fonctionnalite,destination,origine:/\/membre-bienfaiteur\.html$/.test(location.pathname)?'membre-bienfaiteur':'boutique',retourSessionInactive:true});
         if(resultat==='non_connecte')await ouvrirDialogueBoutique({type:'connexion'});
-      }catch(e){console.error(e);await ouvrirDialogueBoutique({type:'erreur',message:'Le contrôle d’ouverture est indisponible.'});}
+      }catch(e){console.error(e);await ouvrirDialogueBoutique({type:'session-inconnue'});}
       finally{controleBoutiqueEnCours=false;}
     });
   }
-  for(const bouton of boutonsSouscription)protegerCommandeBoutique(bouton,bouton===bienfaiteur?'commande':'abonnement',bouton.href);
+  for(const bouton of boutonsSouscription)protegerCommandeBoutique(bouton,bouton===bienfaiteur?'commande':'abonnement',bouton===carteAbonnement?bouton.dataset.lcdpDestinationAbonnement:bouton.getAttribute('href')?bouton.href:null);
 
   // Les accessoires ne sont pas encore commercialisés, quel que soit l'état de connexion.
   listes.forEach(lien => {
@@ -479,7 +480,7 @@
 
   // La DFA individuelle conserve son propre tunnel ; les deux boutons
   // de souscription utilisent le même contrôle et la même entrée ABO-RÉZA.
-  if(don&&etatDon)protegerCommandeBoutique(don,'dfa',don.href);
+  if(don&&etatDon)protegerCommandeBoutique(don,'dfa',urlMembre('/ESPACE-MEMBRE/dfa-membre.html?origine=boutique&vue=versement'));
 
   const journee = document.getElementById("lcdp-boutique-journee-benevole") || document.querySelector('a[href$="/journee-benevole.html"]');
   if (journee) protegerActionBoutique(journee, () => {
