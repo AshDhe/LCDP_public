@@ -5107,26 +5107,70 @@
     envoyer.classList.remove("lcdp-button-accueil-blue");
     envoyer.classList.add("lcdp-button--foret");
 
-    const ajouterChamp = () => {
+    function creerLienAction(libelle, action) {
+      const lien = document.createElement("a");
+      lien.href = "#";
+      lien.className = "lcdp-link-secondary";
+      lien.textContent = libelle;
+      lien.setAttribute("role", "button");
+      lien.addEventListener("click", event => {
+        event.preventDefault();
+        action();
+      });
+      lien.addEventListener("keydown", event => {
+        if (event.key === " ") {
+          event.preventDefault();
+          action();
+        }
+      });
+      return lien;
+    }
+
+    const ajouter = creerLienAction("Ajouter un email", () => ajouterChamp(true));
+
+    function actualiserChamps() {
+      const champs = Array.from(liste.children);
+      champs.forEach((champ, index) => {
+        const input = champ.querySelector("input[type='email']");
+        input.name = "destinataire-" + (index + 1);
+        input.setAttribute("aria-label", "Adresse e-mail " + (index + 1));
+      });
+      const dernier = champs[champs.length - 1];
+      dernier.querySelector("[data-lcdp-partage-ajout]").appendChild(ajouter);
+      message.hidden = true;
+    }
+
+    function ajouterChamp(avecFocus = false) {
+      const premier = liste.children.length === 0;
       const champ = modeleChamp.cloneNode(true);
       champ.querySelector("[data-lcdp-champ-label-zone]")?.remove();
       const input = document.createElement("input");
       input.type = "email";
-      input.name = "destinataire-" + (liste.children.length + 1);
       input.placeholder = "Adresse e-mail";
       input.autocomplete = "off";
-      input.setAttribute("aria-label", "Adresse e-mail " + (liste.children.length + 1));
       champ.querySelector("[data-lcdp-champ-control]").appendChild(input);
+
+      const ligneActions = document.createElement("div");
+      ligneActions.className = "lcdp-box-formulaire__options";
+      const emplacementAjout = document.createElement("span");
+      emplacementAjout.setAttribute("data-lcdp-partage-ajout", "");
+      ligneActions.appendChild(emplacementAjout);
+      if (!premier) {
+        const supprimer = creerLienAction("Supprimer l’email", () => {
+          const suivant = champ.nextElementSibling;
+          champ.remove();
+          actualiserChamps();
+          (suivant?.querySelector("input[type='email']") || ajouter).focus();
+        });
+        ligneActions.appendChild(supprimer);
+      }
+      champ.appendChild(ligneActions);
       liste.appendChild(champ);
-    };
+      actualiserChamps();
+      if (avecFocus) input.focus();
+    }
 
     ajouterChamp();
-    const ajouter = document.createElement("button");
-    ajouter.type = "button";
-    ajouter.className = "lcdp-button--compact lcdp-button-accueil-orange";
-    ajouter.textContent = "Ajouter un e-mail";
-    ajouter.addEventListener("click", ajouterChamp);
-    actions.prepend(ajouter);
 
     const focusAvant = document.activeElement;
     hote.appendChild(conteneur);
