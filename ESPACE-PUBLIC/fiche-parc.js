@@ -2204,7 +2204,7 @@
         longitude == null || latitude == null ||
         String(longitude).trim() === "" || String(latitude).trim() === ""
       )) return;
-      const rayonKm = Number(svg.dataset.lcdpCarteRayonZoneKm || 5);
+      const rayonKm = Number(svg.dataset.lcdpCarteRayonZoneKm || 20);
       const point = projeterCoordonnee(longitude, latitude, rayonKm);
 
       if (!point) return;
