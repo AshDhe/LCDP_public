@@ -1808,6 +1808,34 @@ dialog.lcdp-bandeau-image__galerie[open] { display:flex; flex-direction:column; 
   user-select: none;
 }
 
+.lcdp-carte-dynamique__echelle {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 32px;
+  z-index: 2;
+  pointer-events: none;
+  color: var(--lcdp-color-text);
+  font-family: var(--lcdp-font-main);
+  font-size: 11px;
+  font-weight: 500;
+}
+.lcdp-carte-dynamique__echelle[hidden] { display: none; }
+.lcdp-carte-dynamique__echelle text {
+  fill: currentColor;
+  stroke: #fff;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+}
+.lcdp-carte-dynamique__echelle path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5px;
+  stroke-linecap: square;
+}
+
 .lcdp-carte-dynamique__map.is-dragging {
   cursor: grabbing;
 }
