@@ -531,7 +531,7 @@
     }
 
     if (titrePresentation) {
-      titrePresentation.textContent = "Présentation";
+      titrePresentation.textContent = "Le parc";
     }
 
     if (boutonPartager) {
@@ -1230,7 +1230,7 @@
     // Identique à la nomenclature du module ADMIN Accès détail :
     // les espaces du nom de parc sont remplacés par des underscores.
     const dossierParc = String(parc?.nom || "").trim().replace(/\s+/g, "_");
-    const imageDefaut = construireUrlObjetFiche(options, "/IMAG/PARC/galeriedefaut.jpg");
+    const imageDefaut = construireUrlObjetFiche(options, "/IMAG/PARC/cardlogo.webp");
     const imageParc = departement && dossierParc
       ? construireUrlObjetFiche(
           options,
@@ -1242,7 +1242,7 @@
     image.alt = "Entrée du parc " + nettoyerTexte(parc?.nom || "");
     image.hidden = false;
     image.addEventListener("error", () => {
-      if (image.src === imageDefaut) {
+      if (image.src === new URL(imageDefaut, document.baseURI).href) {
         image.hidden = true;
         return;
       }
@@ -1432,10 +1432,7 @@
     // Le recto et la galerie partagent la même source OBJET. La base du
     // site courant (MEMBRE) ne doit jamais être utilisée pour l'image Parc.
     const chemin = construireCheminImageParc(parc, "card1.webp");
-    if (!chemin || chemin.endsWith("/parc-defaut.webp")) {
-      return "";
-    }
-    return construireUrlObjetFiche(options, chemin);
+    return construireUrlObjetFiche(options, chemin || "/IMAG/PARC/cardlogo.webp");
   }
 
   function executerActionFiche(action, parc) {
@@ -2106,7 +2103,9 @@
         actions.remove();
       }
 
-      if (badgePrepa) {
+      if (badgePrepa && options.carteFicheVueDediee) {
+        badgePrepa.remove();
+      } else if (badgePrepa) {
         const statutCarte = nettoyerTexte(parcCarte?.statut).toLowerCase();
         const projet = statutCarte === "prepa";
         let nouveau = false;
@@ -2135,17 +2134,16 @@
           parcCarte
         );
 
-        image.src = src;
+        const imageDefaut = construireUrlObjetFiche(options, "/IMAG/PARC/cardlogo.webp");
+        image.addEventListener("error", () => {
+          if (image.src !== new URL(imageDefaut, document.baseURI).href) {
+            image.src = imageDefaut;
+          } else if (media) {
+            media.hidden = true;
+          }
+        });
         image.alt = "Image du parc " + nomParc;
-        image.addEventListener(
-          "error",
-          () => {
-            if (media) {
-              media.hidden = true;
-            }
-          },
-          { once: true }
-        );
+        image.src = src || imageDefaut;
       }
 
       if (options.carteFicheVueDediee) {
@@ -2347,11 +2345,7 @@
       "card1.webp"
     );
 
-    if (!chemin || chemin.endsWith("/parc-defaut.webp")) {
-      return "";
-    }
-
-    return construireUrlSite("/OBJET" + chemin);
+    return construireUrlSite("/OBJET" + (chemin || "/IMAG/PARC/cardlogo.webp"));
   }
 
   function projeterCoordonnee(longitude, latitude) {
@@ -5462,7 +5456,7 @@
     ) {
       return (
         dossierImagesParc +
-        "/parc-defaut.webp"
+        "/cardlogo.webp"
       );
     }
 
