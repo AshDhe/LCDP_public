@@ -260,7 +260,6 @@
     if(!inventaireEnCours)inventaireEnCours=(async()=>{
       // L’inventaire numérote des fichiers mutables : ne jamais réutiliser une ancienne liste.
       const inventaireUrl=new URL(objet(BASE+'bandeau-image.json'),document.baseURI);
-      inventaireUrl.searchParams.set('_lcdp',String(Date.now()));
       const r=await fetch(inventaireUrl,{cache:'no-store'});
       if(!r.ok)throw Error('Inventaire indisponible');
       const data=await r.json();if(data.schema!==1||!Array.isArray(data.images))throw Error('Inventaire invalide');
@@ -269,8 +268,6 @@
       if(!revision||data.images.some(im=>!im||typeof im.id!=='string'||!im.id||ids.has(im.id)||!ids.add(im.id)))throw Error('Inventaire invalide ou dupliqué');
       return data.images.map((im,i)=>{
         const src=new URL(objet(BASE+'IMAG_'+(i+1)+'.webp'),document.baseURI);
-        src.searchParams.set('revision',revision);
-        src.searchParams.set('image',im.id);
         return {src:src.href,alt:im.alt};
       });
     })().catch(e=>{inventaireEnCours=null;throw e;});
