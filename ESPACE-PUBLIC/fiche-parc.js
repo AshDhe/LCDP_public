@@ -3842,9 +3842,7 @@
       : "Aucun horaire n’est disponible pour cette date.";
 
     window.requestAnimationFrame(() => {
-      boutonFermer.focus({
-        preventScroll: true
-      });
+      titre.tabIndex=-1;titre.focus({preventScroll:true});
     });
   }
 

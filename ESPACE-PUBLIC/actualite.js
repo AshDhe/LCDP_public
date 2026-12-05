@@ -76,7 +76,7 @@
     function finish(){if(finished)return;finished=true;dialog.close();dialog.remove();previous?.focus();onClose?.();}
     dialog.addEventListener('cancel',e=>{e.preventDefault();finish();});
     dialog.addEventListener('click',e=>{if(e.target===dialog){const rect=dialog.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)finish();}});
-    close.onclick=finish;document.body.append(dialog);dialog.showModal();close.focus();return finish;
+    close.onclick=finish;inner.tabIndex=-1;inner.setAttribute('autofocus','');document.body.append(dialog);dialog.showModal();inner.focus({preventScroll:true});return finish;
   }
   async function rappel(){
     const box=node('div',null,'lcdp-stack'),p=node('p','Ouvrez un compte dans l’application et ne réaffichez plus les pop-up','lcdp-box-dialogue-bouton__text'),actions=node('div',null,'lcdp-box-formulaire__actions'),ok=node('button','OK','lcdp-button');ok.type='button';actions.append(ok);box.append(p,actions);const close=await modal(box);ok.onclick=close;

@@ -261,7 +261,7 @@
           if (event.target === dialogue) fermer();
         });
         document.addEventListener("keydown", gererClavier);
-        fermerBouton.focus();
+        dialogue.tabIndex=-1;dialogue.focus({preventScroll:true});
       });
     } catch (erreur) {
       slot.replaceChildren();

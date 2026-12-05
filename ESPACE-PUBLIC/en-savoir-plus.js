@@ -48,9 +48,9 @@
           </figcaption>
           </figure>
           <p>
-          Au préalable, pouvoir <strong>initier soi-même un droit d'accès</strong> dans le réseau des parcs est soumis à avis favorable de la <strong>procédure de demande d'abonnement (DA)</strong>.
+          Au préalable, pouvoir <strong>initier soi-même un droit d'accès</strong> dans le réseau des parcs est soumis à l'obtention d'un <strong>droit d'abonnement (DA)</strong>.
           Cette procédure nominative est pilotée par l'association et engagée sur demande en ligne de la part de la personne concernée.
-          La DA a pour objectif de contrôler le nombre de membres abonnés en rapport avec le nombre de parcs du réseau et de <strong>connaître chaque personne individuellement</strong> avant de l'autoriser à réserver personnellement un droit d'accès dans le réseau des parcs et pouvoir utiliser ce droit à titre personnel ou au bénéfice de ses invités.
+          Le DA a pour objectif de contrôler le nombre de membres abonnés en rapport avec le nombre de parcs du réseau et de <strong>connaître chaque personne individuellement</strong> avant de l'autoriser à réserver personnellement un droit d'accès dans le réseau des parcs et pouvoir utiliser ce droit à titre personnel ou au bénéfice de ses invités.
           </p>
           <p>
           Par ailleurs, les bénéficiaires d'un accès valide et simultanément présents dans un même parc exercent entre eux et naturellement un <strong>contrôle visuel </strong> de comportement et d'autorisation de présence des personnes sur place. 
@@ -347,7 +347,8 @@
       if (event.target === overlay) fermer();
     });
     document.addEventListener("keydown", gererClavier);
-    structure.boutonFermer.focus();
+    const titreFocus=structure.overlay.querySelector('h2') || structure.overlay;
+    titreFocus.tabIndex=-1;titreFocus.focus({preventScroll:true});
   }
 
   document.addEventListener("click", (event) => {

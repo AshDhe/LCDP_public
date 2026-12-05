@@ -58,8 +58,8 @@
       dialogue.remove();
       if (precedent?.isConnected) precedent.focus();
     }, { once: true });
-    dialogue.showModal();
-    ok.focus();
+    titre.tabIndex=-1;titre.setAttribute('autofocus','');
+    dialogue.showModal();titre.focus({preventScroll:true});
   }
 
   window.LCDP_CONTACT_INFO = Object.freeze({ ouvrir });

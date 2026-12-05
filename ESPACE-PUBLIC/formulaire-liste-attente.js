@@ -620,7 +620,7 @@
         });
 
         document.addEventListener("keydown", gererClavier);
-        boutonOk.focus();
+        elementTitre.tabIndex=-1;elementTitre.focus({preventScroll:true});
       });
 
       if (options.redirectUrl) {

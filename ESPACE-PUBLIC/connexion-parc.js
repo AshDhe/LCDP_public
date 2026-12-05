@@ -78,7 +78,7 @@
         bouton.addEventListener('click', fermer, { once: true });
         dialogue.addEventListener('click', event => { if (event.target === dialogue) fermer(); });
         document.addEventListener('keydown', gererClavier);
-        bouton.focus();
+        dialogue.tabIndex=-1;dialogue.focus({preventScroll:true});
       });
     } catch (error) {
       zone?.remove();
