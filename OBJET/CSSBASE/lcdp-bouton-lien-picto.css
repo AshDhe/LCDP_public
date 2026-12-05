@@ -7932,9 +7932,9 @@ body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-actions-
 body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-jour .lcdp-planifier-actions-filtres > .lcdp-planifier-filtre--coach {
   --lcdp-filtre-texte: var(--lcdp-color-coach, #8660c8);
   --lcdp-filtre-icone: var(--lcdp-filtre-texte);
-  --lcdp-filtre-fond: color-mix(in srgb, var(--lcdp-filtre-texte) 80%, white);
-  --lcdp-filtre-bordure: color-mix(in srgb, var(--lcdp-filtre-texte) 60%, white);
-  --lcdp-filtre-premier-plan: #fff;
+  --lcdp-filtre-fond: color-mix(in srgb, var(--lcdp-filtre-texte) 9%, white);
+  --lcdp-filtre-bordure: color-mix(in srgb, var(--lcdp-filtre-texte) 25%, white);
+  --lcdp-filtre-premier-plan: var(--lcdp-filtre-texte);
   opacity: 1 !important;
   filter: none !important;
   cursor: pointer !important;
@@ -7957,6 +7957,26 @@ body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-filtre--
 body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-filtre--coach[aria-disabled="false"][aria-pressed="true"] {
   --lcdp-filtre-fond: color-mix(in srgb, var(--lcdp-filtre-texte) 80%, white);
   --lcdp-filtre-bordure: var(--lcdp-filtre-texte);
+  --lcdp-filtre-premier-plan: #fff;
+}
+
+body.lcdp-page-reserver :is(#lcdp-planifier-calendrier-slot, #lcdp-planifier-jour-overlay-slot) .lcdp-planifier-filtre--mes-acces {
+  --lcdp-filtre-texte: #4e6838;
+  --lcdp-filtre-icone: var(--lcdp-filtre-texte);
+  --lcdp-filtre-fond: color-mix(in srgb, var(--lcdp-filtre-texte) 12%, white);
+  --lcdp-filtre-bordure: color-mix(in srgb, var(--lcdp-filtre-texte) 30%, white);
+  --lcdp-filtre-premier-plan: var(--lcdp-filtre-texte);
+}
+
+body.lcdp-page-reserver :is(#lcdp-planifier-calendrier-slot, #lcdp-planifier-jour-overlay-slot) .lcdp-planifier-filtre--mes-acces[aria-pressed="true"] {
+  --lcdp-filtre-fond: var(--lcdp-filtre-texte);
+  --lcdp-filtre-bordure: var(--lcdp-filtre-texte);
+  --lcdp-filtre-premier-plan: #fff;
+}
+
+body.lcdp-page-reserver .lcdp-planifier-navigation-carrousel .lcdp-box-carousel__button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
 }
 
 body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-actions-filtres > .lcdp-planifier-filtre--parc:not(:disabled):hover,
