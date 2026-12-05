@@ -82,3 +82,24 @@
     overflow: hidden;
   }
 }
+
+/* COMMANDE abonnement : ancrage local indépendant du support Popover.
+   La palette, le contour, l’ombre et la typographie restent ceux de la bulle commune. */
+.lcdp-commande-abonnement-etape1 [data-lcdp-tooltip-ancre-commande] {
+  position: relative;
+}
+.lcdp-commande-abonnement-etape1 [data-lcdp-tooltip-ancre-commande] > .lcdp-tooltip__bubble--commande[data-lcdp-tooltip-ouvert]:not([hidden]) {
+  display: block;
+  inset-block-end: 100%;
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+  max-inline-size: min(240px, 100%);
+  transform: translateY(-8px);
+  text-align: center;
+  opacity: 1;
+  visibility: visible;
+}
+.lcdp-commande-abonnement-etape1 [data-lcdp-tooltip-ancre-commande="confirmation"] > .lcdp-tooltip__bubble--commande[data-lcdp-tooltip-ouvert]:not([hidden]) {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+}

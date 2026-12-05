@@ -7,7 +7,7 @@
   const attribut = "data-lcdp-tooltip";
   const selecteur = "[" + attribut + "], [title]";
   const suppression = new Map();
-  let bulle, actif, survole, ignore;
+  let bulle, actif, survole, ignore, ancreCommande;
   let pret = false;
   const ancrageDisponible = typeof HTMLElement.prototype.showPopover === "function" &&
     typeof HTMLElement.prototype.hidePopover === "function" &&
@@ -54,43 +54,70 @@
     else element.removeAttribute("aria-describedby");
   }
 
+  // Dans COMMANDE abonnement, le parent visible fournit un ancrage CSS
+  // indépendant des API Popover et CSS Anchor Positioning du navigateur.
+  function ancrageCommande(element) {
+    if (!element?.closest(".lcdp-commande-abonnement-etape1")) return null;
+    if (element.matches('input[type="checkbox"]'))
+      return element.closest(".lcdp-box-champ-formulaire__checkbox-line");
+    if (element.matches(".lcdp-box-champ-formulaire__action-edit"))
+      return element.closest(".lcdp-box-card-consultation__titre-rubrique");
+    return null;
+  }
+
   function fermer() {
     if (actif) decrire(actif, false);
     actif = null;
     if (bulle) {
-      if (bulle.matches(":popover-open")) bulle.hidePopover();
+      if (ancrageDisponible && bulle.hasAttribute("popover") && bulle.matches(":popover-open")) bulle.hidePopover();
       bulle.removeAttribute("data-lcdp-tooltip-ouvert");
       bulle.hidden = true;
+    }
+    if (ancreCommande) {
+      ancreCommande.removeAttribute("data-lcdp-tooltip-ancre-commande");
+      bulle?.remove();
+      ancreCommande = null;
     }
     restaurer();
   }
 
   function ouvrir(element) {
-    // Sans ancrage natif fiable, aucune infobulle personnalisée flottante.
-    if (!pret || !ancrageDisponible || !element || element !== survole ||
+    if (!pret || !element || element !== survole ||
         element === ignore || !element.isConnected || !element.matches(":hover")) return;
+    const ancre = ancrageCommande(element);
+    // Hors COMMANDE, conserver strictement le comportement existant.
+    if (!ancre && !ancrageDisponible) return;
     if (actif === element) return;
     fermer();
     const contenu = texte(element);
     if (!contenu) return;
     if (!bulle) {
       bulle = document.createElement("span");
-      bulle.className = "lcdp-tooltip__bubble lcdp-tooltip__bubble--flottante lcdp-tooltip__bubble--ancree";
       let id = "lcdp-tooltip-commun";
       while (document.getElementById(id)) id += "-b";
       bulle.id = id;
       bulle.setAttribute("role", "tooltip");
-      bulle.setAttribute("popover", "manual");
       bulle.hidden = true;
     }
-    const modal = element.closest("dialog[open]");
-    (modal || document.body).appendChild(bulle);
+    if (ancre) {
+      ancreCommande = ancre;
+      ancreCommande.setAttribute("data-lcdp-tooltip-ancre-commande", element.matches('input[type="checkbox"]') ? "confirmation" : "modification");
+      bulle.className = "lcdp-tooltip__bubble lcdp-tooltip__bubble--commande";
+      bulle.removeAttribute("popover");
+      ancreCommande.appendChild(bulle);
+    } else {
+      bulle.className = "lcdp-tooltip__bubble lcdp-tooltip__bubble--flottante lcdp-tooltip__bubble--ancree";
+      bulle.setAttribute("popover", "manual");
+      const modal = element.closest("dialog[open]");
+      (modal || document.body).appendChild(bulle);
+    }
     neutraliser(element);
     actif = element;
     bulle.textContent = contenu;
     bulle.hidden = false;
     bulle.setAttribute("data-lcdp-tooltip-ouvert", "");
     decrire(element, true);
+    if (ancreCommande) return;
     try {
       bulle.showPopover({ source: element });
       if (!bulle.matches(":popover-open")) fermer();
