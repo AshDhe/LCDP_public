@@ -271,7 +271,7 @@
     liste.replaceChildren(...textes.map(texte=>{const n=l.cloneNode(true);n.textContent=texte;return n;}));
     return a;
   }
-  function remplirFacture(box,html,cards){
+  function remplirFacture(box,html,cards,orderid){
     const d=lireFacture(html);
     const inserer=(cle,noeud)=>box.querySelector("[data-lcdp-financier-"+cle+"]").replaceChildren(noeud);
     inserer("references",champLecture(cards.champ,[
@@ -285,7 +285,18 @@
     inserer("prestations",prestationsFacture(cards.prestations,d));
     inserer("paiement",paiementFacture(cards.paiement,d));
     const cgv=box.querySelector("[data-lcdp-financier-cgv]");
-    if(typeof window.LCDP_urlMembre==="function")cgv.href=window.LCDP_urlMembre("/ESPACE-MEMBRE/cgv-lcdp.html");
+    if(cgv){
+      const id=String(orderid||"").trim();
+      if(id){
+        const page=typeof window.LCDP_urlMembre==="function"
+          ? window.LCDP_urlMembre("/ESPACE-MEMBRE/cgv-facture.html")
+          : "./cgv-facture.html";
+        cgv.href=page+"?orderid="+encodeURIComponent(id);
+        cgv.hidden=false;
+      }else{
+        cgv.parentElement.textContent="CGV de cette commande : référence indisponible.";
+      }
+    }
   }
 
   function remplir(box,donnees,cards){
@@ -357,11 +368,11 @@
     } catch(e) {iframe.remove();throw e;}
   }
 
-  async function ouvrir({html,type,fragment,cards,parcours,afficherErreur}){
+  async function ouvrir({html,type,orderid,fragment,cards,parcours,afficherErreur}){
     if(!["facture","avoir"].includes(type))throw Error("Type de document inconnu.");
     const box=fragment.querySelector("[data-lcdp-document-financier]");
     if(!box||!parcours?.contenu)throw Error("Conteneur du document indisponible.");
-    if(type==="facture")remplirFacture(box,html,cards);
+    if(type==="facture")remplirFacture(box,html,cards,orderid);
     else remplir(box,lireArchive(html,type),cards);
     const original=document.getElementById("lcdp-bandeau-slot")?.querySelector(".lcdp-box-bandeau-nav");
     const lien=original?.querySelector(".lcdp-box-bandeau-nav__logo-link");
