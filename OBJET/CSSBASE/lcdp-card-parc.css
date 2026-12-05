@@ -166,6 +166,18 @@ body.lcdp-page-reserver .lcdp-planifier-carte-cartouche.lcdp-planifier-parcs-dia
   object-fit: cover;
 }
 
+/* En-tête horaire : conserver exactement la moitié inférieure du cadre 16/9. */
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-photo > .lcdp-box-card-parc__media {
+  aspect-ratio: 32 / 9;
+}
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete-photo > .lcdp-box-card-parc__media > .lcdp-box-card-parc__image {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 200%;
+  object-fit: cover;
+}
+
 .lcdp-page-reserver .lcdp-card-parc-light__pied {
   position: absolute;
   inset: auto 0 0;
