@@ -46,8 +46,8 @@
 
   async function initialiserDemande() {
     await chargerScriptUneFois("/OBJET/JSBASE/03-formulaire.js");
-    await chargerScriptUneFois("/OBJET/JSBASE/03-formulaire-protege.js?v=20261119-contact-isole");
-    await chargerScriptUneFois("/ESPACE-PUBLIC/contact-resparc.js?v=20261119-contact-isole");
+    await chargerScriptUneFois("/OBJET/JSBASE/03-formulaire-protege.js");
+    await chargerScriptUneFois("/ESPACE-PUBLIC/contact-resparc.js");
     const initialiser = window.LCDP_initialiserContactResparc;
     if (typeof initialiser !== "function") {
       throw new Error("Initialisation du contact parc indisponible.");
