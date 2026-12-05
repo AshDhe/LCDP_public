@@ -30,5 +30,26 @@
   cursor: not-allowed;
 }
 .lcdp-card-jour--autre {
-  color: var(--lcdp-color-espace-accent, #4b6333);
+  background: var(--lcdp-color-primary);
+  border-color: var(--lcdp-color-primary);
+  color: #fff;
+}
+.lcdp-card-jour--autre:not(:disabled):hover {
+  background: var(--lcdp-color-primary-hover);
+}
+.lcdp-card-jour--proche {
+  background: #eef9f0;
+  border-color: #cfe4d1;
+  color: #4b6333;
+}
+.lcdp-card-jour--proche:not(:disabled):hover {
+  background: #deefdf;
+}
+.lcdp-planifier-choix-jour .lcdp-card-jour {
+  width: 60%;
+  margin-inline: auto;
+}
+.lcdp-card-jour[aria-disabled="true"] {
+  cursor: pointer;
+  border-style: dashed;
 }
