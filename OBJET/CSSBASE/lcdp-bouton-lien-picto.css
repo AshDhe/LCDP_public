@@ -7798,20 +7798,15 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete
 
 body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-filtre--coach[aria-disabled="false"][aria-pressed="true"],
 body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-filtre--coach[aria-disabled="false"][aria-pressed="true"] {
-  --lcdp-filtre-fond: color-mix(in srgb, var(--lcdp-filtre-texte) 80%, white);
-  --lcdp-filtre-bordure: var(--lcdp-filtre-texte);
+  --lcdp-filtre-fond: color-mix(in srgb, var(--lcdp-filtre-texte) 84%, black);
+  --lcdp-filtre-bordure: var(--lcdp-filtre-fond);
   --lcdp-filtre-premier-plan: #fff;
 }
 
+/* Mes accès : commande verte avec coche blanche permanente, quel que soit le mode. */
 body.lcdp-page-reserver :is(#lcdp-planifier-calendrier-slot, #lcdp-planifier-jour-overlay-slot) .lcdp-planifier-filtre--mes-acces {
   --lcdp-filtre-texte: #4e6838;
-  --lcdp-filtre-icone: var(--lcdp-filtre-texte);
-  --lcdp-filtre-fond: color-mix(in srgb, var(--lcdp-filtre-texte) 12%, white);
-  --lcdp-filtre-bordure: color-mix(in srgb, var(--lcdp-filtre-texte) 30%, white);
-  --lcdp-filtre-premier-plan: var(--lcdp-filtre-texte);
-}
-
-body.lcdp-page-reserver :is(#lcdp-planifier-calendrier-slot, #lcdp-planifier-jour-overlay-slot) .lcdp-planifier-filtre--mes-acces[aria-pressed="true"] {
+  --lcdp-filtre-icone: #fff;
   --lcdp-filtre-fond: var(--lcdp-filtre-texte);
   --lcdp-filtre-bordure: var(--lcdp-filtre-texte);
   --lcdp-filtre-premier-plan: #fff;
