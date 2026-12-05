@@ -5709,7 +5709,7 @@
     appliquerRoutesSite(slot);
 
     await chargerScriptUneFois(
-      "/ESPACE-PUBLIC/box-menu-burger-public.js?v=20261202-burger-immediat-v1"
+      "/ESPACE-PUBLIC/box-menu-burger-public.js"
     );
 
     if (
