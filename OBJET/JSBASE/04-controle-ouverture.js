@@ -326,7 +326,15 @@
       for (const [proposer,label,valeur] of [[p.proposerPlanifier,'PLANIFIER','planifier'],[p.proposerAbonnement,'M’abonner','abonnement'],[p.proposerTransfert,'Utiliser ce navigateur à la place','transfert'],[p.proposerDa,'Faire ma demande','da']]) {
         if (!proposer) continue;
         const b=bouton.cloneNode(false); b.removeAttribute('id'); b.removeAttribute('data-lcdp-dialogue-action');
-        b.className='lcdp-dialogue-ref__bouton lcdp-dialogue-ref__bouton--secondaire'; b.textContent=label; zone.append(b); actions.push([b,valeur]);
+        if (valeur==='da') {
+          b.className='lcdp-dialogue-ref__bouton lcdp-dialogue-ref__bouton--principal lcdp-button--compact lcdp-button--foret';
+          b.textContent=label;
+          bouton.className='lcdp-dialogue-ref__bouton lcdp-dialogue-ref__bouton--secondaire lcdp-button--compact lcdp-button--neutre';
+          bouton.textContent='Annuler';
+          zone.prepend(b); actions.unshift([b,valeur]);
+        } else {
+          b.className='lcdp-dialogue-ref__bouton lcdp-dialogue-ref__bouton--secondaire'; b.textContent=label; zone.append(b); actions.push([b,valeur]);
+        }
       }
     }
     return {boite,titre,actions};
