@@ -6831,7 +6831,13 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-sl
   line-height: 1.25;
 }
 
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-planifier-legende-planning .lcdp-box-legende__contenu,
+body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-planifier-legende-planning .lcdp-box-legende__contenu {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  width: 100%;
+}
 body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-planifier-legende-planning .lcdp-box-legende__ligne {
   display: flex;
   align-items: center;
@@ -6851,9 +6857,21 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-sl
 }
 
 body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-planifier-legende-planning .lcdp-box-legende__ligne {
-  flex-wrap: wrap;
-  column-gap: 12px;
-  row-gap: 5px;
+  flex-wrap: nowrap;
+  column-gap: 8px;
+  row-gap: 0;
+}
+body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-planifier-legende-planning .lcdp-box-legende__item {
+  min-width: 0;
+  white-space: nowrap;
+}
+@media (max-width: 380px) {
+  body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-planifier-legende-planning {
+    font-size: .6rem;
+  }
+  body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-planifier-legende-planning .lcdp-box-legende__ligne {
+    column-gap: 4px;
+  }
 }
 
 body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-legende-horaires {
