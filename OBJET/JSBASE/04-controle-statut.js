@@ -36,7 +36,7 @@
   // Adaptateur des pages de commande ne disposant pas du moteur de dialogue PLANIFIER.
   // Aucun nouveau gabarit ni CSS : les textes canoniques des profils sont conservés.
   async function afficherInformation(type, onAffiche) {
-    const p = presentation(type);
+    const p = typeof type === "object" ? type : presentation(type);
     const slot = document.getElementById("lcdp-lightbox-slot");
     if (!slot || slot.childElementCount) throw Error("Dialogue de commande indisponible.");
     const cfg = window.SITE_CONFIG || {};
@@ -81,12 +81,49 @@
       titre.tabIndex=-1;titre.focus({preventScroll:true});
     });
   }
+  // Conditions d'ouverture communes à la source et au contrôle défensif de destination.
+  function refusFonctionnalite(etat, fonctionnalite) {
+    if (fonctionnalite === "abonnement") {
+      const connue = etat?.statudaConnue === true || (etat?.statudaConnue === undefined && Object.hasOwn(etat || {}, "statuda"));
+      if (!connue) return {titre:"Abonnement",message:"Impossible de vérifier le statut de votre DA."};
+      if (String(etat.statuda ?? "").trim().toLowerCase() !== "oui")
+        return {titre:"Abonnement",message:"Un DA valide est nécessaire pour souscrire un abonnement."};
+    }
+    if (fonctionnalite === "recherche-nouvelle") {
+      const abonne = etat?.abonne === true || ["true","1","oui"].includes(String(etat?.abonne).trim().toLowerCase());
+      if (!abonne) return {titre:"Recherche enregistrée",message:"Un abonnement est nécessaire."};
+    }
+    return null;
+  }
+  // Même attente visuelle que PLANIFIER, sans temporisation de retour ni navigation.
+  function commencerAttente(libelle="Vérification des conditions d’ouverture") {
+    const masque=document.createElement("div");
+    masque.className="lcdp-attente-plein-ecran";
+    masque.setAttribute("role","status");masque.setAttribute("aria-label",libelle);
+    masque.innerHTML='<div class="lcdp-loading-spinner" aria-hidden="true"><svg class="lcdp-loading-spinner__track" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><svg class="lcdp-loading-spinner__arc" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="75"/></svg><span class="lcdp-loading-spinner__dot"></span></div>';
+    const page=document.querySelector(".lcdp-site-page");
+    const inert=page?.inert; if(page)page.inert=true;
+    document.body.append(masque);
+    let termine=false;
+    return ()=>{if(termine)return;termine=true;masque.remove();if(page)page.inert=inert;};
+  }
+  async function pendantVerification(operation, libelle) {
+    const terminer=commencerAttente(libelle);
+    try{return await operation();}finally{terminer();}
+  }
   // Garde d'ouverture pour les autres tunnels authentifiés. Les exceptions
   // (inscription et paiements) ne l'appellent pas : aucun blocage global.
-  async function verifierOuverture({onAffiche,origine="mon-compte"} = {}) {
-    const type = situation(await lireIndex());
-    if (type === "actif") return "autorise";
-    const choix = await afficherInformation(type,onAffiche);
+  async function verifierOuverture({onAffiche,origine="mon-compte",fonctionnalite,attente=false,verificationComplementaire} = {}) {
+    const verifier=async()=>{
+      const etat=await lireIndex();
+      const type=situation(etat);
+      if(type!=="actif")return type;
+      return refusFonctionnalite(etat,fonctionnalite) || (verificationComplementaire ? await verificationComplementaire(etat) : null);
+    };
+    const refus=attente ? await pendantVerification(verifier) : await verifier();
+    if (!refus) return "autorise";
+    const profil=typeof refus==="object" ? {...presentation("inconnu"),...refus} : refus;
+    const choix = await afficherInformation(profil,onAffiche);
     if (choix !== "payer" && choix !== "rouvrir") return "bloque";
     const cfg = window.SITE_CONFIG || {};
     const chemin = choix === "rouvrir"
@@ -96,5 +133,5 @@
     window.location.replace(url);
     return "navigation_sortie";
   }
-  window.LCDP_controleCommande = Object.freeze({situation,lireIndex,presentation,afficherInformation,verifierOuverture});
+  window.LCDP_controleCommande = Object.freeze({situation,lireIndex,presentation,afficherInformation,verifierOuverture,refusFonctionnalite,pendantVerification});
 })();
