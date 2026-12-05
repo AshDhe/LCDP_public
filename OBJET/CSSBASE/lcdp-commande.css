@@ -654,23 +654,43 @@ body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-workflow-commande-box.
   justify-content: center;
 }
 
+/* Démarrage : une seule ligne chevron / titre, sans séparateur. */
 body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-workflow-commande-box.lcdp-aboreza-date-demarrage .lcdp-box-calendrier-an__header {
-  padding-inline: 42px !important;
-}
-
-/* Démarrage : chevron compact sur la même ligne que le titre, sans séparateur. */
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-date-demarrage .lcdp-box-carousel--progression.lcdp-aboreza-date-demarrage__navigation {
-  border-bottom: 0;
-  background: transparent;
-}
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-date-demarrage__navigation :is(.lcdp-box-dialogue-bouton__title, .lcdp-box-calendrier-an__title) {
-  min-width: 0;
-  padding-inline: 0;
-  margin: 0;
-  text-align: center;
-}
-body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-workflow-commande-box.lcdp-aboreza-date-demarrage .lcdp-box-calendrier-an__header:has(> .lcdp-aboreza-date-demarrage__navigation) {
   padding-inline: 12px !important;
+  border-bottom: 0 !important;
+}
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-date-demarrage .lcdp-box-carousel--progression.lcdp-aboreza-date-demarrage__navigation {
+  width: 100%;
+  border: 0 !important;
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+}
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-date-demarrage__navigation > .lcdp-box-carousel__navigation {
+  display: grid !important;
+  grid-template-columns: 24px minmax(0, 1fr) 24px;
+  align-items: center !important;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0 !important;
+}
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-date-demarrage__navigation > .lcdp-box-carousel__navigation > .lcdp-box-carousel__button--prev {
+  position: relative !important;
+  inset: auto !important;
+  transform: none !important;
+  align-self: center !important;
+  justify-self: start;
+  margin: 0;
+}
+body.lcdp-page-reserver #lcdp-aboreza-workflow-slot .lcdp-aboreza-date-demarrage__navigation > .lcdp-box-carousel__navigation > .lcdp-box-calendrier-an__title {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  align-self: center;
+  padding: 0 !important;
+  margin: 0 !important;
+  text-align: center !important;
 }
 
 /* Catalogue : espacement des commandes et du titre de la première étape. */
