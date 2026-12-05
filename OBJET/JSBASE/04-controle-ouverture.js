@@ -255,10 +255,13 @@
   // A l'arrivée ou pour une ouverture locale, relire le panier. L'intention
   // transmise n'est jamais un droit : elle doit correspondre au panier courant.
   async function controlerPanierCommande({bienfaiteur=false,intention=null,onAffiche}={}) {
+    if(operation)return {suite:'stop'};
     const c=new AbortController();
     const nature=bienfaiteur?'bienfaiteur':'abonnement';
     const terminer=commencerAttente('Vérification de votre panier');
-    const visible=()=>{terminer();onAffiche?.();};
+    const op={controleur:c,phase:'verification',terminer,focus:document.activeElement};
+    operation=op;
+    const visible=()=>{op.phase='refus';terminer();onAffiche?.();};
     try {
       const panier=await lirePanierCommande(c.signal);
       if(!panier){
@@ -271,7 +274,10 @@
       if(intention&&String(panier.idpanier)===String(intention.idpanier)&&p.actionsPanier.some(a=>a.valeur===intention.action))choix=intention.action;
       if(!choix)choix=await afficherDialogue(p,{signal:c.signal,onAffiche:visible,focus:document.activeElement});
       return {suite:suitePanier(p,choix),panier};
-    } finally { terminer(); c.abort(); }
+    } catch(e) {
+      if(c.signal.aborted||e?.name==='AbortError')return {suite:'stop'};
+      throw e;
+    } finally { c.abort(); liberer(op); }
   }
 
   async function evaluer(options, signal) {
@@ -399,7 +405,7 @@
       for(const [i,a] of p.actionsPanier.entries()){
         const b=bouton.cloneNode(false);
         b.removeAttribute('id');b.removeAttribute('data-lcdp-dialogue-action');
-        b.className='lcdp-dialogue-ref__bouton lcdp-button--compact '+(i===0&&a.valeur==='reprendre_panier'||i===0&&a.valeur==='continuer_panier'?'lcdp-dialogue-ref__bouton--principal lcdp-button--foret':'lcdp-dialogue-ref__bouton--secondaire lcdp-button--neutre');
+        b.className='lcdp-dialogue-ref__bouton lcdp-button--compact '+(i===0&&['reprendre_panier','continuer_panier'].includes(a.valeur)?'lcdp-dialogue-ref__bouton--principal lcdp-button--foret':'lcdp-dialogue-ref__bouton--secondaire lcdp-button--neutre');
         b.textContent=a.label;zone.append(b);actions.push([b,a.valeur]);
       }
     }
