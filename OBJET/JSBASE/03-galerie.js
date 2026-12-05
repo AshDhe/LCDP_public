@@ -233,7 +233,7 @@
   // Référence unique des noms de parc sur les photos.
   function nomParcPhoto(valeur) {
     const nom = String(valeur || "").replace(/\s+/g, " ").trim()
-      .replace(/^(?:parc(?:\s+(?:(?:de|du|des)\b\s*|d[’']\s*)?)?(?=\s|$|d[’'])\s*)+/i, "").trim();
+      .replace(/^(?:parc\b(?:\s+(?:(?:de|du|des)\b|d[’']))?\s*)+/i, "").trim();
     return ("PARC DE " + (nom || "NOM INCONNU")).toLocaleUpperCase("fr-FR");
   }
 
