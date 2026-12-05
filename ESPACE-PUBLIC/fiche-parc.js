@@ -524,23 +524,9 @@
     }
 
     if (titrePresentation) {
-      titrePresentation.textContent = "Le parc";
-      const actionsBandeau = document.createElement("span");
-      actionsBandeau.className = "lcdp-box-fiche-parc__actions-bandeau";
-      [carteDansVueDediee ? boutonCarte : null, boutonPartager].forEach((action) => {
-        if (!action) return;
-        action.className = "lcdp-box-fiche-parc__picto-bandeau";
-        action.querySelector(".lcdp-card-action-libelle")?.remove();
-        actionsBandeau.append(action);
-      });
-      if (actionsBandeau.childElementCount) {
-        titrePresentation.classList.add("lcdp-box-fiche-parc__titre-avec-actions");
-        // Le titre reste un h3 ; les commandes interactives sont ses voisines.
-        const bandeau = document.createElement("div");
-        bandeau.className = "lcdp-box-fiche-parc__bandeau-presentation";
-        titrePresentation.before(bandeau);
-        bandeau.append(titrePresentation, actionsBandeau);
-      }
+      monterBandeauLeParc(titrePresentation, [
+        carteDansVueDediee ? boutonCarte : null, boutonPartager
+      ]);
       const actionsEntete = fiche.querySelector("[data-lcdp-fiche-parc-actions]");
       if (actionsEntete && !actionsEntete.childElementCount) actionsEntete.remove();
     }
@@ -700,6 +686,24 @@
   }
 
 
+  // Une seule composition de bandeau pour la fiche et sa vue Carte.
+  function monterBandeauLeParc(titre, actions) {
+    titre.textContent = "Le parc";
+    const actionsBandeau = document.createElement("span");
+    actionsBandeau.className = "lcdp-box-fiche-parc__actions-bandeau";
+    actions.filter(Boolean).forEach(action => {
+      action.className = "lcdp-box-fiche-parc__picto-bandeau";
+      action.querySelector(".lcdp-card-action-libelle")?.remove();
+      actionsBandeau.append(action);
+    });
+    if (!actionsBandeau.childElementCount) return;
+    titre.classList.add("lcdp-box-fiche-parc__titre-avec-actions");
+    const bandeau = document.createElement("div");
+    bandeau.className = "lcdp-box-fiche-parc__bandeau-presentation";
+    titre.before(bandeau);
+    bandeau.append(titre, actionsBandeau);
+  }
+
   // Vue Carte du parcours partagé : utilise la section et le moteur carto
   // existants, et conserve le même header dans les deux espaces.
   async function rendreVueCarteParcDansConteneur(slot, parc, options = {}) {
@@ -726,10 +730,11 @@
 
     fiche.classList.add("lcdp-box-fiche-parc--shift-detail", "lcdp-box-fiche-parc--vue-carte");
     card.replaceChildren(entete, carteSection);
-    actions.replaceChildren(retourFiche, partager);
-    // La vue CARTE conserve le titre du parc dans l'en-tête, sans le
-    // répéter au-dessus de la carte elle-même.
-    carteSection.querySelector("h3")?.remove();
+    // Le même bandeau que sur la fiche remplace la barre de gros boutons.
+    const titreBandeau = carteSection.querySelector("h3");
+    if (!titreBandeau) throw new Error("Titre du bandeau Carte indisponible.");
+    monterBandeauLeParc(titreBandeau, [retourFiche, partager]);
+    actions.remove();
     carteSection.querySelector("[data-lcdp-fiche-parc-map-departement]")?.remove();
 
     const nom = nettoyerTexte(parc?.nom || parc?.nomparc || "Parc") || "Parc";
@@ -738,7 +743,7 @@
 
     const code = nettoyerDepartement(parc?.dptmt || parc?.departement);
     const libelle = nettoyerTexte(options.nomDepartement || parc?.nomDepartement || parc?.nomdepartement);
-    const texteDepartement = libelle ? `${libelle} (${code})` : code;
+    const texteDepartement = libelle ? (code ? `${libelle} (${code})` : libelle) : (code ? `Département ${code}` : "");
     const sousTitre = fiche.querySelector("[data-lcdp-fiche-parc-departement]");
     if (sousTitre) {
       sousTitre.textContent = texteDepartement;
@@ -753,6 +758,12 @@
     retourFiche.removeAttribute("aria-current");
     retourFiche.setAttribute("aria-label", "Retour à la fiche du parc");
     retourFiche.setAttribute("data-lcdp-tooltip", "Retour à la fiche du parc");
+    [
+      [retourFiche, "presentation"], [partager, "partager"]
+    ].forEach(([action, nomIcone]) => {
+      const icone = action.querySelector("img");
+      if (icone) icone.src = construireUrlObjetFiche(options, "/IMAG/PICTO/picto-" + nomIcone + ".svg");
+    });
     retourFiche.addEventListener("click", (event) => {
       event.preventDefault();
       executerActionFiche(options.onRetourFiche, parc);
