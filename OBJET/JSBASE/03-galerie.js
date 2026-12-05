@@ -230,5 +230,13 @@
     }
   }
 
+  // Référence unique des noms de parc sur les photos.
+  function nomParcPhoto(valeur) {
+    const nom = String(valeur || "").replace(/\s+/g, " ").trim()
+      .replace(/^(?:parc(?:\s+(?:(?:de|du|des)\b\s*|d[’']\s*)?)?(?=\s|$|d[’'])\s*)+/i, "").trim();
+    return ("PARC DE " + (nom || "NOM INCONNU")).toLocaleUpperCase("fr-FR");
+  }
+
+  window.LCDP_nomParcPhoto = nomParcPhoto;
   window.LCDP_ajouterGalerie = ajouterGalerie;
 })();
