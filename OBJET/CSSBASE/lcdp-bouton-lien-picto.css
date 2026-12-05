@@ -9029,7 +9029,7 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-sl
   margin-bottom: 13px;
 }
 
-body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot .lcdp-box-calendrier-mois__month {
+body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) :is(#lcdp-planifier-calendrier-slot, #lcdp-planifier-jour-overlay-slot) .lcdp-box-calendrier-mois__month {
   flex: 1 1 auto;
   min-width: 0 !important;
   text-align: center;
@@ -9040,8 +9040,11 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-sl
   color: #1e293b;
 }
 
-body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-box-calendrier-mois__month {
+body.lcdp-page-reserver :is(#lcdp-planifier-calendrier-slot, #lcdp-planifier-jour-overlay-slot) .lcdp-box-calendrier-mois__month {
   font-weight: 500;
+}
+body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-box-calendrier-mois__month {
+  text-transform: none;
 }
 
 body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-slot
