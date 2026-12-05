@@ -1,7 +1,7 @@
 /* LCDP — contrôle unique des ouvertures.
  * Emplacement cible : OBJET/JSBASE/04-controle-ouverture.js (LCDP_public).
  * Charger avant les gestionnaires de clic. Aucun CSS, aucune écriture métier
- * (hors déconnexion, annulation confirmée et clôture des paniers dont la date de démarrage est passée), aucun contrôle de verrouillage.
+ * (hors déconnexion ou annulation du panier explicitement confirmées), aucun contrôle de verrouillage.
  * Les Workers et les contrôles défensifs des destinations restent obligatoires.
  *
  * Contrat d'intégration :
@@ -225,36 +225,39 @@
     }
     return null;
   }
-  async function lirePanierCommande(signal, { verifierCaducite = true } = {}) {
+  async function lirePanierCommande(signal) {
     const rep=await requete('panier','/panier',signal);
     if(!rep.reponse.ok||rep.data?.ok!==true||!Object.hasOwn(rep.data,'panier'))throw erreur('Impossible de vérifier votre panier. Veuillez réessayer.');
     const panier=rep.data.panier;
     if(panier===null)return null;
     if(!panier||typeof panier!=='object'||Array.isArray(panier)||!String(panier.idpanier??'').trim()||!String(panier.statut??'').trim())throw erreur('Impossible de vérifier votre panier. Veuillez réessayer.');
-    if(verifierCaducite && panier.origine!=='bienfaiteur' && ['en_cours','pret_paiement'].includes(panier.statut)){
-      const regle=donneesValides(await requete('rezabo','/droits',signal),'Impossible de vérifier la date de votre panier.').droitsPlanning?.accpDl;
-      const iso=/^\d{4}-\d{2}-\d{2}$/;
-      if(!iso.test(String(regle?.dateParis||'')) || !iso.test(String(regle?.premiereDatePlanifiable||'')) || !iso.test(String(panier.dateDebut||'')))
-        throw erreur('Impossible de vérifier la date de votre panier.');
-      if(panier.dateDebut<regle.dateParis){
-        const annulation=await requete('panier','/annuler',signal,{methode:'POST',corps:{idpanier:panier.idpanier}});
-        if(!annulation.reponse.ok||annulation.data?.ok!==true)throw erreur('L’annulation du panier caduc n’est pas confirmée.');
-        const restant=await lirePanierCommande(signal,{verifierCaducite:false});
-        if(restant&&String(restant.idpanier)===String(panier.idpanier))throw erreur('L’annulation du panier caduc n’est pas confirmée.');
-        window.dispatchEvent(new CustomEvent('lcdp:panier-annule',{detail:{idpanier:panier.idpanier}}));
-        return restant;
-      }
-      if(panier.formule==='1J' && panier.complet===false && panier.dateDebut<regle.premiereDatePlanifiable)
-        return {...panier,delaiGarantieDepasse:true};
-    }
     return panier;
+  }
+  async function verifierReprisePanier(panier, contexte) {
+    if(panier.origine==='bienfaiteur'||!['en_cours','pret_paiement'].includes(panier.statut))return 'reprendre_panier';
+    const actuel=await lirePanierCommande(contexte.signal);
+    if(!actuel||String(actuel.idpanier)!==String(panier.idpanier))throw erreur('Votre panier a changé. Vérifiez votre situation avant de poursuivre.');
+    if(!['en_cours','pret_paiement'].includes(actuel.statut))throw erreur('Votre panier a changé. Vérifiez votre situation avant de poursuivre.');
+    const regle=donneesValides(await requete('rezabo','/droits',contexte.signal),'Impossible de vérifier la date de votre panier.').droitsPlanning?.accpDl;
+    const iso=/^\d{4}-\d{2}-\d{2}$/;
+    if(!iso.test(String(regle?.dateParis||'')) || !iso.test(String(regle?.premiereDatePlanifiable||'')) || !iso.test(String(actuel.dateDebut||'')))
+      throw erreur('Impossible de vérifier la date de votre panier.');
+    const caduc=actuel.dateDebut<regle.dateParis;
+    const garantie=actuel.formule==='1J' && actuel.complet===false && actuel.dateDebut<regle.premiereDatePlanifiable;
+    if(!caduc&&!garantie)return 'reprendre_panier';
+    return afficherDialogue({
+      profil:'erreur',titre:caduc?'Panier expiré':'Garantie d’accès',
+      message:caduc?'La date de finalisation de votre panier est dépassée.\nVous devez annuler ce panier.':regle.message+'\nIl ne vous est plus possible de finaliser votre abonnement.\nVous devez annuler votre panier.',
+      panierCommande:actuel,sansResumePanier:true,
+      actionsPanier:[{label:'Annuler mon panier',valeur:'annuler_panier'},{label:'Fermer',valeur:'fermer'}]
+    },contexte);
   }
   function dialoguePanier(panier,nature) {
     const bienfaiteur=nature==='bienfaiteur', panierBienfaiteur=panier.origine==='bienfaiteur';
     const compatible=bienfaiteur===panierBienfaiteur;
     const annulable=['en_cours','pret_paiement'].includes(panier.statut);
     const actions=[];
-    if(compatible&&!panier.delaiGarantieDepasse)actions.push({label:'Reprendre',valeur:'reprendre_panier'});
+    if(compatible)actions.push({label:panier.statut==='transmis_paiement'?'Reprendre le paiement':'Reprendre',valeur:'reprendre_panier'});
     if(annulable)actions.push({label:'Annuler le panier',valeur:'annuler_panier'});
     // Conserver l'exception métier déjà appliquée aux commandes bienfaiteur.
     if(!compatible&&!annulable&&bienfaiteur)actions.push({label:'Continuer',valeur:'continuer_panier'});
@@ -264,7 +267,7 @@
     if(!compatible)message=panierBienfaiteur
       ? 'Une commande membre bienfaiteur est en cours sur votre compte.\nReprenez-la depuis la rubrique Devenir membre bienfaiteur.'+(annulable?' Vous pouvez aussi l’annuler.':'')
       : 'Un abonnement est en cours de commande sur votre compte.\n'+(annulable?'Vous pouvez annuler cette commande.':'Vous pouvez reprendre votre démarche de membre bienfaiteur.');
-    if(panier.delaiGarantieDepasse)message='Le délai de planification de la garantie d’accès est dépassé. Vous devez annuler ce panier.';
+    if(panier.statut==='transmis_paiement')message='Une commande est en attente de paiement sur votre compte.';
     return refus('Commande en cours',message,'PANIER_DEJA_OUVERT',{profil:'erreur',panierCommande:panier,actionsPanier:actions});
   }
   function suitePanier(presentation,choix) {
@@ -274,8 +277,9 @@
   // Confirmation sur la page source : NON restaure le dialogue, OUI annule sans navigation.
   async function choisirActionPanier(p,contexte) {
     while(true){
-      const choix=await afficherDialogue(p,contexte);
+      let choix=await afficherDialogue(p,contexte);
       verifierSignal(contexte.signal);
+      if(choix==='reprendre_panier')return verifierReprisePanier(p.panierCommande,contexte);
       if(choix!=='annuler_panier')return choix;
       const confirmation=await afficherDialogue({profil:'suppression',titre:'Annuler le panier',
         message:'Les accès planifiés dans le cadre de ce panier sont également annulés.',
@@ -317,7 +321,9 @@
       const p=dialoguePanier(panier,nature);
       let choix=null;
       if(intention&&intention.action!=='annuler_panier'&&String(panier.idpanier)===String(intention.idpanier)&&p.actionsPanier.some(a=>a.valeur===intention.action))choix=intention.action;
-      if(!choix)choix=await choisirActionPanier(p,{signal:c.signal,onAffiche:visible,focus:document.activeElement});
+      const contexte={signal:c.signal,onAffiche:visible,focus:document.activeElement};
+      if(choix==='reprendre_panier')choix=await verifierReprisePanier(panier,contexte);
+      else if(!choix)choix=await choisirActionPanier(p,contexte);
       const suite=suitePanier(p,choix);
       if(suite==='annulation_confirmee'){await annulerPanierConfirme(panier,op);return {suite:'annule'};}
       return {suite,panier};
@@ -490,8 +496,10 @@
     if(p.actionsPanier){
       const zone=boite.querySelector('.lcdp-dialogue-ref__actions');
       if(!zone)throw erreur('Actions du dialogue indisponibles.');
-      const resume=await chargerResumePanier(p.panierCommande,signal);
-      zone.before(resume);
+      if(!p.sansResumePanier){
+        const resume=await chargerResumePanier(p.panierCommande,signal);
+        zone.before(resume);
+      }
       zone.replaceChildren();
       actions.length=0;
       for(const [i,a] of p.actionsPanier.entries()){
@@ -499,6 +507,7 @@
         b.removeAttribute('id');b.removeAttribute('data-lcdp-dialogue-action');
         b.className='lcdp-dialogue-ref__bouton lcdp-button--compact '+(i===0&&['reprendre_panier','continuer_panier'].includes(a.valeur)?'lcdp-dialogue-ref__bouton--principal lcdp-button--foret':'lcdp-dialogue-ref__bouton--secondaire lcdp-button--neutre');
         if(a.valeur==='annuler_panier')b.classList.add('lcdp-button--destructif-discret');
+        if(p.sansResumePanier&&a.valeur==='annuler_panier')b.className='lcdp-dialogue-ref__bouton lcdp-dialogue-ref__bouton--principal lcdp-button--compact lcdp-button--foret';
         b.textContent=a.label;zone.append(b);actions.push([b,a.valeur]);
       }
     }
