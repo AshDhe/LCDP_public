@@ -507,6 +507,31 @@
           return 'bloque';
         }
         if(choix==='da'){
+          const sourceMembre = new URL(urlSite('membre','/'),location.href).origin===location.origin && document.querySelector('.lcdp-site-page .lcdp-site-main');
+          if (sourceMembre) {
+            const terminer=commencerAttente('Chargement de la demande de DA');
+            liberer(op);
+            op.phase='affiche';
+            try {
+              if (typeof options.ouvrirDa==='function') {
+                await options.ouvrirDa();
+              } else {
+                if(typeof window.LCDP_ouvrirPremiereDaMembre!=='function') {
+                  await new Promise((resolve,reject)=>{
+                    const script=document.createElement('script');
+                    script.src=urlSite('membre','/ESPACE-MEMBRE/da-membre.js');
+                    const timer=setTimeout(()=>{script.remove();reject(erreur('Module DA indisponible.'));},12000);
+                    script.onload=()=>{clearTimeout(timer);resolve();};
+                    script.onerror=()=>{clearTimeout(timer);script.remove();reject(erreur('Module DA indisponible.'));};
+                    document.body.append(script);
+                  });
+                }
+                if(typeof window.LCDP_ouvrirPremiereDaMembre!=='function')throw erreur('Module DA indisponible.');
+                await window.LCDP_ouvrirPremiereDaMembre({origine:options.origine,onAffiche:terminer});
+              }
+              return 'autorise';
+            } finally { terminer(); }
+          }
           liberer(op);return ouvrir({fonctionnalite:'da',origine:options.origine,destination:urlSite('membre','/ESPACE-MEMBRE/abonnement-membre.html?mode=da')});
         }
         if(choix==='planifier'||choix==='abonnement'){
