@@ -387,9 +387,9 @@ body.lcdp-app-page {
 }
 
 @media print {
-:where(html[data-lcdp-css~="c083"]) body.lcdp-app-page,
-:where(html[data-lcdp-css~="c083"]) .lcdp-app-wrapper,
-:where(html[data-lcdp-css~="c083"]) .lcdp-app-wrapper > .lcdp-site-main {
+:where(html[data-lcdp-css~="c083"]) body.lcdp-app-page:not(.lcdp-fiche-parc-publique),
+:where(html[data-lcdp-css~="c083"]) body:not(.lcdp-fiche-parc-publique) .lcdp-app-wrapper,
+:where(html[data-lcdp-css~="c083"]) body:not(.lcdp-fiche-parc-publique) .lcdp-app-wrapper > .lcdp-site-main {
   overflow: visible !important;
   height: auto !important;
   max-height: none !important;
@@ -634,42 +634,32 @@ body.lcdp-formulaire-public-unifie .lcdp-site-main .lcdp-page-section {
   overflow: visible;
 }
 
-:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
-.lcdp-box-shift-detail-parc:not([data-lcdp-shift-vue="planning"]):not([data-lcdp-shift-vue="planning-jour"])
-.lcdp-box-shift-detail-parc__card {
+/* Fiche/Carte intégrée : une seule surface blanche, le main du wrapper défile. */
+.lcdp-app-wrapper:has(:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot):not([hidden]) > [data-lcdp-shift-vue]:is([data-lcdp-shift-vue="fiche"], [data-lcdp-shift-vue="carte"])) {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: var(--lcdp-color-surface);
+  box-shadow: none !important;
+}
+
+.lcdp-app-wrapper > .lcdp-site-main:has(:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot):not([hidden]) > [data-lcdp-shift-vue]:is([data-lcdp-shift-vue="fiche"], [data-lcdp-shift-vue="carte"])) {
+  background: var(--lcdp-color-surface) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  min-height: 0;
+}
+
+.lcdp-app-wrapper > .lcdp-site-main:has(:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot):not([hidden]) > [data-lcdp-shift-vue]:is([data-lcdp-shift-vue="fiche"], [data-lcdp-shift-vue="carte"])) > .lcdp-page-section {
   box-sizing: border-box;
-  width: 100% !important;
-  max-width: 100% !important;
-  min-width: 0;
-  max-height: none !important;
-  padding: 12px !important;
-  overflow: visible !important;
-}
-
-:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) .lcdp-box-shift-detail-parc {
-  padding: 10px;
-}
-
-@media (min-width: 768px) {
-:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
-  .lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"]:not([data-lcdp-shift-vue="planning"]):not([data-lcdp-shift-vue="planning-jour"]) > .lcdp-box-shift-detail-parc__card {
-    width: 100% !important;
-    max-width: 100% !important;
-    padding: 12px !important;
-    max-height: none !important;
-    overflow: visible !important;
-  }
-}
-
-:is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot)
-.lcdp-box-shift-detail-parc[data-lcdp-shift-vue="fiche"] > .lcdp-box-shift-detail-parc__card {
-  box-sizing: border-box;
-  min-width: 0;
-  width: 100% !important;
-  max-width: 100% !important;
-  padding: 12px !important;
-  max-height: none !important;
-  overflow: visible !important;
+  width: 100%;
+  max-width: none;
+  min-height: 100%;
+  padding: 0 !important;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :is(.lcdp-planifier-wrapper, .lcdp-app-wrapper) :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) {
@@ -716,12 +706,13 @@ body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :i
   min-height: 0;
   max-height: none !important;
   margin: 0 !important;
-  padding: 12px !important;
+  padding: 0 !important;
   overflow: visible !important;
-  border: 1px solid #e4eae4;
-  border-radius: 16px;
-  background: #fff;
-  box-shadow: 0 1px 4px rgba(31,42,36,.08);
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  scrollbar-gutter: auto;
 }
 
 body:is(.lcdp-page-reserver, .lcdp-fiche-parc-publique, .lcdp-mes-acces-page) :is(#lcdp-planifier-fiche-overlay-slot, #lcdp-fiche-parc-slot, #lcdp-mes-acces-fiche-slot) .lcdp-box-shift-detail-parc__content,
