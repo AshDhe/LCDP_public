@@ -12,8 +12,8 @@
       publicBase: githubOrigin + "/LCDP_public",
       objetBase: githubOrigin + "/LCDP_public/OBJET",
       membreBase: githubOrigin + "/LCDP_membre",
-      parcBase: githubOrigin + "/LCDP_parc",
-      coachBase: githubOrigin + "/LCDP_coach",
+      parcBase: githubOrigin + "/LCDP_membre",
+      coachBase: githubOrigin + "/LCDP_membre",
       adminBase: githubOrigin + "/LCDP_admin"
     },
 
@@ -21,8 +21,8 @@
       publicBase: "https://lacleduparc.fr",
       objetBase: "https://lacleduparc.fr/OBJET",
       membreBase: "https://membre.lacleduparc.fr",
-      parcBase: "https://parc.lacleduparc.fr",
-      coachBase: "https://coach.lacleduparc.fr",
+      parcBase: "https://membre.lacleduparc.fr",
+      coachBase: "https://membre.lacleduparc.fr",
       adminBase: "https://admin.lacleduparc.fr"
     }
   };
@@ -85,6 +85,15 @@
     WORKER_USER_ROUTEUR_URL: WORKERS.userRouteur,
     WORKER_LA_CLE_DU_PARC_URL: WORKERS.laCleDuParc,
     W_LA_CLE_DU_PARC_URL: WORKERS.laCleDuParc,
+
+    normaliserRedirectionCompte(value) {
+      try {
+        const u = new URL(value);
+        const p = u.pathname.replace(/^\/LCDP_(?:coach|parc)(?=\/)/, "");
+        if (/^\/ESPACE-(?:COACH|PARC)\//.test(p) && (["https://coach.lacleduparc.fr", "https://parc.lacleduparc.fr"].includes(u.origin) || (["https://ashdhe.github.io", "https://huguespavret.github.io"].includes(u.origin) && /^\/LCDP_(?:coach|parc)\//.test(u.pathname)))) return buildUrl(active.membreBase,p)+u.search+u.hash;
+      } catch {}
+      return value;
+    },
 
     publicUrl(path) {
       return buildUrl(active.publicBase, path);
