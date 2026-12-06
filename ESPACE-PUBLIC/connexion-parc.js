@@ -16,12 +16,12 @@
   ).replace(/\/+$/, '');
   const dest = typeof config.parcUrl === 'function'
     ? config.parcUrl('/ESPACE-PARC/accueil-parc.html')
-    : String(config.parcBaseUrl || 'https://parc.lacleduparc.fr').replace(/\/+$/, '') + '/ESPACE-PARC/accueil-parc.html';
+    : String(config.parcBaseUrl || 'https://membre.lacleduparc.fr').replace(/\/+$/, '') + '/ESPACE-PARC/accueil-parc.html';
   const lost = document.getElementById('lien-mot-de-passe-oublie');
   if (lost) {
     lost.href = typeof config.parcUrl === 'function'
       ? config.parcUrl('/ESPACE-PARC/mdp-perdu-parc.html')
-      : String(config.parcBaseUrl || 'https://parc.lacleduparc.fr').replace(/\/+$/, '') + '/ESPACE-PARC/mdp-perdu-parc.html';
+      : String(config.parcBaseUrl || 'https://membre.lacleduparc.fr').replace(/\/+$/, '') + '/ESPACE-PARC/mdp-perdu-parc.html';
   }
   show?.addEventListener('change', () => { password.type = show.checked ? 'text' : 'password'; });
   const slot = document.getElementById('lcdp-lightbox-slot');

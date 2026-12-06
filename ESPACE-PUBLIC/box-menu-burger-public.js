@@ -320,7 +320,7 @@
       const data = await reponse.json().catch(() => null);
 
       if (data && data.redirectUrl) {
-        window.location.href = data.redirectUrl;
+        window.location.href = window.SITE_CONFIG?.normaliserRedirectionCompte?.(data.redirectUrl) || data.redirectUrl;
         return;
       }
 

@@ -16,12 +16,12 @@
   ).replace(/\/+$/, '');
   const dest = typeof config.coachUrl === 'function'
     ? config.coachUrl('/ESPACE-COACH/accueil-coach.html')
-    : String(config.coachBaseUrl || 'https://coach.lacleduparc.fr').replace(/\/+$/, '') + '/ESPACE-COACH/accueil-coach.html';
+    : String(config.coachBaseUrl || 'https://membre.lacleduparc.fr').replace(/\/+$/, '') + '/ESPACE-COACH/accueil-coach.html';
   const lost = document.getElementById('lien-mot-de-passe-oublie');
   if (lost) {
     lost.href = typeof config.coachUrl === 'function'
       ? config.coachUrl('/ESPACE-COACH/mdp-perdu-coach.html')
-      : String(config.coachBaseUrl || 'https://coach.lacleduparc.fr').replace(/\/+$/, '') + '/ESPACE-COACH/mdp-perdu-coach.html';
+      : String(config.coachBaseUrl || 'https://membre.lacleduparc.fr').replace(/\/+$/, '') + '/ESPACE-COACH/mdp-perdu-coach.html';
   }
   show?.addEventListener('change', () => { password.type = show.checked ? 'text' : 'password'; });
   const slot = document.getElementById('lcdp-lightbox-slot');
