@@ -13,18 +13,18 @@
 
   const comptesPublics = {
     membre: {
-      label: "Compte membre",
+      label: "Espace MEMBRE",
       icone: "👤",
       cheminConnexion: "/ESPACE-PUBLIC/connexion-membre.html?source=menu-mon-compte"
     },
     parc: {
-      label: "Compte parc",
+      label: "Espace PARC",
       icone: "🌳",
       espace: "parc",
       cheminConnexion: "/ESPACE-PUBLIC/connexion-parc.html?source=menu-mon-compte"
     },
     coach: {
-      label: "Compte coach",
+      label: "Espace COACH",
       icone: "👟",
       espace: "coach",
       cheminConnexion: "/ESPACE-PUBLIC/connexion-coach.html?source=menu-mon-compte"
@@ -353,7 +353,7 @@
     // Ne cibler que le choix des comptes : les autres boîtes restent inchangées.
     dialogue.setAttribute("data-lcdp-connexion", "");
     titre.textContent = "Connexion";
-    texte.textContent = "Choisissez votre compte";
+    texte.textContent = "Connexion à un compte";
 
     actions.innerHTML = "";
 
