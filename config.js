@@ -1,5 +1,10 @@
 (function () {
   const host = window.location.hostname;
+  // Identification graphique uniquement : aucun effet sur les droits ni les sessions.
+  const page = window.location.pathname.split("/").pop();
+  document.documentElement.dataset.lcdpEspace =
+    /^(?:coach|connexion-coach|mdp-perdu-coach)\.html$/.test(page) ? "coach" :
+    /^(?:responsable-parc|connexion-parc|mdp-perdu-parc)\.html$/.test(page) ? "parc" : "public";
 
   const isGithub =
     host === "ashdhe.github.io" ||
