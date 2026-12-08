@@ -61,8 +61,8 @@
   --lcdp-color-paiement-retour: #2d4635;
   --lcdp-color-paiement-lien: #236447;
   --lcdp-color-paiement-lien-focus: #31694b;
-  --lcdp-ui-action: var(--lcdp-color-logo-green, #55733f);
-  --lcdp-ui-action-hover: var(--lcdp-color-primary, #234438);
+  --lcdp-ui-action: var(--lcdp-color-espace-accent, var(--lcdp-color-logo-green, #55733f));
+  --lcdp-ui-action-hover: var(--lcdp-color-espace-accent-hover, var(--lcdp-color-primary, #234438));
   --lcdp-ui-surface: var(--lcdp-color-surface, #fff);
   --lcdp-ui-texte: var(--lcdp-color-text, #1f2a24);
   --lcdp-ui-voile: rgba(31, 42, 36, .46);
@@ -104,17 +104,16 @@
   --lcdp-form-action-padding: 14px 16px;
   --lcdp-form-action-font-size: 12px;
   --lcdp-form-action-radius: 12px;
-  --lcdp-form-action-background: #4e6838;
-  --lcdp-form-action-hover: #3d522c;
+  --lcdp-form-action-background: var(--lcdp-color-espace-accent, #4e6838);
+  --lcdp-form-action-hover: var(--lcdp-color-espace-accent-hover, #3d522c);
 }
 
 html[data-lcdp-espace="coach"] {
   --lcdp-rgb-espace-accent: 134, 96, 200;
-  --lcdp-color-espace-accent: rgb(var(--lcdp-rgb-espace-accent));
+  --lcdp-color-espace-accent: var(--lcdp-color-coach);
   --lcdp-color-espace-accent-hover: #6d3fa7;
   --lcdp-rgb-espace-accent-soft: 247, 243, 252;
-  --lcdp-color-espace-accent-soft: rgb(var(--lcdp-rgb-espace-accent-soft));
-  --lcdp-espace-ombre-bouton: rgba(var(--lcdp-rgb-espace-accent), .1);
+  --lcdp-color-espace-accent-soft: var(--lcdp-color-coach-soft);
   --lcdp-rgb-planifier-accent: var(--lcdp-rgb-espace-accent);
   --lcdp-color-planifier-selection: var(--lcdp-color-espace-accent);
   --lcdp-color-planifier-date-active: var(--lcdp-color-espace-accent-hover);
@@ -123,6 +122,19 @@ html[data-lcdp-espace="coach"] {
   --lcdp-color-paiement-etape: var(--lcdp-color-espace-accent);
   --lcdp-color-paiement-lien: var(--lcdp-color-espace-accent-hover);
   --lcdp-color-paiement-lien-focus: var(--lcdp-color-espace-accent-hover);
+}
+
+html[data-lcdp-espace="parc"] {
+  --lcdp-rgb-espace-accent: 214, 75, 104;
+  --lcdp-color-espace-accent: var(--lcdp-color-parc);
+  --lcdp-color-espace-accent-hover: color-mix(in srgb, var(--lcdp-color-parc) 78%, #000);
+  --lcdp-rgb-espace-accent-soft: 255, 241, 244;
+  --lcdp-color-espace-accent-soft: var(--lcdp-color-parc-soft);
+}
+
+html:is([data-lcdp-espace="coach"], [data-lcdp-espace="parc"]) {
+  --lcdp-espace-ombre-bouton: rgba(var(--lcdp-rgb-espace-accent), .1);
+  --lcdp-color-focus: rgba(var(--lcdp-rgb-espace-accent), .24);
 }
 
 /* Fondations communes ; les variantes historiques gardent leur condition propre. */
