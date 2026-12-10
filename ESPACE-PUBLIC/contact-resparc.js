@@ -80,7 +80,7 @@
   "noteHtml": "Les informations que vous partagez dans ce formulaire sont soumises à l'application des <a href=\"#mentions-legales\" data-lcdp-ouvrir-mentions-legales>mentions légales</a> et exclusivement réservées au club La Clé du Parc dans le cadre de votre demande.",
   "introHtml": `<div class="lcdp-box-formulaire__note lcdp-contact-intro">Cette demande ne crée pas de compte PARC. Notre équipe vous recontacte pour étudier votre demande.</div>
     <section class="lcdp-boxtext__content" aria-labelledby="contact-parc-compte-title">
-      <h2 id="contact-parc-compte-title" class="lcdp-text-strong-left lcdp-contact-titre">Le compte PARC La Clé du Parc</h2>
+      <h2 id="contact-parc-compte-title" class="lcdp-text-strong-left lcdp-contact-titre">Demande de compte PARC</h2>
       <ul>
         <li>Inscrivez votre parc dans la dynamique territoriale unique de La Clé du Parc. Gardez un contrôle total de votre parc et oeuvrez vous aussi pour la santé, le bien-être et le lien de proximité en accordant un accès occasionnel et contrôlé à certaines zones de votre parc.</li>
         <li>Suivez la fréquentation de votre parc par nos membres abonnés et invités. Nous prenons en charge l'accès nominatif et contrôlé des membres La Clé du Parc depuis leur entrée jusqu'à leur sortie selon les conditions que vous avez fixées dans votre convention réseau.</li>
