@@ -12,7 +12,8 @@
  }
  async function message(texte, options = {}) {
   const slot = document.getElementById('lcdp-lightbox-slot');
-  const retourAccueil = options.retourAccueil === true;
+  const erreurDialogue = options.erreur === true;
+  const retourAccueil = !erreurDialogue && options.retourAccueil === true;
   let zone;
   let dialog;
   const focusInitial = document.activeElement;
@@ -33,8 +34,9 @@
         document.head.appendChild(lien);
       });
     }
-   const chemin = retourAccueil ? '/HTMLBASE/02-dialogue-reference-choix.html'
-                               : '/HTMLBASE/02-dialogue-reference-information.html';
+   const chemin = erreurDialogue ? '/HTMLBASE/02-dialogue-reference-erreur.html'
+                : retourAccueil ? '/HTMLBASE/02-dialogue-reference-choix.html'
+                                : '/HTMLBASE/02-dialogue-reference-information.html';
    const r = await fetch(objet(chemin), { credentials:'same-origin' });
    if (!r.ok) throw new Error('Dialogue de confirmation indisponible.');
    const template = document.createElement('template');
@@ -42,21 +44,21 @@
    // Le dialogue reste superposé au formulaire sans détruire son contenu.
    zone = document.createElement('div');
    zone.append(template.content.cloneNode(true));
-   dialog = zone.querySelector(retourAccueil
+   dialog = zone.querySelector(erreurDialogue ? '[data-lcdp-dialogue-reference="erreur"]' : retourAccueil
     ? '[data-lcdp-dialogue-reference="choix"]'
     : '[data-lcdp-dialogue-reference="information"]');
    const titre = dialog?.querySelector('[data-lcdp-dialogue-titre]');
    const cible = dialog?.querySelector('[data-lcdp-dialogue-message]');
-   const boutonOk = dialog?.querySelector(retourAccueil
+   const boutonOk = dialog?.querySelector(erreurDialogue ? '[data-lcdp-dialogue-action="fermer"]' : retourAccueil
     ? '[data-lcdp-dialogue-action="confirmer"]'
     : '[data-lcdp-dialogue-action="compris"]');
    const boutonFermer = retourAccueil ? dialog?.querySelector('[data-lcdp-dialogue-action="annuler"]') : null;
    if (!dialog || !titre || !cible || !boutonOk || (retourAccueil && !boutonFermer)) {
     throw new Error('Structure du dialogue de référence incomplète.');
    }
-   titre.textContent = 'Demande enregistrée';
+   titre.textContent = erreurDialogue ? (options.titre || 'Une erreur est survenue') : 'Demande enregistrée';
    cible.textContent = texte || '';
-   boutonOk.textContent = 'OK';
+   boutonOk.textContent = erreurDialogue ? 'Fermer' : 'OK';
    if (boutonFermer) boutonFermer.textContent = 'Fermer';
    slot.append(zone);
    return await new Promise(resolve => {
@@ -71,6 +73,9 @@
     };
     const clavier = event => {
      if (event.key === 'Escape') {event.preventDefault();fermer(false);}
+     if (erreurDialogue && event.key === 'Tab') {
+      event.preventDefault();boutonOk.focus();
+     }
      if (retourAccueil && event.key === 'Tab') {
       if (event.shiftKey && document.activeElement === boutonFermer) {
        event.preventDefault();boutonOk.focus();
@@ -88,7 +93,7 @@
   } catch (erreur) {
    zone?.remove();
    console.error('Dialogue de confirmation formulaire indisponible :',erreur);
-   window.alert(texte);
+   if (!erreurDialogue && !options.sansAlerteNative) window.alert(texte);
    // Une ressource indisponible ne déclenche jamais de redirection sans validation.
    return false;
   }
@@ -96,6 +101,9 @@
  window.LCDP_brancherFormulaireProtege=async function(form,config){
   if(form.dataset.protege==='true')return;form.dataset.protege='true';
   const bouton=form.querySelector('[type="submit"]');if(!bouton)throw new Error('Bouton absent.');
+  const contactProtege=['coach','resparc'].includes(config.type);
+  const validateurs=new Map();
+  if(contactProtege)form.noValidate=true;
   for(const champ of config.champs){
    const field=form.elements.namedItem(champ.name);if(!field)continue;
    field.required=true;
@@ -114,6 +122,7 @@
      else if (valeur && departement && !/^(?:0[1-9]|1[0-9]|2[1-9]|[3-8][0-9]|9[0-5]|2A|2B|97[1-6])$/i.test(valeur)) erreur = 'Saisissez un code département valide (ex. 08, 2A ou 971).';
      field.setCustomValidity(erreur);
     };
+    validateurs.set(field,verifier);
     field.addEventListener('input',verifier);
     field.addEventListener('change',verifier);
     verifier();
@@ -124,7 +133,6 @@
   const widget=document.createElement('div');form.querySelector('[data-lcdp-formulaire-actions]')?.before(widget);
   if(!widget.isConnected)bouton.before(widget);
   // Objet CSS d'attente transversal : pas de pictogramme local.
-  const contactProtege=['coach','resparc'].includes(config.type);
   let delaiVerification=null,attenteEnvoi=null;
   const ariaLabelInitial=bouton.getAttribute('aria-label');
   const ariaBusyInitial=bouton.getAttribute('aria-busy');
@@ -165,9 +173,25 @@
   afficherAttenteVerification(true);
   let token='',id=crypto.randomUUID(),empreinte='',enCours=false,widgetId=null;
   bouton.disabled=true;statut.textContent=['coach','resparc'].includes(config.type)?'':'Préparation de la vérification…';
+  let validationEnCours=false;
   form.addEventListener('submit',async event=>{
-   event.preventDefault();if(enCours)return;
-   if(!form.reportValidity())return;
+   event.preventDefault();if(enCours||validationEnCours)return;
+   if(contactProtege){
+    for(const champ of config.champs){
+     const field=form.elements.namedItem(champ.name);
+     if(!field)continue;
+     validateurs.get(field)?.();
+     if(!field.willValidate||field.validity.valid)continue;
+     const v=field.validity;
+     const detail=v.valueMissing?'Renseignez ce champ.':v.patternMismatch&&/^(?:nomresp|prenomresp|nomcoach|prenomcoach)$/.test(champ.name)?'Saisissez un nom ou un prénom sans chiffre.':v.typeMismatch?'Saisissez une adresse mail valide.':v.tooLong?'Respectez la longueur maximale de '+champ.maxlength+' caractères.':field.validationMessage||'Vérifiez la valeur saisie.';
+     const texte=champ.label+' : '+detail;
+     statut.textContent=texte;
+     validationEnCours=true;
+     try{await message(texte,{erreur:true,titre:'Information à corriger'});}
+     finally{validationEnCours=false;field.focus();}
+     return;
+    }
+   }else if(!form.reportValidity())return;
    if(!token){statut.textContent='Validez la vérification avant l’envoi.';return;}
    const donnees={};for(const champ of config.champs){const field=form.elements.namedItem(champ.name);donnees[champ.name]=String(field?.value||'').trim();}
    const contenu=JSON.stringify(donnees);if(empreinte && empreinte!==contenu)id=crypto.randomUUID();empreinte=contenu;
@@ -179,14 +203,14 @@
     const contact=['coach','resparc'].includes(config.type);
     const confirmation=typeof data.message==='string'&&data.message.trim()?data.message:'Votre demande est enregistrée. Merci.';
     form.reset();id=crypto.randomUUID();empreinte='';statut.textContent=confirmation;
-    const confirme=await message(confirmation,{retourAccueil:contact});
+    const confirme=await message(confirmation,{retourAccueil:contact,sansAlerteNative:contact});
     if(contact && confirme){
      const c=window.SITE_CONFIG||{};
      const chemin='/ESPACE-PUBLIC/hello.html';
      const base=String(c.publicBaseUrl||c.PUBLIC_BASE||window.SITE_BASE||c.siteBase||'').replace(/\/+$/,'');
      window.location.assign(typeof c.publicUrl==='function'?c.publicUrl(chemin):base+chemin);
     }
-   }catch(e){afficherAttenteEnvoi(false);statut.textContent=e.name==='TimeoutError'?'Envoi non confirmé. Réessayez avec les mêmes informations.':e.message;}
+   }catch(e){afficherAttenteEnvoi(false);statut.textContent=e.name==='TimeoutError'?'Envoi non confirmé. Réessayez avec les mêmes informations.':e.message||'Envoi non confirmé. Réessayez.';if(contactProtege)await message(statut.textContent,{erreur:true});}
    finally{afficherAttenteEnvoi(false);enCours=false;form.removeAttribute('aria-busy');token='';bouton.disabled=true;if(widgetId!==null){afficherAttenteVerification(true);window.turnstile.reset(widgetId);}}
   });
   try{
