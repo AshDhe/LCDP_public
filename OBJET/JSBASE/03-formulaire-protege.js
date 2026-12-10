@@ -99,22 +99,24 @@
   for(const champ of config.champs){
    const field=form.elements.namedItem(champ.name);if(!field)continue;
    field.required=true;
-   // Même validation que le worker : la saisie reste libre, mais l'envoi exige un format valide.
-   if (config.type==='resparc' || config.type==='coach') {
+   // Même validation que le worker, sans requête supplémentaire.
+   if (['resparc','coach','juridique'].includes(config.type)) {
     const telephone = /^(?:telresp|telcoach)$/.test(champ.name);
     const departement = /^(?:dptmtresp|dptmtcoach)$/.test(champ.name);
-    if (telephone || departement) {
-     const verifier = () => {
-      const valeur = field.value.trim();
-      let erreur = '';
-      if (valeur && telephone && (!/^\+?[0-9(). \-]+$/.test(valeur) || !/^\d{10,15}$/.test(valeur.replace(/\D/g,'')))) erreur = 'Saisissez un numéro de téléphone de 10 à 15 chiffres.';
-      if (valeur && departement && !/^(?:0[1-9]|1[0-9]|2[1-9]|[3-8][0-9]|9[0-5]|2A|2B|97[1-6])$/i.test(valeur)) erreur = 'Saisissez un code département valide (ex. 08, 2A ou 971).';
-      field.setCustomValidity(erreur);
-     };
-     field.addEventListener('input',verifier);
-     field.addEventListener('change',verifier);
-     verifier();
-    }
+    const email = /^(?:emailresp|emailcoach|email)$/.test(champ.name);
+    const verifier = () => {
+     const brut = String(field.value || '');
+     const valeur = brut.trim();
+     let erreur = '';
+     if (brut && !valeur) erreur = 'Ce champ ne peut pas contenir uniquement des espaces.';
+     else if (valeur && email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valeur)) erreur = 'Saisissez une adresse mail valide.';
+     else if (valeur && telephone && (!/^\+?[0-9(). \-]+$/.test(valeur) || !/^\d{10,15}$/.test(valeur.replace(/\D/g,'')))) erreur = 'Saisissez un numéro de téléphone de 10 à 15 chiffres.';
+     else if (valeur && departement && !/^(?:0[1-9]|1[0-9]|2[1-9]|[3-8][0-9]|9[0-5]|2A|2B|97[1-6])$/i.test(valeur)) erreur = 'Saisissez un code département valide (ex. 08, 2A ou 971).';
+     field.setCustomValidity(erreur);
+    };
+    field.addEventListener('input',verifier);
+    field.addEventListener('change',verifier);
+    verifier();
    }
    if(/^(?:nomresp|prenomresp|nomcoach|prenomcoach|nom|prenom)$/.test(champ.name))field.pattern="[\\p{L}\\p{M}][\\p{L}\\p{M} '\u2019.\\-]*";
   }
