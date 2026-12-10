@@ -58,7 +58,7 @@
       "placeholder": "Votre parc",
       "required": true,
       "validationNative": true,
-      "maxlength": 240
+      "maxlength": 180
     },
     {
       "type": "text",
