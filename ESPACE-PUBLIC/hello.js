@@ -170,19 +170,45 @@
   }
 
   function initialiserBoutonOffres() {
-    const bouton = document.getElementById("lcdp-hello-offres");
-    if (!bouton) return;
-
-    // Hello reste une page d'accès restreint : aucun lien ni navigation vers la boutique.
-    bouton.addEventListener("click", async () => {
-      if (bouton.disabled || document.getElementById("lcdp-lightbox-slot")?.children.length) return;
-      bouton.disabled = true;
-      try {
-        await afficherAlerte("Connexion nécessaire", "Vous devez vous connecter à votre compte membre pour consulter nos offres.", { connexion: true });
-      } finally {
-        bouton.disabled = false;
-        if (document.activeElement === document.body && bouton.isConnected) bouton.focus();
+    // Hello reste une page d'accès restreint : aucun lien vers les offres réservées.
+    const offres = [
+      {
+        id: "lcdp-hello-offres",
+        message: "Vous devez vous connecter à votre compte membre pour consulter nos offres."
+      },
+      {
+        id: "lcdp-hello-contrat-parc",
+        message: "Vous devez être connecté à votre compte Parc pour consulter le contrat Parc.",
+        contact: true
+      },
+      {
+        id: "lcdp-hello-offres-coach",
+        message: "Vous devez vous connecter à votre compte Coach pour consulter nos offres Coach.",
+        contact: true
       }
+    ];
+    let ouvertureEnCours = false;
+    offres.forEach(offre => {
+      const bouton = document.getElementById(offre.id);
+      if (!bouton) return;
+      // Réutiliser le lien de contact déjà présent dans le même bloc éditorial.
+      const lienContact = offre.contact ? bouton.closest("section")?.querySelector("a[data-site-href]") : null;
+      if (offre.contact && !lienContact) {
+        console.error("Lien de contact Hello introuvable :", offre.id);
+      }
+      bouton.addEventListener("click", async () => {
+        if (ouvertureEnCours || document.getElementById("lcdp-lightbox-slot")?.children.length) return;
+        ouvertureEnCours = true;
+        try {
+          const options = offre.contact
+            ? { connexion: true, libelleConfirmation: "Contact", actionConfirmation: () => lienContact?.click() }
+            : { connexion: true };
+          await afficherAlerte("Connexion nécessaire", offre.message, options);
+        } finally {
+          ouvertureEnCours = false;
+          if (document.activeElement === document.body && bouton.isConnected) bouton.focus();
+        }
+      });
     });
   }
 
@@ -235,7 +261,7 @@
     });
   }
 
-  async function afficherAlerte(titre, message, { connexion = false } = {}) {
+  async function afficherAlerte(titre, message, { connexion = false, libelleConfirmation = "Mon compte", actionConfirmation = null } = {}) {
     const slot = document.getElementById("lcdp-lightbox-slot");
     const texte = titre ? titre + "\n\n" + message : message;
 
@@ -261,7 +287,7 @@
       titreElement.textContent = titre || "Erreur";
       messageElement.textContent = message || "";
       fermerBouton.textContent = connexion ? "Annuler" : "Fermer";
-      if (confirmer) confirmer.textContent = "Mon compte";
+      if (confirmer) confirmer.textContent = libelleConfirmation;
 
       await new Promise(resolve => {
         let termine = false;
@@ -287,7 +313,8 @@
         fermerBouton.addEventListener("click", fermer, { once: true });
         confirmer?.addEventListener("click", () => {
           fermer();
-          window.location.assign(construireUrlSite("/ESPACE-PUBLIC/connexion-membre.html?source=hello"));
+          if (actionConfirmation) actionConfirmation();
+          else window.location.assign(construireUrlSite("/ESPACE-PUBLIC/connexion-membre.html?source=hello"));
         }, { once: true });
         dialogue.addEventListener("click", event => {
           if (event.target === dialogue) fermer();
