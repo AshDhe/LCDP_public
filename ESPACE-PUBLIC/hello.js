@@ -16,6 +16,7 @@
 
     renseignerNextHello();
     initialiserFormulaireAccesPublic();
+    initialiserBoutonOffres();
     initialiserFooterHello().catch((erreur) => {
       console.error("Erreur footer hello :", erreur);
     });
@@ -168,6 +169,23 @@
     });
   }
 
+  function initialiserBoutonOffres() {
+    const bouton = document.getElementById("lcdp-hello-offres");
+    if (!bouton) return;
+
+    // Hello reste une page d'accès restreint : aucun lien ni navigation vers la boutique.
+    bouton.addEventListener("click", async () => {
+      if (bouton.disabled || document.getElementById("lcdp-lightbox-slot")?.children.length) return;
+      bouton.disabled = true;
+      try {
+        await afficherAlerte("Connexion nécessaire", "Vous devez vous connecter à votre compte membre pour consulter nos offres.", { connexion: true });
+      } finally {
+        bouton.disabled = false;
+        if (document.activeElement === document.body && bouton.isConnected) bouton.focus();
+      }
+    });
+  }
+
   function afficherErreurAccesSiNecessaire() {
     const params = new URLSearchParams(window.location.search);
     const erreurAccesPublic = String(params.get("erreur") || "").trim();
@@ -217,7 +235,7 @@
     });
   }
 
-  async function afficherAlerte(titre, message) {
+  async function afficherAlerte(titre, message, { connexion = false } = {}) {
     const slot = document.getElementById("lcdp-lightbox-slot");
     const texte = titre ? titre + "\n\n" + message : message;
 
@@ -228,17 +246,22 @@
 
     const focusInitial = document.activeElement;
     try {
-      slot.replaceChildren(await chargerFragmentObjet("/HTMLBASE/02-dialogue-reference-erreur.html"));
-      const dialogue = slot.querySelector('[data-lcdp-dialogue-reference="erreur"]');
+      const chemin = connexion ? "/HTMLBASE/02-dialogue-information-choix.html" : "/HTMLBASE/02-dialogue-reference-erreur.html";
+      const fragment = await chargerFragmentObjet(chemin);
+      if (connexion && slot.children.length) return;
+      slot.replaceChildren(fragment);
+      const dialogue = slot.querySelector(connexion ? '[data-lcdp-dialogue-reference="information-actions"]' : '[data-lcdp-dialogue-reference="erreur"]');
       const titreElement = slot.querySelector("[data-lcdp-dialogue-titre]");
       const messageElement = slot.querySelector("[data-lcdp-dialogue-message]");
-      const fermerBouton = slot.querySelector('[data-lcdp-dialogue-action="fermer"]');
-      if (!dialogue || !titreElement || !messageElement || !fermerBouton) {
-        throw new Error("Structure ERREUR incomplète.");
+      const fermerBouton = slot.querySelector(connexion ? '[data-lcdp-dialogue-action="annuler"]' : '[data-lcdp-dialogue-action="fermer"]');
+      const confirmer = connexion ? slot.querySelector('[data-lcdp-dialogue-action="confirmer"]') : null;
+      if (!dialogue || !titreElement || !messageElement || !fermerBouton || (connexion && !confirmer)) {
+        throw new Error("Structure du dialogue incomplète.");
       }
       titreElement.textContent = titre || "Erreur";
       messageElement.textContent = message || "";
-      fermerBouton.textContent = "Fermer";
+      fermerBouton.textContent = connexion ? "Annuler" : "Fermer";
+      if (confirmer) confirmer.textContent = "Mon compte";
 
       await new Promise(resolve => {
         let termine = false;
@@ -254,9 +277,18 @@
           if (event.key === "Escape") {
             event.preventDefault();
             fermer();
+          } else if (connexion && event.key === "Tab") {
+            event.preventDefault();
+            const elements = [fermerBouton, confirmer];
+            const index = elements.indexOf(document.activeElement);
+            elements[index < 0 ? (event.shiftKey ? elements.length - 1 : 0) : (index + (event.shiftKey ? -1 : 1) + elements.length) % elements.length].focus();
           }
         };
         fermerBouton.addEventListener("click", fermer, { once: true });
+        confirmer?.addEventListener("click", () => {
+          fermer();
+          window.location.assign(construireUrlSite("/ESPACE-PUBLIC/connexion-membre.html?source=hello"));
+        }, { once: true });
         dialogue.addEventListener("click", event => {
           if (event.target === dialogue) fermer();
         });
