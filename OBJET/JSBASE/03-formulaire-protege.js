@@ -35,7 +35,7 @@
       });
     }
    const chemin = erreurDialogue ? '/HTMLBASE/02-dialogue-reference-erreur.html'
-                : retourAccueil ? '/HTMLBASE/02-dialogue-reference-choix.html'
+                : retourAccueil ? '/HTMLBASE/02-dialogue-information-choix.html'
                                 : '/HTMLBASE/02-dialogue-reference-information.html';
    const r = await fetch(objet(chemin), { credentials:'same-origin' });
    if (!r.ok) throw new Error('Dialogue de confirmation indisponible.');
@@ -45,7 +45,7 @@
    zone = document.createElement('div');
    zone.append(template.content.cloneNode(true));
    dialog = zone.querySelector(erreurDialogue ? '[data-lcdp-dialogue-reference="erreur"]' : retourAccueil
-    ? '[data-lcdp-dialogue-reference="choix"]'
+    ? '[data-lcdp-dialogue-reference="information-actions"]'
     : '[data-lcdp-dialogue-reference="information"]');
    const titre = dialog?.querySelector('[data-lcdp-dialogue-titre]');
    const cible = dialog?.querySelector('[data-lcdp-dialogue-message]');
@@ -173,7 +173,7 @@
   afficherAttenteVerification(true);
   let token='',id=crypto.randomUUID(),empreinte='',enCours=false,widgetId=null;
   bouton.disabled=true;statut.textContent=['coach','resparc'].includes(config.type)?'':'Préparation de la vérification…';
-  let validationEnCours=false;
+  let validationEnCours=false, confirmationEnregistree='';
   form.addEventListener('submit',async event=>{
    event.preventDefault();if(enCours||validationEnCours)return;
    if(contactProtege){
@@ -195,7 +195,7 @@
    if(!token){statut.textContent='Validez la vérification avant l’envoi.';return;}
    const donnees={};for(const champ of config.champs){const field=form.elements.namedItem(champ.name);donnees[champ.name]=String(field?.value||'').trim();}
    const contenu=JSON.stringify(donnees);if(empreinte && empreinte!==contenu)id=crypto.randomUUID();empreinte=contenu;
-   enCours=true;bouton.disabled=true;form.setAttribute('aria-busy','true');statut.textContent='Envoi en cours…';afficherAttenteEnvoi(true);
+   confirmationEnregistree='';enCours=true;bouton.disabled=true;form.setAttribute('aria-busy','true');statut.textContent='Envoi en cours…';afficherAttenteEnvoi(true);
    try{
     const r=await fetch(config.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,donnees,token}),signal:AbortSignal.timeout(45000)});
     const data=await r.json().catch(()=>null);if(!r.ok||data?.ok!==true)throw new Error(data?.message||'Envoi non confirmé. Réessayez.');
@@ -203,6 +203,7 @@
     const contact=['coach','resparc'].includes(config.type);
     const confirmation=typeof data.message==='string'&&data.message.trim()?data.message:'Votre demande est enregistrée. Merci.';
     form.reset();id=crypto.randomUUID();empreinte='';statut.textContent=confirmation;
+    if(contact)confirmationEnregistree=confirmation;
     const confirme=await message(confirmation,{retourAccueil:contact,sansAlerteNative:contact});
     if(contact && confirme){
      const c=window.SITE_CONFIG||{};
@@ -218,7 +219,7 @@
    if(!r.ok||data.type!==config.type||!data.sitekey)throw new Error('Formulaire momentanément indisponible.');
    await chargerTurnstile();
    widgetId=window.turnstile.render(widget,{sitekey:data.sitekey,action:config.type,size:'flexible',appearance:['coach','resparc'].includes(config.type)?'interaction-only':'always',
-    callback:value=>{afficherAttenteVerification(false);token=value;bouton.disabled=enCours;statut.textContent='';},
+    callback:value=>{afficherAttenteVerification(false);token=value;bouton.disabled=enCours;statut.textContent=confirmationEnregistree;},
     'expired-callback':()=>{afficherAttenteVerification(true);token='';bouton.disabled=true;statut.textContent='Vérification expirée. Renouvelez-la.';},
     'error-callback':()=>{afficherAttenteVerification(false);token='';bouton.disabled=true;statut.textContent='Vérification indisponible. Réessayez.';}});
   }catch(e){afficherAttenteVerification(false);statut.textContent=e.message||'Formulaire momentanément indisponible. Rechargez la page.';}
