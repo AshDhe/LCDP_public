@@ -82,8 +82,9 @@
     <section class="lcdp-boxtext__content" aria-labelledby="contact-coach-compte-title">
       <h2 id="contact-coach-compte-title" class="lcdp-text-strong-left lcdp-contact-titre">Le compte COACH La Clé du Parc</h2>
       <ul>
-        <li>Présentez votre activité et votre territoire de référence (département).</li>
-        <li>Organisez pour vos clients des moments d'exception dans le réseau des parcs.</li>
+        <li>Inscrivez-vous gratuitement comme coach d'activité (sportive, culturelle, artistique, récréative) et bénéficiez de la dynamique territoriale unique de La Clé du Parc pour organiser des moments d'exception avec vos client(e)s.</li>
+        <li>Oeuvrez de cette façon aussi pour la santé, le bien-être et le lien de proximité en ouvrant pour vos client(e)s l'accès aux parcs d'exception du réseau La Clé du Parc.</li>
+        <li>Bénéficiez du service de soutien La Clé du Parc pour relayer vos offres de service auprès de nos passionné(e)s de plein air d'exception.</li>
       </ul>
     </section>`
 };
