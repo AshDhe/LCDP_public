@@ -99,6 +99,23 @@
   for(const champ of config.champs){
    const field=form.elements.namedItem(champ.name);if(!field)continue;
    field.required=true;
+   // Même validation que le worker : la saisie reste libre, mais l'envoi exige un format valide.
+   if (config.type==='resparc' || config.type==='coach') {
+    const telephone = /^(?:telresp|telcoach)$/.test(champ.name);
+    const departement = /^(?:dptmtresp|dptmtcoach)$/.test(champ.name);
+    if (telephone || departement) {
+     const verifier = () => {
+      const valeur = field.value.trim();
+      let erreur = '';
+      if (valeur && telephone && (!/^\+?[0-9(). \-]+$/.test(valeur) || !/^\d{10,15}$/.test(valeur.replace(/\D/g,'')))) erreur = 'Saisissez un numéro de téléphone de 10 à 15 chiffres.';
+      if (valeur && departement && !/^(?:0[1-9]|1[0-9]|2[1-9]|[3-8][0-9]|9[0-5]|2A|2B|97[1-6])$/i.test(valeur)) erreur = 'Saisissez un code département valide (ex. 08, 2A ou 971).';
+      field.setCustomValidity(erreur);
+     };
+     field.addEventListener('input',verifier);
+     field.addEventListener('change',verifier);
+     verifier();
+    }
+   }
    if(/^(?:nomresp|prenomresp|nomcoach|prenomcoach|nom|prenom)$/.test(champ.name))field.pattern="[\\p{L}\\p{M}][\\p{L}\\p{M} '\u2019.\\-]*";
   }
   const statut=document.createElement('p');statut.className='lcdp-box-formulaire__note';statut.setAttribute('role','status');form.append(statut);
