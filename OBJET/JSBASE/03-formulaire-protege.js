@@ -209,9 +209,20 @@
     const confirme=await message(confirmation,{retourAccueil:contact,sansAlerteNative:contact,onPret:()=>afficherAttenteEnvoi(false)});
     if(contact && confirme){
      const c=window.SITE_CONFIG||{};
-     const chemin='/ESPACE-PUBLIC/hello.html';
      const base=String(c.publicBaseUrl||c.PUBLIC_BASE||window.SITE_BASE||c.siteBase||'').replace(/\/+$/,'');
-     window.location.assign(typeof c.publicUrl==='function'?c.publicUrl(chemin):base+chemin);
+     const urlPublic=chemin=>new URL(typeof c.publicUrl==='function'?c.publicUrl(chemin):base+chemin,window.location.href);
+     const sources=new Map(['hello','association','le-club'].map(nom=>[nom,urlPublic('/ESPACE-PUBLIC/'+nom+'.html')]));
+     const source=new URLSearchParams(window.location.search).get('source');
+     let destination=sources.get(source)||urlPublic('/ESPACE-PUBLIC/accueil-public.html');
+     // Le référent réel prime sur un ancien paramètre source erroné.
+     // Seules les pages d'origine connues et du même site sont autorisées.
+     try{
+      const referent=new URL(document.referrer);
+      if([...sources.values()].some(page=>page.origin===referent.origin&&page.pathname===referent.pathname)){
+       destination=referent;
+      }
+     }catch{}
+     window.location.assign(destination.href);
     }
    }catch(e){statut.textContent=e.name==='TimeoutError'?'Envoi non confirmé. Réessayez avec les mêmes informations.':e.message||'Envoi non confirmé. Réessayez.';if(contactProtege)await message(statut.textContent,{erreur:true,onPret:()=>afficherAttenteEnvoi(false)});}
    finally{afficherAttenteEnvoi(false);enCours=false;form.removeAttribute('aria-busy');token='';bouton.disabled=true;if(widgetId!==null){afficherAttenteVerification(true);window.turnstile.reset(widgetId);}}
