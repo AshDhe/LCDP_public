@@ -647,6 +647,36 @@ body.lcdp-page-reserver .lcdp-aboreza-recapitulatif .lcdp-paiement-refonte__ferm
   color: var(--lcdp-color-espace-accent-hover, var(--lcdp-color-primary));
 }
 
+/* Lien textuel discret avec pictogramme personne au trait, réutilisable. */
+.lcdp-app-wrapper a.lcdp-link-personne,
+.lcdp-app-wrapper a.lcdp-link-personne:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #475569;
+  font-family: var(--lcdp-font-main);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.lcdp-app-wrapper a.lcdp-link-personne::before {
+  --lcdp-picto-personne-trait: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20fill%3D%22none%22%20viewBox%3D%220%200%2024%2024%22%20stroke-width%3D%221.5%22%20stroke%3D%22black%22%20aria-hidden%3D%22true%22%20data-slot%3D%22icon%22%3E%3Cpath%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M15.75%206a3.75%203.75%200%201%201-7.5%200%203.75%203.75%200%200%201%207.5%200ZM4.501%2020.118a7.5%207.5%200%200%201%2014.998%200A17.933%2017.933%200%200%201%2012%2021.75c-2.676%200-5.216-.584-7.499-1.632Z%22%2F%3E%3C%2Fsvg%3E");
+  content: "";
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  background-color: currentColor;
+  -webkit-mask: var(--lcdp-picto-personne-trait) center / contain no-repeat;
+  mask: var(--lcdp-picto-personne-trait) center / contain no-repeat;
+}
+.lcdp-app-wrapper a.lcdp-link-personne:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+
 .lcdp-button {
   border: 1px solid var(--lcdp-color-espace-accent, var(--lcdp-color-logo-green));
   background: var(--lcdp-color-espace-accent, var(--lcdp-color-logo-green));
