@@ -104,6 +104,13 @@
         body: JSON.stringify({ email: e, password: pwd })
       });
       const data = await r.json().catch(() => null);
+      if (r.status===403 && data?.reason==="inscription_incomplete" && typeof data.nextUrl==="string") {
+        const u=new URL(data.nextUrl);
+        if(u.origin!=="https://lacleduparc.fr"||!/^\/ESPACE-PUBLIC\/(CODA|CODR|preparer-acces-parc)\.html$/.test(u.pathname)||u.searchParams.get("espace")!=="coach"||!u.hash)throw Error("Parcours de sécurisation indisponible.");
+        password.value="";
+        window.location.replace(u.href);
+        return;
+      }
       if (!r.ok || data?.success !== true) throw Object.assign(Error(data?.message || 'Connexion impossible.'), { information: Boolean(data && [400, 401, 403, 409, 410, 422, 429].includes(r.status)) });
 
       const controle = await fetch(endpoint + '/session', {
