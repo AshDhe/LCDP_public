@@ -106,6 +106,7 @@
   if(contactProtege)form.noValidate=true;
   for(const champ of config.champs){
    const field=form.elements.namedItem(champ.name);if(!field)continue;
+   if(config.type==='coach' && champ.type==='checkbox'){field.required=false;continue;}
    field.required=true;
    // Même validation que le worker, sans requête supplémentaire.
    if (['resparc','coach','juridique'].includes(config.type)) {
@@ -193,7 +194,7 @@
     }
    }else if(!form.reportValidity())return;
    if(!token){statut.textContent='Validez la vérification avant l’envoi.';return;}
-   const donnees={};for(const champ of config.champs){const field=form.elements.namedItem(champ.name);donnees[champ.name]=String(field?.value||'').trim();}
+   const donnees={};for(const champ of config.champs){const field=form.elements.namedItem(champ.name);donnees[champ.name]=config.type==='coach' && champ.type==='checkbox'?field?.checked===true:String(field?.value||'').trim();}
    const contenu=JSON.stringify(donnees);if(empreinte && empreinte!==contenu)id=crypto.randomUUID();empreinte=contenu;
    confirmationEnregistree='';enCours=true;bouton.disabled=true;form.setAttribute('aria-busy','true');statut.textContent='Envoi en cours…';afficherAttenteEnvoi(true);
    try{
