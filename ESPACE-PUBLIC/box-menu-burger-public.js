@@ -158,6 +158,11 @@
   }
 
   async function essayerInitialiserMenuMembre(slot) {
+    // Un retour de déconnexion est une demande explicite d'accueil public.
+    // Les autres sessions restent indépendantes et accessibles par le choix de compte.
+    const retourDeconnexion = new URLSearchParams(window.location.search).get("deconnexion");
+    if (document.body.classList.contains("public-home") &&
+        ["membre", "parc", "coach"].includes(retourDeconnexion)) return false;
     const etat = await obtenirSessionMembreActive();
     if (!etat) return false;
     const accueilMembre = construireUrlMembre("/ESPACE-MEMBRE/accueil-membre.html");
