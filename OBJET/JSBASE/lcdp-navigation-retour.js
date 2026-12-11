@@ -61,5 +61,27 @@
     event.preventDefault();
     retourner(lien.href);
   });
-  window.LCDP_NAVIGATION_RETOUR=Object.freeze({precedente,retourner});
+  function connexionAvecRetour(destination){
+    const cible=new URL(destination,window.location.href);
+    const retour=interne(window.location.href);
+    if(retour){retour.hash="";cible.searchParams.set("retour",retour.href);}
+    return cible.href;
+  }
+  function destinationConnexion(role,defaut){
+    try{
+      const base=new URL(defaut,window.location.href);
+      const params=new URLSearchParams(window.location.search);
+      const valeur=params.get("retour");
+      if(!valeur)return base.href;
+      const u=new URL(valeur,base.href);
+      const marqueur="/ESPACE-"+role.toUpperCase()+"/";
+      const i=base.pathname.indexOf(marqueur);
+      if(i<0||u.origin!==base.origin||u.username||u.password||!u.pathname.startsWith(base.pathname.slice(0,i)+marqueur)||!u.pathname.endsWith(".html"))return base.href;
+      if(/^(?:connexion|activation|mdp(?:-perdu)?|recuperation|compte-bloque|compte-en-recuperation)(?:-|\.html)/i.test(u.pathname.split("/").pop()))return base.href;
+      if([...u.searchParams.keys()].some(k=>/token|secret|password|signature|session|codea|coder/i.test(k)))return base.href;
+      u.hash="";
+      return u.href;
+    }catch{return defaut;}
+  }
+  window.LCDP_NAVIGATION_RETOUR=Object.freeze({precedente,retourner,connexionAvecRetour,destinationConnexion});
 })();
