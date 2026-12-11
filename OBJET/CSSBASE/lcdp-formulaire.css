@@ -3050,46 +3050,46 @@ body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-entete
 
 
 
-:where(html[data-lcdp-css~="c005"],html[data-lcdp-css~="c009"]) #lcdp-parc-edition-slot .lcdp-box-formulaire-page {
-  padding-top: 0;
-  padding-bottom: 0;
+/* Composition générique d'un formulaire dans un cadre hôte existant. */
+.lcdp-box-formulaire--integre {
+  --lcdp-form-card-padding: 0px;
+  --lcdp-form-card-padding-mobile: 0px;
+  --lcdp-form-card-background: transparent;
+  --lcdp-form-card-border: transparent;
+  --lcdp-form-card-radius: 0px;
+  --lcdp-form-gap: 8px;
+  border: 0;
+  box-shadow: none;
 }
 
-:where(html[data-lcdp-css~="c005"],html[data-lcdp-css~="c009"]) #lcdp-parc-edition-slot .lcdp-box-formulaire-page__inner {
-  max-width: 1120px;
-}
-
-:where(html[data-lcdp-css~="c005"],html[data-lcdp-css~="c009"]) #lcdp-parc-edition-slot .lcdp-box-formulaire__fields {
+/* Deux colonnes de même importance, indépendantes du gabarit de navigation. */
+.lcdp-box-formulaire__fields--deux-colonnes {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--lcdp-space-3);
+  align-items: start;
+  --lcdp-form-gap: 16px;
 }
-
-:where(html[data-lcdp-css~="c005"],html[data-lcdp-css~="c009"]) #lcdp-parc-edition-slot .lcdp-box-champ-formulaire--wide {
-  grid-column: 1 / -1;
+.lcdp-box-formulaire__fields--deux-colonnes > .lcdp-box-formulaire__fields {
+  --lcdp-form-gap: 10px;
 }
-
-:where(html[data-lcdp-css~="c005"],html[data-lcdp-css~="c009"]) #lcdp-parc-edition-slot .lcdp-box-formulaire__note {
-  padding: 10px 12px;
-  border-radius: var(--lcdp-radius-small);
-  background: var(--lcdp-color-surface);
-  text-align: center;
+.lcdp-box-formulaire__fields--deux-colonnes > .lcdp-box-formulaire__fields > .lcdp-box-formulaire__fields {
+  --lcdp-form-gap: 6px;
 }
-
-:where(html[data-lcdp-css~="c005"],html[data-lcdp-css~="c009"]) #lcdp-parc-edition-slot .lcdp-box-formulaire__note[data-state="success"] {
-  border: 1px solid var(--lcdp-color-primary);
-}
-
-:where(html[data-lcdp-css~="c005"],html[data-lcdp-css~="c009"]) #lcdp-parc-edition-slot .lcdp-box-formulaire__note[data-state="error"] {
-  border: 1px solid var(--lcdp-color-orange);
-}
-
 @media (min-width: 900px) {
-
-:where(html[data-lcdp-css~="c005"],html[data-lcdp-css~="c009"]) #lcdp-parc-edition-slot .lcdp-box-formulaire__fields {
+  .lcdp-box-formulaire__fields--deux-colonnes {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
 
+/* Les commandes horizontales utilisent les mêmes boutons génériques. */
+.lcdp-box-formulaire__actions--horizontales {
+  flex-direction: row;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 4px;
+  --lcdp-form-action-min-height: 32px;
+  --lcdp-form-action-padding: 6px 12px;
 }
 
 :where(html[data-lcdp-css~="c016"]) .lcdp-upload-img__introduction {
