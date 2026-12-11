@@ -315,78 +315,44 @@
   }
 
   async function ouvrirDialogueMonComptePublic() {
-
     const slot = assurerLightboxSlot();
-    slot.innerHTML = "";
-
-    const fragment = await chargerFragment("/OBJET/HTMLBASE/02-dialogue-bouton.html");
-    slot.appendChild(fragment);
-
-    const dialogue = slot.querySelector("[data-lcdp-box-dialogue-bouton]");
+    const focusInitial = document.activeElement;
+    slot.replaceChildren(await chargerFragment("/OBJET/HTMLBASE/02-dialogue-choix-compte.html"));
+    const dialogue = slot.querySelector("[data-lcdp-box-dialogue-bouton][data-lcdp-connexion]");
     const titre = slot.querySelector("[data-lcdp-dialogue-title]");
     const texte = slot.querySelector("[data-lcdp-dialogue-text]");
-    const actions = slot.querySelector("[data-lcdp-dialogue-actions]");
-    const boutonFermer = slot.querySelector("[data-lcdp-dialogue-close]");
-
-    if (!dialogue || !titre || !texte || !actions || !boutonFermer) {
+    const fermerBouton = slot.querySelector("[data-lcdp-dialogue-close]");
+    const choix = [...slot.querySelectorAll("[data-lcdp-choix-compte]")];
+    if (!dialogue || !titre || !texte || !fermerBouton || choix.length !== 3 ||
+        choix.some(b => !Object.hasOwn(comptesPublics,b.dataset.lcdpChoixCompte))) {
+      slot.replaceChildren();
       throw new Error("Structure de dialogue Mon compte incomplète.");
     }
-
-    // Ne cibler que le choix des comptes : les autres boîtes restent inchangées.
-    dialogue.setAttribute("data-lcdp-connexion", "");
     titre.textContent = "Connexion";
     texte.textContent = "Connexion à un compte";
-
-    actions.innerHTML = "";
-
-    Object.entries(comptesPublics).forEach(([compte, configuration]) => {
-      const bouton = document.createElement("button");
-      bouton.type = "button";
-      bouton.className = "lcdp-button lcdp-button-compte lcdp-button-compte--" + compte;
-
-      const icone = document.createElement("span");
-      icone.className = "lcdp-button-compte__icone";
-      icone.setAttribute("aria-hidden", "true");
-      icone.textContent = configuration.icone;
-
-      const details = document.createElement("span");
-      details.className = "lcdp-button-compte__details";
-
-      const libelle = document.createElement("strong");
-      libelle.className = "lcdp-button-compte__libelle";
-      libelle.textContent = configuration.label;
-
-      details.append(libelle);
-      bouton.append(icone, details);
-
-      bouton.addEventListener("click", () => {
-        redirigerCompte(compte);
-      });
-
-      actions.appendChild(bouton);
-    });
-
-    const fermer = () => {
+    let termine = false;
+    function fermer() {
+      if (termine) return false;
+      termine = true;
+      document.removeEventListener("keydown", clavier);
       fermerDialogue(slot);
-    };
-
-    boutonFermer.addEventListener("click", fermer);
-
-    dialogue.addEventListener("click", (event) => {
-      if (event.target === dialogue) {
-        fermer();
+      if (focusInitial?.isConnected) focusInitial.focus({preventScroll:true});
+      return true;
+    }
+    function clavier(e) {
+      if (e.key === "Escape") {e.preventDefault(); fermer();}
+      else if (e.key === "Tab") {
+        const boutons = [fermerBouton,...choix];
+        const i = boutons.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) {e.preventDefault(); boutons.at(-1).focus();}
+        else if (!e.shiftKey && (i < 0 || i === boutons.length-1)) {e.preventDefault(); boutons[0].focus();}
       }
-    });
-
-    document.addEventListener(
-      "keydown",
-      (event) => {
-        if (event.key === "Escape") {
-          fermer();
-        }
-      },
-      { once: true }
-    );
+    }
+    fermerBouton.addEventListener("click", fermer);
+    dialogue.addEventListener("click", e => {if(e.target===dialogue) fermer();});
+    choix.forEach(b => b.addEventListener("click", () => {if(fermer()) redirigerCompte(b.dataset.lcdpChoixCompte);}));
+    document.addEventListener("keydown", clavier);
+    choix[0].focus({preventScroll:true});
   }
 
   // Charger le composant commun uniquement à la demande, sans changer de page.
