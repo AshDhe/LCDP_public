@@ -88,6 +88,8 @@
     boutonFermer?.addEventListener('click',()=>fermer(false),{once:true});
     dialog.addEventListener('click',event=>{if(event.target===dialog)fermer(false);});
     document.addEventListener('keydown',clavier);
+    // Le dialogue est inséré et ses actions sont prêtes avant de retirer le voile.
+    options.onPret?.();
     dialog.tabIndex=-1;dialog.focus({preventScroll:true});
    });
   } catch (erreur) {
@@ -200,19 +202,18 @@
    try{
     const r=await fetch(config.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,donnees,token}),signal:AbortSignal.timeout(45000)});
     const data=await r.json().catch(()=>null);if(!r.ok||data?.ok!==true)throw new Error(data?.message||'Envoi non confirmé. Réessayez.');
-    afficherAttenteEnvoi(false);
-    const contact=['coach','resparc'].includes(config.type);
+    const contact=contactProtege;
     const confirmation=typeof data.message==='string'&&data.message.trim()?data.message:'Votre demande est enregistrée. Merci.';
     form.reset();id=crypto.randomUUID();empreinte='';statut.textContent=confirmation;
     if(contact)confirmationEnregistree=confirmation;
-    const confirme=await message(confirmation,{retourAccueil:contact,sansAlerteNative:contact});
+    const confirme=await message(confirmation,{retourAccueil:contact,sansAlerteNative:contact,onPret:()=>afficherAttenteEnvoi(false)});
     if(contact && confirme){
      const c=window.SITE_CONFIG||{};
      const chemin='/ESPACE-PUBLIC/hello.html';
      const base=String(c.publicBaseUrl||c.PUBLIC_BASE||window.SITE_BASE||c.siteBase||'').replace(/\/+$/,'');
      window.location.assign(typeof c.publicUrl==='function'?c.publicUrl(chemin):base+chemin);
     }
-   }catch(e){afficherAttenteEnvoi(false);statut.textContent=e.name==='TimeoutError'?'Envoi non confirmé. Réessayez avec les mêmes informations.':e.message||'Envoi non confirmé. Réessayez.';if(contactProtege)await message(statut.textContent,{erreur:true});}
+   }catch(e){statut.textContent=e.name==='TimeoutError'?'Envoi non confirmé. Réessayez avec les mêmes informations.':e.message||'Envoi non confirmé. Réessayez.';if(contactProtege)await message(statut.textContent,{erreur:true,onPret:()=>afficherAttenteEnvoi(false)});}
    finally{afficherAttenteEnvoi(false);enCours=false;form.removeAttribute('aria-busy');token='';bouton.disabled=true;if(widgetId!==null){afficherAttenteVerification(true);window.turnstile.reset(widgetId);}}
   });
   try{
