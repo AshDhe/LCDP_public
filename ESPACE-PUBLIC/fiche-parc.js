@@ -178,6 +178,9 @@
       afficherStatut("", true);
     } catch (erreur) {
       console.error("Erreur fiche parc :", erreur);
+      // En cas d'échec, supprimer le squelette de chargement, pas le message.
+      document.getElementById("lcdp-fiche-parc-slot")?.replaceChildren();
+      window.LCDP_terminerAttenteArrivee?.();
       afficherStatut(
         erreur.message || "Impossible d’afficher la fiche du parc.",
         false
