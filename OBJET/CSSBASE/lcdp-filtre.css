@@ -1,3 +1,176 @@
+/* Objets de commande communs des tableaux administratifs. */
+.lcdp-table-lecture-admin__sorts th {
+  padding-top: 6px;
+  padding-bottom: 6px;
+  background: var(--lcdp-color-surface);
+}
+
+.lcdp-table-lecture-admin__sort-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.lcdp-table-lecture-admin__filters th {
+  padding: 6px 8px;
+  background: var(--lcdp-color-surface);
+}
+
+.lcdp-table-lecture-admin__filter-input {
+  width: 100%;
+  min-width: 120px;
+  min-height: 34px;
+  padding: 7px 9px;
+  border: 1px solid var(--lcdp-color-border);
+  border-radius: var(--lcdp-radius-small);
+  background: var(--lcdp-color-surface);
+  color: var(--lcdp-color-text);
+  font: inherit;
+}
+
+select.lcdp-table-lecture-admin__filter-input {
+  cursor: pointer;
+}
+
+.lcdp-table-lecture-admin__filter-input:focus {
+  outline: none;
+  border-color: var(--lcdp-color-primary);
+  box-shadow: 0 0 0 3px rgba(85, 115, 63, 0.16);
+}
+
+/* Filtre multisélection opt-in (PrixAbo) */
+.lcdp-table-lecture-admin__multi { min-width: 132px; position: relative; font-weight: 400; }
+.lcdp-table-lecture-admin__multi-resume {
+  display: block; min-height: 34px; padding: 8px 10px; cursor: pointer;
+  border: 1px solid var(--lcdp-color-border); border-radius: var(--lcdp-radius-small);
+  background: var(--lcdp-color-surface); white-space: nowrap; font-size: .82rem;
+}
+.lcdp-table-lecture-admin__multi-panel {
+  padding: 8px; border: 1px solid var(--lcdp-color-border);
+  background: var(--lcdp-color-surface); border-radius: var(--lcdp-radius-small);
+  min-width: 175px; max-width: 250px; margin-top: 4px;
+}
+.lcdp-table-lecture-admin__multi-panel .lcdp-table-lecture-admin__filter-input { min-width: 0; }
+.lcdp-table-lecture-admin__multi-options { max-height: 160px; overflow-y: auto; margin: 6px 0; }
+.lcdp-table-lecture-admin__multi-choice {
+  display: flex; gap: 6px; align-items: center; padding: 4px 0;
+  cursor: pointer; white-space: nowrap; font-size: .84rem; font-weight: 400;
+}
+.lcdp-table-lecture-admin__multi-choice input { flex: 0 0 auto; }
+.lcdp-table-lecture-admin__multi-clear {
+  font: inherit; font-size: .82rem; border: 1px solid var(--lcdp-color-border);
+  background: var(--lcdp-color-surface); color: var(--lcdp-color-text);
+  border-radius: var(--lcdp-radius-small); padding: 6px 8px; cursor: pointer;
+}
+.lcdp-table-lecture-admin__multi-clear:disabled { opacity: .5; cursor: default; }
+
+/* Choix de la position des colonnes, activé uniquement par la page concernée. */
+.lcdp-table-lecture-admin__column-position {
+  display: inline-block;
+  width: 46px;
+  min-height: 28px;
+  margin-left: 8px;
+  padding: 2px;
+  border: 1px solid var(--lcdp-color-border);
+  border-radius: var(--lcdp-radius-small);
+  color: var(--lcdp-color-text);
+  background: var(--lcdp-color-surface);
+  font: inherit;
+  font-size: .79rem;
+  cursor: pointer;
+}
+
+/* Filtre multisélection flottant — composant générique, activation opt-in.
+   La couche supérieure native ne subit ni le volet figé ni le clipping du tableau. */
+.lcdp-table-lecture-admin__floating-trigger {
+  width: 100%; max-width: 100%; min-width: 0; font: inherit; text-align: center;
+}
+.lcdp-table-lecture-admin__floating-trigger[data-filtre-actif="true"] {
+  border-color: var(--lcdp-color-primary, #435b35); font-weight: 600;
+}
+.lcdp-table-lecture-admin__floating-trigger[aria-expanded="true"] {
+  anchor-name: --lcdp-filtre-actif;
+}
+.lcdp-table-lecture-admin__floating-panel {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  width: 320px;
+  min-width: 0;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  padding: 14px;
+  overflow: auto;
+  border: 1px solid var(--lcdp-color-border, #d8dbd5);
+  border-radius: var(--lcdp-radius-small, 8px);
+  background: var(--lcdp-color-surface, #fff);
+  color: var(--lcdp-color-text, #253329);
+  box-shadow: 0 8px 26px rgba(31,42,36,.18);
+  font-size: .88rem;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: normal;
+}
+@supports (position-area: bottom span-right) and (position-anchor: --lcdp-filtre-actif) {
+  .lcdp-table-lecture-admin__floating-panel {
+    inset: auto;
+    transform: none;
+    margin: 5px;
+    position-anchor: --lcdp-filtre-actif;
+    position-area: bottom span-right;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+}
+.lcdp-table-lecture-admin__floating-title {
+  font-size: .96rem; font-weight: 700; margin: 0 0 10px;
+}
+.lcdp-table-lecture-admin__floating-search {
+  box-sizing: border-box; width: 100%; min-width: 0; max-width: 100%;
+  min-height: 34px; padding: 7px 10px;
+  font: inherit; color: inherit;
+  background: var(--lcdp-color-surface, #fff);
+  border: 1px solid var(--lcdp-color-border, #d8dbd5);
+  border-radius: var(--lcdp-radius-small, 6px);
+}
+.lcdp-table-lecture-admin__floating-options {
+  max-height: min(280px, 42vh); overflow-y: auto; margin: 9px 0;
+  overscroll-behavior: contain;
+}
+.lcdp-table-lecture-admin__floating-choice {
+  display: flex; align-items: flex-start; gap: 8px; padding: 5px 2px;
+  cursor: pointer; font-size: .87rem; font-weight: 400;
+  white-space: normal; overflow-wrap: normal;
+}
+.lcdp-table-lecture-admin__floating-choice input {
+  flex: 0 0 auto; margin: 3px 0 0;
+}
+.lcdp-table-lecture-admin__floating-choice span {
+  min-width: 0; overflow-wrap: anywhere;
+}
+.lcdp-table-lecture-admin__floating-info {
+  margin: 6px 0; font-size: .8rem; color: var(--lcdp-color-text-muted, #636b63);
+}
+.lcdp-table-lecture-admin__floating-actions {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  border-top: 1px solid var(--lcdp-color-border, #d8dbd5); padding-top: 10px;
+}
+.lcdp-table-lecture-admin__floating-clear,
+.lcdp-table-lecture-admin__floating-apply {
+  min-width: 0; width: auto; min-height: 34px; padding: 6px 10px;
+  font-size: .84rem; white-space: normal; cursor: pointer;
+}
+.lcdp-table-lecture-admin__floating-clear {
+  font-family: inherit; border: 1px solid var(--lcdp-color-border, #d8dbd5);
+  border-radius: var(--lcdp-radius-small, 6px);
+  background: var(--lcdp-color-surface, #fff); color: inherit;
+}
+.lcdp-table-lecture-admin__floating-clear:disabled { opacity: .5; cursor: default; }
+
+
 /* LCDP — FILTRE : structure, composition et variantes des filtres MES ACCÈS,
    PLANIFIER et ALERTE PLANIFIER. Les champs, textes, commandes, pictogrammes
    et dialogues relèvent des feuilles propriétaires correspondantes. */
