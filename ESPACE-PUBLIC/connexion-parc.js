@@ -101,7 +101,7 @@
       const r = await fetch(endpoint + '/login', {
         method: 'POST', credentials: 'include', cache: 'no-store',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ emailresp: e, mdpparc: pwd })
+        body: JSON.stringify({ email: e, password: pwd })
       });
       const data = await r.json().catch(() => null);
       if (!r.ok || data?.success !== true) throw Object.assign(Error(data?.message || 'Connexion impossible.'), { information: Boolean(data && [400, 401, 403, 409, 410, 422, 429].includes(r.status)) });
@@ -111,7 +111,7 @@
         signal: AbortSignal.timeout(15000)
       });
       const etat = await controle.json().catch(() => null);
-      if (!controle.ok || etat?.success !== true || etat?.connected !== true || !etat.idresp) {
+      if (!controle.ok || etat?.success !== true || etat?.connected === false || !(etat.idresp || etat.id)) {
         throw Error('La session ne peut pas être confirmée. Vérifiez les cookies puis réessayez.');
       }
       password.value = '';
