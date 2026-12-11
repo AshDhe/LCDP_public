@@ -110,11 +110,14 @@
   const activite=form.elements.namedItem("metiercoach");
   activite.rows=2;
   const zoneActivite=activite.closest("[data-lcdp-champ-control]");
+  const optionsActivite=document.createElement("div");
+  optionsActivite.className="lcdp-box-formulaire__options";
+  zoneActivite.append(optionsActivite);
   for(const nom of ["sport","culture","art","recreatif"]){
     const controle=form.elements.namedItem(nom);
     const bloc=controle.closest("[data-lcdp-box-champ-formulaire]");
     const etiquette=controle.closest("label");
-    zoneActivite.append(etiquette);
+    optionsActivite.append(etiquette);
     bloc.remove();
   }
   const actions = form.querySelector(".lcdp-box-formulaire__actions");
