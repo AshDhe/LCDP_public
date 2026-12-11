@@ -186,6 +186,10 @@
       image.src = lien.href;
       lien.append(image);
       article.append(titre, lien);
+    } else if (carte.sansImageSecours === true) {
+      image.addEventListener("error", () => article.remove(), {once:true});
+      image.src = construireUrlRessource(carte.imageSrc);
+      article.append(titre, image);
     } else {
       appliquerSourceImage(image, carte.imageSrc || "");
       article.append(titre, image);
