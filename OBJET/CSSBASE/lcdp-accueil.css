@@ -298,10 +298,6 @@ html[data-lcdp-css~="c085"] body.public-home .public-home__bandeau-reserve {
 }
 
 @media (max-width: 767px) {
-.lcdp-page-accueil-membre #message-accueil-membre + #mention-statut-membre {
-    margin-top: calc(-1 * var(--lcdp-space-2) - (var(--lcdp-space-4) - var(--lcdp-space-2)) * 0.08);
-  }
-
 :is(.lcdp-page-accueil-membre, .lcdp-page-accueil-coach) .lcdp-accueil-actions {
     gap: clamp(15.04px, 3.29vh, 22.56px);
   }
@@ -386,8 +382,14 @@ html[data-lcdp-css~="c085"] body.public-home .public-home__bandeau-reserve {
   min-width: 0;
 }
 
+:where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre .lcdp-accueil-intro {
+  flex: 0 0 auto;
+  min-height: 0;
+  gap: var(--lcdp-space-1);
+  margin: var(--lcdp-space-2) auto var(--lcdp-space-3);
+}
 :where(html[data-lcdp-css~="c085"]) .lcdp-page-accueil-membre .lcdp-accueil-intro > #mention-statut-membre.lcdp-etiquette-statut-membre {
-  margin: var(--lcdp-space-3) auto var(--lcdp-space-2);
+  margin: 0 auto;
 }
 
 body.lcdp-page-accueil-membre > .public-home__app.lcdp-app-wrapper {
