@@ -1,1 +1,7 @@
-(()=>{"use strict";const form=document.getElementById('mdp-perdu'),status=document.getElementById('statut'),bouton=document.getElementById('envoyer'),c=window.SITE_CONFIG||{};const worker=c.workerMdptokenzParcUrl||c.WORKER_MDPTOKENZ_PARC_URL||'https://mdptokenz-parc-api.lacleduparc.fr';form.addEventListener('submit',async e=>{e.preventDefault();bouton.disabled=true;status.textContent='Envoi en cours…';try{const r=await fetch(worker,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'request-reset',email:document.getElementById('email').value.trim().toLowerCase()})});const d=await r.json();if(!r.ok||!d.success)throw Error(d.message||'Service indisponible.');status.textContent=d.message;}catch(err){status.textContent=err.message;}finally{bouton.disabled=false;}});})();
+(() => {
+  "use strict";
+  const config=window.SITE_CONFIG||{};
+  const chemin="/ESPACE-PARC/mdp-perdu-parc.html";
+  const destination=typeof config.parcUrl==="function"?config.parcUrl(chemin):"https://membre.lacleduparc.fr/ESPACE-PARC/mdp-perdu-parc.html";
+  window.location.replace(destination);
+})();
