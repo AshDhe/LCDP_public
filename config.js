@@ -2,8 +2,9 @@
   const host = window.location.hostname;
   // Identification graphique uniquement : aucun effet sur les droits ni les sessions.
   const page = window.location.pathname.split("/").pop();
+  const tunnelCoach = /^(?:CODA|CODR|preparer-acces-parc)\.html$/.test(page) && new URLSearchParams(location.search).get("espace")==="coach";
   document.documentElement.dataset.lcdpEspace =
-    /^(?:coach|connexion-coach|mdp-perdu-coach)\.html$/.test(page) ? "coach" :
+    tunnelCoach || /^(?:coach|connexion-coach|mdp-perdu-coach)\.html$/.test(page) ? "coach" :
     /^(?:responsable-parc|connexion-parc|mdp-perdu-parc)\.html$/.test(page) ? "parc" : "public";
 
   const isGithub =
@@ -61,6 +62,8 @@
     adminBaseUrl: active.adminBase,
 
     workerMdptokenzUrl: WORKERS.mdptokenz,
+    workerMdptokenzCoachUrl: "https://mdptokenz-coach-api.lacleduparc.fr",
+    workerMdptokenzTunnelUrl: tunnelCoach ? "https://mdptokenz-coach-api.lacleduparc.fr" : WORKERS.mdptokenz,
     workerConnexionMembreUrl: WORKERS.connexionMembre,
     workerConnexionParcUrl: "https://connexion-parc-api.lacleduparc.fr",
     workerConnexionCoachUrl: "https://connexion-coach-api.lacleduparc.fr",

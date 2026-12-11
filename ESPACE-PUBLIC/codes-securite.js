@@ -6,6 +6,7 @@
   async function initialiserCode() {
     appliquerRoutesSite(document);
     const type = document.body.dataset.codeType;
+    if(document.documentElement.dataset.lcdpEspace==="coach")document.querySelector('section[aria-label="Connexion au compte membre"]')?.setAttribute("aria-label","Connexion au compte coach");
     const flow = String(window.LCDP_SIGNUP_FLOW || "");
     delete window.LCDP_SIGNUP_FLOW;
     // La présentation est définie dans le HTML et ne dépend pas du jeton.
@@ -20,7 +21,7 @@
     };
     const saisie = [...document.querySelectorAll("[data-code-value]")];
     const confirmation = [...document.querySelectorAll("[data-code-confirmation]")];
-    const endpoint = nettoyerBaseUrl(window.SITE_CONFIG?.workerMdptokenzUrl || window.SITE_CONFIG?.WORKER_MDPTOKENZ_URL ||
+    const endpoint = nettoyerBaseUrl(window.SITE_CONFIG?.workerMdptokenzTunnelUrl || window.SITE_CONFIG?.workerMdptokenzUrl || window.SITE_CONFIG?.WORKER_MDPTOKENZ_URL ||
       (typeof window.SITE_CONFIG?.apiUrl === "function" ? window.SITE_CONFIG.apiUrl("mdptokenz-api") : ""));
     let enCours = false, autorise = false, redirectionEnCours = false;
     const normaliser = v => v;

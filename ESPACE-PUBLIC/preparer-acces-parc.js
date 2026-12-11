@@ -1305,7 +1305,9 @@ module.exports = QRCode;
   const mobile=/iPhone|iPod|Android.*Mobile|Windows Phone/i.test(navigator.userAgent);
   autoriser.disabled=true;
   const config=window.SITE_CONFIG||{};
-  const endpoint=String(config.workerMdptokenzUrl||config.WORKER_MDPTOKENZ_URL||(typeof config.apiUrl==="function"?config.apiUrl("mdptokenz-api"):"")).replace(/\/+$/,"");
+  const coach=document.documentElement.dataset.lcdpEspace==="coach";
+  const pageConnexion=coach?"connexion-coach.html":"connexion-membre.html";
+  const endpoint=String(config.workerMdptokenzTunnelUrl||config.workerMdptokenzUrl||config.WORKER_MDPTOKENZ_URL||(typeof config.apiUrl==="function"?config.apiUrl("mdptokenz-api"):"")).replace(/\/+$/,"");
   if(referenceCourte){
     afficherAttente(true,"Vérification de votre parcours…");
     try{
@@ -1413,7 +1415,7 @@ module.exports = QRCode;
     terminerInitialisation();
     await informerErreur(texte,true);
     afficherAttente(true,"Ouverture de votre connexion…");
-    location.replace(new URL("connexion-membre.html",location.href).href);
+    location.replace(new URL(pageConnexion,location.href).href);
   }
   function etat(occupe){enCours=occupe;autoriser.disabled=occupe||parcoursClos;}
   async function appeler(action,body={}){
@@ -1439,7 +1441,7 @@ module.exports = QRCode;
     retourConnexionEnCours=true;
     annulerRetourConnexion();
     afficherAttente(true,"Ouverture de votre connexion…");
-    const destination=new URL("connexion-membre.html",location.href);
+    const destination=new URL(pageConnexion,location.href);
     flow="";
     // Retour neutre : la connexion vérifie elle-même si l'inscription est terminée.
     location.replace(destination.href);
@@ -1470,7 +1472,7 @@ module.exports = QRCode;
     contenu.hidden=true;
     statut.textContent="";
     await ouvrirDialogue("information",modeActualisation?"Autorisation enregistrée.":"Configuration terminée.",texteConfirmation(),"OK",()=>afficherAttente(true,"Ouverture de votre connexion…"));
-    const destination=new URL("/ESPACE-PUBLIC/connexion-membre.html",location.href);
+    const destination=new URL("/ESPACE-PUBLIC/"+pageConnexion,location.href);
     if(inscriptionTerminee)destination.searchParams.set("source","inscription-terminee");
     location.assign(destination.href);
   }
@@ -1527,6 +1529,7 @@ module.exports = QRCode;
     const resultatQr=await appeler("flow-short-create",{flow});
     const destination=new URL("/ESPACE-PUBLIC/preparer-acces-parc.html", typeof config.publicUrl==="function" ? config.publicUrl("/") : (config.publicBaseUrl||config.PUBLIC_BASE||location.origin));
     destination.searchParams.set("via","qr");
+    if(coach)destination.searchParams.set("espace","coach");
     destination.hash=new URLSearchParams({r:resultatQr.reference}).toString();
     // Encodage local : le jeton du parcours ne quitte pas la page vers un service QR.
     const qr=new QRLocal(0,2);
@@ -1536,9 +1539,9 @@ module.exports = QRCode;
     canvas.width=canvas.height=(taille+2*marge)*module;
     const ctx=canvas.getContext("2d");
     ctx.fillStyle="#ffffff";ctx.fillRect(0,0,canvas.width,canvas.height);
-    ctx.fillStyle="#234438";
+    ctx.fillStyle=coach?getComputedStyle(document.documentElement).getPropertyValue("--lcdp-color-coach").trim()||"#8660c8":"#234438";
     for(let y=0;y<taille;y++)for(let x=0;x<taille;x++)if(qr.isDark(y,x))ctx.fillRect((x+marge)*module,(y+marge)*module,module,module);
-    ctx.fillStyle="#fbda2c";
+    ctx.fillStyle=coach?getComputedStyle(document.documentElement).getPropertyValue("--lcdp-color-coach").trim()||"#8660c8":"#fbda2c";
     for(const [x,y] of [[0,0],[taille-7,0],[0,taille-7]])
       ctx.fillRect((x+marge+2)*module,(y+marge+2)*module,3*module,3*module);
     const imageQr=document.getElementById("qr-geolocalisation");
