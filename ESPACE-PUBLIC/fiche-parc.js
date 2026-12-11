@@ -699,7 +699,7 @@
         imageEntree.addEventListener("error",()=>imageEntree.closest(".lcdp-box-fiche-parc__galerie")?.remove(),{once:true});
         imageEntree.src = srcEntree;imageEntree.hidden = false;
       } else imageEntree?.closest(".lcdp-box-fiche-parc__galerie")?.remove();
-      renseigner(acces, parc?.entreeparc, entreeReelle);
+      renseigner(acces, construireTexteEntreeParc(parcAvecAccesFiche), entreeReelle);
     } else {
       // Ne pas confondre les anciens horaires libres et la synthèse mensuelle
       // de Planning Park. Celle-ci doit être fournie par le service fiche-parc.
