@@ -981,3 +981,50 @@ body.lcdp-page-reserver #lcdp-planifier-calendrier-slot .lcdp-planifier-cadre-gr
   background: rgb(255 255 255 / 28%);
   pointer-events: auto;
 }
+
+
+/* Variantes Parc et Coach : une seule palette de référence (cssbase.css).
+   Même dessin, dimensions et animation que le spinner commun. */
+html:is([data-lcdp-espace="parc"], [data-lcdp-espace="coach"]) {
+  --lcdp-attente-accent: var(--lcdp-color-espace-accent);
+  --lcdp-attente-piste: rgba(var(--lcdp-rgb-espace-accent), .16);
+  --lcdp-attente-masque-pro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='16' fill='none' stroke='black' stroke-opacity='.16' stroke-width='3'/%3E%3Ccircle cx='18' cy='18' r='16' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-dasharray='100' stroke-dashoffset='75'/%3E%3Ccircle cx='18' cy='18' r='2.25' fill='black'/%3E%3C/svg%3E");
+}
+
+/* Version SVG : anneau léger, arc et point de la couleur de l'espace. */
+html:is([data-lcdp-espace="parc"], [data-lcdp-espace="coach"]) .lcdp-loading-spinner__track {
+  color: var(--lcdp-attente-piste);
+}
+html:is([data-lcdp-espace="parc"], [data-lcdp-espace="coach"]) .lcdp-loading-spinner__arc {
+  color: var(--lcdp-attente-accent);
+}
+html:is([data-lcdp-espace="parc"], [data-lcdp-espace="coach"]) .lcdp-loading-spinner__dot {
+  background: var(--lcdp-attente-accent);
+}
+
+/* Version sans SVG dans le DOM : masque alpha commun, teinte héritée. */
+html:is([data-lcdp-espace="parc"], [data-lcdp-espace="coach"]) :is(.lcdp-attente-indicateur, .lcdp-setup-loading__spinner, .lcdp-acces-spinner),
+html:is([data-lcdp-espace="parc"], [data-lcdp-espace="coach"]) button.lcdp-action-attente[aria-busy="true"]::before,
+html:is([data-lcdp-espace="parc"], [data-lcdp-espace="coach"]) [data-lcdp-attente-locale][aria-busy="true"]::before,
+html:is([data-lcdp-espace="parc"], [data-lcdp-espace="coach"]):is([data-lcdp-attente-compte]:not(.lcdp-compte-pret), [data-lcdp-accessoires-acces]:not(.lcdp-accessoires-prets))::after,
+html:is([data-lcdp-espace="parc"], [data-lcdp-espace="coach"]) body.lcdp-page-hello #lcdp-lightbox-slot > [data-lcdp-legal-lightbox]:has(.lcdp-legal-lightbox__status:not(.lcdp-legal-lightbox__status--error))::before {
+  background: var(--lcdp-attente-accent);
+  -webkit-mask: var(--lcdp-attente-masque-pro) center / contain no-repeat;
+  mask: var(--lcdp-attente-masque-pro) center / contain no-repeat;
+}
+
+/* Indicateurs circulaires compacts des boutons et secours du footer. */
+html:is([data-lcdp-espace="parc"], [data-lcdp-espace="coach"]) .lcdp-button[aria-busy="true"] {
+  --lcdp-button-spinner-color: var(--lcdp-attente-accent);
+  --lcdp-button-spinner-track: var(--lcdp-attente-piste);
+}
+/* Sur les boutons colorés, utiliser la nuance claire de la même palette
+   pour conserver un contraste lisible. */
+html:is([data-lcdp-espace="parc"], [data-lcdp-espace="coach"]) .lcdp-button:is(.lcdp-button-primary,.lcdp-button-orange,.lcdp-button-accueil-blue)[aria-busy="true"] {
+  --lcdp-button-spinner-color: var(--lcdp-color-espace-accent-soft);
+  --lcdp-button-spinner-track: rgba(var(--lcdp-rgb-espace-accent-soft), .30);
+}
+html:is([data-lcdp-espace="parc"], [data-lcdp-espace="coach"]) .lcdp-footer-attente-secours {
+  border-color: var(--lcdp-attente-piste);
+  border-top-color: var(--lcdp-attente-accent);
+}
