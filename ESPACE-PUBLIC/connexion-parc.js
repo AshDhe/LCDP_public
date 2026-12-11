@@ -87,6 +87,90 @@
     }
   }
 
+  async function choisirCompte(comptes) {
+    if (!slot || !Array.isArray(comptes) || comptes.length < 2) throw Error('Sélection du compte indisponible.');
+    const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    if (comptes.some(c => !uuid.test(c?.idresp || '') || typeof c.maitre !== 'boolean') ||
+        new Set(comptes.map(c => c.idresp)).size !== comptes.length) throw Error('Liste des comptes invalide.');
+    const focusInitial = document.activeElement;
+    const charger = async chemin => {
+      const r = await fetch(objetUrl(chemin), {cache:'no-cache', signal:AbortSignal.timeout(10000)});
+      if (!r.ok) throw Error('Ressource de sélection indisponible.');
+      const t = document.createElement('template');
+      t.innerHTML = (await r.text()).trim();
+      return t.content;
+    };
+    const [modele, carte] = await Promise.all([
+      charger('/HTMLBASE/02-dialogue-reference-information.html'),
+      charger('/HTMLBASE/04-card-membre.html')
+    ]);
+    const zone = document.createElement('div');
+    zone.append(modele.cloneNode(true));
+    const dialogue = zone.querySelector('[data-lcdp-dialogue-reference="information"]');
+    const titre = zone.querySelector('[data-lcdp-dialogue-titre]');
+    const texte = zone.querySelector('[data-lcdp-dialogue-message]');
+    const annuler = zone.querySelector('[data-lcdp-dialogue-action="compris"]');
+    if (!dialogue || !titre || !texte || !annuler) throw Error('Dialogue de sélection incomplet.');
+    titre.textContent = 'Choisissez votre compte Parc';
+    texte.textContent = 'Plusieurs comptes Parc correspondent à vos identifiants de connexion. Pour faciliter vos connexions, nous vous conseillons d’utiliser un mot de passe différent pour chacun de vos comptes Parc.';
+    annuler.textContent = 'Annuler';
+    const liste = document.createElement('ul');
+    liste.className = 'lcdp-box-card-membre__liste-identite lcdp-box-formulaire__fields';
+    liste.setAttribute('aria-label','Comptes Parc disponibles');
+    for (const compte of comptes) {
+      const fragment = carte.cloneNode(true);
+      const item = fragment.querySelector('[data-lcdp-card-membre]');
+      const identite = item?.querySelector('.lcdp-box-card-membre__identite');
+      const nom = item?.querySelector('[data-lcdp-card-membre-nom]');
+      const prenom = item?.querySelector('[data-lcdp-card-membre-prenom]');
+      if (!item || !identite || !nom || !prenom) throw Error('Cartouche de compte incomplète.');
+      nom.textContent = compte.maitre ? 'Mon compte Parc' : String(compte.nomresp || '').trim();
+      prenom.textContent = compte.maitre ? '' : String(compte.prenomresp || '').trim();
+      if (!nom.textContent && !prenom.textContent) nom.textContent = 'Responsable délégant';
+      nom.hidden = !nom.textContent;
+      prenom.hidden = !prenom.textContent;
+      const statut = document.createElement('span');
+      statut.textContent = compte.maitre ? 'Compte maître' : 'Compte délégué';
+      identite.append(statut);
+      const action = document.createElement('button');
+      action.type = 'button';
+      action.className = 'lcdp-dialogue-ref__bouton lcdp-dialogue-ref__bouton--principal lcdp-button--compact lcdp-button--foret';
+      action.textContent = 'Choisir';
+      action.setAttribute('aria-label', 'Choisir : ' + [nom.textContent, prenom.textContent, statut.textContent].filter(Boolean).join(' '));
+      action.dataset.idcompte = compte.idresp;
+      item.append(action);
+      liste.append(fragment);
+    }
+    texte.after(liste);
+    slot.append(zone);
+    return new Promise(resolve => {
+      let termine = false;
+      const fermer = choix => {
+        if (termine) return;
+        termine = true;
+        document.removeEventListener('keydown', clavier);
+        zone.remove();
+        if (focusInitial?.isConnected) focusInitial.focus();
+        resolve(choix);
+      };
+      const clavier = event => {
+        if (event.key === 'Escape') {event.preventDefault(); fermer(null);}
+        if (event.key === 'Tab') {
+          const elements = [...dialogue.querySelectorAll('button:not([disabled])')];
+          if (!elements.length) return;
+          const i = elements.indexOf(document.activeElement);
+          if (event.shiftKey && i <= 0) {event.preventDefault(); elements.at(-1).focus();}
+          else if (!event.shiftKey && (i === elements.length - 1 || i < 0)) {event.preventDefault(); elements[0].focus();}
+        }
+      };
+      liste.querySelectorAll('button[data-idcompte]').forEach(b => b.addEventListener('click', () => fermer(b.dataset.idcompte), {once:true}));
+      annuler.addEventListener('click', () => fermer(null), {once:true});
+      dialogue.addEventListener('click', event => {if (event.target === dialogue) fermer(null);});
+      document.addEventListener('keydown', clavier);
+      liste.querySelector('button').focus({preventScroll:true});
+    });
+  }
+
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (button.disabled) return;
@@ -98,26 +182,38 @@
     button.disabled = true;
     button.setAttribute('aria-label', 'Connexion en cours');
     try {
-      const r = await fetch(endpoint + '/login', {
-        method: 'POST', credentials: 'include', cache: 'no-store',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: e, password: pwd })
-      });
-      const data = await r.json().catch(() => null);
-      if (!r.ok || data?.success !== true) throw Object.assign(Error(data?.message || 'Connexion impossible.'), { information: Boolean(data && [400, 401, 403, 409, 410, 422, 429].includes(r.status)) });
+      const connecter = async idcompte => {
+        const r = await fetch(endpoint + '/login', {
+          method:'POST', credentials:'include', cache:'no-store',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({email:e,password:pwd,...(idcompte ? {idcompte} : {})}),
+          signal:AbortSignal.timeout(25000)
+        });
+        return {r,data:await r.json().catch(() => null)};
+      };
+      let {r,data} = await connecter(null);
+      let selection = null;
+      if (r.status === 409 && data?.choix_requis === true) {
+        selection = await choisirCompte(data.comptes);
+        if (!selection) {password.value=''; return;}
+        ({r,data} = await connecter(selection));
+      }
+      if (!r.ok || data?.success !== true) throw Object.assign(Error(data?.message || 'Connexion impossible.'), {information:Boolean(data && [400,401,403,409,410,422,429].includes(r.status))});
+      if (selection && data.idresp !== selection) throw Error('Le compte sélectionné ne peut pas être confirmé.');
 
       const controle = await fetch(endpoint + '/session', {
         method: 'GET', credentials: 'include', cache: 'no-store',
         signal: AbortSignal.timeout(15000)
       });
       const etat = await controle.json().catch(() => null);
-      if (!controle.ok || etat?.success !== true || etat?.connected === false || !(etat.idresp || etat.id)) {
+      if (!controle.ok || etat?.success !== true || etat?.connected === false || !(etat.idresp || etat.id) || ((selection || data.idresp) && (etat.idresp || etat.id) !== (selection || data.idresp))) {
         throw Error('La session ne peut pas être confirmée. Vérifiez les cookies puis réessayez.');
       }
       password.value = '';
       window.location.assign(dest);
     } catch (err) {
       await message(err.message || 'Connexion impossible.', err.information === true);
+    } finally {
       button.disabled = false;
       button.setAttribute('aria-label', 'Connexion');
     }
