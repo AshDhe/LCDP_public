@@ -405,3 +405,36 @@ body.lcdp-page-accueil-membre > .public-home__app.lcdp-app-wrapper {
 :where(html[data-lcdp-css~="padbc791a1579"]) #le-club[hidden] {
   display: none !important;
 }
+
+/* Accueil des responsables de parc : identité et deux groupes de commandes sans bandeau photographique. */
+.lcdp-page-accueil-parc .lcdp-accueil-intro {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--lcdp-space-1);
+  margin: var(--lcdp-space-2) auto var(--lcdp-space-3);
+}
+.lcdp-page-accueil-parc .lcdp-accueil-intro > .lcdp-accueil-mention {
+  margin: 0 auto;
+}
+.lcdp-page-accueil-parc .lcdp-accueil-parc-actions {
+  width: min(100%, 240px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--lcdp-space-1);
+  margin: 0 auto;
+}
+.lcdp-page-accueil-parc .lcdp-accueil-parc-actions + .lcdp-accueil-parc-actions {
+  margin-top: var(--lcdp-space-3);
+  padding-top: var(--lcdp-space-3);
+  border-top: 1px solid #e2e8f0;
+}
+
+.lcdp-page-accueil-parc :is(#lcdp-accueil-contenu, #lcdp-accueil-erreur)[hidden] {
+  display: none !important;
+}
+.lcdp-page-accueil-parc .public-home__main {
+  overflow-y: auto;
+  min-height: 0;
+}

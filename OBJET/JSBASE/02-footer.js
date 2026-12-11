@@ -157,7 +157,7 @@
     })().catch(erreur => { cssDialogueReference = null; throw erreur; });
     return cssDialogueReference;
   }
-  async function afficherAlerte(message,type = 'information',retour = null) {
+  async function afficherAlerte(message,type = 'information',retour = null,titrePersonnalise = null) {
     let racine;
     const information = type !== 'erreur';
     try {
@@ -174,9 +174,9 @@
         ? '[data-lcdp-dialogue-action="compris"]'
         : '[data-lcdp-dialogue-action="fermer"]');
       if (!racine || !titre || !texte || !ok) throw new Error('Structure du dialogue de référence incomplète.');
-      titre.textContent = information ? 'Vérification envoyée' : 'Erreur de vérification';
+      titre.textContent = titrePersonnalise || (information ? 'Vérification envoyée' : 'Erreur de vérification');
       texte.textContent = message;
-      ok.textContent = 'OK';
+      ok.textContent = titrePersonnalise ? "J'ai compris" : 'OK';
       document.body.append(fragment);
       await new Promise(resolve => {
         let termine = false;
@@ -204,6 +204,44 @@
     }
     if (retour?.isConnected) retour.focus();
   }
+  // Confidentialité : une source de texte et un dialogue pour les seuls espaces privés concernés.
+  const TEXTE_CONFIDENTIALITE = "Les contenus de cette page sont la propriété de l’association La Clé du Parc. L’ensemble des informations présentées sur cette page est de nature confidentielle, conformément aux conditions d’utilisation acceptées pour la consultation de l’application.";
+  function confidentialiteAutorisee(footer) {
+    const chemin = window.location.pathname;
+    return footer.hasAttribute('data-lcdp-footer-parc')
+      ? /(?:^|\/)ESPACE-PARC\//.test(chemin) && document.documentElement.dataset.lcdpEspace === 'parc'
+      : /(?:^|\/)ESPACE-MEMBRE\//.test(chemin) && document.documentElement.dataset.lcdpEspace === 'membre';
+  }
+  function actualiserConfidentialite(racine = document) {
+    const footers = racine.matches?.('[data-lcdp-box-footer]') ? [racine] : racine.querySelectorAll?.('[data-lcdp-box-footer]') || [];
+    for (const footer of footers) {
+      const autorise = confidentialiteAutorisee(footer);
+      footer.querySelectorAll('[data-lcdp-footer-confidentialite], [data-lcdp-footer-confidentialite-separator]').forEach(element => {
+        element.hidden = !autorise;
+        if (element.tagName === 'BUTTON') element.disabled = !autorise;
+      });
+    }
+  }
+  actualiserConfidentialite();
+  const observerFooter = new MutationObserver(modifications => {
+    for (const modification of modifications) for (const noeud of modification.addedNodes) {
+      if (noeud.nodeType === 1) actualiserConfidentialite(noeud);
+    }
+  });
+  observerFooter.observe(document.documentElement, {childList:true,subtree:true});
+  let confidentialiteEnCours = false;
+  document.addEventListener('click', async event => {
+    const bouton = event.target.closest('[data-lcdp-footer-confidentialite]');
+    if (!bouton) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    const footer = bouton.closest('[data-lcdp-box-footer]');
+    if (!footer || bouton.disabled || !confidentialiteAutorisee(footer) || confidentialiteEnCours || actif) return;
+    confidentialiteEnCours = true;
+    try { await afficherAlerte(TEXTE_CONFIDENTIALITE, 'information', bouton, 'Confidentialité'); }
+    finally { confidentialiteEnCours = false; }
+  }, true);
+
   async function creerFormulaire(boutonRetour) {
     const fragment = await chargerFragment('/HTMLBASE/04-dialogue-champ.html');
     const boite = fragment.querySelector('[data-lcdp-box-dialogue-champ]');
