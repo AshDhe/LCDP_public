@@ -1,1 +1,7 @@
-(()=>{"use strict";const form=document.getElementById('mdp-perdu'),status=document.getElementById('statut'),bouton=document.getElementById('envoyer'),c=window.SITE_CONFIG||{};const worker=c.workerMdptokenzCoachUrl||c.WORKER_MDPTOKENZ_COACH_URL||'https://mdptokenz-coach-api.lacleduparc.fr';form.addEventListener('submit',async e=>{e.preventDefault();bouton.disabled=true;status.textContent='Envoi en cours…';try{const r=await fetch(worker,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'request-reset',email:document.getElementById('email').value.trim().toLowerCase()})});const d=await r.json();if(!r.ok||!d.success)throw Error(d.message||'Service indisponible.');status.textContent=d.message;}catch(err){status.textContent=err.message;}finally{bouton.disabled=false;}});})();
+(() => {
+  "use strict";
+  const config=window.SITE_CONFIG||{};
+  const chemin="/ESPACE-COACH/mdp-perdu-coach.html";
+  const destination=typeof config.coachUrl==="function"?config.coachUrl(chemin):"https://membre.lacleduparc.fr/ESPACE-COACH/mdp-perdu-coach.html";
+  window.location.replace(destination);
+})();
