@@ -27,17 +27,19 @@
     if(n&&typeof n.entries==="function"&&n.currentEntry){
       const entree=n.entries().find(x=>x.index===n.currentEntry.index-1);
       const u=interne(entree?.url);
-      if(entree&&u&&u.href!==window.location.href)return {url:u.href,cle:entree.key};
+      if(entree&&u&&entree.key!==n.currentEntry.key)return {url:u.href,cle:entree.key};
       return null;
     }
     // Navigateurs plus anciens : le référent interne est une destination,
     // mais n'est pas une preuve de l'existence d'une entrée d'historique.
+    if(window.history.state?.lcdpRetourVue===true)return {url:window.location.href,interne:true};
     const u=interne(document.referrer);
     return u&&u.href!==window.location.href?{url:u.href,cle:null}:null;
   }
   function retourner(fallback=null){
     const p=precedente();
     if(p){
+      if(p.interne){window.history.back();return true;}
       if(p.cle&&typeof window.navigation?.traverseTo==="function"){
         try{
           const navigation=window.navigation.traverseTo(p.cle);
