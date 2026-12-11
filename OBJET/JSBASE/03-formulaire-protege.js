@@ -41,7 +41,7 @@
    if (!r.ok) throw new Error('Dialogue de confirmation indisponible.');
    const template = document.createElement('template');
    template.innerHTML = (await r.text()).trim();
-   // Le dialogue reste superposé au formulaire sans détruire son contenu.
+   // Le dialogue de référence est préparé avant de retirer le voile d'attente.
    zone = document.createElement('div');
    zone.append(template.content.cloneNode(true));
    dialog = zone.querySelector(erreurDialogue ? '[data-lcdp-dialogue-reference="erreur"]' : retourAccueil
@@ -67,6 +67,7 @@
      if (termine) return;
      termine = true;
      document.removeEventListener('keydown',clavier);
+     options.onFermeture?.();
      zone.remove();
      if (focusInitial?.isConnected && typeof focusInitial.focus === 'function') focusInitial.focus();
      resolve(valeur);
@@ -99,6 +100,22 @@
    // Une ressource indisponible ne déclenche jamais de redirection sans validation.
    return false;
   }
+ }
+ function destinationContact(){
+  const c=window.SITE_CONFIG||{};
+  const base=String(c.publicBaseUrl||c.PUBLIC_BASE||window.SITE_BASE||c.siteBase||'').replace(/\/+$/,'');
+  const urlPublic=chemin=>new URL(typeof c.publicUrl==='function'?c.publicUrl(chemin):base+chemin,window.location.href);
+  const sources=new Map(['hello','association','le-club','accueil-public'].map(nom=>[nom,urlPublic('/ESPACE-PUBLIC/'+nom+'.html')]));
+  const source=new URLSearchParams(window.location.search).get('source');
+  const origine=sources.get(source);
+  // Les liens de contact transmettent explicitement leur provenance.
+  // Le référent ne complète cette information que s'il est cohérent, ou en son absence.
+  try{
+   const referent=new URL(document.referrer);
+   const connue=[...sources.values()].some(page=>page.origin===referent.origin&&page.pathname===referent.pathname);
+   if(connue&&(!origine||(origine.origin===referent.origin&&origine.pathname===referent.pathname)))return referent;
+  }catch{}
+  return origine||sources.get('accueil-public');
  }
  window.LCDP_brancherFormulaireProtege=async function(form,config){
   if(form.dataset.protege==='true')return;form.dataset.protege='true';
@@ -176,9 +193,9 @@
   afficherAttenteVerification(true);
   let token='',id=crypto.randomUUID(),empreinte='',enCours=false,widgetId=null;
   bouton.disabled=true;statut.textContent=['coach','resparc'].includes(config.type)?'':'Préparation de la vérification…';
-  let validationEnCours=false, confirmationEnregistree='';
+  let validationEnCours=false, envoiConfirme=false;
   form.addEventListener('submit',async event=>{
-   event.preventDefault();if(enCours||validationEnCours)return;
+   event.preventDefault();if(enCours||validationEnCours||envoiConfirme)return;
    if(contactProtege){
     for(const champ of config.champs){
      const field=form.elements.namedItem(champ.name);
@@ -198,43 +215,59 @@
    if(!token){statut.textContent='Validez la vérification avant l’envoi.';return;}
    const donnees={};for(const champ of config.champs){const field=form.elements.namedItem(champ.name);donnees[champ.name]=config.type==='coach' && champ.type==='checkbox'?field?.checked===true:String(field?.value||'').trim();}
    const contenu=JSON.stringify(donnees);if(empreinte && empreinte!==contenu)id=crypto.randomUUID();empreinte=contenu;
-   confirmationEnregistree='';enCours=true;bouton.disabled=true;form.setAttribute('aria-busy','true');statut.textContent='Envoi en cours…';afficherAttenteEnvoi(true);
+   enCours=true;bouton.disabled=true;form.setAttribute('aria-busy','true');statut.textContent='Envoi en cours…';afficherAttenteEnvoi(true);
    try{
     const r=await fetch(config.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,donnees,token}),signal:AbortSignal.timeout(45000)});
     const data=await r.json().catch(()=>null);if(!r.ok||data?.ok!==true)throw new Error(data?.message||'Envoi non confirmé. Réessayez.');
     const contact=contactProtege;
     const confirmation=typeof data.message==='string'&&data.message.trim()?data.message:'Votre demande est enregistrée. Merci.';
-    form.reset();id=crypto.randomUUID();empreinte='';statut.textContent=confirmation;
-    if(contact)confirmationEnregistree=confirmation;
-    const confirme=await message(confirmation,{retourAccueil:contact,sansAlerteNative:contact,onPret:()=>afficherAttenteEnvoi(false)});
-    if(contact && confirme){
-     const c=window.SITE_CONFIG||{};
-     const base=String(c.publicBaseUrl||c.PUBLIC_BASE||window.SITE_BASE||c.siteBase||'').replace(/\/+$/,'');
-     const urlPublic=chemin=>new URL(typeof c.publicUrl==='function'?c.publicUrl(chemin):base+chemin,window.location.href);
-     const sources=new Map(['hello','association','le-club'].map(nom=>[nom,urlPublic('/ESPACE-PUBLIC/'+nom+'.html')]));
-     const source=new URLSearchParams(window.location.search).get('source');
-     let destination=sources.get(source)||urlPublic('/ESPACE-PUBLIC/accueil-public.html');
-     // Le référent réel prime sur un ancien paramètre source erroné.
-     // Seules les pages d'origine connues et du même site sont autorisées.
-     try{
-      const referent=new URL(document.referrer);
-      if([...sources.values()].some(page=>page.origin===referent.origin&&page.pathname===referent.pathname)){
-       destination=referent;
-      }
-     }catch{}
-     window.location.assign(destination.href);
+    if(contact){
+     envoiConfirme=true;
+     token='';
+     clearTimeout(delaiVerification);
+     // Retirer le formulaire pendant que le voile est encore visible.
+     // Le dialogue possède son propre emplacement, extérieur au formulaire.
+     (form.closest('#lcdp-contact-contenu')||form).remove();
+     let dialoguePret=false;
+     await message(confirmation,{
+      retourAccueil:true,
+      sansAlerteNative:true,
+      onPret:()=>{dialoguePret=true;afficherAttenteEnvoi(false);},
+      onFermeture:()=>afficherAttenteEnvoi(true)
+     });
+     // En cas d'indisponibilité du modèle, confirmer tout de même l'enregistrement.
+     if(!dialoguePret)window.alert(confirmation);
+     afficherAttenteEnvoi(true);
+     window.location.replace(destinationContact().href);
+     return;
     }
-   }catch(e){statut.textContent=e.name==='TimeoutError'?'Envoi non confirmé. Réessayez avec les mêmes informations.':e.message||'Envoi non confirmé. Réessayez.';if(contactProtege)await message(statut.textContent,{erreur:true,onPret:()=>afficherAttenteEnvoi(false)});}
-   finally{afficherAttenteEnvoi(false);enCours=false;form.removeAttribute('aria-busy');token='';bouton.disabled=true;if(widgetId!==null){afficherAttenteVerification(true);window.turnstile.reset(widgetId);}}
+    form.reset();id=crypto.randomUUID();empreinte='';statut.textContent=confirmation;
+    await message(confirmation);
+   }catch(e){
+    if(envoiConfirme){
+     console.error('Retour après enregistrement indisponible :',e);
+     window.location.assign(destinationContact().href);
+     return;
+    }
+    statut.textContent=e.name==='TimeoutError'?'Envoi non confirmé. Réessayez avec les mêmes informations.':e.message||'Envoi non confirmé. Réessayez.';
+    if(contactProtege)await message(statut.textContent,{erreur:true,onPret:()=>afficherAttenteEnvoi(false)});
+   }
+   finally{
+    enCours=false;form.removeAttribute('aria-busy');token='';bouton.disabled=true;
+    if(!envoiConfirme){
+     afficherAttenteEnvoi(false);
+     if(widgetId!==null){afficherAttenteVerification(true);window.turnstile.reset(widgetId);}
+    }
+   }
   });
   try{
    const r=await fetch(config.endpoint,{headers:{Accept:'application/json'},cache:'no-store'});const data=await r.json();
    if(!r.ok||data.type!==config.type||!data.sitekey)throw new Error('Formulaire momentanément indisponible.');
    await chargerTurnstile();
    widgetId=window.turnstile.render(widget,{sitekey:data.sitekey,action:config.type,size:'flexible',appearance:['coach','resparc'].includes(config.type)?'interaction-only':'always',
-    callback:value=>{afficherAttenteVerification(false);token=value;bouton.disabled=enCours;statut.textContent=confirmationEnregistree;},
-    'expired-callback':()=>{afficherAttenteVerification(true);token='';bouton.disabled=true;statut.textContent='Vérification expirée. Renouvelez-la.';},
-    'error-callback':()=>{afficherAttenteVerification(false);token='';bouton.disabled=true;statut.textContent='Vérification indisponible. Réessayez.';}});
+    callback:value=>{if(envoiConfirme)return;afficherAttenteVerification(false);token=value;bouton.disabled=enCours;statut.textContent='';},
+    'expired-callback':()=>{if(envoiConfirme)return;afficherAttenteVerification(true);token='';bouton.disabled=true;statut.textContent='Vérification expirée. Renouvelez-la.';},
+    'error-callback':()=>{if(envoiConfirme)return;afficherAttenteVerification(false);token='';bouton.disabled=true;statut.textContent='Vérification indisponible. Réessayez.';}});
   }catch(e){afficherAttenteVerification(false);statut.textContent=e.message||'Formulaire momentanément indisponible. Rechargez la page.';}
  };
 })();
