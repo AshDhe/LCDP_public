@@ -3005,6 +3005,61 @@ body.lcdp-page-hello > dialog.lcdp-contact-info[data-lcdp-contact-info="juridiqu
 }
 
 
+/* Palette métier réutilisable des statuts de parc, indépendante de la validation. */
+[data-lcdp-carte-palette="statuts-parc"] [data-statut="1-basebrute"] {
+  --lcdp-carte-statut-couleur: #aaa9a0;
+  --lcdp-carte-statut-contour: #676761;
+}
+
+[data-lcdp-carte-palette="statuts-parc"] [data-statut="2-aqualifier"] {
+  --lcdp-carte-statut-couleur: #c9b49a;
+  --lcdp-carte-statut-contour: #7a6753;
+}
+
+[data-lcdp-carte-palette="statuts-parc"] [data-statut="2-ademarcher"] {
+  --lcdp-carte-statut-couleur: #e5b268;
+  --lcdp-carte-statut-contour: #985f26;
+}
+
+[data-lcdp-carte-palette="statuts-parc"] [data-statut="3-nonqualifié"] {
+  --lcdp-carte-statut-couleur: #bd8a8a;
+  --lcdp-carte-statut-contour: #835555;
+}
+
+[data-lcdp-carte-palette="statuts-parc"] [data-statut="3-encours"] {
+  --lcdp-carte-statut-couleur: #d6a144;
+  --lcdp-carte-statut-contour: #895b18;
+}
+
+[data-lcdp-carte-palette="statuts-parc"] [data-statut="3-refus"] {
+  --lcdp-carte-statut-couleur: #ae5555;
+  --lcdp-carte-statut-contour: #743333;
+}
+
+[data-lcdp-carte-palette="statuts-parc"] [data-statut="prepa"] {
+  --lcdp-carte-statut-couleur: #a5c58a;
+  --lcdp-carte-statut-contour: #5b7d42;
+}
+
+[data-lcdp-carte-palette="statuts-parc"] [data-statut="enligne"] {
+  --lcdp-carte-statut-couleur: #63a45b;
+  --lcdp-carte-statut-contour: #366f31;
+}
+
+[data-lcdp-carte-palette="statuts-parc"] [data-statut="horsligne"] {
+  --lcdp-carte-statut-couleur: #888d87;
+  --lcdp-carte-statut-contour: #4c514d;
+}
+
+[data-lcdp-carte-palette="statuts-parc"] .lcdp-carte-dynamique__marker {
+  fill: var(--lcdp-carte-statut-couleur, #aaa9a0);
+  stroke: var(--lcdp-carte-statut-contour, #676761);
+}
+
+[data-lcdp-carte-palette="statuts-parc"] .lcdp-carte-dynamique__marker[data-validcarte="false"] {
+  stroke-dasharray: 2 1.5;
+}
+
 .lcdp-carte-dynamique--fiche-parc .lcdp-carte-dynamique__marker {
   fill: #ffffff !important;
   stroke: #234438 !important;
