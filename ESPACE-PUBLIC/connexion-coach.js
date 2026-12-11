@@ -16,12 +16,12 @@
   ).replace(/\/+$/, '');
   const dest = typeof config.coachUrl === 'function'
     ? config.coachUrl('/ESPACE-COACH/accueil-coach.html')
-    : String(config.coachBaseUrl || 'https://membre.lacleduparc.fr').replace(/\/+$/, '') + '/ESPACE-COACH/accueil-coach.html';
+    : String(config.coachBaseUrl || 'https://coach.lacleduparc.fr').replace(/\/+$/, '') + '/ESPACE-COACH/accueil-coach.html';
   const lost = document.getElementById('lien-mot-de-passe-oublie');
   if (lost) {
     lost.href = typeof config.coachUrl === 'function'
       ? config.coachUrl('/ESPACE-COACH/mdp-perdu-coach.html')
-      : String(config.coachBaseUrl || 'https://membre.lacleduparc.fr').replace(/\/+$/, '') + '/ESPACE-COACH/mdp-perdu-coach.html';
+      : String(config.coachBaseUrl || 'https://coach.lacleduparc.fr').replace(/\/+$/, '') + '/ESPACE-COACH/mdp-perdu-coach.html';
   }
   show?.addEventListener('change', () => { password.type = show.checked ? 'text' : 'password'; });
   const slot = document.getElementById('lcdp-lightbox-slot');
@@ -101,7 +101,7 @@
       const r = await fetch(endpoint + '/login', {
         method: 'POST', credentials: 'include', cache: 'no-store',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ emailcoach: e, mdpcoach: pwd })
+        body: JSON.stringify({ email: e, password: pwd })
       });
       const data = await r.json().catch(() => null);
       if (!r.ok || data?.success !== true) throw Object.assign(Error(data?.message || 'Connexion impossible.'), { information: Boolean(data && [400, 401, 403, 409, 410, 422, 429].includes(r.status)) });
@@ -111,7 +111,7 @@
         signal: AbortSignal.timeout(15000)
       });
       const etat = await controle.json().catch(() => null);
-      if (!controle.ok || etat?.success !== true || etat?.connected !== true || !etat.idcoach) {
+      if (!controle.ok || etat?.success !== true || etat?.connected === false || !(etat.idcoach || etat.id)) {
         throw Error('La session ne peut pas être confirmée. Vérifiez les cookies puis réessayez.');
       }
       password.value = '';
