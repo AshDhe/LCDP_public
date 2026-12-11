@@ -24,7 +24,9 @@
     const endpoint = nettoyerBaseUrl(window.SITE_CONFIG?.workerMdptokenzTunnelUrl || window.SITE_CONFIG?.workerMdptokenzUrl || window.SITE_CONFIG?.WORKER_MDPTOKENZ_URL ||
       (typeof window.SITE_CONFIG?.apiUrl === "function" ? window.SITE_CONFIG.apiUrl("mdptokenz-api") : ""));
     let enCours = false, autorise = false, redirectionEnCours = false;
-    const normaliser = v => v;
+    // La casse visible (CSS) doit correspondre à la valeur envoyée au serveur.
+    // Seules les lettres ASCII minuscules sont converties ; accents et autres caractères restent refusés.
+    const normaliser = v => type === "codr" ? v.replace(/[a-z]/g, lettre => lettre.toUpperCase()) : v;
     const afficherCode = document.getElementById("afficher-code");
     const etat = actif => { [...saisie, ...confirmation, afficherCode, bouton].forEach(champ => { champ.disabled = !actif; }); };
     let operation = "creation";
@@ -41,6 +43,9 @@
       if (type === "coda") champ.addEventListener("input", () => {
         champ.value = champ.value.replace(/[^0-9]/g, "").slice(-1);
         if (champ.value && i < 3) groupe[i+1].focus();
+      });
+      if (type === "codr") champ.addEventListener("input", () => {
+        champ.value = normaliser(champ.value);
       });
       champ.addEventListener("keydown", event => {
         if (event.key === "Backspace" && !champ.value && i > 0) groupe[i-1].focus();
@@ -103,7 +108,12 @@
       const valeurs = saisie.map(champ => normaliser(champ.value));
       const confirmations = confirmation.map(champ => normaliser(champ.value));
       const format = type === "coda" ? /^[0-9]$/ : /^[A-Z]{4}$/;
-      if (valeurs.some(v => !format.test(v))) { await erreurSaisie(type === "coda" ? "Saisissez les quatre chiffres." : "Saisissez quatre mots de quatre lettres, en majuscules et sans accent."); return; }
+      const invalide = valeurs.findIndex(v => !format.test(v));
+      if (invalide !== -1) { await erreurSaisie(type === "coda" ? "Saisissez les quatre chiffres." : "Mot " + (invalide + 1) + " : saisissez exactement quatre lettres de A à Z, sans accent."); return; }
+      if (type === "codr") {
+        const confirmationInvalide = confirmations.findIndex(v => !format.test(v));
+        if (confirmationInvalide !== -1) { await erreurSaisie("Confirmation du mot " + (confirmationInvalide + 1) + " : saisissez exactement quatre lettres de A à Z, sans accent."); return; }
+      }
       if (valeurs.some((v,i) => v !== confirmations[i])) { await erreurSaisie("La confirmation ne correspond pas. Vérifiez la saisie et l’ordre."); return; }
       if (valeurs.some(v => valeurs.filter(x => x === v).length > 2)) { await erreurSaisie(type === "coda" ? "Un même chiffre apparaît au maximum deux fois." : "Répétition d'un même mot autorisée une fois."); return; }
       if (type === "coda" && valeurs[0] === valeurs[2] && valeurs[1] === valeurs[3]) {
