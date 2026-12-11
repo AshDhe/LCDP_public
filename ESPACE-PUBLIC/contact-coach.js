@@ -51,15 +51,19 @@
       "autocomplete": "tel"
     },
     {
-      "type": "text",
+      "type": "textarea",
       "id": "metiercoach",
       "name": "metiercoach",
-      "label": "Activité(s)",
-      "placeholder": "Activité(s)",
+      "label": "Votre activité",
+      "placeholder": "Votre activité",
       "required": true,
       "validationNative": true,
-      "maxlength": 240
+      "maxlength": 200
     },
+    {"type":"checkbox","id":"sport","name":"sport","label":"Sport","required":false},
+    {"type":"checkbox","id":"culture","name":"culture","label":"Culture","required":false},
+    {"type":"checkbox","id":"art","name":"art","label":"Art","required":false},
+    {"type":"checkbox","id":"recreatif","name":"recreatif","label":"Récréatif","required":false},
     {
       "type": "text",
       "id": "dptmtcoach",
@@ -103,6 +107,16 @@
       zone.hidden = true;
     }
   });
+  const activite=form.elements.namedItem("metiercoach");
+  activite.rows=2;
+  const zoneActivite=activite.closest("[data-lcdp-champ-control]");
+  for(const nom of ["sport","culture","art","recreatif"]){
+    const controle=form.elements.namedItem(nom);
+    const bloc=controle.closest("[data-lcdp-box-champ-formulaire]");
+    const etiquette=controle.closest("label");
+    zoneActivite.append(etiquette);
+    bloc.remove();
+  }
   const actions = form.querySelector(".lcdp-box-formulaire__actions");
   actions?.classList.add("lcdp-contact-actions");
   actions?.querySelector('button[type="submit"]')?.classList.add("lcdp-button--formulaire-contact");
