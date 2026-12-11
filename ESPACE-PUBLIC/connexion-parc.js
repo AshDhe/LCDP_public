@@ -210,7 +210,7 @@
         throw Error('La session ne peut pas être confirmée. Vérifiez les cookies puis réessayez.');
       }
       password.value = '';
-      window.location.assign(dest);
+      window.location.replace(window.LCDP_NAVIGATION_RETOUR?.destinationConnexion?.("parc",dest)||dest);
     } catch (err) {
       await message(err.message || 'Connexion impossible.', err.information === true);
     } finally {

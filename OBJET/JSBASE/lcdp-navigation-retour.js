@@ -27,17 +27,19 @@
     if(n&&typeof n.entries==="function"&&n.currentEntry){
       const entree=n.entries().find(x=>x.index===n.currentEntry.index-1);
       const u=interne(entree?.url);
-      if(entree&&u&&u.href!==window.location.href)return {url:u.href,cle:entree.key};
+      if(entree&&u&&entree.key!==n.currentEntry.key)return {url:u.href,cle:entree.key};
       return null;
     }
     // Navigateurs plus anciens : le référent interne est une destination,
     // mais n'est pas une preuve de l'existence d'une entrée d'historique.
+    if(window.history.state?.lcdpRetourVue===true)return {url:window.location.href,interne:true};
     const u=interne(document.referrer);
     return u&&u.href!==window.location.href?{url:u.href,cle:null}:null;
   }
   function retourner(fallback=null){
     const p=precedente();
     if(p){
+      if(p.interne){window.history.back();return true;}
       if(p.cle&&typeof window.navigation?.traverseTo==="function"){
         try{
           const navigation=window.navigation.traverseTo(p.cle);
@@ -59,5 +61,27 @@
     event.preventDefault();
     retourner(lien.href);
   });
-  window.LCDP_NAVIGATION_RETOUR=Object.freeze({precedente,retourner});
+  function connexionAvecRetour(destination){
+    const cible=new URL(destination,window.location.href);
+    const retour=interne(window.location.href);
+    if(retour){retour.hash="";cible.searchParams.set("retour",retour.href);}
+    return cible.href;
+  }
+  function destinationConnexion(role,defaut){
+    try{
+      const base=new URL(defaut,window.location.href);
+      const params=new URLSearchParams(window.location.search);
+      const valeur=params.get("retour");
+      if(!valeur)return base.href;
+      const u=new URL(valeur,base.href);
+      const marqueur="/ESPACE-"+role.toUpperCase()+"/";
+      const i=base.pathname.indexOf(marqueur);
+      if(i<0||u.origin!==base.origin||u.username||u.password||!u.pathname.startsWith(base.pathname.slice(0,i)+marqueur)||!u.pathname.endsWith(".html"))return base.href;
+      if(/^(?:connexion|activation|mdp(?:-perdu)?|recuperation|compte-bloque|compte-en-recuperation)(?:-|\.html)/i.test(u.pathname.split("/").pop()))return base.href;
+      if([...u.searchParams.keys()].some(k=>/token|secret|password|signature|session|codea|coder/i.test(k)))return base.href;
+      u.hash="";
+      return u.href;
+    }catch{return defaut;}
+  }
+  window.LCDP_NAVIGATION_RETOUR=Object.freeze({precedente,retourner,connexionAvecRetour,destinationConnexion});
 })();
