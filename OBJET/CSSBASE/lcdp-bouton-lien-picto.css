@@ -3271,7 +3271,7 @@ body.lcdp-page-hello > dialog.lcdp-contact-info[data-lcdp-contact-info="juridiqu
   color: var(--lcdp-color-text);
 }
 
-.lcdp-box-formulaire__actions .lcdp-button:where(:not(.lcdp-button--haut-etroit)) {
+.lcdp-box-formulaire__actions .lcdp-button:where(:not(.lcdp-button--haut-etroit, .lcdp-page-admin-interieure .lcdp-button-secondary, .lcdp-page-admin-interieure .lcdp-button--neutre)) {
   box-sizing: border-box;
   border: 0;
   letter-spacing: .05em;
@@ -3293,7 +3293,7 @@ body.lcdp-page-hello > dialog.lcdp-contact-info[data-lcdp-contact-info="juridiqu
   height: 16px;
 }
 
-.lcdp-box-formulaire__actions .lcdp-button:where(:not(.lcdp-button--haut-etroit)):hover {
+.lcdp-box-formulaire__actions .lcdp-button:where(:not(.lcdp-button--haut-etroit, .lcdp-page-admin-interieure .lcdp-button-secondary, .lcdp-page-admin-interieure .lcdp-button--neutre)):hover {
   background: var(--lcdp-form-action-hover, #3d522c);
   color: #fff;
 }
@@ -3815,13 +3815,13 @@ body.lcdp-formulaire-unifie .lcdp-box-formulaire__actions .lcdp-button-primary:w
   width: var(--lcdp-button-action-width, var(--lcdp-button-haut-etroit-width));
   max-width: 100%;
   min-width: 0;
-  min-height: var(--lcdp-form-action-min-height, 48px);
+  min-height: var(--lcdp-action-height, var(--lcdp-form-action-min-height, 48px));
   height: auto;
   margin: var(--lcdp-button-action-margin, 0 auto);
-  padding: var(--lcdp-form-action-padding, 12px 10px);
+  padding: var(--lcdp-action-padding, var(--lcdp-form-action-padding, 12px 10px));
   border-radius: var(--lcdp-button-action-radius, 16px);
   font: inherit;
-  font-size: 12px;
+  font-size: var(--lcdp-button-action-font-size, 12px);
   line-height: 1.3;
   font-weight: var(--lcdp-button-graisse-action);
   text-align: center;
@@ -5972,14 +5972,14 @@ html[data-lcdp-css~="c085"] body.public-home #lcdp-actualite-bandeau .public-hom
 :is(body.lcdp-formulaire-public-unifie, body.lcdp-formulaire-unifie) .lcdp-box-formulaire--lecture-compacte .lcdp-box-formulaire__actions > .lcdp-button-secondary:where(:not(.lcdp-button--haut-etroit)) {
   width: auto;
   max-width: 100%;
-  min-height: var(--lcdp-form-action-min-height, 36px);
+  min-height: var(--lcdp-action-height, var(--lcdp-form-action-min-height, 36px));
   margin: 0;
-  padding: var(--lcdp-form-action-padding, 8px 16px);
+  padding: var(--lcdp-action-padding, var(--lcdp-form-action-padding, 8px 16px));
   background: #fff;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--lcdp-action-secondary-border, #cbd5e1);
   color: var(--lcdp-color-espace-accent,#4e6838);
   box-shadow: none;
-  font: 600 12px/1.3 var(--lcdp-font-main);
+  font: 600 var(--lcdp-button-action-font-size, 12px)/1.3 var(--lcdp-font-main);
   letter-spacing: normal;
   text-transform: none;
 }

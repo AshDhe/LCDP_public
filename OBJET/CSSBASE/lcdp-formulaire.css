@@ -654,7 +654,7 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
 
 .lcdp-box-formulaire__subtitle {
   margin: 0;
-  font: 400 11px/1.5 var(--lcdp-font-main);
+  font: var(--lcdp-form-subtitle-font, 400 11px/1.5 var(--lcdp-font-main));
   letter-spacing: normal;
   text-transform: none;
   color: #94a3b8;
@@ -822,8 +822,8 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
 
 .lcdp-box-champ-formulaire__description {
   margin: 6px 0 0;
-  color: #94a3b8;
-  font: 400 10px/1.5 var(--lcdp-font-main);
+  color: var(--lcdp-form-description-color, #94a3b8);
+  font: var(--lcdp-form-description-font, 400 10px/1.5 var(--lcdp-font-main));
   text-align: left;
 }
 
@@ -1437,15 +1437,15 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   --lcdp-form-card-padding: 20px;
   --lcdp-form-card-padding-mobile: 16px;
   --lcdp-form-gap: 6px;
-  --lcdp-form-title-font: 600 14px/1.4 var(--lcdp-font-main);
+  --lcdp-form-title-font: var(--lcdp-form-compact-title-font, 600 14px/1.4 var(--lcdp-font-main));
   --lcdp-form-title-color: #64748b;
   --lcdp-form-title-tracking: .045em;
-  --lcdp-form-label-line-height: .988rem;
-  --lcdp-form-label-font: 500 .76rem/1.3 var(--lcdp-font-main);
-  --lcdp-form-label-color: #68756c;
+  --lcdp-form-label-line-height: var(--lcdp-form-compact-label-line-height, .988rem);
+  --lcdp-form-label-font: var(--lcdp-form-compact-label-font, 500 .76rem/1.3 var(--lcdp-font-main));
+  --lcdp-form-label-color: var(--lcdp-form-compact-label-color, #68756c);
   --lcdp-form-label-tracking: .035em;
-  --lcdp-form-field-font: 500 13px/1.5 var(--lcdp-font-main);
-  --lcdp-form-field-color: #475569;
+  --lcdp-form-field-font: var(--lcdp-form-compact-field-font, 500 13px/1.5 var(--lcdp-font-main));
+  --lcdp-form-field-color: var(--lcdp-form-compact-field-color, #475569);
   --lcdp-form-read-background: transparent;
   --lcdp-form-read-text: var(--lcdp-form-field-color);
   --lcdp-form-read-border-width: 0;
@@ -1453,7 +1453,7 @@ body[data-code-type="codr"] :is([data-code-value],[data-code-confirmation]) {
   --lcdp-form-read-border: transparent;
   --lcdp-form-read-border-focus: transparent;
   --lcdp-form-field-padding: 0;
-  --lcdp-form-field-height: 20px;
+  --lcdp-form-field-height: var(--lcdp-form-compact-field-height, 20px);
   --lcdp-lecture-ligne-fond: #fcfcfd;
   --lcdp-lecture-ligne-bordure: #edf0f2;
 }
