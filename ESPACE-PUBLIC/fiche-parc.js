@@ -1601,7 +1601,7 @@
           fichierImage
         ),
         imageAlt: String(metadonnees.alt || "Photo " + numero + " du parc de " + nom),
-        imageLegende: apercuAdmin ? String(metadonnees.legende || "") : window.LCDP_nomParcPhoto(nom) + (metadonnees.legende ? " — " + metadonnees.legende : ""),
+        imageLegende: window.LCDP_nomParcPhoto(nom) + (metadonnees.legende ? " — " + metadonnees.legende : ""),
         texte: String(metadonnees.texte || "")
       });
     }
