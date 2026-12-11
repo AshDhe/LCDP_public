@@ -39,11 +39,14 @@ select.lcdp-table-lecture-admin__filter-input {
 }
 
 /* Filtre multisélection opt-in (PrixAbo) */
-.lcdp-table-lecture-admin__multi { min-width: 132px; position: relative; font-weight: 400; }
+.lcdp-table-lecture-admin__multi { min-width: 0; max-width: 100%; position: relative; font-weight: 400; }
 .lcdp-table-lecture-admin__multi-resume {
-  display: block; min-height: 34px; padding: 8px 10px; cursor: pointer;
+  display: block; box-sizing: border-box; width: fit-content; min-width: 0; max-width: 100%;
+  min-height: 24px; padding: 3px 6px; cursor: pointer;
   border: 1px solid var(--lcdp-color-border); border-radius: var(--lcdp-radius-small);
-  background: var(--lcdp-color-surface); white-space: nowrap; font-size: .82rem;
+  background: var(--lcdp-color-surface); white-space: nowrap;
+  font-size: .75rem; line-height: 1.25; text-align: center;
+  overflow: hidden; text-overflow: ellipsis;
 }
 .lcdp-table-lecture-admin__multi-panel {
   padding: 8px; border: 1px solid var(--lcdp-color-border);
@@ -82,9 +85,6 @@ select.lcdp-table-lecture-admin__filter-input {
 
 /* Filtre multisélection flottant — composant générique, activation opt-in.
    La couche supérieure native ne subit ni le volet figé ni le clipping du tableau. */
-.lcdp-table-lecture-admin__floating-trigger {
-  width: 100%; max-width: 100%; min-width: 0; font: inherit; text-align: center;
-}
 .lcdp-table-lecture-admin__floating-trigger[data-filtre-actif="true"] {
   border-color: var(--lcdp-color-primary, #435b35); font-weight: 600;
 }
