@@ -26,7 +26,7 @@
     if (!slot) {
       slot = document.createElement('div');
       slot.id = 'lcdp-lightbox-slot';
-      document.body.appendChild(slot);
+      (document.querySelector(".lcdp-app-wrapper") || document.querySelector(".lcdp-site-page")).appendChild(slot);
     }
     return slot;
   }
@@ -61,6 +61,7 @@
         throw new Error('Objet de dialogue incomplet.');
       }
 
+      boite.dataset.lcdpDialogueContext = 'conteneur';
       texte.textContent = String(message);
       titre.textContent = information ? 'Connexion nécessaire' : 'Erreur';
       validerBouton.textContent = information ? configuration.actionLibelle : 'Fermer';

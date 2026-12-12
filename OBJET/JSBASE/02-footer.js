@@ -177,7 +177,10 @@
       titre.textContent = titrePersonnalise || (information ? 'Vérification envoyée' : 'Erreur de vérification');
       texte.textContent = message;
       ok.textContent = titrePersonnalise ? "J'ai compris" : 'OK';
-      document.body.append(fragment);
+      const wrapper=retour?.closest('.lcdp-app-wrapper')||document.querySelector('.lcdp-app-wrapper');
+      if(!wrapper)throw Error('Wrapper de vérification indisponible.');
+      racine.dataset.lcdpDialogueContext='conteneur';
+      wrapper.append(fragment);
       await new Promise(resolve => {
         let termine = false;
         function terminer() {
@@ -269,7 +272,10 @@
     const challenge = document.createElement('div');
     challenge.setAttribute('aria-label','Protection antirobot');
     contenu.append(groupe,challenge);
-    document.body.append(fragment);
+    const wrapper=boutonRetour?.closest('.lcdp-app-wrapper')||document.querySelector('.lcdp-app-wrapper');
+    if(!wrapper)throw Error('Wrapper de vérification indisponible.');
+    boite.dataset.lcdpDialogueContext='conteneur';
+    wrapper.append(fragment);
 
     const etat = {boite,form,email,envoyer,fermer,annuler,erreur,challenge,
       widget:null,token:'',phase:'formulaire',retour:boutonRetour,attenteProtection:null,delaiProtection:null,relances:0};
