@@ -4944,7 +4944,6 @@
 
   async function ouvrirConfirmationShift(titre, texte) {
     const hote = document.createElement("div");
-    document.body.appendChild(hote);
     try {
       hote.appendChild(await chargerFragmentObjetFiche({}, "/HTMLBASE/02-dialogue-reference-choix.html"));
       const dialogue = hote.querySelector('[data-lcdp-dialogue-reference="choix"]');
@@ -4959,6 +4958,8 @@
       message.textContent = texte;
       annuler.textContent = "Annuler";
       confirmer.textContent = "Confirmer";
+      dialogue.dataset.lcdpDialogueContext = "conteneur";
+      (document.querySelector(".lcdp-app-wrapper") || document.querySelector(".lcdp-site-page")).appendChild(hote);
       return await new Promise(resolve => {
         let termine = false;
         const fermer = valeur => {
@@ -4997,7 +4998,6 @@
   ) {
     if (options.profil === "information") {
       const conteneur = document.createElement("div");
-      document.body.appendChild(conteneur);
       try {
         conteneur.appendChild(await chargerFragmentObjetFiche({}, "/HTMLBASE/02-dialogue-reference-information.html"));
         const dialogue = conteneur.querySelector('[data-lcdp-dialogue-reference="information"]');
@@ -5008,6 +5008,8 @@
         titre.textContent = options.titre || "Information";
         texte.textContent = String(message || "");
         bouton.textContent = libelleBouton;
+        dialogue.dataset.lcdpDialogueContext = "conteneur";
+        (document.querySelector(".lcdp-app-wrapper") || document.querySelector(".lcdp-site-page")).appendChild(conteneur);
         const annulationPossible = options.annulationPossible === true;
         let boutonAnnuler = null;
         if (annulationPossible) {
@@ -5068,7 +5070,8 @@
         bouton.classList.add("lcdp-button-orange");
       }
 
-      document.body.appendChild(conteneur);
+      dialogue.dataset.lcdpDialogueContext = "conteneur";
+      (document.querySelector(".lcdp-app-wrapper") || document.querySelector(".lcdp-site-page")).appendChild(conteneur);
       return await new Promise(resolve => {
         let termine = false;
         const fermer = valeur => {
@@ -5178,7 +5181,7 @@
 
   // Objet Dialogue Champ et champs de formulaire communs aux espaces public et membre.
   async function ouvrirDialoguePartageEmailsPublic({
-    hote = document.body,
+    hote = (document.querySelector(".lcdp-app-wrapper") || document.querySelector(".lcdp-site-page")),
     chargerObjet = chemin => chargerFragment("/OBJET" + chemin)
   } = {}) {
     const [fragment, fragmentChamp] = await Promise.all([
@@ -5275,6 +5278,8 @@
     ajouterChamp();
 
     const focusAvant = document.activeElement;
+    if(!hote || hote===document.body)throw Error("Wrapper de partage indisponible.");
+    box.dataset.lcdpDialogueContext = "conteneur";
     hote.appendChild(conteneur);
     // Le dialogue reçoit le focus, jamais un champ destinataire à l'ouverture.
     titre.focus({preventScroll:true});
