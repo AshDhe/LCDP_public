@@ -38,7 +38,8 @@
     if(!pieces.length){zone.append(elem("p","Aucune pièce associée."));return;}
     const liste=elem("ul");
     for(const p of pieces){
-      const li=elem("li"),ligne=elem("div"),etat=elem("p");
+      const li=elem("li"),ligne=actions(),etat=elem("p");
+      ligne.classList.add("lcdp-box-formulaire__actions--horizontales");
       etat.setAttribute("role","status");
       const ouvrir=bouton("Consulter",async()=>{
         ouvrir.disabled=true;etat.textContent="Lecture de la pièce…";
@@ -54,58 +55,139 @@
           etat.replaceChildren(voir,document.createTextNode(" — "),telecharger);
         }catch(e){etat.textContent=e.message||"Pièce indisponible.";}finally{ouvrir.disabled=false;}
       });
-      ligne.append(elem("span",p.nom+" — "+Math.ceil(p.taille/1024)+" Kio "),ouvrir);
+      li.append(elem("p",p.nom+" — "+Math.ceil(p.taille/1024)+" Kio"));
+      ligne.append(ouvrir);
       if(retirer&&p.retirable===true)ligne.append(bouton("Retirer du brouillon",()=>retirer(p)));
       li.append(ligne,etat);liste.append(li);
     }
     zone.append(liste);
   }
-  async function monter({zone,requete,admin=false}){
+  async function monter({zone,requete,admin=false,ouvrirSignataire=null}){
     if(!zone||typeof requete!=="function")throw Error("Dossier incomplet.");
+    if(typeof window.LCDP_creerFormulaire!=="function")throw Error("Formulaire commun indisponible.");
     let d=null,occupe=false,ouverte="identite-contractuelle";
-    const etat=elem("p");etat.setAttribute("role","status");etat.setAttribute("aria-live","polite");
-    const contenu=elem("div",undefined,"lcdp-stack-large");
+    const textes=new Map();
+    const etat=elem("p",undefined,"lcdp-note");etat.setAttribute("role","status");etat.setAttribute("aria-live","polite");
+    const contenu=elem("div");
     const rafraichir=bouton("Actualiser le dossier",()=>operation({action:"lire"}));
-    zone.replaceChildren(rafraichir,etat,contenu);
+    const commandes=actions();commandes.classList.add("lcdp-box-formulaire__actions--horizontales");commandes.append(rafraichir);
+    zone.replaceChildren(commandes,etat,contenu);
     function verifier(v){
       if(v?.success!==true||v.admin!==admin||!uuid(v.idparc)||!Array.isArray(v.rubriques)||v.rubriques.length<2||v.rubriques.length>40||v.rubriques[0]?.id!=="identite-contractuelle"||new Set(v.rubriques.map(r=>r.id)).size!==v.rubriques.length||v.rubriques.some(r=>typeof r.titre!=="string"||typeof r.html!=="string"||!sha(r.empreinte_rubrique)||typeof r.controle!=="boolean"||!Array.isArray(r.pieces)||r.pieces.some(p=>!verifierPiece(p))))throw Error("Les rubriques du dossier ne sont pas confirmées.");
       if(d&&d.idparc!==v.idparc)throw Error("Périmètre Parc modifié.");
     }
-    async function operation(body){
-      if(occupe)return;occupe=true;const controles=[...zone.querySelectorAll("button,input,textarea")];controles.forEach(n=>n.disabled=true);etat.textContent="Lecture du dossier…";
-      try{const v=await requete(body);verifier(v);d=v;afficher();etat.textContent=d.rubriques.filter(r=>r.controle).length+" / "+d.rubriques.length+" rubriques contrôlées par ADMIN.";}
-      catch(e){etat.textContent=e.message||"Action non confirmée.";}
-      finally{occupe=false;controles.forEach(n=>n.disabled=false);}
+    function bilan(){return d.rubriques.filter(r=>r.controle).length+" / "+d.rubriques.length+" rubriques contrôlées par ADMIN.";}
+    function statut(r){return r.controle?"Contrôlée":r.demande?"Complément demandé":"À contrôler";}
+    function choixFichier(){
+      const f=contenu.querySelector('input[type="file"]');
+      return Boolean(f?.files?.length);
     }
-    function afficher(){
-      contenu.replaceChildren();
-      for(const r of d.rubriques){
-        const boite=elem("details",undefined,"lcdp-component lcdp-boxtext");
-        boite.open=r.id===ouverte;
-        const titre=elem("summary",r.titre+" — "+(r.controle?"Contrôlée":r.demande?"Complément demandé":"À contrôler"));
-        boite.append(titre);
-        boite.addEventListener("toggle",()=>{if(boite.open)ouverte=r.id;});
-        const corps=elem("div",undefined,"lcdp-boxtext__content");
-        corps.append(contenuSecurise(r.html));
-        if(r.demande)corps.append(elem("p","Demande ADMIN : "+r.demande));
-        const nav=actions();
-        if(r.id!=="identite-contractuelle"){
-          corps.append(elem("h3","Pièces associées"));
-          listePieces(corps,r.pieces,p=>requete({action:"piece",piece:p.id}),{retirer:p=>{const confirmation=elem("p","Retirer cette pièce du brouillon ? Les archives existantes restent intactes.");confirmation.append(bouton("Confirmer le retrait",()=>{confirmation.remove();void operation({action:"retirer",rubrique:r.id,piece:p.id});}),bouton("Annuler",()=>confirmation.remove()));corps.append(confirmation);}});
-          const f=elem("input");f.type="file";f.accept=formats.join(",");f.setAttribute("aria-label","Ajouter une pièce — "+r.titre);
-          nav.append(f,bouton("Ajouter la pièce",async()=>{if(!f.files?.[0]){etat.textContent="Choisissez un fichier.";return;}try{const fichier=f.files[0];const base64=await encoder(fichier);await operation({action:"ajouter",rubrique:r.id,nom:fichier.name,mime:fichier.type,base64});}catch(e){etat.textContent=e.message;}}));
-          if(!admin){
-            const champ=elem("textarea");champ.maxLength=10000;champ.rows=4;champ.value=r.complement||"";champ.setAttribute("aria-label","Complément du responsable — "+r.titre);
-            corps.append(elem("p","Votre complément"),champ,bouton("Enregistrer le complément",()=>operation({action:"complement",rubrique:r.id,texte:champ.value})));
-          }
-        }else corps.append(elem("p","Identité gérée dans la fiche signataire."));
-        if(admin){
-          const demande=elem("textarea");demande.maxLength=2000;demande.rows=2;demande.setAttribute("aria-label","Demande de complément — "+r.titre);
-          corps.append(demande,bouton("Demander un complément",()=>operation({action:"demander",rubrique:r.id,texte:demande.value})));
-          nav.append(bouton(r.controle?"Confirmer le contrôle":"Contrôler la rubrique",()=>operation({action:"controler",rubrique:r.id,empreinte:r.empreinte_rubrique}),!r.controle));
+    function fichierEnAttente(){
+      if(!choixFichier())return false;
+      etat.textContent="Ajoutez le fichier sélectionné ou annulez sa sélection avant de changer de rubrique.";
+      return true;
+    }
+    async function avecVerrou(fn){
+      if(occupe)return;
+      occupe=true;
+      const controles=[...zone.querySelectorAll("button,input,textarea,select")].map(n=>[n,n.disabled]);
+      controles.forEach(([n])=>n.disabled=true);
+      try{await fn();}catch(e){etat.textContent=e.message||"Action non confirmée.";}
+      finally{occupe=false;controles.forEach(([n,avant])=>{if(n.isConnected)n.disabled=avant;});}
+    }
+    async function operation(body,preparer=null){
+      if(occupe||(!preparer&&fichierEnAttente()))return;
+      await avecVerrou(async()=>{
+        etat.textContent="Traitement du dossier…";
+        const demande=preparer?await preparer():body;
+        const v=await requete(demande);verifier(v);d=v;
+        if(["complement","demander"].includes(demande.action))textes.delete(demande.rubrique);
+        try{await afficher();}
+        catch(e){throw Error("Dossier reçu, mais affichage impossible : "+(e.message||"composant indisponible")+". Actualisez le dossier.");}
+        etat.textContent=bilan();
+      });
+    }
+    async function aller(id){
+      if(occupe||fichierEnAttente())return;
+      await avecVerrou(async()=>{
+        const avant=ouverte;ouverte=id;
+        try{await afficher();}catch(e){ouverte=avant;throw e;}
+        contenu.querySelector("h2")?.focus({preventScroll:true});
+        etat.textContent=bilan();
+      });
+    }
+    function titrePage(texte){const h=elem("h2",texte,"lcdp-boxtext__title");h.tabIndex=-1;return h;}
+    async function afficher(){
+      const zoneNouvelle=elem("div");
+      if(ouverte===null){
+        const index=elem("section",undefined,"lcdp-component lcdp-boxtext");
+        const liste=elem("ol");
+        for(const r of d.rubriques){
+          const li=elem("li");
+          li.append(bouton(r.titre,()=>aller(r.id)),elem("p",statut(r),"lcdp-note"));
+          liste.append(li);
         }
-        corps.append(nav);boite.append(corps);contenu.append(boite);
+        const corps=elem("div",undefined,"lcdp-boxtext__content");corps.append(liste);
+        index.append(titrePage("Index des annexes"),corps);zoneNouvelle.append(index);
+      }else{
+        let i=d.rubriques.findIndex(r=>r.id===ouverte);
+        if(i<0){i=0;ouverte=d.rubriques[0].id;}
+        const r=d.rubriques[i],identite=r.id==="identite-contractuelle";
+        const champs=[];
+        if(!identite)champs.push({id:"lcdp-annexes-fichier",name:"piece",type:"file",label:"Ajouter un document",description:"PDF, JPEG, PNG ou WebP — 8 Mio maximum."});
+        if(admin||!identite)champs.push({id:"lcdp-annexes-texte",name:"texte",type:"textarea",label:admin?"Demande de complément":"Votre complément",maxlength:admin?2000:10000,value:textes.has(r.id)?textes.get(r.id):admin?"":r.complement||""});
+        const form=await window.LCDP_creerFormulaire(zoneNouvelle,{
+          id:"lcdp-annexes-formulaire",ariaLabel:r.titre,mode:"saisie",validationNative:true,reutiliserModeleChamp:true,champs
+        });
+        if(!form)throw Error("Formulaire commun indisponible.");
+        form.addEventListener("submit",e=>e.preventDefault());
+        const fields=form.querySelector("[data-lcdp-formulaire-fields]");
+        const commandesForm=form.querySelector("[data-lcdp-formulaire-actions]");
+        if(!fields||!commandesForm)throw Error("Structure du formulaire commun incomplète.");
+        const entete=elem("div",undefined,"lcdp-boxtext__content");
+        entete.append(elem("p","Rubrique "+(i+1)+" / "+d.rubriques.length,"lcdp-note"),titrePage(r.titre),elem("p",statut(r),"lcdp-text-muted"),contenuSecurise(r.html));
+        if(r.demande)entete.append(elem("p","Demande ADMIN : "+r.demande));
+        if(identite){
+          if(admin&&typeof ouvrirSignataire==="function")entete.append(bouton("Modifier la fiche signataire",()=>ouvrirSignataire()));
+          else entete.append(elem("p","Identité gérée dans la fiche signataire."));
+        }else{
+          entete.append(elem("h3","Pièces associées","lcdp-boxtext__title lcdp-boxtext__title--compact"));
+          listePieces(entete,r.pieces,p=>requete({action:"piece",piece:p.id}),{retirer:p=>{
+            const confirmation=elem("div",undefined,"lcdp-boxtext__content");
+            const nav=actions();nav.classList.add("lcdp-box-formulaire__actions--horizontales");
+            nav.append(bouton("Confirmer le retrait",()=>{confirmation.remove();void operation({action:"retirer",rubrique:r.id,piece:p.id});},true),bouton("Annuler",()=>confirmation.remove()));
+            confirmation.append(elem("p","Retirer cette pièce du brouillon ? Les archives existantes restent intactes."),nav);entete.append(confirmation);
+          }});
+          const f=form.elements.namedItem("piece");
+          if(!f)throw Error("Champ documentaire indisponible.");
+          f.accept=formats.join(",");
+          f.classList.add("lcdp-box-dialogue-upload-img__input-file");
+          const nav=actions();nav.classList.add("lcdp-box-formulaire__actions--horizontales");
+          nav.append(bouton("Ajouter la pièce",()=>{
+            if(!f.files?.[0]){etat.textContent="Choisissez un fichier.";return;}
+            const fichier=f.files[0];
+            return operation(null,async()=>({action:"ajouter",rubrique:r.id,nom:fichier.name,mime:fichier.type,base64:await encoder(fichier)}));
+          },true),bouton("Annuler la sélection",()=>{f.value="";etat.textContent=bilan();}));
+          f.closest("[data-lcdp-box-champ-formulaire]").append(nav);
+        }
+        const champ=form.elements.namedItem("texte");
+        if(champ){
+          champ.rows=admin?2:4;
+          champ.addEventListener("input",()=>textes.set(r.id,champ.value));
+          const nav=actions();nav.classList.add("lcdp-box-formulaire__actions--horizontales");
+          nav.append(bouton(admin?"Demander un complément":"Enregistrer le complément",()=>operation({action:admin?"demander":"complement",rubrique:r.id,texte:champ.value}),!admin));
+          champ.closest("[data-lcdp-box-champ-formulaire]").append(nav);
+        }
+        form.insertBefore(entete,fields);
+        if(admin){
+          commandesForm.append(bouton(r.controle?"Confirmer le contrôle":"Contrôler la rubrique",()=>operation({action:"controler",rubrique:r.id,empreinte:r.empreinte_rubrique}),!r.controle));
+        }else commandesForm.hidden=true;
+        const navigation=actions();navigation.classList.add("lcdp-box-formulaire__actions--horizontales");
+        const precedent=bouton("Précédent",()=>aller(d.rubriques[i-1].id));precedent.disabled=i===0;
+        navigation.append(precedent,bouton("Index",()=>aller(null)),bouton(i===d.rubriques.length-1?"Terminer la consultation":"Suivant",()=>aller(i===d.rubriques.length-1?null:d.rubriques[i+1].id),true));
+        zoneNouvelle.append(navigation);
       }
+      contenu.replaceChildren(...zoneNouvelle.childNodes);
     }
     await operation({action:"lire"});
   }
