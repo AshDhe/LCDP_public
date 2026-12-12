@@ -124,7 +124,7 @@
         const liste=elem("ol");
         for(const r of d.rubriques){
           const li=elem("li");
-          li.append(bouton(r.titre,()=>aller(r.id)),elem("p",statut(r),"lcdp-note"));
+          li.append(bouton(r.titre,()=>aller(r.id)),elem("p",statut(r)+(textes.has(r.id)?" — Saisie non enregistrée":""),"lcdp-note"));
           liste.append(li);
         }
         const corps=elem("div",undefined,"lcdp-boxtext__content");corps.append(liste);
@@ -173,15 +173,16 @@
         const champ=form.elements.namedItem("texte");
         if(champ){
           champ.rows=admin?2:4;
-          champ.addEventListener("input",()=>textes.set(r.id,champ.value));
+          const initial=admin?"":r.complement||"";
+          champ.addEventListener("input",()=>{if(champ.value===initial)textes.delete(r.id);else textes.set(r.id,champ.value);});
           const nav=actions();nav.classList.add("lcdp-box-formulaire__actions--horizontales");
-          nav.append(bouton(admin?"Demander un complément":"Enregistrer le complément",()=>operation({action:admin?"demander":"complement",rubrique:r.id,texte:champ.value}),!admin));
+          nav.append(bouton(admin?"Demander un complément":"Enregistrer le complément",()=>operation({action:admin?"demander":"complement",rubrique:r.id,texte:champ.value}),!admin),bouton("Annuler la saisie",()=>{champ.value=initial;textes.delete(r.id);etat.textContent=bilan();}));
           champ.closest("[data-lcdp-box-champ-formulaire]").append(nav);
         }
         form.insertBefore(entete,fields);
         if(admin){
           commandesForm.append(bouton(r.controle?"Confirmer le contrôle":"Contrôler la rubrique",()=>operation({action:"controler",rubrique:r.id,empreinte:r.empreinte_rubrique}),!r.controle));
-        }else commandesForm.hidden=true;
+        }else commandesForm.remove();
         const navigation=actions();navigation.classList.add("lcdp-box-formulaire__actions--horizontales");
         const precedent=bouton("Précédent",()=>aller(d.rubriques[i-1].id));precedent.disabled=i===0;
         navigation.append(precedent,bouton("Index",()=>aller(null)),bouton(i===d.rubriques.length-1?"Terminer la consultation":"Suivant",()=>aller(i===d.rubriques.length-1?null:d.rubriques[i+1].id),true));
@@ -190,6 +191,12 @@
       contenu.replaceChildren(...zoneNouvelle.childNodes);
     }
     await operation({action:"lire"});
+    return Object.freeze({peutQuitter(){
+      if(occupe){etat.textContent="Une opération documentaire est en cours.";return false;}
+      if(fichierEnAttente())return false;
+      if(textes.size){etat.textContent="Enregistrez ou annulez les saisies non enregistrées avant de quitter le dossier. Retrouvez-les dans l’index.";return false;}
+      return true;
+    }});
   }
   window.LCDP_ANNEXES_DOSSIER=Object.freeze({monter,listePieces,appel});
 })();
