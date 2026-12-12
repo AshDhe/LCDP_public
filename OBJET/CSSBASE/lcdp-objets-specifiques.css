@@ -6777,6 +6777,17 @@ body:is(.lcdp-page-reserver, .lcdp-mes-acces-page) #lcdp-planifier-calendrier-sl
   }
 }
 
+
+/* Mes accès : la légende doit suivre la largeur du calendrier, sans chevauchement. */
+body.lcdp-mes-acces-page #lcdp-planifier-calendrier-slot .lcdp-planifier-legende-planning .lcdp-box-legende__ligne {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+body.lcdp-mes-acces-page #lcdp-planifier-calendrier-slot .lcdp-planifier-legende-planning .lcdp-box-legende__item {
+  max-width: 100%;
+  white-space: normal;
+}
+
 body.lcdp-page-reserver #lcdp-planifier-jour-overlay-slot .lcdp-planifier-legende-horaires {
   box-sizing: border-box;
   width: 100%;
