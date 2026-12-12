@@ -9,8 +9,8 @@
   height: 50px;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--lcdp-color-border);
-  background: #fff;
+  border-top: 1px solid transparent;
+  background: var(--lcdp-color-espace-accent, #4e6838);
 }
 #lcdp-footer-slot {
   box-sizing: border-box;
@@ -25,8 +25,8 @@
   min-height: 50px;
   margin-top: auto;
   padding: 0;
-  border-top: 1px solid #f1f5f9;
-  background: #fff;
+  border-top: 1px solid transparent;
+  background: var(--lcdp-color-espace-accent, #4e6838);
 }
 :is(.lcdp-app-wrapper, .public-home__app) .lcdp-box-footer {
   position: relative;
@@ -51,8 +51,8 @@
   height: 100%;
   margin: 0 auto;
   padding: 0 10px;
-  color: #94a3b8;
-  font: 500 11px/1.5 var(--lcdp-font-main, Arial, sans-serif);
+  color: #fff;
+  font: 400 11px/1.5 var(--lcdp-font-main, Arial, sans-serif);
 }
 :is(.lcdp-app-wrapper, .public-home__app) .lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner {
   max-width: none;
@@ -79,8 +79,8 @@
   border-radius: 0;
   background: transparent;
   box-shadow: none;
-  color: #94a3b8;
-  font: 500 11px/1.5 var(--lcdp-font-main, Arial, sans-serif);
+  color: #fff;
+  font: 400 11px/1.5 var(--lcdp-font-main, Arial, sans-serif);
   letter-spacing: normal;
   text-decoration: none;
   white-space: nowrap;
@@ -103,8 +103,8 @@
 }
 .lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner .lcdp-box-footer__separator::before {
   content: "•";
-  color: #e2e8f0;
-  font: 500 11px/14px var(--lcdp-font-main, Arial, sans-serif);
+  color: #fff;
+  font: 400 11px/14px var(--lcdp-font-main, Arial, sans-serif);
 }
 
 /* Deux rangées indépendantes, centrées dans la largeur du footer. */
@@ -129,7 +129,7 @@
   height: 24px;
   min-height: 24px;
   padding: 0;
-  font: 500 11px/14px var(--lcdp-font-main, Arial, sans-serif);
+  font: 400 11px/14px var(--lcdp-font-main, Arial, sans-serif);
   align-items: flex-start;
 }
 .lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner > .lcdp-box-footer__first-row > :is(a, button) {
@@ -177,7 +177,7 @@
 }
 
 .lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner :is(a, button):is(:hover, :focus-visible) {
-  color: #475569;
+  color: #fff;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -188,30 +188,30 @@
   outline: none;
 }
 .lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner :is(a, button):focus-visible {
-  outline: 2px solid var(--lcdp-color-primary);
+  outline: 2px solid #fff;
   outline-offset: 2px;
 }
 
 /* Documents juridiques. */
 :where(html[data-lcdp-css~="c083"]) body.lcdp-page-document-legal .lcdp-app-wrapper > #lcdp-footer-slot {
-  border-top-color: var(--lcdp-color-border);
+  border-top-color: transparent;
 }
 :where(html[data-lcdp-css~="c083"]) body.lcdp-page-document-legal .lcdp-app-wrapper .lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner :is(a, button) {
-  color: var(--lcdp-color-text-muted);
+  color: #fff;
 }
 :where(html[data-lcdp-css~="c083"]) body.lcdp-page-document-legal .lcdp-app-wrapper .lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner :is(a, button):is(:hover, :focus-visible) {
-  color: var(--lcdp-color-primary);
+  color: #fff;
 }
 :where(html[data-lcdp-css~="c083"]) body.lcdp-page-document-legal .lcdp-app-wrapper .lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner .lcdp-box-footer__separator::before {
-  color: var(--lcdp-color-border-strong);
+  color: #fff;
 }
 
 /* Footer Parc. */
 html[data-lcdp-espace="parc"] .lcdp-box-footer.lcdp-box-footer--parc[data-lcdp-box-footer] > .lcdp-box-footer__inner > :is(a, button) {
-  color: var(--lcdp-color-espace-accent-hover);
+  color: #fff;
 }
 html[data-lcdp-espace="parc"] .lcdp-box-footer.lcdp-box-footer--parc[data-lcdp-box-footer] > .lcdp-box-footer__inner .lcdp-box-footer__separator::before {
-  color: var(--lcdp-color-espace-accent);
+  color: #fff;
 }
 
 :where(html[data-lcdp-css~="c021"]) .lcdp-page-cle-du-parc.is-cle-active #lcdp-footer-slot,
@@ -297,5 +297,5 @@ body.lcdp-page-reserver .lcdp-box-wraper-footer__actions {
 
 html[data-lcdp-espace="parc"] .lcdp-app-wrapper #lcdp-footer-slot:has(> .lcdp-box-footer--parc),
 html[data-lcdp-espace="parc"] .lcdp-app-wrapper #lcdp-footer-slot > .lcdp-box-footer--parc {
-  background: var(--lcdp-color-espace-accent-soft);
+  background: var(--lcdp-color-espace-accent, #4e6838);
 }
