@@ -91,7 +91,7 @@
         const nav=actions();
         if(r.id!=="identite-contractuelle"){
           corps.append(elem("h3","Pièces associées"));
-          listePieces(corps,r.pieces,p=>requete({action:"piece",piece:p.id}),{retirer:p=>{if(window.confirm("Retirer cette pièce du brouillon ? Les archives existantes restent intactes."))void operation({action:"retirer",rubrique:r.id,piece:p.id});}});
+          listePieces(corps,r.pieces,p=>requete({action:"piece",piece:p.id}),{retirer:p=>{const confirmation=elem("p","Retirer cette pièce du brouillon ? Les archives existantes restent intactes.");confirmation.append(bouton("Confirmer le retrait",()=>{confirmation.remove();void operation({action:"retirer",rubrique:r.id,piece:p.id});}),bouton("Annuler",()=>confirmation.remove()));corps.append(confirmation);}});
           const f=elem("input");f.type="file";f.accept=formats.join(",");f.setAttribute("aria-label","Ajouter une pièce — "+r.titre);
           nav.append(f,bouton("Ajouter la pièce",async()=>{if(!f.files?.[0]){etat.textContent="Choisissez un fichier.";return;}try{const fichier=f.files[0];const base64=await encoder(fichier);await operation({action:"ajouter",rubrique:r.id,nom:fichier.name,mime:fichier.type,base64});}catch(e){etat.textContent=e.message;}}));
           if(!admin){
