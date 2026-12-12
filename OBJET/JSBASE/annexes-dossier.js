@@ -102,6 +102,7 @@
         const demande=preparer?await preparer():body;
         const v=await requete(demande);verifier(v);d=v;
         if(["complement","demander"].includes(demande.action))textes.delete(demande.rubrique);
+        if(demande.action==="ajouter"){const f=contenu.querySelector('input[type="file"]');if(f)f.value="";}
         try{await afficher();}
         catch(e){throw Error("Dossier reçu, mais affichage impossible : "+(e.message||"composant indisponible")+". Actualisez le dossier.");}
         etat.textContent=bilan();
