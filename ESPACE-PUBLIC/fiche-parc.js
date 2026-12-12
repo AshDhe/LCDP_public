@@ -2930,9 +2930,11 @@
     }
 
     calendrier.dataset.lcdpPlanningParcLecture = "true";
-    calendrier.classList.add(
-      "lcdp-box-calendrier-mois--shift-detail"
-    );
+    const lectureAdminDirecte = etatPlanning.modeUsage === MODE_USAGE_ADMIN &&
+      !slot.closest("[data-lcdp-box-shift-detail-parc]");
+    if (!lectureAdminDirecte) {
+      calendrier.classList.add("lcdp-box-calendrier-mois--shift-detail");
+    }
 
     const shiftDetail = calendrier.closest(
       "[data-lcdp-box-shift-detail-parc]"
@@ -2947,24 +2949,26 @@
       "Parc"
     ) || "Parc";
     titre.textContent = etatPlanning.modeUsage === MODE_USAGE_ADMIN
-      ? "Planning du parc"
+      ? "Planning — " + nomParc
       : "Planifier un accès";
     meta.hidden = true;
     meta.textContent = "";
-    boutonFermer.hidden = true;
+    boutonFermer.hidden = !lectureAdminDirecte;
+    if (lectureAdminDirecte && typeof options.onFermerPlanning === "function") {
+      boutonFermer.addEventListener("click", options.onFermerPlanning);
+    }
 
     titre.insertAdjacentElement("afterend", commande);
     commande.classList.add(
       "lcdp-fiche-parc__commande-detail",
       "lcdp-box-legende-host"
     );
-    commande.replaceChildren(
-      creerActionsPlanningParcCommun(
-        etatPlanning.parc,
-        options
-      )
-    );
-    commande.appendChild(creerEtapePlanning("Etape 1 - Date à planifier"));
+    commande.replaceChildren();
+    if (etatPlanning.modeUsage !== MODE_USAGE_ADMIN) {
+      commande.appendChild(creerActionsPlanningParcCommun(etatPlanning.parc, options));
+    }
+    commande.appendChild(creerEtapePlanning(etatPlanning.modeUsage === MODE_USAGE_ADMIN
+      ? "Etape 1 - Date à consulter" : "Etape 1 - Date à planifier"));
     commande.appendChild(
       await chargerLegendePlanningParcCommun(options, true)
     );
@@ -3613,12 +3617,12 @@
     jour,
     options
   ) {
-    const shiftDetail = slot.closest(
-      "[data-lcdp-box-shift-detail-parc]"
-    );
-    const carteShift = slot.closest(
-      ".lcdp-box-shift-detail-parc__card"
-    );
+    const shiftExistant = slot.closest("[data-lcdp-box-shift-detail-parc]");
+    const calendrierDirect = etatPlanning.modeUsage === MODE_USAGE_ADMIN && !shiftExistant
+      ? slot.querySelector("[data-lcdp-box-calendrier-mois]") : null;
+    const shiftDetail = shiftExistant || calendrierDirect;
+    const carteShift = slot.closest(".lcdp-box-shift-detail-parc__card") ||
+      calendrierDirect?.querySelector(".lcdp-box-calendrier-mois__card");
     const hoteOverlay = carteShift || slot;
     const ancienneOverlay = hoteOverlay.querySelector(
       ":scope > .lcdp-fiche-parc__planning-jour-overlay"
@@ -3707,7 +3711,7 @@
     );
 
     const boutonFermerShift = shiftDetail?.querySelector(
-      "[data-lcdp-shift-detail-parc-close]"
+      "[data-lcdp-shift-detail-parc-close], [data-lcdp-calendrier-mois-close]"
     );
     const etatBoutonFermerShift = boutonFermerShift
       ? {
@@ -3723,8 +3727,8 @@
         }
       : null;
     const vuesMensuelles = Array.from(
-      slot.children
-    );
+      calendrierDirect && carteShift ? carteShift.children : slot.children
+    ).filter(element => element !== overlay);
     const etatsVuesMensuelles = vuesMensuelles.map(
       (element) => ({
         element,
@@ -3918,10 +3922,12 @@
       );
     });
 
-    const note = document.createElement("p");
-    note.className = "lcdp-box-legende lcdp-planning-checkin";
-    note.textContent = "Votre check in est actif 15 minutes avant le démarrage de la plage horaire choisie et 30 minutes après";
-    grille.insertAdjacentElement("afterend", note);
+    if (etatPlanning.modeUsage !== MODE_USAGE_ADMIN) {
+      const note = document.createElement("p");
+      note.className = "lcdp-box-legende lcdp-planning-checkin";
+      note.textContent = "Votre check in est actif 15 minutes avant le démarrage de la plage horaire choisie et 30 minutes après";
+      grille.insertAdjacentElement("afterend", note);
+    }
     message.hidden = grille.children.length > 0;
     message.textContent = grille.children.length
       ? ""
