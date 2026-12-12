@@ -108,6 +108,12 @@
   min-width: 0;
   --lcdp-step-progress-color: var(--lcdp-color-espace-accent);
 }
+#lcdp-signature-entete-slot > .lcdp-tunnel-convention__progression {
+  margin-top: 12px;
+}
+#lcdp-signature-entete-slot > .lcdp-tunnel-convention__progression[hidden] {
+  display: none;
+}
 .lcdp-tunnel-convention__progression .lcdp-step-progress__badge {
   padding: 0;
 }
@@ -143,6 +149,15 @@
 }
 .lcdp-tunnel-convention__versions.lcdp-faq {
   gap: 6px;
+}
+/* Lecture contractuelle : conserver les retours à la ligne sans espacement supplémentaire. */
+.lcdp-tunnel-convention__versions .lcdp-boxtext__content,
+.lcdp-tunnel-convention #lcdp-signature-blocs .lcdp-boxtext__content {
+  gap: 0;
+}
+.lcdp-tunnel-convention__versions .lcdp-boxtext__content > p,
+.lcdp-tunnel-convention #lcdp-signature-blocs .lcdp-boxtext__content > p {
+  margin: 0;
 }
 .lcdp-tunnel-convention__versions > .lcdp-tunnel-convention__repere:not(:first-child) {
   margin-top: 6px;
