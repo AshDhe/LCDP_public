@@ -1,0 +1,64 @@
+/* Tunnel Convention PARCA — propriétaire de la composition de l’en-tête. */
+.lcdp-entete-tunnel-convention {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 6px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--lcdp-color-border);
+  border-radius: 12px;
+  background: var(--lcdp-color-surface);
+  text-align: left;
+}
+.lcdp-entete-tunnel-convention__logo {
+  display: block;
+  width: clamp(44px, 12vw, var(--lcdp-button-logo-size-mobile));
+  height: auto;
+  aspect-ratio: 1;
+}
+.lcdp-entete-tunnel-convention__textes {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+.lcdp-entete-tunnel-convention__textes > * {
+  margin: 0;
+}
+.lcdp-entete-tunnel-convention .lcdp-entete-tunnel-convention__titre {
+  font-size: clamp(1.05rem, 3.8vw, 1.3rem);
+  line-height: 1.2;
+}
+.lcdp-entete-tunnel-convention .lcdp-entete-tunnel-convention__convention {
+  font-size: clamp(.85rem, 2.8vw, 1rem);
+  line-height: 1.25;
+}
+.lcdp-entete-tunnel-convention__validation {
+  font-size: .85rem;
+  line-height: 1.25;
+}
+.lcdp-entete-tunnel-convention .lcdp-entete-tunnel-convention__delai {
+  --lcdp-badge-fond: var(--lcdp-color-parc-soft);
+  --lcdp-badge-bordure: transparent;
+  --lcdp-badge-texte: var(--lcdp-color-espace-accent-hover);
+  display: block;
+  padding: 3px 6px;
+  border-radius: 6px;
+  font-weight: 400;
+  font-size: clamp(.625rem, 2.2vw, .76rem);
+  text-align: left;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.lcdp-entete-tunnel-convention__statut {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.lcdp-entete-tunnel-convention [hidden] {
+  display: none !important;
+}
