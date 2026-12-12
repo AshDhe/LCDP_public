@@ -1,4 +1,4 @@
-/* Tunnel Convention PARCA — propriétaire de la composition de l’en-tête. */
+/* Tunnel Convention PARCA — composition des écrans CG, CP et annexes. */
 .lcdp-entete-tunnel-convention {
   box-sizing: border-box;
   display: grid;
@@ -61,4 +61,103 @@
 }
 .lcdp-entete-tunnel-convention [hidden] {
   display: none !important;
+}
+
+/* Composition du tunnel : les composants partagés conservent leurs propriétaires. */
+.lcdp-tunnel-convention #lcdp-signature-articles:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.lcdp-tunnel-convention #lcdp-signature-page .lcdp-page-content {
+  gap: 16px;
+}
+.lcdp-tunnel-convention__progression {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  --lcdp-step-progress-color: var(--lcdp-color-espace-accent);
+}
+.lcdp-tunnel-convention__progression .lcdp-step-progress__badge {
+  padding: 0;
+}
+.lcdp-tunnel-convention__progression progress.lcdp-step-progress {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  color: var(--lcdp-step-progress-color);
+}
+.lcdp-tunnel-convention__progression progress::-webkit-progress-bar {
+  background: transparent;
+  border-radius: inherit;
+}
+.lcdp-tunnel-convention__progression progress::-webkit-progress-value {
+  background: var(--lcdp-step-progress-color);
+  border-radius: inherit;
+}
+.lcdp-tunnel-convention__progression progress::-moz-progress-bar {
+  background: var(--lcdp-step-progress-color);
+  border-radius: inherit;
+}
+.lcdp-tunnel-convention__bloc .lcdp-boxtext__content {
+  gap: 8px;
+}
+.lcdp-tunnel-convention__bloc .lcdp-boxtext__content > p,
+.lcdp-tunnel-convention__information,
+.lcdp-tunnel-convention__repere {
+  margin: 0;
+}
+.lcdp-tunnel-convention__information,
+.lcdp-tunnel-convention__repere {
+  font-size: .75rem;
+  line-height: 1.4;
+  color: var(--lcdp-color-text-muted);
+}
+.lcdp-tunnel-convention__versions.lcdp-faq {
+  gap: 6px;
+}
+.lcdp-tunnel-convention__versions > .lcdp-tunnel-convention__repere:not(:first-child) {
+  margin-top: 6px;
+}
+.lcdp-tunnel-convention__indisponible {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--lcdp-color-border);
+  border-radius: 12px;
+  background: var(--lcdp-color-surface-soft);
+  color: var(--lcdp-color-text-muted);
+  font-size: .78rem;
+  line-height: 1.4;
+}
+.lcdp-tunnel-convention__liste {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+.lcdp-tunnel-convention__choix {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--lcdp-color-border);
+}
+.lcdp-tunnel-convention__choix:last-child {
+  border-bottom: 0;
+}
+.lcdp-tunnel-convention__choix .lcdp-box-champ-formulaire__checkbox-line {
+  margin: 0;
+  font-size: .8rem;
+}
+.lcdp-tunnel-convention__choix .lcdp-box-champ-formulaire__checkbox-line:has(input:disabled) {
+  cursor: default;
+}
+.lcdp-tunnel-convention__etat {
+  color: var(--lcdp-color-text-muted);
+}
+/* PARCA — cases de validation : accent officiel de l’espace Parc. */
+html[data-lcdp-espace="parc"] #lcdp-signature-articles .lcdp-box-champ-formulaire__checkbox-line input[type="checkbox"] {
+  accent-color: var(--lcdp-color-espace-accent);
+}
+.lcdp-entete-tunnel-convention__statut[role="alert"] {
+  color: var(--lcdp-color-espace-accent-hover);
 }
