@@ -2,41 +2,38 @@
 
 .lcdp-box-footer {
   box-sizing: border-box;
-  position: fixed;
-  inset: auto 0 0;
-  z-index: 2500;
+  position: static;
+  inset: auto;
+  z-index: auto;
+  flex: 0 0 auto;
   width: 100%;
   height: 50px;
   margin: 0;
   padding: 0;
-  border-top: 1px solid transparent;
+  border: 0;
   background: var(--lcdp-color-espace-accent, #4e6838);
 }
 #lcdp-footer-slot {
   box-sizing: border-box;
+  position: static;
+  display: block;
+  width: 100%;
   height: 50px;
   flex: 0 0 auto;
+  padding: 0;
+  margin: 0;
+  background: transparent;
 }
 :is(.lcdp-app-wrapper, .public-home__app) > #lcdp-footer-slot {
-  position: relative;
-  display: block;
   flex: 0 0 50px;
-  width: 100%;
   min-height: 50px;
   margin-top: auto;
-  padding: 0;
-  border-top: 1px solid transparent;
-  background: var(--lcdp-color-espace-accent, #4e6838);
 }
-:is(.lcdp-app-wrapper, .public-home__app) .lcdp-box-footer {
-  position: relative;
-  inset: auto;
-  width: 100%;
-  border: 0;
+:is(.lcdp-app-wrapper, .public-home__app) > .lcdp-box-footer {
+  margin-top: auto;
 }
-:is(.lcdp-app-wrapper, .public-home__app) #lcdp-footer-slot > .lcdp-box-footer {
-  height: 49px;
-  min-height: 49px;
+#lcdp-footer-slot > .lcdp-box-footer {
+  height: 100%;
 }
 
 .lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner {
@@ -295,7 +292,3 @@ body.lcdp-page-reserver .lcdp-box-wraper-footer__actions {
 }
 
 
-html[data-lcdp-espace="parc"] .lcdp-app-wrapper #lcdp-footer-slot:has(> .lcdp-box-footer--parc),
-html[data-lcdp-espace="parc"] .lcdp-app-wrapper #lcdp-footer-slot > .lcdp-box-footer--parc {
-  background: var(--lcdp-color-espace-accent, #4e6838);
-}
