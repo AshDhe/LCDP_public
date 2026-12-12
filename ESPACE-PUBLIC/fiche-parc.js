@@ -106,6 +106,7 @@
     monterDansConteneur:
       monterParcoursFicheParcDansConteneur,
     rendreDansConteneur: rendreFicheParcDansConteneur,
+    monterPageDansConteneur: monterPageFicheParcDansConteneur,
     rendrePlanningDansConteneur: rendrePlanningParcDansConteneur,
     ouvrirDialoguePartageEmails: ouvrirDialoguePartageEmailsPublic
   };
@@ -286,8 +287,7 @@
     };
   }
 
-  async function afficherFicheParc(parc, ficheInitiale = null) {
-    const slot = document.getElementById("lcdp-fiche-parc-slot");
+  async function monterPageFicheParcDansConteneur(slot, parc, options = {}) {
 
     if (!slot) {
       throw new Error("Slot fiche parc introuvable.");
@@ -295,7 +295,7 @@
 
     // Conserver la fiche d'attente plein format pendant le chargement du fragment.
     const fragmentShift = await chargerFragmentObjetFiche(
-      {},
+      options,
       "/HTMLBASE/04-shift-detail-parc.html"
     );
     const shift = fragmentShift.querySelector(
@@ -318,8 +318,14 @@
       "[data-lcdp-shift-detail-parc-close]"
     );
 
-    if (boutonFermerShift) {
+    if (options.masquerFermeture === true) {
+      boutonFermerShift?.remove();
+    } else if (boutonFermerShift) {
       boutonFermerShift.addEventListener("click", () => {
+        if (typeof options.onFermer === "function") {
+          options.onFermer();
+          return;
+        }
         const retour = document.referrer;
         if (retour && new URL(retour, window.location.href).origin === window.location.origin && window.history.length > 1) {
           window.history.back();
@@ -342,34 +348,15 @@
     shift.classList.add("lcdp-fiche-parc-public__en-chargement");
     slot.replaceChildren(shift);
 
-    // Même contrôleur et même rendu de fiche que dans PLANIFIER.
-    // La réponse déjà chargée est réutilisée pour éviter un second appel au Worker.
-    await monterParcoursFicheParcDansConteneur(
+    const controleur = await monterParcoursFicheParcDansConteneur(
       contenuShift,
       parc,
       {
-        vueInitiale: new URLSearchParams(window.location.search).get("vue") === "carte"
-          ? "carte"
-          : "fiche",
+        ...options,
         modeUsage: MODE_USAGE_PUBLIC,
-        templateCardParc: etatInteraction.templateCardParc,
-        chargerFicheParc: (idparc) =>
-          ficheInitiale &&
-          nettoyerTexte(idparc) === nettoyerTexte(parc.idparc || parc.id)
-            ? ficheInitiale
-            : chargerFicheParc(idparc),
-        onReserver: afficherBlocageReservationPublique,
-        onPlanning: ouvrirPlanningPublic,
-        onPartager: (parcCible, typePartage) =>
-          partagerFicheParc(parcCible, typePartage),
-        onOuvrirFicheParc: ouvrirFicheParcDepuisCarte,
-        onOuvrirPlanningParc: ouvrirPlanningPublic,
-        onReserverParc: afficherBlocageReservationPublique,
-        onVueChange: (vue, parcCible) => {
+        onVueChange: async (vue, parcCible, api) => {
           shift.dataset.lcdpShiftVue = vue;
-          document.title =
-            nomParcAffiche(parcCible?.nom || parcCible?.nomparc || "Parc") +
-            " - La Clé du Parc";
+          if (typeof options.onVueChange === "function") await options.onVueChange(vue, parcCible, api);
         }
       }
     );
@@ -377,14 +364,36 @@
     shift.classList.remove("lcdp-fiche-parc-public__en-chargement");
     attente.remove();
 
-    const nom = parc.nom || "Parc";
-    document.title = nomParcAffiche(nom) + " - La Clé du Parc";
-    appliquerRoutesSite(slot);
+    (options.appliquerRoutes || appliquerRoutesSite)(slot);
+    return controleur;
   }
 
-  // En aperçu ADMIN, une photographie n’existe que si sa ressource réelle se charge.
+  async function afficherFicheParc(parc, ficheInitiale = null) {
+    const slot = document.getElementById("lcdp-fiche-parc-slot");
+    await monterPageFicheParcDansConteneur(slot, parc, {
+      vueInitiale: new URLSearchParams(window.location.search).get("vue") === "carte" ? "carte" : "fiche",
+      templateCardParc: etatInteraction.templateCardParc,
+      chargerFicheParc: (idparc) =>
+        ficheInitiale &&
+        nettoyerTexte(idparc) === nettoyerTexte(parc.idparc || parc.id)
+          ? ficheInitiale
+          : chargerFicheParc(idparc),
+      onReserver: afficherBlocageReservationPublique,
+      onPlanning: ouvrirPlanningPublic,
+      onPartager: (parcCible, typePartage) => partagerFicheParc(parcCible, typePartage),
+      onOuvrirFicheParc: ouvrirFicheParcDepuisCarte,
+      onOuvrirPlanningParc: ouvrirPlanningPublic,
+      onReserverParc: afficherBlocageReservationPublique,
+      onVueChange: (vue, parcCible) => {
+        document.title = nomParcAffiche(parcCible?.nom || parcCible?.nomparc || "Parc") + " - La Clé du Parc";
+      }
+    });
+    document.title = nomParcAffiche(parc.nom || "Parc") + " - La Clé du Parc";
+  }
+
+  // Sans substitution, une photographie n’existe que si sa ressource réelle se charge.
   // Aucun remplacement par cardlogo, ni texte de substitution.
-  async function verifierPhotoFicheAdmin(src, options) {
+  async function verifierPhotoFiche(src, options) {
     if (!src || src === construireUrlObjetFiche(options, "/IMAG/PARC/cardlogo.webp")) return false;
     return new Promise(resolve => {
       const image = new Image();
@@ -427,7 +436,7 @@
     }
 
     fiche.classList.add("lcdp-box-fiche-parc--shift-detail");
-    const apercuAdmin = normaliserModeUsagePlanning(options) === MODE_USAGE_ADMIN;
+    const sansSubstitution = options.sansSubstitution === true;
 
     const nom = nettoyerTexte(
       parc?.nom || parc?.nomparc || "Parc"
@@ -476,7 +485,8 @@
     );
     // Le contenu reste identique ; seule la carte est déplacée dans une vue
     // distincte lorsque le parcours commun fournit son action Carte.
-    const carteDansVueDediee = typeof options.onCarte === "function";
+    const carteDisponible = !sansSubstitution || (parc?.validcarte === true && parc?.latparc != null && parc?.lngparc != null);
+    const carteDansVueDediee = typeof options.onCarte === "function" && carteDisponible;
     if (carteDansVueDediee) {
       carteSlot?.closest(".lcdp-box-fiche-parc__section--map")?.remove();
     }
@@ -548,9 +558,12 @@
       boutonLeParc.remove();
     }
 
+    if (options.partageAutorise === false) boutonPartager?.remove();
+    if (!carteDisponible) boutonCarte?.remove();
     if (titrePresentation) {
       monterBandeauLeParc(titrePresentation, [
-        carteDansVueDediee ? boutonCarte : null, boutonPartager
+        carteDansVueDediee ? boutonCarte : null,
+        options.partageAutorise === false ? null : boutonPartager
       ]);
       const actionsEntete = fiche.querySelector("[data-lcdp-fiche-parc-actions]");
       if (actionsEntete && !actionsEntete.childElementCount) actionsEntete.remove();
@@ -627,18 +640,18 @@
     );
 
     // La première photographie devient l'en-tête, sans répétition dans la galerie.
-    const editorialPublic = apercuAdmin ? {photoseditorial:parc?.photoseditorial || {},accesfiche:parc?.accesfiche || null} : await obtenirEditorialPublicParc(parc);
+    const editorialPublic = sansSubstitution ? {photoseditorial:parc?.photoseditorial || {},accesfiche:parc?.accesfiche || null} : await obtenirEditorialPublicParc(parc);
     const photoPrincipale = fiche.querySelector("[data-lcdp-fiche-parc-photo-principale]");
     const photoEntete = photoPrincipale?.closest(".lcdp-box-fiche-parc__photo-entete");
     const srcPrincipale = photoPrincipale ? construireUrlImageCardParcFiche(options, parc) : "";
-    const photoReelle = !apercuAdmin || await verifierPhotoFicheAdmin(srcPrincipale, options);
+    const photoReelle = !sansSubstitution || await verifierPhotoFiche(srcPrincipale, options);
     if (photoPrincipale && photoEntete && photoReelle) {
       fiche.classList.add("lcdp-box-fiche-parc--photo-entete");
       const editorial = editorialPublic.photoseditorial?.["card1.webp"] || {};
       photoPrincipale.alt = String(editorial.alt || "Photographie du parc " + nom);
       const secours = construireUrlObjetFiche(options, "/IMAG/PARC/cardlogo.webp");
       photoPrincipale.addEventListener("error", () => {
-        if (apercuAdmin) {
+        if (sansSubstitution) {
           fiche.classList.remove("lcdp-box-fiche-parc--photo-entete");
           photoPrincipale.remove();
           return;
@@ -663,20 +676,20 @@
         presentation.after(complement);
       }
     }
-    if (apercuAdmin && !photoReelle) photoPrincipale?.remove();
-    await ajouterGalerieParc(galerieSlot, parc, options, photoPrincipale ? 2 : 1, 4);
+    if (sansSubstitution && !photoReelle) photoPrincipale?.remove();
+    await ajouterGalerieParc(galerieSlot, parc, options, photoPrincipale && photoReelle ? 2 : 1, 4);
     const parcAvecAccesFiche = editorialPublic.accesfiche
       ? { ...parc, accesfiche: editorialPublic.accesfiche }
       : parc;
     if (!carteDansVueDediee) {
-      if (apercuAdmin && (parc?.validcarte !== true || parc?.latparc == null || parc?.lngparc == null)) {
+      if (sansSubstitution && (parc?.validcarte !== true || parc?.latparc == null || parc?.lngparc == null)) {
         carteSlot?.closest(".lcdp-box-fiche-parc__section")?.remove();
       } else {
         await ajouterCarteParc(carteSlot, parc, options);
       }
     }
 
-    if (apercuAdmin) {
+    if (sansSubstitution) {
       const renseigner = (element, texte, conserver = false) => {
         if (!element) return;
         const valeur = typeof texte === "string" ? texte.trim() : "";
@@ -685,7 +698,7 @@
         else if (!conserver) element.closest(".lcdp-box-fiche-parc__section")?.remove();
       };
       const complementPhoto = photoReelle && ["titre","legende","texte"].some(c => String(editorialPublic.photoseditorial?.["card1.webp"]?.[c] || "").trim());
-      renseigner(presentation, parc?.prez, complementPhoto);
+      renseigner(presentation, parc?.prez, complementPhoto || carteDansVueDediee || options.partageAutorise !== false);
       renseigner(ouverture, parc?.texteOuvertureMois);
       renseigner(exterieur, parc?.exterieur);
       renseigner(espaceReserve, construireTexteZonesReserveesParc(parcAvecAccesFiche));
@@ -693,7 +706,7 @@
       const departement = nettoyerDepartement(parc?.dptmt);
       const dossier = String(parc?.nom || "").trim().replace(/\s+/g,"_");
       const srcEntree = departement && dossier ? construireUrlObjetFiche(options,"/IMAG/ACCESPARC/"+encodeURIComponent(departement)+"/"+encodeURIComponent(dossier)+"/entree1.webp") : "";
-      const entreeReelle = imageEntree && await verifierPhotoFicheAdmin(srcEntree, options);
+      const entreeReelle = imageEntree && await verifierPhotoFiche(srcEntree, options);
       if (entreeReelle) {
         imageEntree.alt = "Entrée du parc " + nom;
         imageEntree.addEventListener("error",()=>imageEntree.closest(".lcdp-box-fiche-parc__galerie")?.remove(),{once:true});
@@ -796,7 +809,8 @@
     // Le même bandeau que sur la fiche remplace la barre de gros boutons.
     const titreBandeau = carteSection.querySelector("h3");
     if (!titreBandeau) throw new Error("Titre du bandeau Carte indisponible.");
-    monterBandeauLeParc(titreBandeau, [retourFiche, partager]);
+    if (options.partageAutorise === false) partager.remove();
+    monterBandeauLeParc(titreBandeau, [retourFiche, options.partageAutorise === false ? null : partager]);
     actions.remove();
     carteSection.querySelector("[data-lcdp-fiche-parc-map-departement]")?.remove();
 
@@ -961,6 +975,7 @@
     }
 
     async function partager(parc, typePartage) {
+      if (options.partageAutorise === false) return;
       const action =
         typeof options.onPartager === "function"
           ? options.onPartager
@@ -1583,8 +1598,8 @@
       parc?.nom || parc?.nomparc || "Parc"
     ) || "Parc";
     const cartes = [];
-    const apercuAdmin = normaliserModeUsagePlanning(options) === MODE_USAGE_ADMIN;
-    const editorialPhoto = apercuAdmin ? parc?.photoseditorial || {} : await obtenirPhotoEditorialParc(parc);
+    const sansSubstitution = options.sansSubstitution === true;
+    const editorialPhoto = sansSubstitution ? parc?.photoseditorial || {} : await obtenirPhotoEditorialParc(parc);
 
     for (let index = premierIndex; index <= dernierIndex; index += 1) {
       const numero = String(index).padStart(2, "0");
@@ -1593,7 +1608,7 @@
 
       const metadonnees = editorialPhoto[fichierImage] || {};
       cartes.push({
-        sansImageSecours: apercuAdmin,
+        sansImageSecours: sansSubstitution,
         titre: String(metadonnees.titre || ""),
         imageSrc: construireUrlImageGalerieFiche(
           options,
@@ -1606,8 +1621,8 @@
       });
     }
 
-    const cartesReelles = apercuAdmin ? (await Promise.all(cartes.map(async carte => await verifierPhotoFicheAdmin(carte.imageSrc, options) ? carte : null))).filter(Boolean) : cartes;
-    if (apercuAdmin && !cartesReelles.length) {
+    const cartesReelles = sansSubstitution ? (await Promise.all(cartes.map(async carte => await verifierPhotoFiche(carte.imageSrc, options) ? carte : null))).filter(Boolean) : cartes;
+    if (sansSubstitution && !cartesReelles.length) {
       slot.closest(".lcdp-box-fiche-parc__section")?.remove();
       return;
     }
@@ -2191,7 +2206,18 @@
         );
 
         const imageDefaut = construireUrlObjetFiche(options, "/IMAG/PARC/cardlogo.webp");
+        if (options.sansSubstitution === true && !(await verifierPhotoFiche(src, options))) {
+          if (carteDetruite || numero !== numeroCard) return;
+          cardSlot.replaceChildren();
+          cardSlot.hidden = true;
+          return;
+        }
+        if (carteDetruite || numero !== numeroCard) return;
         image.addEventListener("error", () => {
+          if (options.sansSubstitution === true) {
+            if (numero === numeroCard) { cardSlot.replaceChildren(); cardSlot.hidden = true; }
+            return;
+          }
           if (image.src !== new URL(imageDefaut, document.baseURI).href) {
             image.src = imageDefaut;
           } else if (media) {
