@@ -68,12 +68,12 @@
     const rafraichir=bouton("Actualiser le dossier",()=>operation({action:"lire"}));
     zone.replaceChildren(rafraichir,etat,contenu);
     function verifier(v){
-      if(v?.success!==true||v.admin!==admin||!uuid(v.idparc)||!Array.isArray(v.rubriques)||v.rubriques.length!==14||new Set(v.rubriques.map(r=>r.id)).size!==14||v.rubriques.some(r=>typeof r.titre!=="string"||typeof r.html!=="string"||!sha(r.empreinte_rubrique)||typeof r.controle!=="boolean"||!Array.isArray(r.pieces)||r.pieces.some(p=>!verifierPiece(p))))throw Error("Les 14 rubriques du dossier ne sont pas confirmées.");
+      if(v?.success!==true||v.admin!==admin||!uuid(v.idparc)||!Array.isArray(v.rubriques)||v.rubriques.length<2||v.rubriques.length>40||v.rubriques[0]?.id!=="identite-contractuelle"||new Set(v.rubriques.map(r=>r.id)).size!==v.rubriques.length||v.rubriques.some(r=>typeof r.titre!=="string"||typeof r.html!=="string"||!sha(r.empreinte_rubrique)||typeof r.controle!=="boolean"||!Array.isArray(r.pieces)||r.pieces.some(p=>!verifierPiece(p))))throw Error("Les rubriques du dossier ne sont pas confirmées.");
       if(d&&d.idparc!==v.idparc)throw Error("Périmètre Parc modifié.");
     }
     async function operation(body){
       if(occupe)return;occupe=true;const controles=[...zone.querySelectorAll("button,input,textarea")];controles.forEach(n=>n.disabled=true);etat.textContent="Lecture du dossier…";
-      try{const v=await requete(body);verifier(v);d=v;afficher();etat.textContent=d.rubriques.filter(r=>r.controle).length+" / 14 rubriques contrôlées par ADMIN.";}
+      try{const v=await requete(body);verifier(v);d=v;afficher();etat.textContent=d.rubriques.filter(r=>r.controle).length+" / "+d.rubriques.length+" rubriques contrôlées par ADMIN.";}
       catch(e){etat.textContent=e.message||"Action non confirmée.";}
       finally{occupe=false;controles.forEach(n=>n.disabled=false);}
     }
