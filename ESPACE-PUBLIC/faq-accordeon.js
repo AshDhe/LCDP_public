@@ -14,6 +14,9 @@
         if (node.nodeType !== 1 || dangereuses.has(node.tagName)) continue;
         if (!autorisees.has(node.tagName)) { copier(node, cible); continue; }
         const element = document.createElement(node.tagName.toLowerCase());
+        if (node.tagName === "BR" && node.getAttribute("data-lcdp-soft-break") === "true") {
+          element.setAttribute("data-lcdp-soft-break", "true");
+        }
         if (node.tagName === "A") {
           let href = String(node.getAttribute("data-site-href") || node.getAttribute("href") || "").trim();
           if (href.startsWith("/") && !href.startsWith("//")) {
