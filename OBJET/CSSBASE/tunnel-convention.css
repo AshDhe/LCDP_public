@@ -63,6 +63,34 @@
   display: none !important;
 }
 
+/* En-tête fixe et largeur identique avec ou sans défilement.
+   Le wrapper commun conserve sa hauteur et ses dimensions. */
+.lcdp-tunnel-convention #lcdp-signature-page > #lcdp-signature-entete-slot {
+  box-sizing: border-box;
+  flex: 0 1 auto;
+  width: 100%;
+  min-width: 0;
+  max-height: 50%;
+  padding: 20px 20px 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+  background: var(--lcdp-color-surface);
+}
+.lcdp-tunnel-convention #lcdp-signature-page:has(> #lcdp-signature-entete-slot) > .lcdp-site-main {
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+}
+.lcdp-tunnel-convention #lcdp-signature-page:has(> #lcdp-signature-entete-slot) > .lcdp-site-main > .lcdp-page-section {
+  padding-top: 16px;
+}
+@media (max-width: 360px) {
+  .lcdp-tunnel-convention #lcdp-signature-page > #lcdp-signature-entete-slot {
+    padding: 14px 14px 0;
+  }
+}
+
 /* Composition du tunnel : les composants partagés conservent leurs propriétaires. */
 .lcdp-tunnel-convention #lcdp-signature-articles:not([hidden]) {
   display: flex;
