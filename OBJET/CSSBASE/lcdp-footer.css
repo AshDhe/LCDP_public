@@ -1,6 +1,4 @@
-/* LCDP — objet commun FOOTER (HTMLBASE/02-footer.html).
-   Géométrie, liens et séparateurs : source de référence du footer.
-   Référence historique : 50 px, deux rangées de 24 px, texte de 11 px. */
+/* LCDP — Footer commun : présentation et comportement du composant. */
 
 .lcdp-box-footer {
   box-sizing: border-box;
@@ -47,20 +45,20 @@
   align-items: center;
   justify-content: center;
   flex-wrap: nowrap;
-  gap: clamp(6px, 2vw, 16px);
+  gap: 16px;
   width: 100%;
   max-width: var(--lcdp-page-width, 100%);
   height: 100%;
   margin: 0 auto;
   padding: 0 10px;
   color: #94a3b8;
-  font: 500 11px/14px var(--lcdp-font-main, Arial, sans-serif);
+  font: 500 11px/1.5 var(--lcdp-font-main, Arial, sans-serif);
 }
 :is(.lcdp-app-wrapper, .public-home__app) .lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner {
   max-width: none;
 }
 
-/* Liens et boutons : même boîte, même ligne de base, aucun style de bouton métier. */
+/* Les commandes du footer utilisent leur propre présentation. */
 .lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner :is(a, button) {
   box-sizing: border-box;
   appearance: none;
@@ -70,7 +68,6 @@
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
-  align-self: center;
   justify-content: center;
   width: auto;
   min-width: 0;
@@ -83,20 +80,17 @@
   background: transparent;
   box-shadow: none;
   color: #94a3b8;
-  font: 500 11px/14px var(--lcdp-font-main, Arial, sans-serif);
+  font: 500 11px/1.5 var(--lcdp-font-main, Arial, sans-serif);
   letter-spacing: normal;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
 }
-
-/* Les deux séparateurs ont exactement la même boîte et le même point. */
 .lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner .lcdp-box-footer__separator {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  align-self: center;
   width: auto;
   height: 14px;
   min-height: 0;
@@ -113,95 +107,79 @@
   font: 500 11px/14px var(--lcdp-font-main, Arial, sans-serif);
 }
 
-/* Deux rangées compactes : les deux lignes partagent les mêmes trois colonnes. */
-.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner:has(> .lcdp-box-footer__protection, > .lcdp-box-footer__second-row) {
+/* Deux rangées indépendantes, centrées dans la largeur du footer. */
+.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner:has(> .lcdp-box-footer__first-row) {
+  flex-direction: column;
+  gap: 0;
+}
+.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner > :is(.lcdp-box-footer__first-row, .lcdp-box-footer__second-row) {
+  box-sizing: border-box;
+  display: flex;
+  flex: 0 0 24px;
+  width: 100%;
+  height: 24px;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(6px, 2vw, 16px);
+}
+.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner > .lcdp-box-footer__first-row {
+  align-items: flex-end;
+}
+.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner > :is(.lcdp-box-footer__first-row, .lcdp-box-footer__second-row) > :is(a, button) {
+  height: 24px;
+  min-height: 24px;
+  padding: 0;
+  font: 500 11px/14px var(--lcdp-font-main, Arial, sans-serif);
+  align-items: flex-start;
+}
+.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner > .lcdp-box-footer__first-row > :is(a, button) {
+  align-items: flex-end;
+}
+.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner > .lcdp-box-footer__first-row > .lcdp-box-footer__separator {
+  margin-bottom: 2px;
+}
+
+/* Les fragments déjà chargés restent utilisables pendant la diffusion du composant. */
+.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner:not(:has(> .lcdp-box-footer__first-row)):has(> .lcdp-box-footer__protection, > .lcdp-box-footer__second-row) {
   display: grid;
   grid-template-columns: max-content max-content max-content;
   grid-template-rows: 24px 24px;
   justify-content: center;
   align-content: center;
-  column-gap: clamp(6px, 2vw, 16px);
-  row-gap: 0;
+  gap: 0 clamp(6px, 2vw, 16px);
 }
-.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner:has(> .lcdp-box-footer__protection, > .lcdp-box-footer__second-row) > :is(a, button) {
+.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner:not(:has(> .lcdp-box-footer__first-row)):has(> .lcdp-box-footer__protection, > .lcdp-box-footer__second-row) > :is(a, button) {
   grid-row: 1;
   height: 24px;
   min-height: 24px;
+  line-height: 14px;
   align-items: flex-end;
   align-self: stretch;
 }
-.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner > a:first-child {
-  grid-column: 1;
-  justify-self: end;
-}
-.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner > .lcdp-box-footer__separator {
+.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner:not(:has(> .lcdp-box-footer__first-row)):has(> .lcdp-box-footer__protection, > .lcdp-box-footer__second-row) > .lcdp-box-footer__separator {
   grid-row: 1;
-  grid-column: 2;
-  justify-self: center;
-}
-.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner:has(> .lcdp-box-footer__protection, > .lcdp-box-footer__second-row) > .lcdp-box-footer__separator {
   align-self: end;
+  margin: 0 0 2px;
 }
-.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner > :is([data-lcdp-footer-verification], button[popovertarget="lcdp-footer-verification-info"]) {
-  grid-column: 3;
-  justify-self: start;
-}
-.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner > .lcdp-box-footer__retour {
-  display: none;
-}
-
-/* Public : protection centrée seule. Compatibilité avec le fragment à lien direct. */
-.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner > .lcdp-box-footer__second-row {
+.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner:not(:has(> .lcdp-box-footer__first-row)) > .lcdp-box-footer__second-row {
   grid-row: 2;
   grid-column: 1 / -1;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  align-self: start;
-  height: 24px;
 }
-.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner > .lcdp-box-footer__second-row > :is(a, button),
-.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner:has(> .lcdp-box-footer__protection) > .lcdp-box-footer__protection {
+.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner > .lcdp-box-footer__protection {
   grid-row: 2;
   grid-column: 1 / -1;
-  justify-self: center;
-  align-self: start;
-  height: 24px;
-  min-height: 24px;
   align-items: flex-start;
 }
-
-/* Espace privé : les éléments de la seconde ligne utilisent les colonnes communes.
-   Pas de second calcul de largeur ni de centrage indépendant. */
-.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner > .lcdp-box-footer__second-row:has(> [data-lcdp-footer-confidentialite]:not([hidden])) {
-  display: contents;
-}
-.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner > .lcdp-box-footer__second-row:has(> [data-lcdp-footer-confidentialite]:not([hidden])) > .lcdp-box-footer__protection {
-  grid-column: 1;
-  justify-self: end;
-}
-.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner > .lcdp-box-footer__second-row > .lcdp-box-footer__separator {
-  grid-row: 2;
-  grid-column: 2;
-  align-self: start;
-  justify-self: center;
-}
-.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner > .lcdp-box-footer__second-row > [data-lcdp-footer-confidentialite] {
-  grid-column: 3;
-  justify-self: start;
-}
+.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner > .lcdp-box-footer__retour,
 .lcdp-box-footer [data-lcdp-footer-confidentialite][hidden],
 .lcdp-box-footer [data-lcdp-footer-confidentialite-separator][hidden] {
   display: none !important;
 }
 
 .lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner :is(a, button):is(:hover, :focus-visible) {
-  color: var(--lcdp-color-primary);
+  color: #475569;
   text-decoration: underline;
   text-underline-offset: 4px;
-}
-:is(.lcdp-app-wrapper, .public-home__app) .lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner :is(a, button):is(:hover, :focus-visible) {
-  color: #475569;
 }
 .lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner :is(a, button):active,
 .lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner :is(a, button):focus:not(:focus-visible) {
@@ -214,7 +192,7 @@
   outline-offset: 2px;
 }
 
-/* Contexte document juridique. */
+/* Documents juridiques. */
 :where(html[data-lcdp-css~="c083"]) body.lcdp-page-document-legal .lcdp-app-wrapper > #lcdp-footer-slot {
   border-top-color: var(--lcdp-color-border);
 }
@@ -228,7 +206,7 @@
   color: var(--lcdp-color-border-strong);
 }
 
-/* Variante Parc : une seule ligne et accent de l'espace. */
+/* Footer Parc. */
 html[data-lcdp-espace="parc"] .lcdp-box-footer.lcdp-box-footer--parc[data-lcdp-box-footer] > .lcdp-box-footer__inner > :is(a, button) {
   color: var(--lcdp-color-espace-accent-hover);
 }
@@ -236,35 +214,27 @@ html[data-lcdp-espace="parc"] .lcdp-box-footer.lcdp-box-footer--parc[data-lcdp-b
   color: var(--lcdp-color-espace-accent);
 }
 
-/* Audit transversal — lot 6 bis : règles par objet cible. */
-/* Origine : lcdp-central-mobile-first.css, ligne 14680 */
 :where(html[data-lcdp-css~="c021"]) .lcdp-page-cle-du-parc.is-cle-active #lcdp-footer-slot,
 :where(html[data-lcdp-css~="c021"]) .lcdp-page-cle-du-parc.is-cle-checkout #lcdp-footer-slot {
   display: none;
 }
 
 
-/* Audit transversal — lot 8 : navigation, menus et footer. */
-/* Origine : lcdp-wrapper.css, ligne 281 */
 .lcdp-app-wrapper.lcdp-app-wriper--sans > :is(#lcdp-footer-slot, .lcdp-box-footer) {
   display: none !important;
 }
 
-/* Origine : lcdp-wrapper.css, ligne 425 */
 body.lcdp-security-tunnel #lcdp-footer-slot { display: none !important; }
 
-/* Origine : lcdp-central-mobile-first.css, ligne 1648 */
 body.lcdp-page-reserver #lcdp-footer-slot {
   height: var(--lcdp-reserver-footer-height, 56px) !important;
   flex: 0 0 auto;
 }
 
-/* Origine : lcdp-central-mobile-first.css, ligne 1653 */
 body.lcdp-page-reserver .lcdp-box-wraper-footer__actions[hidden] {
   display: none !important;
 }
 
-/* Origine : lcdp-central-mobile-first.css, ligne 1657 */
 body.lcdp-page-reserver .lcdp-box-wraper-footer__actions {
   position: fixed;
   left: 0;
@@ -279,12 +249,10 @@ body.lcdp-page-reserver .lcdp-box-wraper-footer__actions {
   pointer-events: none;
 }
 
-/* Origine : lcdp-central-mobile-first.css, ligne 1671 */
 body.lcdp-page-reserver .lcdp-box-wraper-footer__actions > * {
   pointer-events: auto;
 }
 
-/* Origine : lcdp-central-mobile-first.css, ligne 1680 */
 @media (max-width: 767px) {
 body.lcdp-page-reserver .lcdp-box-wraper-footer__actions {
     padding: 8px var(--lcdp-space-2) 6px;
@@ -293,18 +261,15 @@ body.lcdp-page-reserver .lcdp-box-wraper-footer__actions {
 
 
 
-/* Origine : lcdp-central-mobile-first.css, ligne 13614 */
 :where(html[data-lcdp-css~="c039"]) body.lcdp-page-reserver #lcdp-footer-slot {
   height: var(--lcdp-reserver-footer-height, 56px) !important;
   flex: 0 0 auto;
 }
 
-/* Origine : lcdp-central-mobile-first.css, ligne 13618 */
 :where(html[data-lcdp-css~="c039"]) body.lcdp-page-reserver .lcdp-box-wraper-footer__actions[hidden] {
   display: none !important;
 }
 
-/* Origine : lcdp-central-mobile-first.css, ligne 13621 */
 :where(html[data-lcdp-css~="c039"]) body.lcdp-page-reserver .lcdp-box-wraper-footer__actions {
   position: fixed;
   left: 0;
@@ -319,12 +284,10 @@ body.lcdp-page-reserver .lcdp-box-wraper-footer__actions {
   pointer-events: none;
 }
 
-/* Origine : lcdp-central-mobile-first.css, ligne 13634 */
 :where(html[data-lcdp-css~="c039"]) body.lcdp-page-reserver .lcdp-box-wraper-footer__actions > * {
   pointer-events: auto;
 }
 
-/* Origine : lcdp-central-mobile-first.css, ligne 13641 */
 @media (max-width: 767px) {
 :where(html[data-lcdp-css~="c039"]) body.lcdp-page-reserver .lcdp-box-wraper-footer__actions {
     padding: 8px var(--lcdp-space-2) 6px;
