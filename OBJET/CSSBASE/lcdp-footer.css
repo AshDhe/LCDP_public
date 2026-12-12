@@ -1,207 +1,77 @@
 /* LCDP — objet commun FOOTER (HTMLBASE/02-footer.html).
-   Structure, commandes et liens du footer ; actions de réservation ancrées au footer. */
+   Géométrie, liens et séparateurs : source de référence du footer.
+   Référence historique : 50 px, deux rangées de 24 px, texte de 11 px. */
 
 .lcdp-box-footer {
-  height: 50px;
-  background: #fff;
+  box-sizing: border-box;
   position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: auto 0 0;
   z-index: 2500;
   width: 100%;
+  height: 50px;
+  margin: 0;
+  padding: 0;
   border-top: 1px solid var(--lcdp-color-border);
-}
-#lcdp-footer-slot {
-  height: 50px;
-  flex: 0 0 auto;
-}
-.lcdp-box-footer__inner {
-  height: 50px;
-  padding: 0 10px;
-  width: 100%;
-  max-width: var(--lcdp-page-width);
-  margin-inline: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-
-.lcdp-app-wrapper > #lcdp-footer-slot {
-  position: relative;
-  flex: 0 0 50px;
-  width: 100%;
-  height: 50px;
-  border-top: 1px solid #f1f5f9;
   background: #fff;
 }
-.lcdp-app-wrapper .lcdp-box-footer {
-  position: relative;
-  inset: auto;
-  width: 100%;
-  border: 0;
-}
-.lcdp-app-wrapper .lcdp-box-footer__inner {
-  width: 100%;
-  max-width: none;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-@media (min-width: 768px) {
-  .lcdp-box-footer__inner {
-    padding-inline: var(--lcdp-page-padding-desktop);
-  }
-}
-.lcdp-box-footer__inner {
-  gap: 0 .5rem;
-  flex-wrap: nowrap;
+#lcdp-footer-slot {
   box-sizing: border-box;
-}
-
-@media (max-width: 380px) {
-  .lcdp-box-footer__inner {
-    column-gap: .35rem;
-  }
-  
-}
-
-.lcdp-box-footer__separator {
-  display: inline-flex;
-  align-items: center;
-  height: 44px;
-  color: var(--lcdp-color-text-muted);
+  height: 50px;
   flex: 0 0 auto;
 }
-
-.lcdp-box-footer__inner > .lcdp-box-footer__separator {
-  display: block;
-  width: 1px;
-  height: .9rem;
-  min-height: 0;
-  margin: 0 .35rem;
-  padding: 0;
-  align-self: center;
-  background: var(--lcdp-color-text-muted, #666);
-  font-size: 0;
-  line-height: 0;
-}
-
-@media (min-width: 640px) {
-  
-}
 :is(.lcdp-app-wrapper, .public-home__app) > #lcdp-footer-slot {
-  box-sizing: border-box;
+  position: relative;
   display: block;
   flex: 0 0 50px;
   width: 100%;
-  height: 50px;
   min-height: 50px;
   margin-top: auto;
   padding: 0;
   border-top: 1px solid #f1f5f9;
   background: #fff;
 }
-:is(.lcdp-app-wrapper, .public-home__app) #lcdp-footer-slot > .lcdp-box-footer {
+:is(.lcdp-app-wrapper, .public-home__app) .lcdp-box-footer {
   position: relative;
   inset: auto;
-  box-sizing: border-box;
   width: 100%;
+  border: 0;
+}
+:is(.lcdp-app-wrapper, .public-home__app) #lcdp-footer-slot > .lcdp-box-footer {
   height: 49px;
   min-height: 49px;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: #fff;
 }
-:is(.lcdp-app-wrapper, .public-home__app) .lcdp-box-footer__inner {
+
+.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner {
   box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: nowrap;
-  gap: 16px;
+  gap: clamp(6px, 2vw, 16px);
   width: 100%;
-  max-width: none;
-  height: 49px;
-  min-height: 49px;
-  margin: 0;
+  max-width: var(--lcdp-page-width, 100%);
+  height: 100%;
+  margin: 0 auto;
   padding: 0 10px;
   color: #94a3b8;
-  font: 500 11px/1.5 var(--lcdp-font-main);
+  font: 500 11px/14px var(--lcdp-font-main, Arial, sans-serif);
+}
+:is(.lcdp-app-wrapper, .public-home__app) .lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner {
+  max-width: none;
 }
 
-
-:is(.lcdp-app-wrapper, .public-home__app) .lcdp-box-footer__inner > .lcdp-box-footer__separator {
-  display: inline-flex;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  width: auto;
-  height: auto;
-  min-height: 0;
-  margin: 0;
-  padding: 0;
-  background: transparent;
-  color: transparent;
-  font-size: 0;
-  line-height: 1;
-}
-:is(.lcdp-app-wrapper, .public-home__app) .lcdp-box-footer__separator::before {
-  content: "•";
-  color: #e2e8f0;
-  font: 500 11px/1 var(--lcdp-font-main);
-}
-
-/* Espacement des contenus juridiques du footer. */
-
-
-
-/* Contexte document juridique. */
-:where(html[data-lcdp-css~="c083"]) body.lcdp-page-document-legal .lcdp-app-wrapper > #lcdp-footer-slot {
-  border-top-color: var(--lcdp-color-border);
-}
-:where(html[data-lcdp-css~="c083"]) body.lcdp-page-document-legal .lcdp-app-wrapper .lcdp-box-footer__inner {
-  color: var(--lcdp-color-text-muted);
-}
-
-:where(html[data-lcdp-css~="c083"]) body.lcdp-page-document-legal .lcdp-app-wrapper .lcdp-box-footer__separator::before {
-  color: var(--lcdp-color-border-strong);
-}
-
-/* Attente de la vérification. */
-
-
-
-
-
-/* Footer commun : géométrie, liens et séparateurs du composant.
-   Référence historique : deux rangées de 24 px, textes de 11 px.
-   Les règles sont bornées au footer pour rester indépendantes des boutons génériques. */
-footer.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner {
-  gap: 0 clamp(6px, 2vw, 16px);
-}
-
-footer.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner :is(a, button) {
+/* Liens et boutons : même boîte, même ligne de base, aucun style de bouton métier. */
+.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner :is(a, button) {
+  box-sizing: border-box;
   appearance: none;
   -webkit-appearance: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
   position: static;
   transform: none;
+  display: inline-flex;
   flex: 0 0 auto;
+  align-items: center;
+  align-self: center;
+  justify-content: center;
   width: auto;
   min-width: 0;
   height: 44px;
@@ -213,18 +83,20 @@ footer.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner :is(a, bu
   background: transparent;
   box-shadow: none;
   color: #94a3b8;
-  font: 500 11px/14px var(--lcdp-font-main);
+  font: 500 11px/14px var(--lcdp-font-main, Arial, sans-serif);
   letter-spacing: normal;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
 }
 
-footer.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner .lcdp-box-footer__separator {
+/* Les deux séparateurs ont exactement la même boîte et le même point. */
+.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner .lcdp-box-footer__separator {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
+  align-self: center;
   width: auto;
   height: 14px;
   min-height: 0;
@@ -235,14 +107,14 @@ footer.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner .lcdp-box
   font-size: 0;
   line-height: 0;
 }
-
-footer.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner .lcdp-box-footer__separator::before {
+.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner .lcdp-box-footer__separator::before {
   content: "•";
   color: #e2e8f0;
-  font: 500 11px/14px var(--lcdp-font-main);
+  font: 500 11px/14px var(--lcdp-font-main, Arial, sans-serif);
 }
 
-footer.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner:has(> .lcdp-box-footer__protection, > .lcdp-box-footer__second-row) {
+/* Deux rangées compactes : les deux lignes partagent les mêmes trois colonnes. */
+.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner:has(> .lcdp-box-footer__protection, > .lcdp-box-footer__second-row) {
   display: grid;
   grid-template-columns: max-content max-content max-content;
   grid-template-rows: 24px 24px;
@@ -251,91 +123,117 @@ footer.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner:has(> .lc
   column-gap: clamp(6px, 2vw, 16px);
   row-gap: 0;
 }
-
-footer.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner:has(> .lcdp-box-footer__protection, > .lcdp-box-footer__second-row) > :is(a, button) {
+.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner:has(> .lcdp-box-footer__protection, > .lcdp-box-footer__second-row) > :is(a, button) {
   grid-row: 1;
   height: 24px;
   min-height: 24px;
   align-items: flex-end;
   align-self: stretch;
 }
-
-footer.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner:has(> .lcdp-box-footer__protection, > .lcdp-box-footer__second-row) > .lcdp-box-footer__separator {
+.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner > a:first-child {
+  grid-column: 1;
+  justify-self: end;
+}
+.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner > .lcdp-box-footer__separator {
   grid-row: 1;
+  grid-column: 2;
+  justify-self: center;
+}
+.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner:has(> .lcdp-box-footer__protection, > .lcdp-box-footer__second-row) > .lcdp-box-footer__separator {
   align-self: end;
 }
-
-footer.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner > .lcdp-box-footer__retour {
+.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner > :is([data-lcdp-footer-verification], button[popovertarget="lcdp-footer-verification-info"]) {
+  grid-column: 3;
+  justify-self: start;
+}
+.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner > .lcdp-box-footer__retour {
   display: none;
 }
 
-/* Deuxième rangée : protection seule en Public, confidentialité en espace privé. */
-footer.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner > .lcdp-box-footer__second-row {
+/* Public : protection centrée seule. Compatibilité avec le fragment à lien direct. */
+.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner > .lcdp-box-footer__second-row {
   grid-row: 2;
   grid-column: 1 / -1;
   display: flex;
   justify-content: center;
   align-items: flex-start;
   align-self: start;
-  gap: clamp(6px, 2vw, 16px);
   height: 24px;
 }
-
-footer.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner > .lcdp-box-footer__second-row > :is(a, button),
-footer.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner:has(> .lcdp-box-footer__protection) > .lcdp-box-footer__protection {
+.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner > .lcdp-box-footer__second-row > :is(a, button),
+.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner:has(> .lcdp-box-footer__protection) > .lcdp-box-footer__protection {
   grid-row: 2;
   grid-column: 1 / -1;
+  justify-self: center;
+  align-self: start;
   height: 24px;
   min-height: 24px;
   align-items: flex-start;
-  align-self: start;
 }
 
-footer.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner > .lcdp-box-footer__second-row > .lcdp-box-footer__separator {
+/* Espace privé : les éléments de la seconde ligne utilisent les colonnes communes.
+   Pas de second calcul de largeur ni de centrage indépendant. */
+.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner > .lcdp-box-footer__second-row:has(> [data-lcdp-footer-confidentialite]:not([hidden])) {
+  display: contents;
+}
+.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner > .lcdp-box-footer__second-row:has(> [data-lcdp-footer-confidentialite]:not([hidden])) > .lcdp-box-footer__protection {
+  grid-column: 1;
+  justify-self: end;
+}
+.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner > .lcdp-box-footer__second-row > .lcdp-box-footer__separator {
+  grid-row: 2;
+  grid-column: 2;
   align-self: start;
+  justify-self: center;
+}
+.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner > .lcdp-box-footer__second-row > [data-lcdp-footer-confidentialite] {
+  grid-column: 3;
+  justify-self: start;
+}
+.lcdp-box-footer [data-lcdp-footer-confidentialite][hidden],
+.lcdp-box-footer [data-lcdp-footer-confidentialite-separator][hidden] {
+  display: none !important;
 }
 
-footer.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner :is(a, button):is(:hover, :focus-visible) {
+.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner :is(a, button):is(:hover, :focus-visible) {
   color: var(--lcdp-color-primary);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-
-footer.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner :is(a, button):active,
-footer.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner :is(a, button):focus:not(:focus-visible) {
+:is(.lcdp-app-wrapper, .public-home__app) .lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner :is(a, button):is(:hover, :focus-visible) {
+  color: #475569;
+}
+.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner :is(a, button):active,
+.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner :is(a, button):focus:not(:focus-visible) {
   background: transparent;
   box-shadow: none;
   outline: none;
 }
-
-footer.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner :is(a, button):focus-visible {
+.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner :is(a, button):focus-visible {
   outline: 2px solid var(--lcdp-color-primary);
   outline-offset: 2px;
 }
 
-:where(html[data-lcdp-css~="c083"]) body.lcdp-page-document-legal footer.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner :is(a, button) {
+/* Contexte document juridique. */
+:where(html[data-lcdp-css~="c083"]) body.lcdp-page-document-legal .lcdp-app-wrapper > #lcdp-footer-slot {
+  border-top-color: var(--lcdp-color-border);
+}
+:where(html[data-lcdp-css~="c083"]) body.lcdp-page-document-legal .lcdp-app-wrapper .lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner :is(a, button) {
   color: var(--lcdp-color-text-muted);
 }
-
-:where(html[data-lcdp-css~="c083"]) body.lcdp-page-document-legal footer.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner :is(a, button):is(:hover, :focus-visible) {
+:where(html[data-lcdp-css~="c083"]) body.lcdp-page-document-legal .lcdp-app-wrapper .lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner :is(a, button):is(:hover, :focus-visible) {
   color: var(--lcdp-color-primary);
 }
-
-:where(html[data-lcdp-css~="c083"]) body.lcdp-page-document-legal footer.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner .lcdp-box-footer__separator::before {
+:where(html[data-lcdp-css~="c083"]) body.lcdp-page-document-legal .lcdp-app-wrapper .lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner .lcdp-box-footer__separator::before {
   color: var(--lcdp-color-border-strong);
 }
 
-html[data-lcdp-espace="parc"] footer.lcdp-box-footer.lcdp-box-footer--parc[data-lcdp-box-footer] > .lcdp-box-footer__inner > :is(a, button) {
+/* Variante Parc : une seule ligne et accent de l'espace. */
+html[data-lcdp-espace="parc"] .lcdp-box-footer.lcdp-box-footer--parc[data-lcdp-box-footer] > .lcdp-box-footer__inner > :is(a, button) {
   color: var(--lcdp-color-espace-accent-hover);
 }
-
-html[data-lcdp-espace="parc"] footer.lcdp-box-footer.lcdp-box-footer--parc[data-lcdp-box-footer] > .lcdp-box-footer__inner .lcdp-box-footer__separator::before {
+html[data-lcdp-espace="parc"] .lcdp-box-footer.lcdp-box-footer--parc[data-lcdp-box-footer] > .lcdp-box-footer__inner .lcdp-box-footer__separator::before {
   color: var(--lcdp-color-espace-accent);
-}
-
-.lcdp-box-footer [data-lcdp-footer-confidentialite][hidden],
-.lcdp-box-footer [data-lcdp-footer-confidentialite-separator][hidden] {
-  display: none !important;
 }
 
 /* Audit transversal — lot 6 bis : règles par objet cible. */
