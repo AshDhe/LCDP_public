@@ -1,5 +1,5 @@
 /* LCDP — objet commun FOOTER (HTMLBASE/02-footer.html).
-   Structure du footer et actions de réservation ancrées au footer. Commandes et liens dans leur feuille propriétaire. */
+   Structure, commandes et liens du footer ; actions de réservation ancrées au footer. */
 
 .lcdp-box-footer {
   height: 50px;
@@ -185,8 +185,64 @@
 
 
 
-/* Footer commun : deux rangées compactes, hauteur et zones cliquables conservées. */
-.lcdp-box-footer .lcdp-box-footer__inner:has(> .lcdp-box-footer__protection, > .lcdp-box-footer__second-row) {
+/* Footer commun : géométrie, liens et séparateurs du composant.
+   Référence historique : deux rangées de 24 px, textes de 11 px.
+   Les règles sont bornées au footer pour rester indépendantes des boutons génériques. */
+footer.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner {
+  gap: 0 clamp(6px, 2vw, 16px);
+}
+
+footer.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner :is(a, button) {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  position: static;
+  transform: none;
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 0;
+  height: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #94a3b8;
+  font: 500 11px/14px var(--lcdp-font-main);
+  letter-spacing: normal;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+footer.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner .lcdp-box-footer__separator {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: 14px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: transparent;
+  font-size: 0;
+  line-height: 0;
+}
+
+footer.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner .lcdp-box-footer__separator::before {
+  content: "•";
+  color: #e2e8f0;
+  font: 500 11px/14px var(--lcdp-font-main);
+}
+
+footer.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner:has(> .lcdp-box-footer__protection, > .lcdp-box-footer__second-row) {
   display: grid;
   grid-template-columns: max-content max-content max-content;
   grid-template-rows: 24px 24px;
@@ -196,13 +252,91 @@
   row-gap: 0;
 }
 
-.lcdp-box-footer .lcdp-box-footer__inner:has(> .lcdp-box-footer__protection, > .lcdp-box-footer__second-row) > .lcdp-box-footer__separator {
+footer.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner:has(> .lcdp-box-footer__protection, > .lcdp-box-footer__second-row) > :is(a, button) {
+  grid-row: 1;
+  height: 24px;
+  min-height: 24px;
+  align-items: flex-end;
+  align-self: stretch;
+}
+
+footer.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner:has(> .lcdp-box-footer__protection, > .lcdp-box-footer__second-row) > .lcdp-box-footer__separator {
   grid-row: 1;
   align-self: end;
-  margin: 0 0 2px;
 }
-.lcdp-box-footer .lcdp-box-footer__inner > .lcdp-box-footer__retour { display: none; }
 
+footer.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner > .lcdp-box-footer__retour {
+  display: none;
+}
+
+/* Deuxième rangée : protection seule en Public, confidentialité en espace privé. */
+footer.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner > .lcdp-box-footer__second-row {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  align-self: start;
+  gap: clamp(6px, 2vw, 16px);
+  height: 24px;
+}
+
+footer.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner > .lcdp-box-footer__second-row > :is(a, button),
+footer.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner:has(> .lcdp-box-footer__protection) > .lcdp-box-footer__protection {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  height: 24px;
+  min-height: 24px;
+  align-items: flex-start;
+  align-self: start;
+}
+
+footer.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner > .lcdp-box-footer__second-row > .lcdp-box-footer__separator {
+  align-self: start;
+}
+
+footer.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner :is(a, button):is(:hover, :focus-visible) {
+  color: var(--lcdp-color-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+footer.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner :is(a, button):active,
+footer.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner :is(a, button):focus:not(:focus-visible) {
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+}
+
+footer.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner :is(a, button):focus-visible {
+  outline: 2px solid var(--lcdp-color-primary);
+  outline-offset: 2px;
+}
+
+:where(html[data-lcdp-css~="c083"]) body.lcdp-page-document-legal footer.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner :is(a, button) {
+  color: var(--lcdp-color-text-muted);
+}
+
+:where(html[data-lcdp-css~="c083"]) body.lcdp-page-document-legal footer.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner :is(a, button):is(:hover, :focus-visible) {
+  color: var(--lcdp-color-primary);
+}
+
+:where(html[data-lcdp-css~="c083"]) body.lcdp-page-document-legal footer.lcdp-box-footer[data-lcdp-box-footer] > .lcdp-box-footer__inner .lcdp-box-footer__separator::before {
+  color: var(--lcdp-color-border-strong);
+}
+
+html[data-lcdp-espace="parc"] footer.lcdp-box-footer.lcdp-box-footer--parc[data-lcdp-box-footer] > .lcdp-box-footer__inner > :is(a, button) {
+  color: var(--lcdp-color-espace-accent-hover);
+}
+
+html[data-lcdp-espace="parc"] footer.lcdp-box-footer.lcdp-box-footer--parc[data-lcdp-box-footer] > .lcdp-box-footer__inner .lcdp-box-footer__separator::before {
+  color: var(--lcdp-color-espace-accent);
+}
+
+.lcdp-box-footer [data-lcdp-footer-confidentialite][hidden],
+.lcdp-box-footer [data-lcdp-footer-confidentialite-separator][hidden] {
+  display: none !important;
+}
 
 /* Audit transversal — lot 6 bis : règles par objet cible. */
 /* Origine : lcdp-central-mobile-first.css, ligne 14680 */
@@ -300,29 +434,6 @@ body.lcdp-page-reserver .lcdp-box-wraper-footer__actions {
 }
 
 
-/* Deuxième ligne : la protection reste centrée seule en Public, accompagnée du lien en Membre. */
-.lcdp-box-footer .lcdp-box-footer__second-row {
-  grid-row: 2;
-  grid-column: 1 / -1;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  gap: clamp(6px, 2vw, 16px);
-  height: 24px;
-}
-.lcdp-box-footer .lcdp-box-footer__second-row > .lcdp-box-footer__separator {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
-  height: 14px;
-  min-height: 0;
-  background: transparent;
-  margin: 0;
-}
-.lcdp-box-footer [data-lcdp-footer-confidentialite][hidden],
-.lcdp-box-footer [data-lcdp-footer-confidentialite-separator][hidden] {
-  display: none !important;
-}
 html[data-lcdp-espace="parc"] .lcdp-app-wrapper #lcdp-footer-slot:has(> .lcdp-box-footer--parc),
 html[data-lcdp-espace="parc"] .lcdp-app-wrapper #lcdp-footer-slot > .lcdp-box-footer--parc {
   background: var(--lcdp-color-espace-accent-soft);
