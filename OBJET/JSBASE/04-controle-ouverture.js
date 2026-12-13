@@ -804,6 +804,7 @@
         if(typeof options.afficherSessionInactive==='function'){
           op.phase='refus';
           await options.afficherSessionInactive(onAffiche);
+          op.phase='affiche';
         }
         onAffiche();return 'non_connecte';
       }
