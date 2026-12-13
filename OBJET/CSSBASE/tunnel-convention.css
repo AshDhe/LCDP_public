@@ -148,7 +148,16 @@
   color: var(--lcdp-color-text-muted);
 }
 .lcdp-tunnel-convention__versions.lcdp-faq {
-  gap: 6px;
+  gap: 16px;
+}
+/* Priorité de lecture : même palette que l’accordéon officiel, indépendamment de son ouverture. */
+.lcdp-tunnel-convention .lcdp-app-wrapper .lcdp-tunnel-convention__versions.lcdp-faq > .lcdp-faq__item[data-lcdp-version="nouvelle"] {
+  border-color: #4f6342;
+  background: #f6f8f5;
+}
+.lcdp-tunnel-convention .lcdp-app-wrapper .lcdp-tunnel-convention__versions.lcdp-faq > .lcdp-faq__item[data-lcdp-version="nouvelle"] .lcdp-faq__question {
+  background: #eef2ec;
+  color: #4f6342;
 }
 /* Lecture contractuelle : reprendre le rythme vertical de l’éditeur ADMIN. */
 .lcdp-tunnel-convention__versions .lcdp-boxtext__content,
