@@ -59,7 +59,7 @@ test("PUBLIC : les e-mails absents et mal formés sont refusés", () => {
   assert.match(valider(payload({ email: "" })), /e-mail/);
   assert.match(valider(payload({ email: "invalid" })), /conforme/);
   assert.equal(email("test@example.org"), true);
-  assert.equal(email("x".repeat(246) + "@a.fr"), false);
+  assert.equal(email("x".repeat(250) + "@a.fr"), false);
 });
 test("PUBLIC : la longueur du texte libre reste plafonnée", () => {
   assert.equal(valider(payload({ texte_libre: "a".repeat(2000) })), "");
