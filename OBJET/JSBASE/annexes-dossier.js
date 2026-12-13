@@ -78,8 +78,8 @@
       if(d&&d.idparc!==v.idparc)throw Error("Périmètre Parc modifié.");
       if(admin&&v.rubriques.some(r=>r.id!=="identite-contractuelle"&&typeof r.complement_admin!=="string"))throw Error("Enregistrement du texte LCDP indisponible : service documentaire non confirmé.");
     }
-    function bilan(){return d.rubriques.filter(r=>r.controle).length+" / "+d.rubriques.length+" rubriques contrôlées par ADMIN.";}
-    function statut(r){return r.controle?"Contrôlée":r.demande?"Complément demandé":"À contrôler";}
+    function bilan(){return d.rubriques.length+" rubriques dans le dossier.";}
+    function statut(r){return r.demande?"Complément demandé":"";}
     function choixFichier(){
       const f=contenu.querySelector('input[type="file"]');
       return Boolean(f?.files?.length);
@@ -118,13 +118,7 @@
         etat.textContent="Traitement du dossier…";
         let demande=preparer?await preparer():body;
         if(admin&&demande.action==="complement")await sauvegarderTexteAdmin(demande.rubrique);
-        else{
-          if(admin&&demande.action==="controler"&&textes.has(cleAdmin(demande.rubrique))){
-            await sauvegarderTexteAdmin(demande.rubrique);
-            demande={...demande,empreinte:d.rubriques.find(r=>r.id===demande.rubrique).empreinte_rubrique};
-          }
-          await executerDemande(demande);
-        }
+        else await executerDemande(demande);
         if(demande.action==="ajouter"){const f=contenu.querySelector('input[type="file"]');if(f)f.value="";}
         try{await afficher();}
         catch(e){throw Error("Dossier reçu, mais affichage impossible : "+(e.message||"composant indisponible")+". Actualisez le dossier.");}
@@ -149,7 +143,9 @@
         const liste=elem("ol");
         for(const r of d.rubriques){
           const li=elem("li");
-          li.append(bouton(r.titre,()=>aller(r.id)),elem("p",statut(r)+(textes.has(r.id)||textes.has(cleAdmin(r.id))?" — Saisie non enregistrée":""),"lcdp-note"));
+          li.append(bouton(r.titre,()=>aller(r.id)));
+          const indications=[statut(r),textes.has(r.id)||textes.has(cleAdmin(r.id))?"Saisie non enregistrée":""].filter(Boolean).join(" — ");
+          if(indications)li.append(elem("p",indications,"lcdp-note"));
           liste.append(li);
         }
         const corps=elem("div",undefined,"lcdp-boxtext__content");corps.append(liste);
@@ -160,8 +156,8 @@
         const r=d.rubriques[i],identite=r.id==="identite-contractuelle";
         const champs=[];
         if(!identite)champs.push({id:"lcdp-annexes-fichier",name:"piece",type:"file",label:"Ajouter un document",description:"PDF, JPEG, PNG ou WebP — 8 Mio maximum."});
-        if(admin&&!identite)champs.push({id:"lcdp-annexes-texte-admin",name:"texteAdmin",type:"textarea",label:"Texte LCDP de la rubrique",description:"Enregistré automatiquement lors du passage à une autre rubrique.",maxlength:10000,value:textes.has(cleAdmin(r.id))?textes.get(cleAdmin(r.id)):r.complement_admin});
-        if(admin||!identite)champs.push({id:"lcdp-annexes-texte",name:"texte",type:"textarea",label:admin?"Demande de complément":"Votre complément",maxlength:admin?2000:10000,value:textes.has(r.id)?textes.get(r.id):admin?"":r.complement||""});
+        if(admin&&!identite)champs.push({id:"lcdp-annexes-texte-admin",name:"texteAdmin",type:"textarea",label:"Texte LCDP de la rubrique",description:"Enregistré automatiquement lors du passage à une autre rubrique ou de la publication.",maxlength:10000,value:textes.has(cleAdmin(r.id))?textes.get(cleAdmin(r.id)):r.complement_admin});
+        if(!admin&&!identite)champs.push({id:"lcdp-annexes-texte",name:"texte",type:"textarea",label:"Votre complément",maxlength:10000,value:textes.has(r.id)?textes.get(r.id):r.complement||""});
         const form=await window.LCDP_creerFormulaire(zoneNouvelle,{
           id:"lcdp-annexes-formulaire",ariaLabel:r.titre,mode:"saisie",validationNative:true,reutiliserModeleChamp:true,champs
         });
@@ -171,7 +167,7 @@
         const commandesForm=form.querySelector("[data-lcdp-formulaire-actions]");
         if(!fields||!commandesForm)throw Error("Structure du formulaire commun incomplète.");
         const entete=elem("div",undefined,"lcdp-boxtext__content");
-        entete.append(elem("p","Rubrique "+(i+1)+" / "+d.rubriques.length,"lcdp-note"),titrePage(r.titre),elem("p",statut(r),"lcdp-text-muted"),contenuSecurise(r.html));
+        entete.append(elem("p","Rubrique "+(i+1)+" / "+d.rubriques.length,"lcdp-note"),titrePage(r.titre),contenuSecurise(r.html));
         if(r.demande)entete.append(elem("p","Demande ADMIN : "+r.demande));
         if(identite){
           if(admin&&typeof ouvrirSignataire==="function")entete.append(bouton("Modifier la fiche signataire",()=>ouvrirSignataire()));
@@ -210,17 +206,15 @@
         }
         const champ=form.elements.namedItem("texte");
         if(champ){
-          champ.rows=admin?2:4;
-          const initial=admin?"":r.complement||"";
+          champ.rows=4;
+          const initial=r.complement||"";
           champ.addEventListener("input",()=>{if(champ.value===initial)textes.delete(r.id);else textes.set(r.id,champ.value);});
           const nav=actions();nav.classList.add("lcdp-box-formulaire__actions--horizontales");
-          nav.append(bouton(admin?"Demander un complément":"Enregistrer le complément",()=>operation({action:admin?"demander":"complement",rubrique:r.id,texte:champ.value}),!admin),bouton("Annuler la saisie",()=>{champ.value=initial;textes.delete(r.id);etat.textContent=bilan();}));
+          nav.append(bouton("Enregistrer le complément",()=>operation({action:"complement",rubrique:r.id,texte:champ.value}),true),bouton("Annuler la saisie",()=>{champ.value=initial;textes.delete(r.id);etat.textContent=bilan();}));
           champ.closest("[data-lcdp-box-champ-formulaire]").append(nav);
         }
         form.insertBefore(entete,fields);
-        if(admin){
-          commandesForm.append(bouton(r.controle?"Confirmer le contrôle":"Contrôler la rubrique",()=>operation({action:"controler",rubrique:r.id,empreinte:r.empreinte_rubrique}),!r.controle));
-        }else commandesForm.remove();
+        commandesForm.remove();
         const navigation=actions();navigation.classList.add("lcdp-box-formulaire__actions--horizontales");
         const precedent=bouton("Précédent",()=>aller(d.rubriques[i-1].id));precedent.disabled=i===0;
         navigation.append(precedent,bouton("Index",()=>aller(null)),bouton(i===d.rubriques.length-1?"Terminer la consultation":"Suivant",()=>aller(i===d.rubriques.length-1?null:d.rubriques[i+1].id),true));
@@ -229,7 +223,16 @@
       contenu.replaceChildren(...zoneNouvelle.childNodes);
     }
     await operation({action:"lire"});
-    return Object.freeze({peutQuitter(){
+    return Object.freeze({async preparerPublication(){
+      if(!admin||!d||occupe||fichierEnAttente())return false;
+      let ok=false;
+      await avecVerrou(async()=>{
+        for(const id of [...basesAdmin.keys()])await sauvegarderTexteAdmin(id);
+        if(textes.size)throw Error("Certaines saisies ne sont pas enregistrées.");
+        await afficher();etat.textContent=bilan();ok=true;
+      });
+      return ok;
+    },peutQuitter(){
       if(occupe){etat.textContent="Une opération documentaire est en cours.";return false;}
       if(fichierEnAttente())return false;
       if(textes.size){etat.textContent="Enregistrez ou annulez les saisies non enregistrées avant de quitter le dossier. Retrouvez-les dans l’index.";return false;}
