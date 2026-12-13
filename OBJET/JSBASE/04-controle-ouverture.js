@@ -800,7 +800,14 @@
       naviguer(op,destination);return 'autorise';
     } catch(e) {
       if(signal.aborted || e?.name==='AbortError')return 'annule';
-      if(e?.code==='SESSION_INACTIVE' && options.retourSessionInactive===true){onAffiche();return 'non_connecte';}
+      if(e?.code==='SESSION_INACTIVE' && options.retourSessionInactive===true){
+        if(typeof options.afficherSessionInactive==='function'){
+          op.phase='refus';
+          await options.afficherSessionInactive(onAffiche);
+          op.phase='affiche';
+        }
+        onAffiche();return 'non_connecte';
+      }
       op.phase='erreur';clearTimeout(op.timer);
       console.error('Contrôle d’ouverture LCDP :',e);
       try{await afficherDialogue({profil:'erreur',titre:'Une erreur est survenue',message:e?.message||'Impossible de vérifier les conditions d’ouverture.'},contexte);}
