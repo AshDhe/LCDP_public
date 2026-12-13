@@ -876,16 +876,17 @@ body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-commande-parcs-labels [d
   gap: 8px;
 }
 
-body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-commande-parcs-labels [data-lcdp-commande-bar-actions] > .lcdp-ui-badge {
-  flex: 0 0 96px;
+body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-commande-parcs-labels [data-lcdp-commande-bar-actions] > .lcdp-button {
+  flex: 0 0 96px !important;
   box-sizing: border-box;
-  width: 96px;
-  min-width: 96px;
-  max-width: 96px;
+  width: 96px !important;
+  min-width: 0 !important;
+  max-width: 96px !important;
   justify-content: center;
-  min-height: 30px;
-  gap: 5px;
-  padding: 5px 12px;
+  min-height: 30px !important;
+  gap: 5px !important;
+  padding: 5px 8px !important;
+  border-radius: 7px !important;
   cursor: pointer;
   box-shadow: none;
 }
@@ -894,25 +895,25 @@ body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-commande-parcs-labels [d
 body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-commande-parcs-veille [data-lcdp-commande-bar-actions] {
   flex-wrap: nowrap;
 }
-body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-commande-parcs-veille [data-lcdp-commande-bar-actions] > .lcdp-ui-badge {
-  flex: 1 1 0;
-  width: auto;
-  min-width: 0;
-  max-width: 96px;
-  padding-inline: 5px;
+body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-commande-parcs-veille [data-lcdp-commande-bar-actions] > .lcdp-button {
+  flex: 1 1 0 !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  padding-inline: 4px !important;
 }
 body.lcdp-page-reserver #lcdp-commande-bar-reserver-slot #bouton-veille[hidden] {
   display: none !important;
 }
 
-body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-commande-parcs-labels [data-lcdp-commande-bar-actions] > .lcdp-ui-badge .lcdp-box-commande-bar__icone {
+body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-commande-parcs-labels [data-lcdp-commande-bar-actions] > .lcdp-button .lcdp-box-commande-bar__icone {
   width: 14px;
   height: 14px;
   flex: 0 0 14px;
-  filter: none;
+  filter: brightness(0) invert(1);
 }
 
-body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-commande-parcs-labels [data-lcdp-commande-bar-actions] > .lcdp-ui-badge .lcdp-box-commande-bar__libelle {
+body.lcdp-page-reserver #lcdp-planifier-parcs-vue .lcdp-commande-parcs-labels [data-lcdp-commande-bar-actions] > .lcdp-button .lcdp-box-commande-bar__libelle {
   color: inherit;
   font: inherit;
 }
