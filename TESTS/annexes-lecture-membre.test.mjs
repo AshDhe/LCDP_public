@@ -1,0 +1,35 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import vm from "node:vm";
+const lire=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
+const source=lire("OBJET/JSBASE/annexes-dossier.js");
+const modele=lire("OBJET/HTMLBASE/01-text.html");
+const debut=source.indexOf("    function titrePage("),fin=source.indexOf("    async function afficher()",debut);
+assert.ok(debut>=0&&fin>debut);
+const elem=(tag,texte,classe)=>({tag,texte,classe,attributs:{},enfants:[],setAttribute(k,v){this.attributs[k]=v;},append(...n){this.enfants.push(...n);}});
+const rubrique=vm.runInNewContext(source.slice(debut,fin)+"\nrubriqueLecture",{elem});
+test("Annexes Parc : structure du composant de texte commun",()=>{
+  const corps=elem("div",undefined,"lcdp-boxtext__content");
+  const section=rubrique("SIGNATAIRE",corps);
+  assert.equal(section.tag,"section");
+  assert.ok(modele.includes('class="lcdp-component lcdp-boxtext"'));
+  assert.equal(section.classe,"lcdp-component lcdp-boxtext lcdp-box-formulaire--lecture-compacte");
+  assert.equal(section.attributs["data-lcdp-boxtext"],"");
+  assert.equal(section.enfants[0].tag,"h2");
+  assert.equal(section.enfants[0].classe,"lcdp-boxtext__title");
+  assert.equal(section.enfants[0].attributs["data-lcdp-boxtext-title"],"");
+  assert.equal(section.enfants[1],corps);
+  assert.equal(corps.attributs["data-lcdp-boxtext-content"],"");
+});
+test("Annexes : lecture séparée des champs, navigation et ADMIN conservés",()=>{
+  assert.ok(source.includes('if(identite){zoneNouvelle.replaceChildren(repere,lecture);}'));
+  assert.ok(source.includes('else{zoneNouvelle.prepend(repere,lecture);}'));
+  assert.ok(source.includes('if(admin)form.insertBefore(entete,fields);'));
+  assert.ok(source.includes('else zoneNouvelle.append(rubriqueLecture("Index des annexes",corps));'));
+  assert.ok(source.includes('bouton("Index",()=>aller(null))'));
+  assert.ok(source.includes('bouton("Précédent",()=>aller(d.rubriques[i-1].id))'));
+  assert.ok(source.includes('if(ouverte!==null)await sauvegarderTexteAdmin(ouverte);'));
+  assert.ok(source.includes('const form=await window.LCDP_creerFormulaire'));
+  assert.doesNotMatch(source,/\.style\s*[.=]|setAttribute\(\s*["']style["']/);
+});
