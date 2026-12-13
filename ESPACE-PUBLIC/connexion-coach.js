@@ -122,6 +122,15 @@
         throw Error('La session ne peut pas être confirmée. Vérifiez les cookies puis réessayez.');
       }
       password.value = '';
+      const source = new URLSearchParams(window.location.search).get("source");
+      if (source === "inscription-terminee" || source === "mon-compte-coach") {
+        const chemin = "/ESPACE-COACH/mes-informations-coach.html";
+        const compte = typeof config.coachUrl === "function"
+          ? config.coachUrl(chemin)
+          : String(config.coachBaseUrl || "https://coach.lacleduparc.fr").replace(/\/+$/, "") + chemin;
+        window.location.replace(compte);
+        return;
+      }
       window.location.replace(window.LCDP_NAVIGATION_RETOUR?.destinationConnexion?.("coach",dest)||dest);
     } catch (err) {
       await message(err.message || 'Connexion impossible.', err.information === true);
