@@ -144,10 +144,18 @@
       });
     }
     function titrePage(texte){const h=elem("h2",texte,"lcdp-boxtext__title");h.tabIndex=-1;return h;}
+    // Structure de lecture identique aux CGV de l’espace membre (01-text).
+    function rubriqueLecture(titre,corps){
+      const section=elem("section",undefined,"lcdp-component lcdp-boxtext lcdp-box-formulaire--lecture-compacte");
+      section.setAttribute("data-lcdp-boxtext","");
+      const h=titrePage(titre);h.setAttribute("data-lcdp-boxtext-title","");
+      corps.setAttribute("data-lcdp-boxtext-content","");
+      section.append(h,corps);return section;
+    }
     async function afficher(){
       const zoneNouvelle=elem("div");
       if(ouverte===null){
-        const index=elem("section",undefined,"lcdp-component lcdp-boxtext");
+        const index=admin?elem("section",undefined,"lcdp-component lcdp-boxtext"):null;
         const liste=elem("ol");
         for(const r of d.rubriques){
           const li=elem("li");
@@ -157,7 +165,8 @@
           liste.append(li);
         }
         const corps=elem("div",undefined,"lcdp-boxtext__content");corps.append(liste);
-        index.append(titrePage("Index des annexes"),corps);zoneNouvelle.append(index);
+        if(admin){index.append(titrePage("Index des annexes"),corps);zoneNouvelle.append(index);}
+        else zoneNouvelle.append(rubriqueLecture("Index des annexes",corps));
       }else{
         let i=d.rubriques.findIndex(r=>r.id===ouverte);
         if(i<0){i=0;ouverte=d.rubriques[0].id;}
@@ -175,13 +184,14 @@
         const commandesForm=form.querySelector("[data-lcdp-formulaire-actions]");
         if(!fields||!commandesForm)throw Error("Structure du formulaire commun incomplète.");
         const entete=elem("div",undefined,"lcdp-boxtext__content");
-        entete.append(elem("p","Rubrique "+(i+1)+" / "+d.rubriques.length,"lcdp-note"),titrePage(r.titre),contenuSecurise(r.html));
+        if(admin)entete.append(elem("p","Rubrique "+(i+1)+" / "+d.rubriques.length,"lcdp-note"),titrePage(r.titre));
+        entete.append(contenuSecurise(r.html));
         if(r.demande)entete.append(elem("p","Demande ADMIN : "+r.demande));
         if(identite){
           if(admin&&typeof ouvrirSignataire==="function")entete.append(bouton("Modifier la fiche signataire",()=>ouvrirSignataire()));
           else entete.append(elem("p","Identité gérée dans la fiche signataire."));
         }else{
-          entete.append(elem("h3","Pièces associées","lcdp-boxtext__title lcdp-boxtext__title--compact"));
+          entete.append(elem("h3","Pièces associées",admin?"lcdp-boxtext__title lcdp-boxtext__title--compact":"lcdp-box-champ-formulaire__heading"));
           listePieces(entete,r.pieces,p=>requete({action:"piece",piece:p.id}),{retirer:p=>{
             const confirmation=elem("div",undefined,"lcdp-boxtext__content");
             const nav=actions();nav.classList.add("lcdp-box-formulaire__actions--horizontales");
@@ -221,8 +231,14 @@
           nav.append(bouton("Enregistrer le complément",()=>operation({action:"complement",rubrique:r.id,texte:champ.value}),true),bouton("Annuler la saisie",()=>{champ.value=initial;textes.delete(r.id);etat.textContent=bilan();}));
           champ.closest("[data-lcdp-box-champ-formulaire]").append(nav);
         }
-        form.insertBefore(entete,fields);
         commandesForm.remove();
+        if(admin)form.insertBefore(entete,fields);
+        else{
+          const lecture=rubriqueLecture(r.titre,entete);
+          const repere=elem("p","Rubrique "+(i+1)+" / "+d.rubriques.length,"lcdp-text-muted");
+          if(identite){zoneNouvelle.replaceChildren(repere,lecture);}
+          else{zoneNouvelle.prepend(repere,lecture);}
+        }
         const navigation=actions();navigation.classList.add("lcdp-box-formulaire__actions--horizontales");
         const precedent=bouton("Précédent",()=>aller(d.rubriques[i-1].id));precedent.disabled=i===0;
         navigation.append(precedent,bouton("Index",()=>aller(null)),bouton(i===d.rubriques.length-1?"Terminer la consultation":"Suivant",()=>aller(i===d.rubriques.length-1?null:d.rubriques[i+1].id),true));
