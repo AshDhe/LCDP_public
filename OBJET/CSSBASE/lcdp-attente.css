@@ -1028,3 +1028,11 @@ html:is([data-lcdp-espace="parc"], [data-lcdp-espace="coach"]) .lcdp-footer-atte
   border-color: var(--lcdp-attente-piste);
   border-top-color: var(--lcdp-attente-accent);
 }
+
+/* Attente globale dans le wrapper : le voile reste dans son périmètre. */
+.lcdp-app-wrapper > .lcdp-attente-plein-ecran:not([hidden]) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
