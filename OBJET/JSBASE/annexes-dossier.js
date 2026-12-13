@@ -66,7 +66,8 @@
     if(!zone||typeof requete!=="function")throw Error("Dossier incomplet.");
     if(typeof window.LCDP_creerFormulaire!=="function")throw Error("Formulaire commun indisponible.");
     let d=null,occupe=false,ouverte="identite-contractuelle";
-    const textes=new Map();
+    const textes=new Map(),basesAdmin=new Map();
+    const cleAdmin=id=>"texte-admin:"+id;
     const etat=elem("p",undefined,"lcdp-note");etat.setAttribute("role","status");etat.setAttribute("aria-live","polite");
     const contenu=elem("div");
     const rafraichir=bouton("Actualiser le dossier",()=>operation({action:"lire"}));
@@ -75,6 +76,7 @@
     function verifier(v){
       if(v?.success!==true||v.admin!==admin||!uuid(v.idparc)||!Array.isArray(v.rubriques)||v.rubriques.length<2||v.rubriques.length>40||v.rubriques[0]?.id!=="identite-contractuelle"||new Set(v.rubriques.map(r=>r.id)).size!==v.rubriques.length||v.rubriques.some(r=>typeof r.titre!=="string"||typeof r.html!=="string"||!sha(r.empreinte_rubrique)||typeof r.controle!=="boolean"||!Array.isArray(r.pieces)||r.pieces.some(p=>!verifierPiece(p))))throw Error("Les rubriques du dossier ne sont pas confirmées.");
       if(d&&d.idparc!==v.idparc)throw Error("Périmètre Parc modifié.");
+      if(admin&&v.rubriques.some(r=>r.id!=="identite-contractuelle"&&typeof r.complement_admin!=="string"))throw Error("Enregistrement du texte LCDP indisponible : service documentaire non confirmé.");
     }
     function bilan(){return d.rubriques.filter(r=>r.controle).length+" / "+d.rubriques.length+" rubriques contrôlées par ADMIN.";}
     function statut(r){return r.controle?"Contrôlée":r.demande?"Complément demandé":"À contrôler";}
@@ -95,13 +97,34 @@
       try{await fn();}catch(e){etat.textContent=e.message||"Action non confirmée.";}
       finally{occupe=false;controles.forEach(([n,avant])=>{if(n.isConnected)n.disabled=avant;});}
     }
+    async function executerDemande(demande){
+      const v=await requete(demande);verifier(v);
+      if(admin&&demande.action==="complement"){
+        const confirme=v.rubriques.find(r=>r.id===demande.rubrique);
+        if(confirme?.complement_admin!==demande.texte)throw Error("Enregistrement du texte LCDP non confirmé. La saisie est conservée.");
+        textes.delete(cleAdmin(demande.rubrique));basesAdmin.delete(demande.rubrique);
+      }else if(["complement","demander"].includes(demande.action))textes.delete(demande.rubrique);
+      d=v;
+    }
+    async function sauvegarderTexteAdmin(id){
+      if(!admin||!textes.has(cleAdmin(id)))return;
+      const r=d.rubriques.find(r=>r.id===id);
+      if(!r||r.complement_admin!==basesAdmin.get(id))throw Error("Le texte LCDP de cette rubrique a été modifié. Copiez votre saisie avant de la réconcilier.");
+      await executerDemande({action:"complement",rubrique:id,texte:textes.get(cleAdmin(id)),empreinte:r.empreinte_rubrique});
+    }
     async function operation(body,preparer=null){
       if(occupe||(!preparer&&fichierEnAttente()))return;
       await avecVerrou(async()=>{
         etat.textContent="Traitement du dossier…";
-        const demande=preparer?await preparer():body;
-        const v=await requete(demande);verifier(v);d=v;
-        if(["complement","demander"].includes(demande.action))textes.delete(demande.rubrique);
+        let demande=preparer?await preparer():body;
+        if(admin&&demande.action==="complement")await sauvegarderTexteAdmin(demande.rubrique);
+        else{
+          if(admin&&demande.action==="controler"&&textes.has(cleAdmin(demande.rubrique))){
+            await sauvegarderTexteAdmin(demande.rubrique);
+            demande={...demande,empreinte:d.rubriques.find(r=>r.id===demande.rubrique).empreinte_rubrique};
+          }
+          await executerDemande(demande);
+        }
         if(demande.action==="ajouter"){const f=contenu.querySelector('input[type="file"]');if(f)f.value="";}
         try{await afficher();}
         catch(e){throw Error("Dossier reçu, mais affichage impossible : "+(e.message||"composant indisponible")+". Actualisez le dossier.");}
@@ -111,6 +134,7 @@
     async function aller(id){
       if(occupe||fichierEnAttente())return;
       await avecVerrou(async()=>{
+        if(ouverte!==null)await sauvegarderTexteAdmin(ouverte);
         const avant=ouverte;ouverte=id;
         try{await afficher();}catch(e){ouverte=avant;throw e;}
         contenu.querySelector("h2")?.focus({preventScroll:true});
@@ -125,7 +149,7 @@
         const liste=elem("ol");
         for(const r of d.rubriques){
           const li=elem("li");
-          li.append(bouton(r.titre,()=>aller(r.id)),elem("p",statut(r)+(textes.has(r.id)?" — Saisie non enregistrée":""),"lcdp-note"));
+          li.append(bouton(r.titre,()=>aller(r.id)),elem("p",statut(r)+(textes.has(r.id)||textes.has(cleAdmin(r.id))?" — Saisie non enregistrée":""),"lcdp-note"));
           liste.append(li);
         }
         const corps=elem("div",undefined,"lcdp-boxtext__content");corps.append(liste);
@@ -136,6 +160,7 @@
         const r=d.rubriques[i],identite=r.id==="identite-contractuelle";
         const champs=[];
         if(!identite)champs.push({id:"lcdp-annexes-fichier",name:"piece",type:"file",label:"Ajouter un document",description:"PDF, JPEG, PNG ou WebP — 8 Mio maximum."});
+        if(admin&&!identite)champs.push({id:"lcdp-annexes-texte-admin",name:"texteAdmin",type:"textarea",label:"Texte LCDP de la rubrique",description:"Enregistré automatiquement lors du passage à une autre rubrique.",maxlength:10000,value:textes.has(cleAdmin(r.id))?textes.get(cleAdmin(r.id)):r.complement_admin});
         if(admin||!identite)champs.push({id:"lcdp-annexes-texte",name:"texte",type:"textarea",label:admin?"Demande de complément":"Votre complément",maxlength:admin?2000:10000,value:textes.has(r.id)?textes.get(r.id):admin?"":r.complement||""});
         const form=await window.LCDP_creerFormulaire(zoneNouvelle,{
           id:"lcdp-annexes-formulaire",ariaLabel:r.titre,mode:"saisie",validationNative:true,reutiliserModeleChamp:true,champs
@@ -170,6 +195,18 @@
             return operation(null,async()=>({action:"ajouter",rubrique:r.id,nom:fichier.name,mime:fichier.type,base64:await encoder(fichier)}));
           },true),bouton("Annuler la sélection",()=>{f.value="";etat.textContent=bilan();}));
           f.closest("[data-lcdp-box-champ-formulaire]").append(nav);
+        }
+        const champAdmin=form.elements.namedItem("texteAdmin");
+        if(champAdmin){
+          champAdmin.rows=4;
+          const initial=r.complement_admin,cle=cleAdmin(r.id);
+          champAdmin.addEventListener("input",()=>{
+            if(champAdmin.value===initial){textes.delete(cle);basesAdmin.delete(r.id);}
+            else{if(!basesAdmin.has(r.id))basesAdmin.set(r.id,initial);textes.set(cle,champAdmin.value);}
+          });
+          const nav=actions();nav.classList.add("lcdp-box-formulaire__actions--horizontales");
+          nav.append(bouton("Enregistrer le texte LCDP",()=>operation({action:"complement",rubrique:r.id}),true),bouton("Annuler la saisie",()=>{champAdmin.value=initial;textes.delete(cle);basesAdmin.delete(r.id);etat.textContent=bilan();}));
+          champAdmin.closest("[data-lcdp-box-champ-formulaire]").append(nav);
         }
         const champ=form.elements.namedItem("texte");
         if(champ){
