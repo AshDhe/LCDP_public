@@ -256,6 +256,7 @@
       conteneur.replaceChildren(message);
     } finally {
       conteneur.setAttribute("aria-busy", "false");
+      document.getElementById("lcdp-mentions-legales-attente")?.remove();
     }
   }
 
