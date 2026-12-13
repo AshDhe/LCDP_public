@@ -360,42 +360,7 @@
     choix[0].focus({preventScroll:true});
   }
 
-  // Charger le composant commun uniquement à la demande, sans changer de page.
-  async function ouvrirGalerieDepuisMenu(focus) {
-    if (typeof window.LCDP_BANDEAU_IMAGE?.ouvrirGalerie !== "function") {
-      if (!window.LCDP_chargementGalerieCommune) {
-        window.LCDP_chargementGalerieCommune = new Promise((resolve, reject) => {
-          const script = document.createElement("script");
-          script.src = window.SITE_CONFIG.objetUrl("/JSBASE/bandeau-image.js");
-          script.onload = () => typeof window.LCDP_BANDEAU_IMAGE?.ouvrirGalerie === "function"
-            ? resolve() : reject(new Error("Galerie indisponible."));
-          script.onerror = () => { script.remove(); reject(new Error("Galerie indisponible.")); };
-          document.head.appendChild(script);
-        }).catch(error => { delete window.LCDP_chargementGalerieCommune; throw error; });
-      }
-      await window.LCDP_chargementGalerieCommune;
-    }
-    await window.LCDP_BANDEAU_IMAGE.ouvrirGalerie(focus);
-  }
-
   function creerLienMenu(item, boutonBurger, navBurger) {
-    if (item.action === "galerie") {
-      const bouton = document.createElement("button");
-      bouton.type = "button";
-      bouton.className = "lcdp-box-menu-burger__button-link";
-      bouton.textContent = item.label;
-      bouton.setAttribute("aria-haspopup", "dialog");
-      bouton.addEventListener("click", () => {
-        fermerMenu(boutonBurger, navBurger);
-        boutonBurger.focus({ preventScroll: true });
-        ouvrirGalerieDepuisMenu(boutonBurger).catch(error => {
-          console.error("Galerie indisponible :", error);
-          window.alert("La galerie est momentanément indisponible.");
-        });
-      });
-      return bouton;
-    }
-
     if (item.action === "mon-compte") {
       const bouton = document.createElement("button");
       bouton.type = "button";
@@ -479,20 +444,24 @@
           action: "mon-compte"
         },
         {
-          label: "L’association",
-          href: "/ESPACE-PUBLIC/association.html"
+          label: "Hello",
+          href: "/ESPACE-PUBLIC/hello.html"
         },
         {
           label: "Actualité",
           href: "/ESPACE-PUBLIC/actualite.html"
         },
         {
+          label: "L’association",
+          href: "/ESPACE-PUBLIC/association.html"
+        },
+        {
           label: "Être invité(e)",
           href: "/ESPACE-PUBLIC/inscription.html"
         },
         {
-          label: "Galerie",
-          action: "galerie"
+          label: "S’inscrire",
+          href: "/ESPACE-PUBLIC/formulaire-inscription-membre.html"
         },
         {
           label: "Témoignages",
