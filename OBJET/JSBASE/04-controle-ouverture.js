@@ -420,7 +420,7 @@
     attentes.set(jeton,bloquerInteractions);
     if(!masque){
       masque=document.createElement('div');masque.className='lcdp-attente-plein-ecran';masque.setAttribute('role','status');
-      const roue=document.createElement('span');roue.className='lcdp-attente-indicateur';roue.setAttribute('aria-hidden','true');masque.append(roue);document.body.append(masque);
+      const roue=document.createElement('span');roue.className='lcdp-attente-indicateur';roue.setAttribute('aria-hidden','true');masque.append(roue);(document.querySelector('.lcdp-app-wrapper') || document.body).append(masque);
     }
     const actualiser=()=>{
       const bloquer=[...attentes.values()].some(Boolean);
