@@ -20,7 +20,7 @@
     const fonctionnalite=action==='planifier'&&options.planifierMode==='ia'?'planifier-ia':actions[action];
     if(!fonctionnalite)throw new Error('Action non référencée.');
     const controle=await charger();
-    const resultat=await controle.ouvrir({fonctionnalite,origine:options.origine||(/ESPACE-MEMBRE/.test(location.pathname)?'accueil-membre':'accueil-public'),retourSessionInactive:true,onAffiche:options.onAffiche,ouvrirTransfert:options.surNavigateurNonProprietaire});
+    const resultat=await controle.ouvrir({fonctionnalite,origine:options.origine||(/ESPACE-MEMBRE/.test(location.pathname)?'accueil-membre':'accueil-public'),retourSessionInactive:true,afficherSessionInactive:options.afficherSessionInactive,onAffiche:options.onAffiche,ouvrirTransfert:options.surNavigateurNonProprietaire});
     return ['autorise','navigation_sortie'].includes(resultat)?'ouvert':['non_connecte','en_cours','annule'].includes(resultat)?resultat:'refuse';
   }
   window.LCDP_AccueilDroits=Object.freeze({executer});
