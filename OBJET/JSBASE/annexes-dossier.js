@@ -41,19 +41,25 @@
       const li=elem("li"),ligne=actions(),etat=elem("p");
       ligne.classList.add("lcdp-box-formulaire__actions--horizontales");
       etat.setAttribute("role","status");
-      const ouvrir=bouton("Consulter",async()=>{
+      const ouvrir=bouton("Voir",async()=>{
         ouvrir.disabled=true;etat.textContent="Lecture de la pièce…";
+        let fenetre=null,u=null;
         try{
+          fenetre=window.open("about:blank","_blank");
+          if(!fenetre)throw Error("Ouverture bloquée par le navigateur. Autorisez les fenêtres de ce site puis réessayez.");
+          fenetre.opener=null;
+          fenetre.document.title=p.nom;
+          fenetre.document.body.textContent="Chargement de la pièce…";
           const d=await charger(p);
           if(!verifierPiece(d)||d.id!==p.id||d.empreinte!==p.empreinte||d.nom!==p.nom||d.mime!==p.mime||d.taille!==p.taille||typeof d.base64!=="string")throw Error("Révision de la pièce non confirmée.");
           const bytes=Uint8Array.from(atob(d.base64),c=>c.charCodeAt(0));
           const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("");
           if(bytes.length!==p.taille||hash!==p.empreinte)throw Error("Intégrité de la pièce non confirmée.");
-          const u=URL.createObjectURL(new Blob([bytes],{type:p.mime}));urls.add(u);
-          const voir=elem("a","Ouvrir la pièce","lcdp-link-secondary");voir.href=u;voir.target="_blank";voir.rel="noopener noreferrer";
-          const telecharger=elem("a","Télécharger","lcdp-link-secondary");telecharger.href=u;telecharger.download=p.nom;
-          etat.replaceChildren(voir,document.createTextNode(" — "),telecharger);
-        }catch(e){etat.textContent=e.message||"Pièce indisponible.";}finally{ouvrir.disabled=false;}
+          if(fenetre.closed){etat.textContent="";return;}
+          u=URL.createObjectURL(new Blob([bytes],{type:p.mime}));urls.add(u);
+          fenetre.location.replace(u);
+          etat.textContent="";
+        }catch(e){if(u){URL.revokeObjectURL(u);urls.delete(u);}if(fenetre&&!fenetre.closed)fenetre.close();etat.textContent=e.message||"Pièce indisponible.";}finally{ouvrir.disabled=false;}
       });
       li.append(elem("p",p.nom+" — "+Math.ceil(p.taille/1024)+" Kio"));
       ligne.append(ouvrir);
