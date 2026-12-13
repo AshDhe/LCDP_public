@@ -70,8 +70,10 @@
     const cleAdmin=id=>"texte-admin:"+id;
     const etat=elem("p",undefined,"lcdp-note");etat.setAttribute("role","status");etat.setAttribute("aria-live","polite");
     const contenu=elem("div");
-    const rafraichir=bouton("Actualiser le dossier",()=>operation({action:"lire"}));
+    const rafraichir=bouton(admin?"Réessayer":"Actualiser le dossier",()=>operation({action:"lire"}));
     const commandes=actions();commandes.classList.add("lcdp-box-formulaire__actions--horizontales");commandes.append(rafraichir);
+    function afficherRelance(visible){if(admin){commandes.hidden=!visible;commandes.classList.toggle("lcdp-hidden",!visible);}}
+    afficherRelance(false);
     zone.replaceChildren(commandes,etat,contenu);
     function verifier(v){
       if(v?.success!==true||v.admin!==admin||!uuid(v.idparc)||!Array.isArray(v.rubriques)||v.rubriques.length<2||v.rubriques.length>40||v.rubriques[0]?.id!=="identite-contractuelle"||new Set(v.rubriques.map(r=>r.id)).size!==v.rubriques.length||v.rubriques.some(r=>typeof r.titre!=="string"||typeof r.html!=="string"||!sha(r.empreinte_rubrique)||typeof r.controle!=="boolean"||!Array.isArray(r.pieces)||r.pieces.some(p=>!verifierPiece(p))))throw Error("Les rubriques du dossier ne sont pas confirmées.");
@@ -94,7 +96,7 @@
       occupe=true;
       const controles=[...zone.querySelectorAll("button,input,textarea,select")].map(n=>[n,n.disabled]);
       controles.forEach(([n])=>n.disabled=true);
-      try{await fn();}catch(e){etat.textContent=e.message||"Action non confirmée.";}
+      try{await fn();}catch(e){etat.textContent=e.message||"Action non confirmée.";if(!d||!contenu.childNodes.length)afficherRelance(true);}
       finally{occupe=false;controles.forEach(([n,avant])=>{if(n.isConnected)n.disabled=avant;});}
     }
     async function executerDemande(demande){
@@ -121,8 +123,8 @@
         else await executerDemande(demande);
         if(demande.action==="ajouter"){const f=contenu.querySelector('input[type="file"]');if(f)f.value="";}
         try{await afficher();}
-        catch(e){throw Error("Dossier reçu, mais affichage impossible : "+(e.message||"composant indisponible")+". Actualisez le dossier.");}
-        etat.textContent=bilan();
+        catch(e){afficherRelance(true);throw Error("Dossier reçu, mais affichage impossible : "+(e.message||"composant indisponible")+". Réessayez.");}
+        afficherRelance(false);etat.textContent=bilan();
       });
     }
     async function aller(id){
