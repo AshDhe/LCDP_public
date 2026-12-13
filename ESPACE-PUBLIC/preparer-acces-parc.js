@@ -1463,8 +1463,13 @@ module.exports = QRCode;
   });
   let optinEnregistre=false;
   let inscriptionTerminee=false;
+  let emailConfirmationCoach="";
   function texteConfirmation(){
-    const texte=modeActualisation?informationNavigateur:"Connectez-vous à votre compte.";
+    let texte=modeActualisation?informationNavigateur:"Connectez-vous à votre compte.";
+    if(coach && inscriptionTerminee && !modeActualisation){
+      if(emailConfirmationCoach==="non_confirmee")texte+="\n\nLa sécurisation est enregistrée, mais l’envoi de l’e-mail de confirmation n’est pas confirmé.";
+      if(emailConfirmationCoach==="simulation")texte+="\n\nMode simulation : aucun e-mail réel n’est envoyé.";
+    }
     return appareilNonMobile?texte+(texte?"\n\n":"")+"Attention : votre autorisation semble donnée d'un PC.\nEffectuez la mise à jour avec votre téléphone connecté à votre espace Mon compte.":texte;
   }
   async function termine(){
@@ -1640,6 +1645,7 @@ module.exports = QRCode;
         casesCoda.forEach(champ=>{champ.value="";});
         demanderPermissionNavigateur();
         appliquerDetection(d);flow="";
+        if(coach)emailConfirmationCoach=String(d.emailConfirmation||"");
         inscriptionTerminee=true;
         await termine();
       }
