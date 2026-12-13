@@ -32,7 +32,7 @@
   }
 
   let chargementAlerteEnCours = false;
-  async function afficherAlerte(message, configuration = {}) {
+  async function afficherAlerte(message, configuration = {}, onAffiche) {
     if (chargementAlerteEnCours) return;
     chargementAlerteEnCours = true;
     try {
@@ -90,6 +90,7 @@
         fermer();
         if (configuration.destination) window.location.assign(configuration.destination);
       }, { signal: ecouteurs.signal });
+      onAffiche?.();
       { const boiteFocus = validerBouton?.closest('[data-lcdp-dialogue-reference], dialog, [role="dialog"], [role="alertdialog"], .lcdp-dialogue-ref'); if (boiteFocus) { const cibleFocus = boiteFocus.querySelector('[data-lcdp-dialogue-titre], h1, h2, h3') || boiteFocus; cibleFocus.tabIndex = -1; cibleFocus.focus({ preventScroll: true }); } }
     } finally {
       chargementAlerteEnCours = false;
@@ -104,17 +105,16 @@
       if (!window.LCDP_AccueilDroits || typeof window.LCDP_AccueilDroits.executer !== 'function') {
         throw new Error('Le contrôle des droits est momentanément indisponible.');
       }
-      const resultat = await window.LCDP_AccueilDroits.executer(configuration.action);
-      if (resultat === 'non_connecte') {
-        await afficherAlerte(
+      await window.LCDP_AccueilDroits.executer(configuration.action, {
+        afficherSessionInactive: onAffiche => afficherAlerte(
           'Vous devez être connecté(e) à votre compte membre pour utiliser la fonction ' + configuration.libelle + '.',
           {
             variante: configuration.variante,
             actionLibelle: 'Me connecter',
             destination: urlPublique('/ESPACE-PUBLIC/connexion-membre.html')
-          }
-        );
-      }
+          }, onAffiche
+        )
+      });
       // Tous les autres cas (droits, abonnement, accès planifié, etc.)
       // sont pris en charge par controle-acces-accueil.js.
     } catch (erreur) {
