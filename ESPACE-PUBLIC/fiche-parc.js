@@ -87,10 +87,14 @@
   let parcActif = null;
   let accesPublic = null;
   const parametresPartage = new URLSearchParams(window.location.search);
-  const tokenPartage = nettoyerTexte(parametresPartage.get("token"));
-  const contextePartage = nettoyerTexte(parametresPartage.get("ctx"));
+  // Le contexte Parc demande une autorisation serveur distincte, sans repli sur le partage.
+  const consultationParc = document.documentElement.dataset.lcdpEspace === "public" &&
+    /\/ESPACE-PUBLIC\/fiche-parc\.html$/.test(window.location.pathname) &&
+    parametresPartage.get("contexte") === "parc";
+  const tokenPartage = consultationParc ? "" : nettoyerTexte(parametresPartage.get("token"));
+  const contextePartage = consultationParc ? "" : nettoyerTexte(parametresPartage.get("ctx"));
   const vuePartage = nettoyerTexte(parametresPartage.get("vue")).toLowerCase();
-  const sessionPartage = initialiserSessionPartageNavigateur();
+  const sessionPartage = consultationParc ? "" : initialiserSessionPartageNavigateur();
 
   const etatInteraction = {
     templateShiftDetail: null,
@@ -252,8 +256,9 @@
       endpointFicheParc +
         "/fiche-parc?idparc=" +
         encodeURIComponent(identifiant) +
-        "&token=" + encodeURIComponent(tokenPartage) +
-        "&ctx=" + encodeURIComponent(contextePartage),
+        (consultationParc ? "&contexte=parc" :
+          "&token=" + encodeURIComponent(tokenPartage) +
+          "&ctx=" + encodeURIComponent(contextePartage)),
       {
         method: "GET",
         credentials: "include",
@@ -275,6 +280,11 @@
         nettoyerTexte(data?.message) ||
         "Impossible de charger la fiche du parc."
       );
+    }
+
+    if (consultationParc && (data.success !== true || data.contexte !== "parc" ||
+        nettoyerTexte(data.parc?.idparc) !== identifiant)) {
+      throw new Error("Le service Fiche Parc ne confirme pas l’autorisation professionnelle pour ce parc.");
     }
 
     return {
@@ -2427,7 +2437,7 @@
         "/ESPACE-PUBLIC/fiche-parc.html"
       ),
       parcCarte,
-      {}
+      consultationParc ? { contexte: "parc" } : {}
     );
 
     window.location.href = url;
