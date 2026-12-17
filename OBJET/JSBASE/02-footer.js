@@ -258,10 +258,53 @@
   // Précharger uniquement les deux fragments HTML, pas le service antirobot externe.
   chargerFragmentsVerification().catch(() => {});
 
+  // Même identité persistante que le parcours de récupération du compte membre.
+  function obtenirIdentiteNavigateur() {
+    const nom = 'lcdp_navigateur_proprietaire';
+    const lire = () => document.cookie.split(';').map(s => s.trim()).find(s => s.startsWith(nom + '='))?.slice(nom.length + 1) || '';
+    const existante = lire();
+    if (/^[a-f0-9]{64}$/.test(existante)) return existante;
+    const valeur = Array.from(crypto.getRandomValues(new Uint8Array(32)), v => v.toString(16).padStart(2, '0')).join('');
+    const domaine = /(^|\.)lacleduparc\.fr$/i.test(window.location.hostname) ? '; Domain=.lacleduparc.fr' : '';
+    const secure = window.location.protocol === 'https:' ? '; Secure' : '';
+    document.cookie = nom + '=' + valeur + '; Path=/; Max-Age=34560000; SameSite=Lax' + domaine + secure;
+    if (lire() !== valeur) throw new Error('Autorisez les cookies dans ce navigateur pour poursuivre.');
+    return valeur;
+  }
+  function normaliserMot(mot) {
+    return mot.replace(/[a-z]/g, lettre => lettre.toUpperCase());
+  }
+  function emailValide(email) {
+    return email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+  function lireSaisieVerification(historique, nouveau, mots) {
+    const saisie = {
+      historique: historique.value.trim().toLowerCase(),
+      nouveau: nouveau.value.trim().toLowerCase(),
+      mots: mots.map(champ => normaliserMot(champ.value))
+    };
+    historique.setCustomValidity(emailValide(saisie.historique) ? '' : 'Saisissez une adresse e-mail valide.');
+    nouveau.setCustomValidity(emailValide(saisie.nouveau) ? '' : 'Saisissez une adresse e-mail valide.');
+    mots.forEach((champ,i) => champ.setCustomValidity(/^[A-Z]{4}$/.test(saisie.mots[i]) ? '' : 'Saisissez exactement quatre lettres sans accent.'));
+    return saisie;
+  }
+
+  function messageDelaiReessai(data) {
+    // Le serveur fixe seul le délai ; ne pas déduire une durée d'un statut HTTP.
+    const convertir = valeur => {
+      if (typeof valeur === 'string' && valeur) return Date.parse(valeur);
+      if (typeof valeur === 'number' && Number.isFinite(valeur)) return valeur < 1e12 ? valeur * 1000 : valeur;
+      return NaN;
+    };
+    const delai = convertir(data?.retryAt) - convertir(data?.serverNow);
+    if (!Number.isFinite(delai) || delai <= 0) return '';
+    const minutes = Math.ceil(delai / 60000);
+    return ' Réessayez dans ' + minutes + (minutes === 1 ? ' minute.' : ' minutes.');
+  }
+
   async function creerFormulaire(boutonRetour) {
     const [modeleDialogue, modeleChamp] = await chargerFragmentsVerification();
     const fragment = modeleDialogue.cloneNode(true);
-    const champFragment = modeleChamp.cloneNode(true);
     const boite = fragment.querySelector('[data-lcdp-box-dialogue-champ]');
     const titre = boite?.querySelector('[data-lcdp-dialogue-champ-title]');
     const contenu = boite?.querySelector('[data-lcdp-dialogue-champ-content]');
@@ -275,40 +318,85 @@
     titre.textContent = 'Vérification';
     envoyer.textContent = 'Envoyer';
     envoyer.disabled = true;
-    const groupe = champFragment.querySelector('[data-lcdp-box-champ-formulaire]');
-    const zoneEtiquette = groupe?.querySelector('[data-lcdp-champ-label-zone]');
-    const zoneControle = groupe?.querySelector('[data-lcdp-champ-control]');
-    if (![groupe,zoneEtiquette,zoneControle].every(Boolean)) throw new Error('Champ formulaire centralisé incomplet');
-    const etiquette = document.createElement('label');
-    etiquette.className = 'lcdp-box-champ-formulaire__label';
-    etiquette.htmlFor = 'lcdp-verification-email';
-    etiquette.textContent = 'Votre adresse e-mail';
-    const obligatoire = document.createElement('span');
-    obligatoire.className = 'lcdp-box-champ-formulaire__required';
-    obligatoire.textContent = '*';
-    etiquette.append(obligatoire);
-    const email = document.createElement('input');
-    email.id = 'lcdp-verification-email'; email.type = 'email'; email.required = true; email.maxLength = 254;
-    email.autocomplete = 'email';
-    zoneEtiquette.append(etiquette);
-    zoneControle.append(email);
+    function creerEmail(id, libelle) {
+      const groupe = modeleChamp.cloneNode(true).querySelector('[data-lcdp-box-champ-formulaire]');
+      const zoneEtiquette = groupe?.querySelector('[data-lcdp-champ-label-zone]');
+      const zoneControle = groupe?.querySelector('[data-lcdp-champ-control]');
+      if (![groupe,zoneEtiquette,zoneControle].every(Boolean)) throw new Error('Champ formulaire centralisé incomplet');
+      const etiquette = document.createElement('label');
+      etiquette.className = 'lcdp-box-champ-formulaire__label';
+      etiquette.htmlFor = id;
+      etiquette.textContent = libelle;
+      const obligatoire = document.createElement('span');
+      obligatoire.className = 'lcdp-box-champ-formulaire__required';
+      obligatoire.textContent = '*';
+      etiquette.append(obligatoire);
+      const email = document.createElement('input');
+      email.id = id; email.type = 'email'; email.required = true; email.maxLength = 254;
+      email.autocomplete = 'off'; email.spellcheck = false;
+      email.addEventListener('input', () => email.setCustomValidity(''));
+      zoneEtiquette.append(etiquette);
+      zoneControle.append(email);
+      contenu.append(groupe);
+      return email;
+    }
+    const introduction = document.createElement('p');
+    introduction.className = 'lcdp-box-formulaire__note';
+    introduction.textContent = 'Pour récupérer votre compte, renseignez votre adresse e-mail historique, une adresse e-mail à laquelle vous avez accès et votre code de récupération (CODR).';
+    contenu.append(introduction);
+    const historique = creerEmail('lcdp-verification-historique', 'Adresse e-mail historique');
+    const nouveau = creerEmail('lcdp-verification-nouveau', 'Nouvelle adresse e-mail');
+    // Composant CODR identique à celui de la page CODR : quatre cases, masquées par défaut.
+    const groupeCode = document.createElement('fieldset');
+    groupeCode.className = 'lcdp-box-champ-formulaire lcdp-box-champ-formulaire--code';
+    const legende = document.createElement('legend');
+    legende.className = 'lcdp-box-champ-formulaire__label lcdp-box-champ-formulaire__label-zone';
+    legende.textContent = 'Code de récupération (CODR)';
+    const cases = document.createElement('div');
+    cases.className = 'lcdp-box-champ-formulaire__code-cases';
+    const mots = Array.from({length:4}, (_,i) => {
+      const champ = document.createElement('input');
+      champ.type = 'password'; champ.inputMode = 'text'; champ.maxLength = 4;
+      champ.required = true; champ.pattern = '[A-Z]{4}'; champ.autocomplete = 'off';
+      champ.spellcheck = false; champ.setAttribute('autocapitalize','characters');
+      champ.setAttribute('aria-label','Mot ' + (i + 1) + ' du CODR');
+      champ.addEventListener('input', () => {
+        champ.value = normaliserMot(champ.value);
+        champ.setCustomValidity('');
+      });
+      champ.addEventListener('keydown', event => {
+        if (event.key === 'Backspace' && !champ.value && i > 0) mots[i - 1].focus();
+      });
+      cases.append(champ);
+      return champ;
+    });
+    groupeCode.append(legende,cases);
+    const etiquetteAfficher = document.createElement('label');
+    etiquetteAfficher.className = 'lcdp-box-champ-formulaire__checkbox-line';
+    const afficherCode = document.createElement('input');
+    afficherCode.type = 'checkbox';
+    afficherCode.addEventListener('change', () => mots.forEach(champ => {champ.type = afficherCode.checked ? 'text' : 'password';}));
+    const texteAfficher = document.createElement('span');
+    texteAfficher.textContent = 'Afficher le CODR';
+    etiquetteAfficher.append(afficherCode,texteAfficher);
     const challenge = document.createElement('div');
     challenge.setAttribute('aria-label','Protection antirobot');
-    contenu.append(groupe,challenge);
+    contenu.append(groupeCode,etiquetteAfficher,challenge);
     const wrapper=boutonRetour?.closest('.lcdp-app-wrapper')||document.querySelector('.lcdp-app-wrapper');
     if(!wrapper)throw Error('Wrapper de vérification indisponible.');
     boite.dataset.lcdpDialogueContext='conteneur';
     wrapper.append(fragment);
 
-    const etat = {boite,form,email,envoyer,fermer,annuler,erreur,challenge,
+    const etat = {boite,form,envoyer,fermer,annuler,erreur,challenge,
       widget:null,token:'',phase:'formulaire',retour:boutonRetour,delaiProtection:null,relances:0};
     const messageErreur = texte => {erreur.textContent = texte; erreur.hidden = !texte;};
     etat.fermerBoite = () => {
-      if (etat.phase === 'envoi') return;
+      if (etat.phase !== 'formulaire') return;
       clearTimeout(etat.delaiProtection);
       if (etat.widget !== null && window.turnstile) {
         try {window.turnstile.remove(etat.widget);} catch { /* La fermeture reste possible. */ }
       }
+      mots.forEach(champ => {champ.value = '';});
       boite.remove();
       if (actif === etat) actif = null;
       if (boutonRetour.isConnected) boutonRetour.focus();
@@ -320,10 +408,16 @@
     });
     form.addEventListener('submit',async event => {
       event.preventDefault();
-      if (etat.phase === 'envoi' || !form.reportValidity()) return;
+      if (etat.phase !== 'formulaire') return;
+      const saisie = lireSaisieVerification(historique, nouveau, mots);
+      if (!form.reportValidity()) return;
       if (!etat.token) {messageErreur('La protection antirobot n’est pas encore validée.'); return;}
+      let navigateur;
+      try {navigateur = obtenirIdentiteNavigateur();}
+      catch {messageErreur('Autorisez les cookies dans ce navigateur pour poursuivre.'); return;}
       messageErreur('');
       etat.phase = 'envoi'; envoyer.disabled = true; fermer.disabled = true; annuler.disabled = true;
+      clearTimeout(etat.delaiProtection);
       const token = etat.token; etat.token = '';
       boite.hidden = true;
       const attente = window.LCDP_chargement.afficher();
@@ -332,14 +426,15 @@
       try {
         const reponse = await fetch(API_VERIFICATION,{
           method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',
-          body:JSON.stringify({email:email.value.trim(),token}),signal:AbortSignal.timeout(40000)
+          cache:'no-store',body:JSON.stringify({...saisie,navigateur,token}),signal:AbortSignal.timeout(40000)
         });
         let data = null;
         try {data = await reponse.json();} catch { /* Une réponse HTML est possible. */ }
         succes = reponse.ok && data?.ok === true;
-        message = succes ? (typeof data?.message === 'string' && data.message ? data.message : 'Votre demande de vérification a été envoyée.') :
-          reponse.status === 429 ? 'Service occupé. Réessayez dans quelques instants.' :
-          (typeof data?.message === 'string' && data.message ? data.message : 'Envoi impossible. Réessayez plus tard.');
+        message = typeof data?.message === 'string' && data.message ? data.message :
+          succes ? 'Un e-mail vous invite à finaliser la récupération de votre compte.' :
+          reponse.status === 429 ? 'Service occupé. Réessayez plus tard.' : 'Envoi impossible. Réessayez plus tard.';
+        if (!succes && [403,429].includes(reponse.status)) message += messageDelaiReessai(data);
       } catch {message = 'Envoi non confirmé. Réessayez plus tard.';}
       finally {window.LCDP_chargement.masquer(attente);}
       if (succes) {
@@ -347,17 +442,26 @@
         etat.fermerBoite();
         await afficherAlerte(message,'validation',boutonRetour);
       } else {
+        // Ne pas conserver les mots après une tentative ni réutiliser le jeton consommé.
+        mots.forEach(champ => {champ.value = ''; champ.type = 'password'; champ.setCustomValidity('');});
+        afficherCode.checked = false;
+        etat.phase = 'alerte';
+        await afficherAlerte(message,'erreur',boutonRetour);
         boite.hidden = false;
         etat.phase = 'formulaire';
         envoyer.disabled = true; fermer.disabled = false; annuler.disabled = false;
+        etat.token = '';
         if (etat.widget !== null && window.turnstile) {
-          window.turnstile.reset(etat.widget);
-          etat.surveillerProtection();
+          try {
+            etat.relances = 0;
+            window.turnstile.reset(etat.widget);
+            etat.surveillerProtection();
+          } catch {messageErreur('Protection antirobot indisponible. Fermez puis réessayez.');}
         }
-        await afficherAlerte(message,'erreur',email);
+        mots[0].focus();
       }
     });
-    email.focus();
+    historique.focus();
     return etat;
   }
 
@@ -394,7 +498,7 @@
     etat.surveillerProtection = () => {
       clearTimeout(etat.delaiProtection);
       etat.delaiProtection = setTimeout(() => {
-        if (!etat.boite.isConnected || etat.token || etat.phase === 'envoi') return;
+        if (!etat.boite.isConnected || etat.token || etat.phase !== 'formulaire') return;
         if (etat.relances < 1 && etat.widget !== null) {
           etat.relances++;
           api.reset(etat.widget);
@@ -412,16 +516,16 @@
         retry:'auto','retry-interval':8000,
         size:window.innerWidth < 350 ? 'compact' : 'flexible',
         callback:token => {
-          if (!etat.boite.isConnected) return;
+          if (!etat.boite.isConnected || etat.phase !== 'formulaire') return;
           clearTimeout(etat.delaiProtection);
           etat.token = token;
-          if (etat.phase !== 'envoi') etat.envoyer.disabled = !token;
+          etat.envoyer.disabled = !token;
           etat.erreur.textContent = ''; etat.erreur.hidden = true;
         },
         'expired-callback':() => {
           etat.token = '';
           etat.envoyer.disabled = true;
-          if (etat.phase !== 'envoi' && etat.boite.isConnected) {api.reset(etat.widget);etat.surveillerProtection();}
+          if (etat.phase === 'formulaire' && etat.boite.isConnected) {api.reset(etat.widget);etat.surveillerProtection();}
         },
         'timeout-callback':() => {
           etat.token = ''; etat.envoyer.disabled = true;
