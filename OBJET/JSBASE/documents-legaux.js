@@ -350,7 +350,7 @@
   let verificationMentionsEnCours = false;
   async function ouvrirMentionsLegales() {
     if (!estPageAvecMentionsIntegrees() || ETAT_BOX_MENTIONS.ouverte || verificationMentionsEnCours) return;
-    if (!estPageFormulaireMentions()) return ouvrirBoxMentions();
+    if (!estPageFormulaireMentions()) return ouvrirVueMentions();
 
     verificationMentionsEnCours = true;
     try {
@@ -358,7 +358,7 @@
       if (await accesPageMentionsLegales(url)) {
         window.location.assign(url);
       } else {
-        await ouvrirBoxMentions();
+        await ouvrirVueMentions();
       }
     } finally {
       verificationMentionsEnCours = false;
@@ -652,59 +652,118 @@
     contenu.appendChild(texte);
   }
 
-  function rendreMentions(structure, documentMentions) {
-    structure.titre.textContent = String(
-      documentMentions?.titre || "Mentions légales"
-    );
-    structure.contenu.innerHTML = "";
+  async function rendreDocumentMentions(documentPublic, conteneur, titrePage) {
+    const fragment = document.createDocumentFragment();
+    let dernierContenu = null;
+    let index = 0;
+    if (typeof window.LCDP_rendreRubriqueRepliable !== "function") {
+      throw new Error("Composant de rubrique indisponible.");
+    }
 
-    (documentMentions?.blocs || []).forEach((bloc) => {
+    titrePage.textContent = documentPublic.titre;
+
+    const gabarit = await chargerFragmentObjet("/HTMLBASE/01-text.html");
+    for (const bloc of documentPublic.blocs) {
       const titre = String(bloc?.titre || "").trim();
       const html = nettoyerHtml(String(bloc?.html || ""));
+      if (!titre || !html) continue;
 
-      if (!titre || !html) return;
-
-      const section = document.createElement("section");
-      section.className = "lcdp-component lcdp-boxtext lcdp-legal-lightbox__section";
-
-      const titreSection = document.createElement("h3");
-      titreSection.className = "lcdp-boxtext__title";
+      const enveloppe = document.createElement("div");
+      enveloppe.appendChild(gabarit.cloneNode(true));
+      const box = enveloppe.querySelector("[data-lcdp-boxtext]");
+      if (!box) throw new Error("Objet BoxText incomplet.");
+      const titreSection = box.querySelector("[data-lcdp-boxtext-title]");
+      titreSection.id = `lcdp-mentions-legales-bloc-${index + 1}`;
       titreSection.textContent = titre;
+      box.classList.add("lcdp-box-formulaire--lecture-compacte");
+      dernierContenu = box.querySelector("[data-lcdp-boxtext-content]");
+      dernierContenu.innerHTML = html;
+      if (!/^\s*(?:(?:article|section|chapitre)\s*)?\d+(?=\s|[.):\-])/i.test(titre)) {
+        enveloppe.classList.add("lcdp-legal-section--numerotation-auto");
+      }
+      window.LCDP_rendreRubriqueRepliable?.(box, { deployee: index === 0 });
+      index += 1;
+      fragment.appendChild(enveloppe);
+    }
 
-      const texte = document.createElement("div");
-      texte.className = "lcdp-boxtext__content";
-      texte.innerHTML = html;
-
-      section.appendChild(titreSection);
-      section.appendChild(texte);
-      structure.contenu.appendChild(section);
-    });
-
-    appliquerRoutesDansMentions(structure.contenu);
-    ajouterBoutonDemandeJuridique(structure, documentMentions);
-  }
-
-  function ajouterBoutonDemandeJuridique(structure, documentMentions) {
+    if (!dernierContenu) throw new Error("Aucun contenu publié.");
     const actions = document.createElement("div");
     actions.className = "lcdp-contact-juridique-actions";
-
     const bouton = document.createElement("button");
     bouton.type = "button";
     bouton.className = "lcdp-button lcdp-button-secondary";
     bouton.textContent = "Demande juridique";
     bouton.addEventListener("click", () => {
-      ouvrirInfoboxDemandeJuridique(
-        structure,
-        documentMentions
-      ).catch((error) => {
-        console.error("Erreur demande juridique :", error);
-      });
+      window.LCDP_DOCUMENTS_LEGAUX.ouvrirDemandeJuridique().catch(console.error);
     });
-
     actions.appendChild(bouton);
-    structure.contenu.appendChild(actions);
+    conteneur.replaceChildren(fragment);
+    conteneur.insertAdjacentElement("afterend", actions);
+    appliquerRoutesDansMentions(conteneur);
+    conteneur.querySelectorAll("[data-site-src]").forEach(element => element.setAttribute("src", construireUrlPublic(element.getAttribute("data-site-src"))));
   }
 
+  let vueMentions = null;
+
+  async function ouvrirVueMentions() {
+    if (ETAT_BOX_MENTIONS.ouverte) return;
+    const wrapper = document.querySelector(".lcdp-app-wrapper");
+    const slot = document.getElementById("lcdp-lightbox-slot");
+    if (!wrapper || !slot) throw new Error("Wrapper de page introuvable.");
+    const main = document.createElement("main");
+    main.className = "lcdp-site-main";
+    main.innerHTML = `<section class="lcdp-page-section" aria-label="Mentions légales">
+      <div class="lcdp-page-container">
+        <div class="lcdp-page-content lcdp-stack-large lcdp-document-legal">
+          <div class="lcdp-editorial-page-heading">
+            <h1 class="lcdp-title-page-center lcdp-document-legal__title" id="lcdp-mentions-legales-titre" tabindex="-1">Mentions légales</h1>
+          </div>
+          <div class="lcdp-contact-juridique-actions"><button type="button" class="lcdp-button lcdp-button-secondary" data-lcdp-retour-mentions>Retour</button></div>
+          <div id="lcdp-mentions-legales-contenu" class="lcdp-stack-large lcdp-document-legal__content" aria-busy="true"></div>
+        </div>
+      </div>
+    </section>`;
+    const titre = main.querySelector("#lcdp-mentions-legales-titre");
+    const contenu = main.querySelector("#lcdp-mentions-legales-contenu");
+    const bouton = main.querySelector("[data-lcdp-retour-mentions]");
+    const original = Array.from(wrapper.childNodes);
+    const sans = wrapper.classList.contains("lcdp-app-wriper--sans");
+    const unifie = document.body.classList.contains("lcdp-formulaire-public-unifie");
+    const scroll = original.find(node => node.classList?.contains("lcdp-site-main"))?.scrollTop || 0;
+    const focus = document.activeElement;
+    vueMentions = { wrapper, original, sans, unifie, scroll, focus, main };
+    ETAT_BOX_MENTIONS.ouverte = true;
+    wrapper.classList.remove("lcdp-app-wriper--sans");
+    document.body.classList.remove("lcdp-formulaire-public-unifie");
+    document.body.classList.add("lcdp-page-document-legal");
+    wrapper.replaceChildren(main, slot);
+    bouton.addEventListener("click", fermerVueMentions);
+    rendreChargement(contenu);
+    titre.focus({ preventScroll: true });
+    try {
+      const documentMentions = await chargerMentionsLegales();
+      if (!main.isConnected) return;
+      await rendreDocumentMentions(documentMentions, contenu, titre);
+    } catch (error) {
+      if (main.isConnected) rendreErreur(contenu, error?.message);
+    } finally {
+      contenu.setAttribute("aria-busy", "false");
+    }
+  }
+
+  function fermerVueMentions() {
+    if (!vueMentions) return;
+    const { wrapper, original, sans, unifie, scroll, focus } = vueMentions;
+    vueMentions = null;
+    document.body.classList.remove("lcdp-page-document-legal");
+    if (unifie) document.body.classList.add("lcdp-formulaire-public-unifie");
+    if (sans) wrapper.classList.add("lcdp-app-wriper--sans");
+    wrapper.replaceChildren(...original);
+    const main = original.find(node => node.classList?.contains("lcdp-site-main"));
+    if (main) main.scrollTop = scroll;
+    ETAT_BOX_MENTIONS.ouverte = false;
+    focus?.focus({ preventScroll: true });
+  }
 
   function ouvrirContactInfo(type) {
     if (window.LCDP_CONTACT_INFO) return Promise.resolve(window.LCDP_CONTACT_INFO.ouvrir(type));
@@ -730,6 +789,7 @@
   }
 
   function fermerBoxMentions() {
+    if (vueMentions) return fermerVueMentions();
     const overlay = document.querySelector("[data-lcdp-legal-lightbox]");
 
     if (!overlay) return;
@@ -825,10 +885,6 @@
         const bloc = await chargerProtectionMineurs();
         if (!structure.overlay.isConnected) return;
         await rendreProtectionMineurs(structure, bloc);
-      } else {
-        const documentMentions = await chargerMentionsLegales();
-        if (!structure.overlay.isConnected) return;
-        rendreMentions(structure, documentMentions);
       }
     } catch (error) {
       if (!structure.overlay.isConnected) return;
@@ -897,6 +953,7 @@
 
   window.LCDP_DOCUMENTS_LEGAUX = Object.freeze({
     nettoyerHtml,
+    rendreDocumentMentions,
     chargerReglementPublication,
     ouvrirMentionsLegales,
     ouvrirProtectionMineurs: () => ouvrirBoxMentions(true),
