@@ -108,6 +108,11 @@ for (const [page, classe] of formulaires) {
     assert.equal(t.classes.has("lcdp-page-document-legal"), true);
     assert.equal(t.wrapper.children[0].className, "lcdp-site-main");
     assert.match(t.wrapper.children[0].innerHTML, /lcdp-document-legal__content/);
+    assert.match(t.wrapper.children[0].innerHTML, /class="lcdp-editorial-back-link" href="#" data-lcdp-retour-mentions/);
+    assert.doesNotMatch(t.wrapper.children[0].innerHTML, /lcdp-button-secondary/);
+    assert.equal(t.wrapper.children[2].className, "lcdp-attente-plein-ecran");
+    assert.equal(t.wrapper.children[2].isConnected, false);
+    assert.match(t.wrapper.children[2].innerHTML, /lcdp-loading-spinner__arc/);
     assert.equal(t.wrapper.children.includes(t.formulaire), false);
     assert.equal(t.wrapper.classList.contains("lcdp-app-wriper--sans"), false);
     assert.deepEqual(t.rubriques, [true, false]);
