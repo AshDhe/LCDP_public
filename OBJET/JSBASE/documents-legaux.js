@@ -311,11 +311,58 @@
     gestionnaireClavier: null
   };
 
-  function estPageRestreinteMentions() {
-    return document.body?.classList.contains("lcdp-page-hello") ||
-      document.body?.classList.contains("lcdp-page-formulaire-liste-attente") ||
+  function estPageFormulaireMentions() {
+    return document.body?.classList.contains("lcdp-page-formulaire-liste-attente") ||
       document.body?.classList.contains("lcdp-page-contact-coach") ||
       document.body?.classList.contains("lcdp-page-contact-parc");
+  }
+
+  function estPageAvecMentionsIntegrees() {
+    return document.body?.classList.contains("lcdp-page-hello") ||
+      estPageFormulaireMentions();
+  }
+
+  // Le serveur reste seul juge de la validité de l'accès public (cookie Hello).
+  // Une redirection vers Hello n'est jamais suivie par cette vérification.
+  async function accesPageMentionsLegales(url) {
+    if (new URL(url, window.location.href).origin !== window.location.origin) return false;
+    const controleur = new AbortController();
+    const minuteur = window.setTimeout(() => controleur.abort(), 5000);
+    try {
+      const reponse = await fetch(url, {
+        method: "GET",
+        credentials: "same-origin",
+        cache: "no-store",
+        redirect: "manual",
+        headers: { Accept: "text/html" },
+        signal: controleur.signal
+      });
+      if (!reponse.ok || reponse.redirected) return false;
+      // Une page d'erreur ou Hello renvoyée avec un statut 200 ne vaut pas accès.
+      return (await reponse.text()).includes('id="lcdp-mentions-legales-contenu"');
+    } catch {
+      return false;
+    } finally {
+      window.clearTimeout(minuteur);
+    }
+  }
+
+  let verificationMentionsEnCours = false;
+  async function ouvrirMentionsLegales() {
+    if (!estPageAvecMentionsIntegrees() || ETAT_BOX_MENTIONS.ouverte || verificationMentionsEnCours) return;
+    if (!estPageFormulaireMentions()) return ouvrirBoxMentions();
+
+    verificationMentionsEnCours = true;
+    try {
+      const url = construireUrlPublic("/ESPACE-PUBLIC/mentions-legales.html");
+      if (await accesPageMentionsLegales(url)) {
+        window.location.assign(url);
+      } else {
+        await ouvrirBoxMentions();
+      }
+    } finally {
+      verificationMentionsEnCours = false;
+    }
   }
 
   function endpointEditingAdmin() {
@@ -432,17 +479,13 @@
       return ETAT_BOX_MENTIONS.contenu;
     }
 
-    // Même liste de Workers que la page autonome, uniquement depuis Hello.
-    // Les autres pages conservent strictement leur requête précédente.
-    const surHello = document.body?.classList.contains("lcdp-page-hello");
+    // Une seule chaîne de chargement pour le wrapper légal de Hello et des formulaires.
     const config = window.SITE_CONFIG || {};
-    const endpoints = surHello
-      ? Array.from(new Set([
-          endpointEditingAdmin(),
-          config.workerEditingAdminFallbackUrl,
-          config.WORKER_EDITING_ADMIN_FALLBACK_URL
-        ].map(value => String(value || "").replace(/\/+$/, "")).filter(Boolean)))
-      : [endpointEditingAdmin()];
+    const endpoints = Array.from(new Set([
+      endpointEditingAdmin(),
+      config.workerEditingAdminFallbackUrl,
+      config.WORKER_EDITING_ADMIN_FALLBACK_URL
+    ].map(value => String(value || "").replace(/\/+$/, "")).filter(Boolean)));
 
     if (!endpoints.length || !endpoints[0]) {
       throw new Error("Service des mentions légales non configuré.");
@@ -450,10 +493,8 @@
 
     let derniereErreur = null;
     for (const endpoint of endpoints) {
-      const controleur = surHello ? new AbortController() : null;
-      const minuteur = controleur
-        ? window.setTimeout(() => controleur.abort(), 5000)
-        : null;
+      const controleur = new AbortController();
+      const minuteur = window.setTimeout(() => controleur.abort(), 5000);
       try {
         const response = await fetch(
           endpoint + "/public/mentions-legales",
@@ -462,7 +503,7 @@
             credentials: "omit",
             cache: "no-store",
             headers: { Accept: "application/json" },
-            ...(controleur ? { signal: controleur.signal } : {})
+            signal: controleur.signal
           }
         );
         const data = await response.json().catch(() => null);
@@ -471,7 +512,7 @@
           !data ||
           data.success !== true ||
           !Array.isArray(data.blocs) ||
-          (surHello && data.blocs.length < 1)
+          data.blocs.length < 1
         ) {
           throw new Error(
             data?.message ||
@@ -487,9 +528,8 @@
         return ETAT_BOX_MENTIONS.contenu;
       } catch (error) {
         derniereErreur = error;
-        if (!surHello) throw error;
       } finally {
-        if (minuteur !== null) window.clearTimeout(minuteur);
+        window.clearTimeout(minuteur);
       }
     }
 
@@ -718,7 +758,7 @@
   }
 
   async function ouvrirBoxMentions(protection = false) {
-    if (!estPageRestreinteMentions() || ETAT_BOX_MENTIONS.ouverte ||
+    if (!estPageAvecMentionsIntegrees() || ETAT_BOX_MENTIONS.ouverte ||
         (protection && !document.body?.classList.contains("lcdp-page-hello"))) {
       return;
     }
@@ -803,7 +843,7 @@
   }
 
   function estLienFooterMentions(element) {
-    if (!element || !estPageRestreinteMentions()) {
+    if (!element || !estPageAvecMentionsIntegrees()) {
       return false;
     }
 
@@ -826,7 +866,7 @@
       event.preventDefault();
       event.stopPropagation();
 
-      ouvrirBoxMentions().catch((error) => {
+      ouvrirMentionsLegales().catch((error) => {
         console.error("Erreur box mentions légales :", error);
       });
     },
@@ -858,7 +898,7 @@
   window.LCDP_DOCUMENTS_LEGAUX = Object.freeze({
     nettoyerHtml,
     chargerReglementPublication,
-    ouvrirMentionsLegales: () => ouvrirBoxMentions(),
+    ouvrirMentionsLegales,
     ouvrirProtectionMineurs: () => ouvrirBoxMentions(true),
     fermerMentionsLegales: fermerBoxMentions,
     ouvrirDemandeJuridique: () => ouvrirContactInfo("juridique")

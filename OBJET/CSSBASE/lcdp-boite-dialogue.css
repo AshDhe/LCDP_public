@@ -1037,15 +1037,15 @@ white-space:normal;overflow-wrap:break-word;word-break:normal}
 }
 
 /* Variantes des dialogues publics sur Hello. */
-/* Affichage des mentions légales depuis Hello uniquement.
+/* Même wrapper des mentions légales sur Hello et les trois formulaires.
    Le document légal autonome et les autres dialogues conservent leurs styles. */
-body.lcdp-page-hello #lcdp-lightbox-slot > [data-lcdp-legal-lightbox] {
+body:is(.lcdp-page-hello, .lcdp-page-formulaire-liste-attente, .lcdp-page-contact-coach, .lcdp-page-contact-parc) #lcdp-lightbox-slot > [data-lcdp-legal-lightbox] {
   box-sizing: border-box;
   align-items: flex-start;
   justify-content: center;
   padding: 12px;
 }
-body.lcdp-page-hello #lcdp-lightbox-slot > [data-lcdp-legal-lightbox] > .lcdp-legal-lightbox__card {
+body:is(.lcdp-page-hello, .lcdp-page-formulaire-liste-attente, .lcdp-page-contact-coach, .lcdp-page-contact-parc) #lcdp-lightbox-slot > [data-lcdp-legal-lightbox] > .lcdp-legal-lightbox__card {
   box-sizing: border-box;
   width: 100%;
   max-width: 448px;
@@ -1062,11 +1062,11 @@ body.lcdp-page-hello #lcdp-lightbox-slot > [data-lcdp-legal-lightbox] > .lcdp-le
   box-shadow: 0 20px 25px -5px rgb(226 232 240 / 50%), 0 8px 10px -6px rgb(226 232 240 / 50%);
 }
 @media (min-width: 768px) {
-  body.lcdp-page-hello #lcdp-lightbox-slot > [data-lcdp-legal-lightbox] {
+  body:is(.lcdp-page-hello, .lcdp-page-formulaire-liste-attente, .lcdp-page-contact-coach, .lcdp-page-contact-parc) #lcdp-lightbox-slot > [data-lcdp-legal-lightbox] {
     align-items: center;
     padding: 16px;
   }
-  body.lcdp-page-hello #lcdp-lightbox-slot > [data-lcdp-legal-lightbox] > .lcdp-legal-lightbox__card {
+  body:is(.lcdp-page-hello, .lcdp-page-formulaire-liste-attente, .lcdp-page-contact-coach, .lcdp-page-contact-parc) #lcdp-lightbox-slot > [data-lcdp-legal-lightbox] > .lcdp-legal-lightbox__card {
     height: calc(100dvh - 32px);
   }
 }
