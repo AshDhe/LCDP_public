@@ -6,6 +6,10 @@
     window.SITE_CONFIG?.siteBase ||
     "";
 
+  const estCoach = document.body.classList.contains("lcdp-page-contact-coach");
+  const estParc = document.body.classList.contains("lcdp-page-contact-parc");
+  if (!estCoach && !estParc) return;
+
   const siteBase = (
     window.SITE_BASE ||
     window.SITE_CONFIG?.publicBaseUrl ||
@@ -47,10 +51,10 @@
   async function initialiserDemande() {
     await chargerScriptUneFois("/OBJET/JSBASE/03-formulaire.js");
     await chargerScriptUneFois("/OBJET/JSBASE/03-formulaire-protege.js");
-    await chargerScriptUneFois("/ESPACE-PUBLIC/contact-resparc.js");
-    const initialiser = window.LCDP_initialiserContactResparc;
+    await chargerScriptUneFois(estCoach ? "/ESPACE-PUBLIC/contact-coach.js" : "/ESPACE-PUBLIC/contact-resparc.js");
+    const initialiser = estCoach ? window.LCDP_initialiserContactCoach : window.LCDP_initialiserContactResparc;
     if (typeof initialiser !== "function") {
-      throw new Error("Initialisation du contact parc indisponible.");
+      throw new Error("Initialisation du contact " + (estCoach ? "coach" : "parc") + " indisponible.");
     }
     await initialiser.call(window);
   }
@@ -62,7 +66,9 @@
   function afficherFormulaireContact() {
     const form = contenuContact.querySelector("form");
     if (!form || !form.querySelector("button[type='submit']")) return false;
-    const champsRequis = ["nomresp", "prenomresp", "emailresp", "telresp", "nomparccontact", "dptmtresp"];
+    const champsRequis = estCoach
+      ? ["nomcoach", "prenomcoach", "emailcoach", "telcoach", "metiercoach", "dptmtcoach"]
+      : ["nomresp", "prenomresp", "emailresp", "telresp", "nomparccontact", "dptmtresp"];
     if (!champsRequis.every(nom => form.elements.namedItem(nom))) return false;
     formulairePret = true;
     window.clearTimeout(delaiContact);
