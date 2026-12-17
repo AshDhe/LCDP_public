@@ -14,10 +14,10 @@ const formulaires = [
   ["coach.html", "lcdp-page-contact-coach"]
 ];
 
-function simuler(page, classe, reponse, sourceParam = "") {
+function simuler(page, classe, reponse, sourceParam = "", attenteContenu = null) {
   const requetes = [], destinations = [], listeners = {};
   const classes = new Set([classe, "lcdp-formulaire-public-unifie"]);
-  const rubriques = [];
+  const rubriques = [], spinners = [];
   class Noeud {
     constructor() { this.children = []; this.isConnected = true; const c = new Set(); this.classList = { contains: n => c.has(n), add: n => c.add(n), remove: n => c.delete(n) }; this.selecteurs = new Map(); }
     get childNodes() { return this.children; }
@@ -29,7 +29,7 @@ function simuler(page, classe, reponse, sourceParam = "") {
     insertAdjacentElement() {}
     setAttribute() {}
     addEventListener() {}
-    appendChild(n) { this.children.push(n); }
+    appendChild(n) { this.children.push(n); if (n.className === "lcdp-attente-plein-ecran") spinners.push(n); }
     querySelector(sel) { if (!this.selecteurs.has(sel)) this.selecteurs.set(sel, new Noeud()); return this.selecteurs.get(sel); }
     querySelectorAll() { return []; }
     focus() {}
@@ -74,10 +74,11 @@ function simuler(page, classe, reponse, sourceParam = "") {
         return reponse;
       }
       if (url.endsWith("/HTMLBASE/01-text.html")) return { ok: true, text: async () => "<section></section>" };
+      if (attenteContenu) await attenteContenu;
       return { ok: true, json: async () => ({ success: true, titre: "Mentions légales", blocs: [{titre:"Introduction",html:"<p>Texte</p>"},{titre:"Données",html:"<p>Texte</p>"}] }) };
     }
   });
-  return { api: window.LCDP_DOCUMENTS_LEGAUX, requetes, destinations, classes, slot, listeners, wrapper, formulaire, rubriques };
+  return { api: window.LCDP_DOCUMENTS_LEGAUX, requetes, destinations, classes, slot, listeners, wrapper, formulaire, rubriques, spinners };
 }
 
 const autorise = { ok: true, redirected: false, text: async () => lire("ESPACE-PUBLIC/mentions-legales.html") };
@@ -110,9 +111,9 @@ for (const [page, classe] of formulaires) {
     assert.match(t.wrapper.children[0].innerHTML, /lcdp-document-legal__content/);
     assert.match(t.wrapper.children[0].innerHTML, /class="lcdp-editorial-back-link" href="#" data-lcdp-retour-mentions/);
     assert.doesNotMatch(t.wrapper.children[0].innerHTML, /lcdp-button-secondary/);
-    assert.equal(t.wrapper.children[2].className, "lcdp-attente-plein-ecran");
-    assert.equal(t.wrapper.children[2].isConnected, false);
-    assert.match(t.wrapper.children[2].innerHTML, /lcdp-loading-spinner__arc/);
+    assert.equal(t.spinners[0].className, "lcdp-attente-plein-ecran");
+    assert.equal(t.spinners[0].isConnected, false);
+    assert.match(t.spinners[0].innerHTML, /lcdp-loading-spinner__arc/);
     assert.equal(t.wrapper.children.includes(t.formulaire), false);
     assert.equal(t.wrapper.classList.contains("lcdp-app-wriper--sans"), false);
     assert.deepEqual(t.rubriques, [true, false]);
@@ -137,6 +138,26 @@ for (const [page, classe] of formulaires) {
     }
   });
 }
+
+test("Le wrapper n'affiche jamais un document légal incomplet", async () => {
+  let liberer;
+  const attenteContenu = new Promise(resolve => { liberer = resolve; });
+  const t = simuler("hello.html", "lcdp-page-hello", refuse, "", attenteContenu);
+  const ouverture = t.api.ouvrirMentionsLegales();
+  assert.equal(t.wrapper.children[0], t.formulaire);
+  assert.equal(t.wrapper.children[2].className, "lcdp-attente-plein-ecran");
+  assert.equal(t.classes.has("lcdp-page-document-legal"), false);
+  assert.equal(t.rubriques.length, 0);
+  liberer();
+  await ouverture;
+  assert.equal(t.wrapper.children.length, 2);
+  assert.equal(t.wrapper.children[0].className, "lcdp-site-main");
+  assert.deepEqual(t.rubriques, [true, false]);
+  assert.equal(t.spinners[0].isConnected, false);
+  assert.equal(t.classes.has("lcdp-page-document-legal"), true);
+  t.api.fermerMentionsLegales();
+  assert.equal(t.wrapper.children[0], t.formulaire);
+});
 
 test("Hello : wrapper direct, sans sondage de l'espace public", async () => {
   const t = simuler("hello.html", "lcdp-page-hello", autorise);

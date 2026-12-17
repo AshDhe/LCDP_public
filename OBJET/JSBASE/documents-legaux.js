@@ -733,9 +733,6 @@
     const focus = document.activeElement;
     vueMentions = { wrapper, original, sans, unifie, scroll, focus, main };
     ETAT_BOX_MENTIONS.ouverte = true;
-    wrapper.classList.remove("lcdp-app-wriper--sans");
-    document.body.classList.remove("lcdp-formulaire-public-unifie");
-    document.body.classList.add("lcdp-page-document-legal");
     const attente = document.createElement("div");
     attente.id = "lcdp-mentions-legales-attente";
     attente.className = "lcdp-attente-plein-ecran";
@@ -746,18 +743,18 @@
       <svg class="lcdp-loading-spinner__arc" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="75"></circle></svg>
       <span class="lcdp-loading-spinner__dot"></span>
     </div>`;
-    wrapper.replaceChildren(main, slot, attente);
+    // Le document est construit hors DOM. Seul le spinner officiel couvre la page d’origine.
+    wrapper.appendChild(attente);
     bouton.addEventListener("click", event => {
       event.preventDefault();
       fermerVueMentions();
     });
-    titre.focus({ preventScroll: true });
     try {
       const documentMentions = await chargerMentionsLegales();
-      if (!main.isConnected) return;
+      if (vueMentions?.main !== main) return;
       await rendreDocumentMentions(documentMentions, contenu, titre);
     } catch (error) {
-      if (main.isConnected) {
+      if (vueMentions?.main === main) {
         const message = document.createElement("p");
         message.className = "lcdp-text-muted";
         message.setAttribute("role", "alert");
@@ -765,8 +762,16 @@
         contenu.replaceChildren(message);
       }
     } finally {
-      attente.remove();
       contenu.setAttribute("aria-busy", "false");
+      if (vueMentions?.main === main) {
+        // Une seule mutation visible : le document complet remplace la page et son attente.
+        wrapper.classList.remove("lcdp-app-wriper--sans");
+        document.body.classList.remove("lcdp-formulaire-public-unifie");
+        document.body.classList.add("lcdp-page-document-legal");
+        wrapper.replaceChildren(main, slot);
+        titre.focus({ preventScroll: true });
+      }
+      attente.remove();
     }
   }
 
