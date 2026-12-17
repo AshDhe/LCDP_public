@@ -10,6 +10,38 @@
    s.onerror=()=>{s.remove();chargementTurnstile=null;reject(new Error('Vérification indisponible. Réessayez.'));};document.head.appendChild(s);
   });return chargementTurnstile;
  }
+
+ // Connexions : même chargement Turnstile et même widget, jeton neuf par tentative.
+ window.LCDP_jetonConnexion=async function(endpoint,role,bouton){
+  const action='connexion-'+role;
+  const r=await fetch(endpoint.replace(/\/+$/,'')+'/turnstile',{cache:'no-store',credentials:'omit',headers:{Accept:'application/json'},signal:AbortSignal.timeout(10000)});
+  const configuration=await r.json().catch(()=>null);
+  // Compatibilité de déploiement : seuls les anciens workers sans cette route
+  // conservent leur authentification actuelle. Les nouveaux exigent le jeton.
+  if([404,405].includes(r.status)&&configuration?.success===false)return null;
+  if(!r.ok||configuration?.success!==true||configuration.action!==action||!configuration.sitekey)throw Error('La vérification de sécurité est indisponible. Réessayez.');
+  let timer;
+  try{
+   await Promise.race([chargerTurnstile(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('La vérification de sécurité est indisponible. Réessayez.')),15000);})]);
+  }finally{clearTimeout(timer);}
+  const widget=document.createElement('div');
+  widget.setAttribute('aria-label','Protection du formulaire');
+  bouton.before(widget);
+  let id=null,delai;
+  try{
+   return await new Promise((resolve,reject)=>{
+    const erreur=()=>reject(Error('La vérification de sécurité a échoué. Réessayez.'));
+    delai=setTimeout(erreur,120000);
+    id=window.turnstile.render(widget,{sitekey:configuration.sitekey,action,size:'flexible',appearance:'interaction-only','response-field':false,
+     callback:token=>typeof token==='string'&&token?resolve(token):erreur(),
+     'expired-callback':erreur,'error-callback':erreur,'timeout-callback':erreur});
+   });
+  }finally{
+   clearTimeout(delai);
+   if(id!==null)try{window.turnstile.remove(id);}catch{}
+   widget.remove();
+  }
+ };
  async function message(texte, options = {}) {
   const slot = document.getElementById('lcdp-lightbox-slot');
   const erreurDialogue = options.erreur === true;

@@ -97,11 +97,14 @@
     }
     button.disabled = true;
     button.setAttribute('aria-label', 'Connexion en cours');
+    button.setAttribute('aria-busy','true');
+    button.classList.add('is-loading');
     try {
+      const turnstileToken=await window.LCDP_jetonConnexion(endpoint,'coach',button);
       const r = await fetch(endpoint + '/login', {
         method: 'POST', credentials: 'include', cache: 'no-store',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: e, password: pwd })
+        body: JSON.stringify({ email: e, password: pwd, ...(turnstileToken ? {turnstileToken} : {}) })
       });
       const data = await r.json().catch(() => null);
       if (r.status===403 && data?.reason==="inscription_incomplete" && typeof data.nextUrl==="string") {
@@ -133,6 +136,8 @@
       }
       window.location.replace(window.LCDP_NAVIGATION_RETOUR?.destinationConnexion?.("coach",dest)||dest);
     } catch (err) {
+      button.classList.remove('is-loading');
+      button.setAttribute('aria-busy','false');
       await message(err.message || 'Connexion impossible.', err.information === true);
       button.disabled = false;
       button.setAttribute('aria-label', 'Connexion');

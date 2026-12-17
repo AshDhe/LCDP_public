@@ -181,12 +181,17 @@
     }
     button.disabled = true;
     button.setAttribute('aria-label', 'Connexion en cours');
+    button.setAttribute('aria-busy','true');
+    button.classList.add('is-loading');
     try {
       const connecter = async idcompte => {
+        button.classList.add('is-loading');
+        button.setAttribute('aria-busy','true');
+        const turnstileToken=await window.LCDP_jetonConnexion(endpoint,'parc',button);
         const r = await fetch(endpoint + '/login', {
           method:'POST', credentials:'include', cache:'no-store',
           headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({email:e,password:pwd,...(idcompte ? {idcompte} : {})}),
+          body:JSON.stringify({email:e,password:pwd,...(idcompte ? {idcompte} : {}),...(turnstileToken ? {turnstileToken} : {})}),
           signal:AbortSignal.timeout(25000)
         });
         return {r,data:await r.json().catch(() => null)};
@@ -194,6 +199,8 @@
       let {r,data} = await connecter(null);
       let selection = null;
       if (r.status === 409 && data?.choix_requis === true) {
+        button.classList.remove('is-loading');
+        button.setAttribute('aria-busy','false');
         selection = await choisirCompte(data.comptes);
         if (!selection) {password.value=''; return;}
         ({r,data} = await connecter(selection));
@@ -212,8 +219,12 @@
       password.value = '';
       window.location.replace(window.LCDP_NAVIGATION_RETOUR?.destinationConnexion?.("parc",dest)||dest);
     } catch (err) {
+      button.classList.remove('is-loading');
+      button.setAttribute('aria-busy','false');
       await message(err.message || 'Connexion impossible.', err.information === true);
     } finally {
+      button.classList.remove('is-loading');
+      button.setAttribute('aria-busy','false');
       button.disabled = false;
       button.setAttribute('aria-label', 'Connexion');
     }
