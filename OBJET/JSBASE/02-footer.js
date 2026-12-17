@@ -245,11 +245,23 @@
     finally { confidentialiteEnCours = false; }
   }, true);
 
+  let fragmentsVerification = null;
+  function chargerFragmentsVerification() {
+    if (!fragmentsVerification) {
+      fragmentsVerification = Promise.all([
+        chargerFragment('/HTMLBASE/04-dialogue-champ.html'),
+        chargerFragment('/HTMLBASE/03-champ-formulaire.html')
+      ]).catch(erreur => { fragmentsVerification = null; throw erreur; });
+    }
+    return fragmentsVerification;
+  }
+  // Précharger uniquement les deux fragments HTML, pas le service antirobot externe.
+  chargerFragmentsVerification().catch(() => {});
+
   async function creerFormulaire(boutonRetour) {
-    const [fragment, champFragment] = await Promise.all([
-      chargerFragment('/HTMLBASE/04-dialogue-champ.html'),
-      chargerFragment('/HTMLBASE/03-champ-formulaire.html')
-    ]);
+    const [modeleDialogue, modeleChamp] = await chargerFragmentsVerification();
+    const fragment = modeleDialogue.cloneNode(true);
+    const champFragment = modeleChamp.cloneNode(true);
     const boite = fragment.querySelector('[data-lcdp-box-dialogue-champ]');
     const titre = boite?.querySelector('[data-lcdp-dialogue-champ-title]');
     const contenu = boite?.querySelector('[data-lcdp-dialogue-champ-content]');
@@ -262,6 +274,7 @@
 
     titre.textContent = 'Vérification';
     envoyer.textContent = 'Envoyer';
+    envoyer.disabled = true;
     const groupe = champFragment.querySelector('[data-lcdp-box-champ-formulaire]');
     const zoneEtiquette = groupe?.querySelector('[data-lcdp-champ-label-zone]');
     const zoneControle = groupe?.querySelector('[data-lcdp-champ-control]');
@@ -288,18 +301,11 @@
     wrapper.append(fragment);
 
     const etat = {boite,form,email,envoyer,fermer,annuler,erreur,challenge,
-      widget:null,token:'',phase:'formulaire',retour:boutonRetour,attenteProtection:null,delaiProtection:null,relances:0};
+      widget:null,token:'',phase:'formulaire',retour:boutonRetour,delaiProtection:null,relances:0};
     const messageErreur = texte => {erreur.textContent = texte; erreur.hidden = !texte;};
-    etat.finAttenteProtection = () => {
-      if (etat.attenteProtection) {
-        window.LCDP_chargement.masquer(etat.attenteProtection);
-        etat.attenteProtection = null;
-      }
-    };
     etat.fermerBoite = () => {
       if (etat.phase === 'envoi') return;
       clearTimeout(etat.delaiProtection);
-      etat.finAttenteProtection();
       if (etat.widget !== null && window.turnstile) {
         try {window.turnstile.remove(etat.widget);} catch { /* La fermeture reste possible. */ }
       }
@@ -343,7 +349,7 @@
       } else {
         boite.hidden = false;
         etat.phase = 'formulaire';
-        envoyer.disabled = false; fermer.disabled = false; annuler.disabled = false;
+        envoyer.disabled = true; fermer.disabled = false; annuler.disabled = false;
         if (etat.widget !== null && window.turnstile) {
           window.turnstile.reset(etat.widget);
           etat.surveillerProtection();
@@ -365,9 +371,10 @@
     document.getElementById('lcdp-footer-verification-info')?.hidePopover?.();
     actif = {phase:'ouverture'};
     const attente = window.LCDP_chargement.afficher();
-    let api,etat;
+    // Le service antirobot démarre en parallèle : il ne bloque plus l'affichage ni la saisie.
+    const protection = chargerTurnstile().then(api => ({api}), erreur => ({erreur}));
+    let etat;
     try {
-      api = await chargerTurnstile();
       etat = await creerFormulaire(bouton);
       actif = etat;
     } catch (erreur) {
@@ -377,7 +384,13 @@
       return;
     }
     window.LCDP_chargement.masquer(attente);
-    etat.attenteProtection = window.LCDP_chargement.afficher();
+    const {api,erreur:erreurProtection} = await protection;
+    if (!etat.boite.isConnected || actif !== etat) return;
+    if (erreurProtection) {
+      etat.erreur.textContent = erreurProtection.message || 'Protection antirobot indisponible. Fermez puis réessayez.';
+      etat.erreur.hidden = false;
+      return;
+    }
     etat.surveillerProtection = () => {
       clearTimeout(etat.delaiProtection);
       etat.delaiProtection = setTimeout(() => {
@@ -387,7 +400,7 @@
           api.reset(etat.widget);
           etat.surveillerProtection();
         } else {
-          etat.finAttenteProtection();
+          etat.envoyer.disabled = true;
           etat.erreur.textContent = 'La protection antirobot ne répond pas. Fermez puis réessayez.';
           etat.erreur.hidden = false;
         }
@@ -398,25 +411,25 @@
         sitekey:CLE_PUBLIQUE,action:'verification',theme:'light',appearance:'interaction-only',
         retry:'auto','retry-interval':8000,
         size:window.innerWidth < 350 ? 'compact' : 'flexible',
-        'before-interactive-callback':() => etat.finAttenteProtection(),
         callback:token => {
           if (!etat.boite.isConnected) return;
           clearTimeout(etat.delaiProtection);
-          etat.finAttenteProtection();
           etat.token = token;
+          if (etat.phase !== 'envoi') etat.envoyer.disabled = !token;
           etat.erreur.textContent = ''; etat.erreur.hidden = true;
         },
         'expired-callback':() => {
           etat.token = '';
+          etat.envoyer.disabled = true;
           if (etat.phase !== 'envoi' && etat.boite.isConnected) {api.reset(etat.widget);etat.surveillerProtection();}
         },
         'timeout-callback':() => {
-          etat.finAttenteProtection(); etat.token = '';
+          etat.token = ''; etat.envoyer.disabled = true;
           etat.erreur.textContent = 'La protection antirobot a expiré. Fermez puis réessayez.';
           etat.erreur.hidden = false;
         },
         'error-callback':() => {
-          etat.finAttenteProtection(); etat.token = '';
+          etat.token = ''; etat.envoyer.disabled = true;
           etat.erreur.textContent = 'Protection antirobot indisponible. Fermez puis réessayez.';
           etat.erreur.hidden = false;
           return true;
@@ -424,7 +437,7 @@
       });
       if (!etat.token) etat.surveillerProtection();
     } catch {
-      etat.finAttenteProtection();
+      etat.envoyer.disabled = true;
       etat.erreur.textContent = 'Protection antirobot indisponible. Fermez puis réessayez.';
       etat.erreur.hidden = false;
     }
