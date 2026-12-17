@@ -5,7 +5,7 @@
   // pas de redirection automatique au chargement, pas de stockage de données métier.
   const origine=window.location.origin;
   const espace=()=>{
-    const m=window.location.pathname.match(/\/ESPACE-(ADMIN|MEMBRE|PARC|COACH)\//);
+    const m=window.location.pathname.match(/\/ESPACE-(ADMIN|MEMBRE|PARC|COACH|PUBLIC)\//);
     return m?m[1]:"";
   };
   function interne(value){
@@ -13,8 +13,8 @@
       const u=new URL(String(value||""),window.location.href);
       const actuel=new URL(window.location.href);
       const role=espace();
-      const m=u.pathname.match(/^(.*?)\/ESPACE-(ADMIN|MEMBRE|PARC|COACH)\/(.+)$/);
-      const a=actuel.pathname.match(/^(.*?)\/ESPACE-(ADMIN|MEMBRE|PARC|COACH)\//);
+      const m=u.pathname.match(/^(.*?)\/ESPACE-(ADMIN|MEMBRE|PARC|COACH|PUBLIC)\/(.+)$/);
+      const a=actuel.pathname.match(/^(.*?)\/ESPACE-(ADMIN|MEMBRE|PARC|COACH|PUBLIC)\//);
       if(!value||!role||!m||!a||u.origin!==origine||u.username||u.password||m[1]!==a[1]||m[2]!==role||!m[3].endsWith(".html"))return null;
       if(/^(?:connexion|activation|mdp(?:-perdu)?|recuperation|compte-bloque|compte-en-recuperation)(?:-|\.html)/i.test(m[3].split("/").pop()))return null;
       if([...u.searchParams.keys()].some(k=>/token|secret|password|signature|session|codea|coder/i.test(k))||/(?:^|[&#])(?:token|secret|password|session)=/i.test(u.hash))return null;
