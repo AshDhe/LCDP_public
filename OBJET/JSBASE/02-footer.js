@@ -246,7 +246,10 @@
   }, true);
 
   async function creerFormulaire(boutonRetour) {
-    const fragment = await chargerFragment('/HTMLBASE/04-dialogue-champ.html');
+    const [fragment, champFragment] = await Promise.all([
+      chargerFragment('/HTMLBASE/04-dialogue-champ.html'),
+      chargerFragment('/HTMLBASE/03-champ-formulaire.html')
+    ]);
     const boite = fragment.querySelector('[data-lcdp-box-dialogue-champ]');
     const titre = boite?.querySelector('[data-lcdp-dialogue-champ-title]');
     const contenu = boite?.querySelector('[data-lcdp-dialogue-champ-content]');
@@ -259,16 +262,23 @@
 
     titre.textContent = 'Vérification';
     envoyer.textContent = 'Envoyer';
-    const groupe = document.createElement('div');
-    groupe.className = 'lcdp-box-dialogue-champ__field';
+    const groupe = champFragment.querySelector('[data-lcdp-box-champ-formulaire]');
+    const zoneEtiquette = groupe?.querySelector('[data-lcdp-champ-label-zone]');
+    const zoneControle = groupe?.querySelector('[data-lcdp-champ-control]');
+    if (![groupe,zoneEtiquette,zoneControle].every(Boolean)) throw new Error('Champ formulaire centralisé incomplet');
     const etiquette = document.createElement('label');
-    etiquette.className = 'lcdp-box-dialogue-champ__label';
+    etiquette.className = 'lcdp-box-champ-formulaire__label';
     etiquette.htmlFor = 'lcdp-verification-email';
     etiquette.textContent = 'Votre adresse e-mail';
+    const obligatoire = document.createElement('span');
+    obligatoire.className = 'lcdp-box-champ-formulaire__required';
+    obligatoire.textContent = '*';
+    etiquette.append(obligatoire);
     const email = document.createElement('input');
     email.id = 'lcdp-verification-email'; email.type = 'email'; email.required = true; email.maxLength = 254;
-    email.autocomplete = 'email'; email.className = 'lcdp-box-dialogue-champ__input';
-    groupe.append(etiquette,email);
+    email.autocomplete = 'email';
+    zoneEtiquette.append(etiquette);
+    zoneControle.append(email);
     const challenge = document.createElement('div');
     challenge.setAttribute('aria-label','Protection antirobot');
     contenu.append(groupe,challenge);
