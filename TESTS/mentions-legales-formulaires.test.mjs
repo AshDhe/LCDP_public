@@ -129,9 +129,13 @@ test("Page publique ordinaire : le lien naturel des mentions n'est pas intercept
   assert.equal(t.requetes.length, 0);
 });
 
-test("Les 4 mêmes règles du wrapper existant couvrent les trois formulaires et Hello", () => {
-  const selecteur = "body:is(.lcdp-page-hello, .lcdp-page-formulaire-liste-attente, .lcdp-page-contact-coach, .lcdp-page-contact-parc) #lcdp-lightbox-slot > [data-lcdp-legal-lightbox]";
+test("Mentions légales : gabarit commun, variante étroite réservée à la protection des mineurs", () => {
+  const selecteur = 'body.lcdp-page-hello #lcdp-lightbox-slot > [data-lcdp-legal-lightbox]:where(:has(> .lcdp-legal-lightbox__card > .lcdp-legal-lightbox__close[aria-label="Fermer la protection des mineurs"]))';
   assert.equal(css.split(selecteur).length - 1, 4);
+  assert.match(source, /setAttribute\("aria-label", "Fermer la protection des mineurs"\)/);
+  assert.match(css, /\.lcdp-legal-lightbox__card\s*\{\s*position: relative;\s*width: min\(100%, 920px\)/);
+  assert.ok(!css.includes('body:is(.lcdp-page-hello, .lcdp-page-formulaire-liste-attente, .lcdp-page-contact-coach, .lcdp-page-contact-parc) #lcdp-lightbox-slot > [data-lcdp-legal-lightbox]'));
+  assert.ok(lire("ESPACE-PUBLIC/hello.html").includes('id="lcdp-lightbox-slot"'));
   for (const [page, classe] of formulaires) {
     const html = lire("ESPACE-PUBLIC/" + page);
     assert.ok(html.includes(classe));
