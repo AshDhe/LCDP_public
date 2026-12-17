@@ -342,7 +342,7 @@
     }
     const introduction = document.createElement('p');
     introduction.className = 'lcdp-box-formulaire__note';
-    introduction.textContent = 'Pour récupérer votre compte : 1. Renseignez son adresse e-mail connue de vous. 2. Renseignez une adresse e-mail nouvelle à laquelle vous seul avez accès aujourd\'hui. 3. Renseignez votre CODR.';
+    introduction.textContent = 'Pour récupérer votre compte : 1. Renseignez son adresse e-mail connue de vous. 2. Renseignez une adresse e-mail nouvelle à laquelle vous seul(e) avez accès aujourd\'hui. 3. Renseignez votre CODR.';
     contenu.append(introduction);
     const historique = creerEmail('lcdp-verification-historique', 'Adresse e-mail historique');
     const nouveau = creerEmail('lcdp-verification-nouveau', 'Nouvelle adresse e-mail');
