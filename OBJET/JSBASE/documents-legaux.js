@@ -718,7 +718,7 @@
           <div class="lcdp-editorial-page-heading">
             <h1 class="lcdp-title-page-center lcdp-document-legal__title" id="lcdp-mentions-legales-titre" tabindex="-1">Mentions légales</h1>
           </div>
-          <div class="lcdp-contact-juridique-actions"><button type="button" class="lcdp-button lcdp-button-secondary" data-lcdp-retour-mentions>Retour</button></div>
+          <div class="lcdp-editorial-page-heading"><a class="lcdp-editorial-back-link" href="#" data-lcdp-retour-mentions><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m15 19-7-7 7-7"></path> </svg> <span> Retour à la page précédente </span></a></div>
           <div id="lcdp-mentions-legales-contenu" class="lcdp-stack-large lcdp-document-legal__content" aria-busy="true"></div>
         </div>
       </div>
@@ -736,17 +736,36 @@
     wrapper.classList.remove("lcdp-app-wriper--sans");
     document.body.classList.remove("lcdp-formulaire-public-unifie");
     document.body.classList.add("lcdp-page-document-legal");
-    wrapper.replaceChildren(main, slot);
-    bouton.addEventListener("click", fermerVueMentions);
-    rendreChargement(contenu);
+    const attente = document.createElement("div");
+    attente.id = "lcdp-mentions-legales-attente";
+    attente.className = "lcdp-attente-plein-ecran";
+    attente.setAttribute("role", "status");
+    attente.setAttribute("aria-label", "Chargement des mentions légales");
+    attente.innerHTML = `<div class="lcdp-loading-spinner" aria-hidden="true">
+      <svg class="lcdp-loading-spinner__track" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"></circle></svg>
+      <svg class="lcdp-loading-spinner__arc" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="75"></circle></svg>
+      <span class="lcdp-loading-spinner__dot"></span>
+    </div>`;
+    wrapper.replaceChildren(main, slot, attente);
+    bouton.addEventListener("click", event => {
+      event.preventDefault();
+      fermerVueMentions();
+    });
     titre.focus({ preventScroll: true });
     try {
       const documentMentions = await chargerMentionsLegales();
       if (!main.isConnected) return;
       await rendreDocumentMentions(documentMentions, contenu, titre);
     } catch (error) {
-      if (main.isConnected) rendreErreur(contenu, error?.message);
+      if (main.isConnected) {
+        const message = document.createElement("p");
+        message.className = "lcdp-text-muted";
+        message.setAttribute("role", "alert");
+        message.textContent = "Les mentions légales ne peuvent pas être chargées. Réessayez.";
+        contenu.replaceChildren(message);
+      }
     } finally {
+      attente.remove();
       contenu.setAttribute("aria-busy", "false");
     }
   }
