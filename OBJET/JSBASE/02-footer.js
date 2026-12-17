@@ -356,7 +356,7 @@
     avertissementCodr.className = 'lcdp-box-champ-formulaire__description';
     const attention = document.createElement('strong');
     attention.textContent = 'Attention';
-    avertissementCodr.append(attention, " : en cas d'erreur vous ne pourrez essayer de nouveau avant 30 minutes.");
+    avertissementCodr.append(attention, " : en cas d'erreur vous ne pourrez pas essayer de nouveau avant 30 minutes.");
     const cases = document.createElement('div');
     cases.className = 'lcdp-box-champ-formulaire__code-cases';
     const mots = Array.from({length:4}, (_,i) => {
