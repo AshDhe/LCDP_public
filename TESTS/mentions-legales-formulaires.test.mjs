@@ -16,18 +16,28 @@ const formulaires = [
 
 function simuler(page, classe, reponse, sourceParam = "") {
   const requetes = [], destinations = [], listeners = {};
-  const classes = new Set([classe]);
+  const classes = new Set([classe, "lcdp-formulaire-public-unifie"]);
+  const rubriques = [];
   class Noeud {
-    constructor() { this.children = []; this.isConnected = true; }
+    constructor() { this.children = []; this.isConnected = true; const c = new Set(); this.classList = { contains: n => c.has(n), add: n => c.add(n), remove: n => c.delete(n) }; this.selecteurs = new Map(); }
+    get childNodes() { return this.children; }
+    set innerHTML(v) { this.html = v; this.children = []; }
+    get innerHTML() { return this.html || ""; }
+    get content() { return this; }
+    cloneNode() { return new Noeud(); }
+    replaceChildren(...n) { this.children = n; }
+    insertAdjacentElement() {}
     setAttribute() {}
     addEventListener() {}
     appendChild(n) { this.children.push(n); }
-    querySelector() { return null; }
+    querySelector(sel) { if (!this.selecteurs.has(sel)) this.selecteurs.set(sel, new Noeud()); return this.selecteurs.get(sel); }
     querySelectorAll() { return []; }
     focus() {}
     remove() { this.isConnected = false; }
   }
-  const slot = new Noeud();
+  const slot = new Noeud(), wrapper = new Noeud(), formulaire = new Noeud();
+  formulaire.classList.add("lcdp-site-main"); formulaire.valeur = "saisie conservée";
+  wrapper.classList.add("lcdp-app-wriper--sans"); wrapper.children = [formulaire, slot];
   const document = {
     body: { classList: {
       contains: c => classes.has(c),
@@ -36,7 +46,8 @@ function simuler(page, classe, reponse, sourceParam = "") {
     }},
     getElementById: id => id === "lcdp-lightbox-slot" ? slot : null,
     createElement: () => new Noeud(),
-    querySelector: sel => sel === "[data-lcdp-legal-lightbox]" ? slot.children.at(-1) : null,
+    createDocumentFragment: () => new Noeud(),
+    querySelector: sel => sel === ".lcdp-app-wrapper" ? wrapper : null,
     addEventListener: (type, cb) => { listeners[type] = cb; },
     removeEventListener() {}
   };
@@ -51,6 +62,7 @@ function simuler(page, classe, reponse, sourceParam = "") {
       workerEditingAdminUrl: "https://editing-admin-api.lacleduparc.fr",
       workerEditingAdminFallbackUrl: "https://fallback.example"
     },
+    LCDP_rendreRubriqueRepliable: (box, options) => rubriques.push(options.deployee),
     setTimeout, clearTimeout
   };
   vm.runInNewContext(source, {
@@ -61,10 +73,11 @@ function simuler(page, classe, reponse, sourceParam = "") {
         if (reponse instanceof Error) throw reponse;
         return reponse;
       }
-      return { ok: true, json: async () => ({ success: true, titre: "Mentions légales", blocs: [{}] }) };
+      if (url.endsWith("/HTMLBASE/01-text.html")) return { ok: true, text: async () => "<section></section>" };
+      return { ok: true, json: async () => ({ success: true, titre: "Mentions légales", blocs: [{titre:"Introduction",html:"<p>Texte</p>"},{titre:"Données",html:"<p>Texte</p>"}] }) };
     }
   });
-  return { api: window.LCDP_DOCUMENTS_LEGAUX, requetes, destinations, classes, slot, listeners };
+  return { api: window.LCDP_DOCUMENTS_LEGAUX, requetes, destinations, classes, slot, listeners, wrapper, formulaire, rubriques };
 }
 
 const autorise = { ok: true, redirected: false, text: async () => lire("ESPACE-PUBLIC/mentions-legales.html") };
@@ -92,12 +105,18 @@ for (const [page, classe] of formulaires) {
     await t.api.ouvrirMentionsLegales();
     verification(t);
     assert.deepEqual(t.destinations, []);
-    assert.equal(t.classes.has("lcdp-legal-lightbox-open"), true);
-    assert.equal(t.slot.children[0].className, "lcdp-legal-lightbox");
-    assert.equal(t.slot.children[0].children[0].className, "lcdp-legal-lightbox__card");
+    assert.equal(t.classes.has("lcdp-page-document-legal"), true);
+    assert.equal(t.wrapper.children[0].className, "lcdp-site-main");
+    assert.match(t.wrapper.children[0].innerHTML, /lcdp-document-legal__content/);
+    assert.equal(t.wrapper.children.includes(t.formulaire), false);
+    assert.equal(t.wrapper.classList.contains("lcdp-app-wriper--sans"), false);
+    assert.deepEqual(t.rubriques, [true, false]);
     assert.equal(t.requetes[1].url, "https://editing-admin-api.lacleduparc.fr/public/mentions-legales");
     t.api.fermerMentionsLegales();
-    assert.equal(t.classes.has("lcdp-legal-lightbox-open"), false);
+    assert.equal(t.classes.has("lcdp-page-document-legal"), false);
+    assert.equal(t.wrapper.children[0], t.formulaire);
+    assert.equal(t.formulaire.valeur, "saisie conservée");
+    assert.equal(t.wrapper.classList.contains("lcdp-app-wriper--sans"), true);
   });
 
   test(page + " : réponse inattendue ou réseau indisponible, aucune navigation", async () => {
@@ -109,7 +128,7 @@ for (const [page, classe] of formulaires) {
       const t = simuler(page, classe, reponse);
       await t.api.ouvrirMentionsLegales();
       assert.deepEqual(t.destinations, []);
-      assert.equal(t.classes.has("lcdp-legal-lightbox-open"), true);
+      assert.equal(t.classes.has("lcdp-page-document-legal"), true);
     }
   });
 }
@@ -117,10 +136,10 @@ for (const [page, classe] of formulaires) {
 test("Hello : wrapper direct, sans sondage de l'espace public", async () => {
   const t = simuler("hello.html", "lcdp-page-hello", autorise);
   await t.api.ouvrirMentionsLegales();
-  assert.equal(t.requetes.length, 1);
+  assert.equal(t.requetes.length, 2);
   assert.equal(t.requetes[0].url, "https://editing-admin-api.lacleduparc.fr/public/mentions-legales");
   assert.deepEqual(t.destinations, []);
-  assert.equal(t.classes.has("lcdp-legal-lightbox-open"), true);
+  assert.equal(t.classes.has("lcdp-page-document-legal"), true);
 });
 
 test("Page publique ordinaire : le lien naturel des mentions n'est pas intercepté", () => {
@@ -132,6 +151,8 @@ test("Page publique ordinaire : le lien naturel des mentions n'est pas intercept
 test("Mentions légales : gabarit commun, variante étroite réservée à la protection des mineurs", () => {
   const selecteur = 'body.lcdp-page-hello #lcdp-lightbox-slot > [data-lcdp-legal-lightbox]:where(:has(> .lcdp-legal-lightbox__card > .lcdp-legal-lightbox__close[aria-label="Fermer la protection des mineurs"]))';
   assert.equal(css.split(selecteur).length - 1, 4);
+  assert.match(lire("ESPACE-PUBLIC/mentions-legales.js"), /LCDP_DOCUMENTS_LEGAUX\.rendreDocumentMentions/);
+  assert.match(source, /await rendreDocumentMentions\(documentMentions, contenu, titre\)/);
   assert.match(source, /setAttribute\("aria-label", "Fermer la protection des mineurs"\)/);
   assert.match(css, /\.lcdp-legal-lightbox__card\s*\{\s*position: relative;\s*width: min\(100%, 920px\)/);
   assert.ok(!css.includes('body:is(.lcdp-page-hello, .lcdp-page-formulaire-liste-attente, .lcdp-page-contact-coach, .lcdp-page-contact-parc) #lcdp-lightbox-slot > [data-lcdp-legal-lightbox]'));

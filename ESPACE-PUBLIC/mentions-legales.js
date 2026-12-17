@@ -182,54 +182,14 @@
   }
 
   async function afficherMentionsLegales(documentPublic) {
-    const conteneur = document.getElementById("lcdp-mentions-legales-contenu");
-    const titrePage = document.getElementById("lcdp-mentions-legales-titre");
-    const fragment = document.createDocumentFragment();
-    let dernierContenu = null;
-    let index = 0;
     if (typeof window.LCDP_rendreRubriqueRepliable !== "function") {
-      await chargerScriptUneFois("/OBJET/JSBASE/03-formulaire.js").catch(console.warn);
+      await chargerScriptUneFois("/OBJET/JSBASE/03-formulaire.js");
     }
-
-    titrePage.textContent = documentPublic.titre;
-
-    for (const bloc of documentPublic.blocs) {
-      const titre = String(bloc?.titre || "").trim();
-      const html = nettoyerHtmlAffichage(String(bloc?.html || ""));
-      if (!titre || !html) continue;
-
-      const enveloppe = document.createElement("div");
-      enveloppe.appendChild(await chargerFragment("/OBJET/HTMLBASE/01-text.html"));
-      const box = enveloppe.querySelector("[data-lcdp-boxtext]");
-      if (!box) throw new Error("Objet BoxText incomplet.");
-      const titreSection = box.querySelector("[data-lcdp-boxtext-title]");
-      titreSection.id = `lcdp-mentions-legales-bloc-${index + 1}`;
-      titreSection.textContent = titre;
-      box.classList.add("lcdp-box-formulaire--lecture-compacte");
-      dernierContenu = box.querySelector("[data-lcdp-boxtext-content]");
-      dernierContenu.innerHTML = html;
-      if (!/^\s*(?:(?:article|section|chapitre)\s*)?\d+(?=\s|[.):\-])/i.test(titre)) {
-        enveloppe.classList.add("lcdp-legal-section--numerotation-auto");
-      }
-      window.LCDP_rendreRubriqueRepliable?.(box, { deployee: index === 0 });
-      index += 1;
-      fragment.appendChild(enveloppe);
-    }
-
-    if (!dernierContenu) throw new Error("Aucun contenu publié.");
-    const actions = document.createElement("div");
-    actions.className = "lcdp-contact-juridique-actions";
-    const bouton = document.createElement("button");
-    bouton.type = "button";
-    bouton.className = "lcdp-button lcdp-button-secondary";
-    bouton.textContent = "Demande juridique";
-    bouton.addEventListener("click", () => {
-      window.LCDP_DOCUMENTS_LEGAUX.ouvrirDemandeJuridique().catch(console.error);
-    });
-    actions.appendChild(bouton);
-    conteneur.replaceChildren(fragment);
-    conteneur.insertAdjacentElement("afterend", actions);
-    appliquerRoutesSite(conteneur);
+    await window.LCDP_DOCUMENTS_LEGAUX.rendreDocumentMentions(
+      documentPublic,
+      document.getElementById("lcdp-mentions-legales-contenu"),
+      document.getElementById("lcdp-mentions-legales-titre")
+    );
   }
 
   async function initialiserFooter() {
