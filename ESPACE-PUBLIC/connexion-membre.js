@@ -69,6 +69,7 @@
     function definirEtatBoutonConnexion(enCours) {
       bouton.disabled = enCours;
       bouton.classList.toggle("is-loading", enCours);
+      bouton.setAttribute("aria-busy", String(enCours));
       bouton.setAttribute("aria-label", enCours ? "Connexion en cours" : "Connexion");
       bouton.setAttribute("data-lcdp-tooltip", enCours ? "Connexion en cours" : "Connexion");
     }
@@ -113,6 +114,7 @@
       definirEtatBoutonConnexion(true);
 
       try {
+        const turnstileToken = await window.LCDP_jetonConnexion(endpointConnexionMembre,"membre",bouton);
         const navigateur = obtenirIdentiteNavigateurMobile();
         const response = await fetch(endpointConnexionMembre, {
           method: "POST",
@@ -124,7 +126,8 @@
           body: JSON.stringify({
             emailmembre,
             mdpmembre,
-            navigateur
+            navigateur,
+            ...(turnstileToken ? {turnstileToken} : {})
           })
         });
 
