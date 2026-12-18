@@ -809,7 +809,7 @@
   async function ouvrirInfoboxDemandeJuridique() {
     // Point d’entrée conservé pour les boutons existants ; aucun formulaire ni POST.
     try { await ouvrirContactInfo("juridique"); }
-    catch (error) { console.error(error); window.alert("Pour toute question concernant les mentions légales ou vos données personnelles, écrivez à juridique@lacleduparc.fr depuis votre messagerie personnelle."); }
+    catch (error) { console.error("Formulaire juridique indisponible :", error); }
   }
 
   function fermerBoxMentions() {
