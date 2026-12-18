@@ -361,13 +361,13 @@
   }
 
   let chargementAlertesPublic = null;
-  async function ouvrirInformationAbonnement() {
-    if (typeof window.LCDP_afficherInformationAbonnementPublic !== "function") {
+  async function ouvrirInformationAcces(action, boutonBurger) {
+    if (typeof window.LCDP_afficherInformationAccesPublic !== "function") {
       if (!chargementAlertesPublic) {
         chargementAlertesPublic = new Promise((resolve, reject) => {
           const script = document.createElement("script");
           script.src = construireUrlSite("/ESPACE-PUBLIC/accueil-public-alertes.js");
-          script.onload = () => typeof window.LCDP_afficherInformationAbonnementPublic === "function"
+          script.onload = () => typeof window.LCDP_afficherInformationAccesPublic === "function"
             ? resolve()
             : (script.remove(), reject(new Error("Dialogue d’information indisponible.")));
           script.onerror = () => { script.remove(); reject(new Error("Dialogue d’information indisponible.")); };
@@ -376,18 +376,20 @@
       }
       await chargementAlertesPublic;
     }
-    await window.LCDP_afficherInformationAbonnementPublic();
+    await window.LCDP_afficherInformationAccesPublic(action, boutonBurger);
   }
 
   function creerLienMenu(item, boutonBurger, navBurger) {
-    if (item.action === "abonnement") {
+    if (item.action === "abonnement" || item.action === "boutique") {
       const bouton = document.createElement("button");
       bouton.type = "button";
       bouton.className = "lcdp-box-menu-burger__button-link";
+      if (item.action === "boutique") bouton.classList.add("lcdp-box-menu-burger__link--boutique");
       bouton.textContent = item.label;
       bouton.addEventListener("click", () => {
         fermerMenu(boutonBurger, navBurger);
-        ouvrirInformationAbonnement().catch(erreur => console.error("Information abonnement :", erreur));
+        boutonBurger.focus({ preventScroll: true });
+        ouvrirInformationAcces(item.action, boutonBurger).catch(erreur => console.error("Information accès :", erreur));
       });
       return bouton;
     }
@@ -472,7 +474,7 @@
         { label: "Témoignages", href: "/ESPACE-PUBLIC/temoignages.html" },
         { label: "Abonnement", action: "abonnement" },
         { label: "Actualité", href: "/ESPACE-PUBLIC/actualite.html" },
-        { label: "Boutique club", href: "/ESPACE-PUBLIC/boutique.html" },
+        { label: "Boutique club", action: "boutique" },
         { label: "Être invité(e)", href: "/ESPACE-PUBLIC/inscription.html" },
         { label: "FAQ", roleGraphique: "faq", href: "/ESPACE-PUBLIC/FAQ-public.html" },
         { label: "Bénévolat", href: "/ESPACE-PUBLIC/benevolat.html" },
