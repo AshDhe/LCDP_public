@@ -10,6 +10,8 @@
   const don = document.getElementById("lcdp-boutique-don");
   const etatDon = document.getElementById("lcdp-boutique-don-etat");
   const bienfaiteur = document.getElementById("lcdp-boutique-bienfaiteur");
+  const pageDfa = /\/dfa\.html$/.test(window.location.pathname);
+  const originePage = pageDfa ? "dfa" : /\/membre-bienfaiteur\.html$/.test(window.location.pathname) ? "membre-bienfaiteur" : "boutique";
 
   const siteBase = String(window.SITE_CONFIG?.publicBaseUrl || "").replace(/\/+$/, "");
   let controleBoutiqueEnCours = false;
@@ -305,8 +307,7 @@
   for (const bouton of boutonsSouscription) {
     try {
       // Distinguer les deux points d'entrée publics du même workflow.
-      const source = bouton === bienfaiteur && /\/membre-bienfaiteur\.html$/.test(window.location.pathname)
-        ? "membre-bienfaiteur" : "boutique";
+      const source = bouton === bienfaiteur ? originePage : "boutique";
       const destination = urlMembre("/ESPACE-MEMBRE/reserver-membre.html?mode=aboreza&origine=" + source + "&vue=" + (bouton === bienfaiteur ? "dfa" : "abonnement"));
       if (bouton === carteAbonnement) bouton.dataset.lcdpDestinationAbonnement = destination;
       else bouton.href = destination;
@@ -367,7 +368,7 @@
         if(!controle)throw new Error('Contrôleur indisponible.');
         if(!destination)throw new Error('Destination indisponible.');
         await controle.ouvrir({
-          fonctionnalite,destination,origine:/\/membre-bienfaiteur\.html$/.test(location.pathname)?'membre-bienfaiteur':'boutique',
+          fonctionnalite,destination,origine:originePage,
           retourSessionInactive:true,
           afficherSessionInactive:onAffiche=>ouvrirDialogueBoutique({type:'connexion'},onAffiche)
         });
@@ -438,6 +439,13 @@
     // Le retour du tunnel désigne la rubrique et le bouton précis de départ.
     const urlRetour = new URL(window.location.href);
     const retour = urlRetour.searchParams.get("retour");
+    // Les anciens liens et retours DFA rejoignent la page canonique.
+    if (urlRetour.hash === "#dfa" || ["dfa", "bienfaiteur"].includes(retour)) {
+      const cible = new URL(construireUrlSite("/ESPACE-PUBLIC/dfa.html"), window.location.href);
+      if (["dfa", "bienfaiteur"].includes(retour)) cible.searchParams.set("retour", retour);
+      window.location.replace(cible.href);
+      return;
+    }
     const cibleRetour = retour === "dfa" ? don : retour === "bienfaiteur" ? bienfaiteur : retour === "abonnement" ? souscrire : null;
     if (["abonnement", "bienfaiteur", "dfa"].includes(retour)) {
       // Un retour de commande n'est jamais un lien d'ouverture de commande,
@@ -479,6 +487,19 @@
     }
   }
 
+  if (pageDfa) {
+    const urlRetour = new URL(window.location.href);
+    const retour = urlRetour.searchParams.get("retour");
+    const cible = retour === "dfa" ? don : retour === "bienfaiteur" ? bienfaiteur : null;
+    if (cible) {
+      urlRetour.searchParams.delete("retour");
+      window.history.replaceState(window.history.state, "", urlRetour.href);
+      const repositionner = () => cible.scrollIntoView({block:"center",inline:"nearest",behavior:"instant"});
+      window.requestAnimationFrame(() => window.requestAnimationFrame(repositionner));
+      if (document.readyState !== "complete") window.addEventListener("load", repositionner, {once:true});
+    }
+  }
+
   // Lien direct depuis Mon compte : ouvrir la liste des témoins sans clic supplémentaire.
   const cibleInitiale = window.location.hash;
   const lienInitial = listes.find(lien => "#" + lien.dataset.lcdpBoutiqueListe === cibleInitiale);
@@ -486,7 +507,7 @@
 
   // La DFA individuelle conserve son propre tunnel ; les deux boutons
   // de souscription utilisent le même contrôle et la même entrée ABO-RÉZA.
-  if(don&&etatDon)protegerCommandeBoutique(don,'dfa',urlMembre('/ESPACE-MEMBRE/dfa-membre.html?origine=boutique&vue=versement'));
+  if(don&&etatDon)protegerCommandeBoutique(don,'dfa',urlMembre('/ESPACE-MEMBRE/dfa-membre.html?origine='+originePage+'&vue=versement'));
 
   const journee = document.getElementById("lcdp-boutique-journee-benevole") || document.querySelector('a[href$="/journee-benevole.html"]');
   if (journee) protegerActionBoutique(journee, () => {
