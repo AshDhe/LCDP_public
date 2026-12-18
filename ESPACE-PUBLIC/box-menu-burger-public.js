@@ -475,7 +475,7 @@
         { label: "Abonnement", action: "abonnement" },
         { label: "Actualité", href: "/ESPACE-PUBLIC/actualite.html" },
         { label: "Boutique club", action: "boutique" },
-        { label: "Être invité(e)", href: "/ESPACE-PUBLIC/inscription.html" },
+        { label: "Être invité(e)", roleGraphique: "inscription", href: "/ESPACE-PUBLIC/inscription.html" },
         { label: "FAQ", roleGraphique: "faq", href: "/ESPACE-PUBLIC/FAQ-public.html" },
         { label: "Bénévolat", href: "/ESPACE-PUBLIC/benevolat.html" },
         { label: "Membre bienfaiteur", href: "/ESPACE-PUBLIC/membre-bienfaiteur.html" }
