@@ -157,7 +157,7 @@
     })().catch(erreur => { cssDialogueReference = null; throw erreur; });
     return cssDialogueReference;
   }
-  async function afficherAlerte(message,type = 'information',retour = null,titrePersonnalise = null) {
+  async function afficherAlerte(message,type = 'information',retour = null,titrePersonnalise = null,onAffiche = null) {
     let racine;
     const information = type !== 'erreur';
     try {
@@ -198,11 +198,13 @@
           if (event.target === racine) terminer();
         });
         document.addEventListener('keydown',echap);
+        onAffiche?.();
         racine.tabIndex=-1;racine.focus({preventScroll:true});
       });
     } catch (erreur) {
       racine?.remove();
       console.error('Dialogue de vérification indisponible :',erreur);
+      onAffiche?.();
       window.alert(message);
     }
     if (retour?.isConnected) retour.focus();
@@ -441,17 +443,17 @@
           reponse.status === 429 ? 'Service occupé. Réessayez plus tard.' : 'Envoi impossible. Réessayez plus tard.';
         if (!succes && [403,429].includes(reponse.status)) message += messageDelaiReessai(data);
       } catch {message = 'Envoi non confirmé. Réessayez plus tard.';}
-      finally {window.LCDP_chargement.masquer(attente);}
+      const terminerAttente = () => window.LCDP_chargement.masquer(attente);
       if (succes) {
         etat.phase = 'formulaire';
         etat.fermerBoite();
-        await afficherAlerte(message,'validation',boutonRetour);
+        await afficherAlerte(message,'validation',boutonRetour,null,terminerAttente);
       } else {
         // Ne pas conserver les mots après une tentative ni réutiliser le jeton consommé.
         mots.forEach(champ => {champ.value = ''; champ.type = 'password'; champ.setCustomValidity('');});
         afficherCode.checked = false;
         etat.phase = 'alerte';
-        await afficherAlerte(message,'erreur',boutonRetour);
+        await afficherAlerte(message,'erreur',boutonRetour,null,terminerAttente);
         boite.hidden = false;
         etat.phase = 'formulaire';
         envoyer.disabled = true; fermer.disabled = false; annuler.disabled = false;
@@ -488,8 +490,7 @@
       actif = etat;
     } catch (erreur) {
       actif = null;
-      window.LCDP_chargement.masquer(attente);
-      await afficherAlerte(erreur.message || 'Vérification indisponible. Réessayez.','erreur',bouton);
+      await afficherAlerte(erreur.message || 'Vérification indisponible. Réessayez.','erreur',bouton,null,()=>window.LCDP_chargement.masquer(attente));
       return;
     }
     window.LCDP_chargement.masquer(attente);
