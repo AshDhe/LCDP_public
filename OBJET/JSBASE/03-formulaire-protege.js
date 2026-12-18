@@ -227,7 +227,7 @@
     bouton.setAttribute('aria-busy','true');bouton.setAttribute('aria-label','Vérification du formulaire en cours');
     delaiVerification=setTimeout(()=>{
      afficherAttenteVerification(false);
-     afficherStatut('La vérification prend plus de temps que prévu. Si une case de vérification est affichée, cochez-la. Sinon, rechargez la page pour réessayer.');
+     if(!juridique)afficherStatut('La vérification prend plus de temps que prévu. Si une case de vérification est affichée, cochez-la. Sinon, rechargez la page pour réessayer.');
     },30000);
    }else{
     if(ariaBusyInitial===null)bouton.removeAttribute('aria-busy');else bouton.setAttribute('aria-busy',ariaBusyInitial);
@@ -251,7 +251,7 @@
    ferme=true;token='';bouton.disabled=true;clearTimeout(delaiVerification);
    if(widgetId!==null)try{window.turnstile.remove(widgetId);}catch{}
   },{once:true});
-  bouton.disabled=true;afficherStatut(['coach','resparc'].includes(config.type)?'':'Préparation de la vérification…');
+  bouton.disabled=true;afficherStatut(validationContact?'':'Préparation de la vérification…');
   let validationEnCours=false, envoiConfirme=false;
   form.addEventListener('submit',async event=>{
    event.preventDefault();if(ferme||enCours||validationEnCours||envoiConfirme)return;
