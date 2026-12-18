@@ -97,6 +97,11 @@
     }
   }
 
+  window.LCDP_afficherInformationAbonnementPublic = () => afficherAlerte(
+    'Vous devez vous connecter à votre compte membre pour voir les abonnements.',
+    { actionLibelle: 'Me connecter', destination: urlPublique('/ESPACE-PUBLIC/connexion-membre.html') }
+  );
+
   let demandeEnCours = false;
   async function traiterAction(configuration) {
     if (demandeEnCours) return;

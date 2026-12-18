@@ -360,7 +360,38 @@
     choix[0].focus({preventScroll:true});
   }
 
+  let chargementAlertesPublic = null;
+  async function ouvrirInformationAbonnement() {
+    if (typeof window.LCDP_afficherInformationAbonnementPublic !== "function") {
+      if (!chargementAlertesPublic) {
+        chargementAlertesPublic = new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = construireUrlSite("/ESPACE-PUBLIC/accueil-public-alertes.js");
+          script.onload = () => typeof window.LCDP_afficherInformationAbonnementPublic === "function"
+            ? resolve()
+            : (script.remove(), reject(new Error("Dialogue d’information indisponible.")));
+          script.onerror = () => { script.remove(); reject(new Error("Dialogue d’information indisponible.")); };
+          document.head.appendChild(script);
+        }).catch(erreur => { chargementAlertesPublic = null; throw erreur; });
+      }
+      await chargementAlertesPublic;
+    }
+    await window.LCDP_afficherInformationAbonnementPublic();
+  }
+
   function creerLienMenu(item, boutonBurger, navBurger) {
+    if (item.action === "abonnement") {
+      const bouton = document.createElement("button");
+      bouton.type = "button";
+      bouton.className = "lcdp-box-menu-burger__button-link";
+      bouton.textContent = item.label;
+      bouton.addEventListener("click", () => {
+        fermerMenu(boutonBurger, navBurger);
+        ouvrirInformationAbonnement().catch(erreur => console.error("Information abonnement :", erreur));
+      });
+      return bouton;
+    }
+
     if (item.action === "mon-compte") {
       const bouton = document.createElement("button");
       bouton.type = "button";
@@ -433,57 +464,19 @@
       fermerMenu(boutonBurger, navBurger);
 
       const liensPublics = [
-        {
-          label: "Accueil La Clé du Parc",
-          roleGraphique: "accueil",
-          href: "/ESPACE-PUBLIC/accueil-public.html"
-        },
-        {
-          label: "Connexion",
-          roleGraphique: "compte",
-          action: "mon-compte"
-        },
-        {
-          label: "Hello",
-          href: "/ESPACE-PUBLIC/hello.html"
-        },
-        {
-          label: "Actualité",
-          href: "/ESPACE-PUBLIC/actualite.html"
-        },
-        {
-          label: "L’association",
-          href: "/ESPACE-PUBLIC/association.html"
-        },
-        {
-          label: "Être invité(e)",
-          href: "/ESPACE-PUBLIC/inscription.html"
-        },
-        {
-          label: "S’inscrire",
-          href: "/ESPACE-PUBLIC/formulaire-inscription-membre.html"
-        },
-        {
-          label: "Témoignages",
-          href: "/ESPACE-PUBLIC/temoignages.html"
-        },
-        {
-          label: "FAQ",
-          roleGraphique: "faq",
-          href: "/ESPACE-PUBLIC/FAQ-public.html"
-        },
-        {
-          label: "Bénévolat",
-          href: "/ESPACE-PUBLIC/benevolat.html"
-        },
-        {
-          label: "Membre bienfaiteur",
-          href: "/ESPACE-PUBLIC/membre-bienfaiteur.html"
-        },
-        {
-          label: "Boutique club",
-          href: "/ESPACE-PUBLIC/boutique.html"
-        }
+        { label: "Accueil", roleGraphique: "accueil", href: "/ESPACE-PUBLIC/accueil-public.html" },
+        { label: "Connexion", roleGraphique: "compte", action: "mon-compte" },
+        { label: "Hello", href: "/ESPACE-PUBLIC/hello.html" },
+        { label: "Le club", href: "/ESPACE-PUBLIC/le-club.html" },
+        { label: "L’association", href: "/ESPACE-PUBLIC/association.html" },
+        { label: "Témoignages", href: "/ESPACE-PUBLIC/temoignages.html" },
+        { label: "Abonnement", action: "abonnement" },
+        { label: "Actualité", href: "/ESPACE-PUBLIC/actualite.html" },
+        { label: "Boutique club", href: "/ESPACE-PUBLIC/boutique.html" },
+        { label: "Être invité(e)", href: "/ESPACE-PUBLIC/inscription.html" },
+        { label: "FAQ", roleGraphique: "faq", href: "/ESPACE-PUBLIC/FAQ-public.html" },
+        { label: "Bénévolat", href: "/ESPACE-PUBLIC/benevolat.html" },
+        { label: "Membre bienfaiteur", href: "/ESPACE-PUBLIC/membre-bienfaiteur.html" }
       ];
 
       listeBurger.innerHTML = "";
