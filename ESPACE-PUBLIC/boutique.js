@@ -205,7 +205,7 @@
     }
   }
 
-  async function ouvrirDialogueBoutique(situation) {
+  async function ouvrirDialogueBoutique(situation, onAffiche) {
     const slot = document.getElementById("lcdp-lightbox-slot");
     const wrapper = slot?.closest(".lcdp-site-page.lcdp-app-wrapper");
     if (!slot || !wrapper || slot.children.length) return;
@@ -293,7 +293,8 @@
     dialogue.addEventListener("click", event => { if (event.target === dialogue) fermer(); });
     slot.classList.add("lcdp-souscription-dialogue-actif");
     slot.appendChild(fragment);
-    // Le dialogue est monté avant de retirer le voile : aucun écran intermédiaire.
+    // Retirer le masque du contrôleur seulement après insertion du dialogue complet.
+    onAffiche?.();
     attenteDfa(false);
     etats.forEach(([element]) => { element.inert = true; });
     document.addEventListener("keydown", gererClavier);
@@ -365,8 +366,11 @@
         const controle=window.LCDP_controleOuverture;
         if(!controle)throw new Error('Contrôleur indisponible.');
         if(!destination)throw new Error('Destination indisponible.');
-        const resultat=await controle.ouvrir({fonctionnalite,destination,origine:/\/membre-bienfaiteur\.html$/.test(location.pathname)?'membre-bienfaiteur':'boutique',retourSessionInactive:true});
-        if(resultat==='non_connecte')await ouvrirDialogueBoutique({type:'connexion'});
+        await controle.ouvrir({
+          fonctionnalite,destination,origine:/\/membre-bienfaiteur\.html$/.test(location.pathname)?'membre-bienfaiteur':'boutique',
+          retourSessionInactive:true,
+          afficherSessionInactive:onAffiche=>ouvrirDialogueBoutique({type:'connexion'},onAffiche)
+        });
       }catch(e){console.error(e);await ouvrirDialogueBoutique({type:'session-inconnue'});}
       finally{controleBoutiqueEnCours=false;}
     });
