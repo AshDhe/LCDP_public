@@ -14,6 +14,7 @@
       console.error("Erreur bandeau restreint hello :", erreur);
     });
 
+    initialiserRetourPublic();
     renseignerNextHello();
     initialiserFormulaireAccesPublic();
     initialiserBoutonOffres();
@@ -24,6 +25,55 @@
       console.error("Erreur carrousel hello :", erreur);
     });
     afficherErreurAccesSiNecessaire();
+  }
+
+  function initialiserRetourPublic() {
+    const modele = document.getElementById("lcdp-hello-retour-public-modele");
+    if (!modele) return;
+    const destination = new URL(construireUrlSite("/ESPACE-PUBLIC/accueil-public.html"), window.location.href);
+    // Le droit d'accès est vérifié par la passerelle publique, jamais déduit
+    // d'un référent, d'un paramètre, d'un cookie lisible ou du dépôt de prévisualisation.
+    if (window.location.origin !== "https://lacleduparc.fr" ||
+        destination.origin !== window.location.origin) return;
+
+    let verification = null;
+    let lien = null;
+    function masquer() {
+      verification?.abort();
+      verification = null;
+      lien?.remove();
+      lien = null;
+    }
+    async function verifier() {
+      masquer();
+      const controle = new AbortController();
+      verification = controle;
+      try {
+        const reponse = await fetch(destination.href, {
+          credentials: "same-origin", cache: "no-store",
+          redirect: "error", signal: controle.signal
+        });
+        if (!reponse.ok || reponse.url !== destination.href ||
+            !reponse.headers.get("content-type")?.includes("text/html")) return;
+        const html = await reponse.text();
+        if (verification !== controle || controle.signal.aborted ||
+            !html.includes('data-lcdp-affichage-legal="nav-accueil-public"')) return;
+        const nouveauLien = modele.content.firstElementChild.cloneNode(true);
+        nouveauLien.href = destination.href;
+        modele.after(nouveauLien);
+        lien = nouveauLien;
+      } catch {
+        // Redirection vers Hello, refus ou indisponibilité : aucun lien.
+      } finally {
+        if (verification === controle) verification = null;
+      }
+    }
+    window.addEventListener("pagehide", masquer);
+    window.addEventListener("pageshow", event => { if (event.persisted) verifier(); });
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") verifier();
+    });
+    verifier();
   }
 
   async function initialiserBandeauRestreint() {
