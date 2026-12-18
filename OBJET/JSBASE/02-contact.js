@@ -51,11 +51,6 @@
         </div>
         <h1 class="lcdp-title-page-center" tabindex="-1">Demande juridique</h1>
         <div class="lcdp-actions-centrees" role="status" aria-live="polite" aria-label="Chargement du formulaire" data-lcdp-juridique-statut>
-          <div class="lcdp-loading-spinner" aria-hidden="true">
-            <svg viewBox="0 0 36 36" class="lcdp-loading-spinner__track"><circle cx="18" cy="18" r="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" /></svg>
-            <svg viewBox="0 0 36 36" class="lcdp-loading-spinner__arc"><circle cx="18" cy="18" r="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" /></svg>
-            <span class="lcdp-loading-spinner__dot"></span>
-          </div>
         </div>
         <div data-lcdp-juridique-formulaire hidden></div>
       </div></div>
@@ -80,9 +75,16 @@
       event.preventDefault();
       retourner();
     });
-    wrapper.classList.remove("lcdp-app-wriper--sans");
-    original.replaceWith(main);
-    main.querySelector("h1").focus({ preventScroll: true });
+    function afficherPage() {
+      if (!original.isConnected) {
+        juridiqueEnCours = false;
+        return false;
+      }
+      wrapper.classList.remove("lcdp-app-wriper--sans");
+      original.replaceWith(main);
+      main.querySelector("h1").focus({ preventScroll: true });
+      return true;
+    }
     try {
       await chargerObjet("/JSBASE/03-formulaire.js", "LCDP_creerFormulaire");
       await chargerObjet("/JSBASE/03-formulaire-protege.js", "LCDP_brancherFormulaireProtege");
@@ -117,6 +119,7 @@
       actions?.querySelector('button[type="submit"]')?.classList.add("lcdp-button--formulaire-contact");
       statut.remove();
       slot.hidden = false;
+      if (!afficherPage()) return;
       await window.LCDP_brancherFormulaireProtege(form, {
         type:"juridique", endpoint:"https://lacleduparc.fr/api/demande-juridique", champs,
         onSucces: () => retourner(true)
@@ -128,6 +131,7 @@
         statut.removeAttribute("aria-label");
         statut.textContent = "Le formulaire n’a pas pu être chargé. Retournez aux mentions légales puis réessayez.";
         slot.replaceChildren();
+        if (!main.isConnected) afficherPage();
       }
       console.error("Formulaire juridique indisponible :", error);
     }
