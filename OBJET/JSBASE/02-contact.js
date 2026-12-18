@@ -115,7 +115,7 @@
       if (actions && note) actions.before(note);
       actions?.classList.add("lcdp-contact-actions");
       actions?.querySelector('button[type="submit"]')?.classList.add("lcdp-button--formulaire-contact");
-      statut.hidden = true;
+      statut.remove();
       slot.hidden = false;
       await window.LCDP_brancherFormulaireProtege(form, {
         type:"juridique", endpoint:"https://lacleduparc.fr/api/demande-juridique", champs,
@@ -123,6 +123,7 @@
       });
     } catch (error) {
       if (!ferme) {
+        if (!statut.isConnected) slot.before(statut);
         statut.hidden = false;
         statut.removeAttribute("aria-label");
         statut.textContent = "Le formulaire n’a pas pu être chargé. Retournez aux mentions légales puis réessayez.";
