@@ -394,6 +394,21 @@ body.lcdp-connexion-membre #lcdp-bandeau-slot .lcdp-box-bandeau-nav__logo-link {
   }
 }
 
+/* Menu public : hauteur des entrées réduite d’environ 14 %, sans modifier la typographie. */
+[data-lcdp-burger-type="public"] .lcdp-box-menu-burger__list > :is(.lcdp-box-menu-burger__link, .lcdp-box-menu-burger__button-link) {
+  min-height: 38px;
+  padding-block: 7px;
+}
+
+[data-lcdp-burger-type="public"] .lcdp-box-menu-burger__list > .lcdp-box-menu-burger__link--boutique {
+  padding-block: 10px;
+}
+
+[data-lcdp-burger-type="public"] .lcdp-box-menu-burger__list > [data-lcdp-menu-role="faq"] {
+  margin-top: 4px;
+  padding-top: 8px;
+}
+
 /* Menu membre : réduire uniquement les intervalles intérieurs aux groupes.
    Chaque paire ordinaire perd 5 px au-dessus et 4 px en dessous ; la boutique 1 px. */
 .lcdp-box-menu-burger--membre .lcdp-box-menu-burger__list > :is([data-lcdp-menu-role="standard"]:not(.lcdp-box-menu-burger__link--boutique), [data-lcdp-menu-role="faq"]) {
