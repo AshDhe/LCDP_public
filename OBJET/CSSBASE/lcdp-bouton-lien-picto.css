@@ -277,7 +277,8 @@ body.lcdp-connexion-membre #lcdp-bandeau-slot .lcdp-box-bandeau-nav__logo-link {
 }
 
 /* Origine : lcdp-menu-burger.css, ligne 109 */
-.lcdp-box-menu-burger [data-lcdp-menu-role="compte"] {
+.lcdp-box-menu-burger [data-lcdp-menu-role="compte"],
+.lcdp-box-menu-burger [data-lcdp-menu-role="inscription"] {
   justify-content: space-between;
   gap: 6px;
   color: #334155;
@@ -285,7 +286,8 @@ body.lcdp-connexion-membre #lcdp-bandeau-slot .lcdp-box-bandeau-nav__logo-link {
 }
 
 /* Origine : lcdp-menu-burger.css, ligne 115 */
-.lcdp-box-menu-burger [data-lcdp-menu-role="compte"]::after {
+.lcdp-box-menu-burger [data-lcdp-menu-role="compte"]::after,
+.lcdp-box-menu-burger [data-lcdp-menu-role="inscription"]::after {
   content: "Espace personnel";
   display: inline-block;
   flex: 0 0 auto;
@@ -305,6 +307,18 @@ body.lcdp-connexion-membre #lcdp-bandeau-slot .lcdp-box-bandeau-nav__logo-link {
 .lcdp-box-menu-burger [data-lcdp-menu-role="compte"]:focus-visible::after {
   background: var(--lcdp-burger-accent);
   color: #fff;
+}
+
+.lcdp-box-menu-burger [data-lcdp-menu-role="inscription"]::after {
+  content: "Inscription";
+  background: #fff3d7;
+  color: #8a430c;
+}
+
+.lcdp-box-menu-burger [data-lcdp-menu-role="inscription"]:hover::after,
+.lcdp-box-menu-burger [data-lcdp-menu-role="inscription"]:focus-visible::after {
+  background: var(--lcdp-color-orange);
+  color: #000;
 }
 
 /* Origine : lcdp-menu-burger.css, ligne 134 */
