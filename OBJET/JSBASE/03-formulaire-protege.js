@@ -88,9 +88,9 @@
    if (!dialog || !titre || !cible || !boutonOk || (retourAccueil && !boutonFermer)) {
     throw new Error('Structure du dialogue de référence incomplète.');
    }
-   titre.textContent = erreurDialogue ? (options.titre || 'Une erreur est survenue') : 'Demande enregistrée';
+   titre.textContent = options.titre || (erreurDialogue ? 'Une erreur est survenue' : 'Demande enregistrée');
    cible.textContent = texte || '';
-   boutonOk.textContent = erreurDialogue ? 'Fermer' : 'OK';
+   boutonOk.textContent = options.libelleBouton || (erreurDialogue ? 'Fermer' : 'OK');
    if (boutonFermer) boutonFermer.textContent = 'Fermer';
    slot.append(zone);
    return await new Promise(resolve => {
@@ -106,7 +106,7 @@
     };
     const clavier = event => {
      if (event.key === 'Escape') {event.preventDefault();fermer(false);}
-     if (erreurDialogue && event.key === 'Tab') {
+     if ((erreurDialogue || options.boutonUnique) && event.key === 'Tab') {
       event.preventDefault();boutonOk.focus();
      }
      if (retourAccueil && event.key === 'Tab') {
@@ -153,8 +153,10 @@
   if(form.dataset.protege==='true')return;form.dataset.protege='true';
   const bouton=form.querySelector('[type="submit"]');if(!bouton)throw new Error('Bouton absent.');
   const contactProtege=['coach','resparc'].includes(config.type);
+  const juridique=config.type==='juridique';
+  const validationContact=contactProtege||juridique;
   const validateurs=new Map();
-  if(contactProtege)form.noValidate=true;
+  if(validationContact)form.noValidate=true;
   for(const champ of config.champs){
    const field=form.elements.namedItem(champ.name);if(!field)continue;
    if(config.type==='coach' && champ.type==='checkbox'){field.required=false;continue;}
@@ -169,6 +171,7 @@
      const valeur = brut.trim();
      let erreur = '';
      if (brut && !valeur) erreur = 'Ce champ ne peut pas contenir uniquement des espaces.';
+     else if (juridique && champ.maxlength && valeur.length>champ.maxlength) erreur = 'Respectez la longueur maximale de '+champ.maxlength+' caractères.';
      else if (valeur && email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valeur)) erreur = 'Saisissez une adresse mail valide.';
      else if (valeur && telephone && (!/^\+?[0-9(). \-]+$/.test(valeur) || !/^\d{10,15}$/.test(valeur.replace(/\D/g,'')))) erreur = 'Saisissez un numéro de téléphone de 10 à 15 chiffres.';
      else if (valeur && departement && !/^(?:0[1-9]|1[0-9]|2[1-9]|[3-8][0-9]|9[0-5]|2A|2B|97[1-6])$/i.test(valeur)) erreur = 'Saisissez un code département valide (ex. 08, 2A ou 971).';
@@ -204,7 +207,7 @@
    attenteEnvoi.appendChild(icone);document.body.appendChild(attenteEnvoi);
   }
   function afficherAttenteVerification(active){
-   if(!contactProtege)return;
+   if(!validationContact)return;
    clearTimeout(delaiVerification);
    bouton.classList.toggle('lcdp-action-attente',active);
    if(active){
@@ -219,6 +222,12 @@
    }
   }
   function afficherAttenteEnvoi(active) {
+   if (juridique) {
+    clearTimeout(delaiVerification);
+    bouton.classList.toggle('lcdp-action-attente',active);
+    if(active){bouton.setAttribute('aria-busy','true');bouton.setAttribute('aria-label','Envoi de votre demande en cours');}
+    else afficherAttenteVerification(false);
+   }
    if (!attenteEnvoi) return;
    attenteEnvoi.hidden = !active;
   }
@@ -226,14 +235,14 @@
   let token='',id=crypto.randomUUID(),empreinte='',enCours=false,widgetId=null;
   let ferme=false;
   if(config.type==='juridique')form.addEventListener('lcdp:fermer-formulaire',()=>{
-   ferme=true;token='';bouton.disabled=true;
+   ferme=true;token='';bouton.disabled=true;clearTimeout(delaiVerification);
    if(widgetId!==null)try{window.turnstile.remove(widgetId);}catch{}
   },{once:true});
   bouton.disabled=true;statut.textContent=['coach','resparc'].includes(config.type)?'':'Préparation de la vérification…';
   let validationEnCours=false, envoiConfirme=false;
   form.addEventListener('submit',async event=>{
    event.preventDefault();if(ferme||enCours||validationEnCours||envoiConfirme)return;
-   if(contactProtege){
+   if(validationContact){
     for(const champ of config.champs){
      const field=form.elements.namedItem(champ.name);
      if(!field)continue;
@@ -263,6 +272,18 @@
     const data=await r.json().catch(()=>null);if(!r.ok||data?.ok!==true)throw new Error(data?.message||'Envoi non confirmé. Réessayez.');
     const contact=contactProtege;
     const confirmation=typeof data.message==='string'&&data.message.trim()?data.message:'Votre demande est enregistrée. Merci.';
+    if(juridique){
+     envoiConfirme=true;token='';clearTimeout(delaiVerification);
+     statut.textContent=confirmation;
+     let dialoguePret=false;
+     await message(confirmation,{
+      titre:'Votre demande est enregistrée',libelleBouton:'Fermer',boutonUnique:true,sansAlerteNative:true,
+      onPret:()=>{dialoguePret=true;afficherAttenteEnvoi(false);}
+     });
+     afficherAttenteEnvoi(false);
+     if(dialoguePret)config.onSucces?.();
+     return;
+    }
     if(contact){
      envoiConfirme=true;
      token='';
@@ -288,11 +309,12 @@
    }catch(e){
     if(envoiConfirme){
      console.error('Retour après enregistrement indisponible :',e);
-     window.location.assign(destinationContact().href);
+     if(!juridique)window.location.assign(destinationContact().href);
+     else afficherAttenteEnvoi(false);
      return;
     }
     statut.textContent=e.name==='TimeoutError'?'Envoi non confirmé. Réessayez avec les mêmes informations.':e.message||'Envoi non confirmé. Réessayez.';
-    if(contactProtege)await message(statut.textContent,{erreur:true,onPret:()=>afficherAttenteEnvoi(false)});
+    if(validationContact)await message(statut.textContent,{erreur:true,onPret:()=>afficherAttenteEnvoi(false)});
    }
    finally{
     enCours=false;form.removeAttribute('aria-busy');token='';bouton.disabled=true;
@@ -307,10 +329,10 @@
    if(!r.ok||data.type!==config.type||!data.sitekey)throw new Error('Formulaire momentanément indisponible.');
    await chargerTurnstile();
    if(ferme)return;
-   widgetId=window.turnstile.render(widget,{sitekey:data.sitekey,action:config.type,size:'flexible',appearance:['coach','resparc'].includes(config.type)?'interaction-only':'always',
-    callback:value=>{if(envoiConfirme)return;afficherAttenteVerification(false);token=value;bouton.disabled=enCours;statut.textContent='';},
-    'expired-callback':()=>{if(envoiConfirme)return;afficherAttenteVerification(true);token='';bouton.disabled=true;statut.textContent='Vérification expirée. Renouvelez-la.';},
-    'error-callback':()=>{if(envoiConfirme)return;afficherAttenteVerification(false);token='';bouton.disabled=true;statut.textContent='Vérification indisponible. Réessayez.';}});
+   widgetId=window.turnstile.render(widget,{sitekey:data.sitekey,action:config.type,size:'flexible',appearance:validationContact?'interaction-only':'always',
+    callback:value=>{if(envoiConfirme||ferme)return;afficherAttenteVerification(false);token=value;bouton.disabled=enCours;statut.textContent='';},
+    'expired-callback':()=>{if(envoiConfirme||ferme)return;afficherAttenteVerification(true);token='';bouton.disabled=true;statut.textContent='Vérification expirée. Renouvelez-la.';},
+    'error-callback':()=>{if(envoiConfirme||ferme)return;afficherAttenteVerification(false);token='';bouton.disabled=true;statut.textContent='Vérification indisponible. Réessayez.';}});
   }catch(e){afficherAttenteVerification(false);statut.textContent=e.message||'Formulaire momentanément indisponible. Rechargez la page.';}
  };
 })();

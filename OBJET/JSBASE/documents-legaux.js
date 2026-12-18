@@ -693,8 +693,16 @@
     bouton.type = "button";
     bouton.className = "lcdp-button lcdp-button-secondary";
     bouton.textContent = "Demande juridique";
-    bouton.addEventListener("click", () => {
-      window.LCDP_DOCUMENTS_LEGAUX.ouvrirDemandeJuridique().catch(console.error);
+    bouton.addEventListener("click", async () => {
+      if (bouton.getAttribute("aria-busy") === "true") return;
+      bouton.classList.add("lcdp-action-attente");
+      bouton.setAttribute("aria-busy", "true");
+      try { await window.LCDP_DOCUMENTS_LEGAUX.ouvrirDemandeJuridique(); }
+      catch (error) { console.error(error); }
+      finally {
+        bouton.classList.remove("lcdp-action-attente");
+        bouton.removeAttribute("aria-busy");
+      }
     });
     actions.appendChild(bouton);
     conteneur.replaceChildren(fragment);

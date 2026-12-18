@@ -50,8 +50,14 @@
           <a class="lcdp-editorial-back-link" href="#" data-lcdp-juridique-retour><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m15 19-7-7 7-7"></path></svg> <span>Retour à la page précédente</span></a>
         </div>
         <h1 class="lcdp-title-page-center" tabindex="-1">Domaine juridique</h1>
-        <div class="lcdp-box-formulaire__note" role="status" data-lcdp-juridique-statut>Chargement du formulaire…</div>
-        <div data-lcdp-juridique-formulaire></div>
+        <div role="status" aria-live="polite" aria-label="Chargement du formulaire" data-lcdp-juridique-statut>
+          <div class="lcdp-loading-spinner" aria-hidden="true">
+            <svg viewBox="0 0 36 36" class="lcdp-loading-spinner__track"><circle cx="18" cy="18" r="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" /></svg>
+            <svg viewBox="0 0 36 36" class="lcdp-loading-spinner__arc"><circle cx="18" cy="18" r="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" /></svg>
+            <span class="lcdp-loading-spinner__dot"></span>
+          </div>
+        </div>
+        <div data-lcdp-juridique-formulaire hidden></div>
       </div></div>
     </section>`;
     const slot = main.querySelector("[data-lcdp-juridique-formulaire]");
@@ -60,9 +66,8 @@
     const scroll = original.scrollTop;
     let ferme = false;
     let form;
-    main.querySelector("[data-lcdp-juridique-retour]").addEventListener("click", event => {
-      event.preventDefault();
-      if (form?.getAttribute("aria-busy") === "true") return;
+    function retourner(confirme = false) {
+      if (ferme || (!confirme && form?.getAttribute("aria-busy") === "true")) return;
       ferme = true;
       form?.dispatchEvent(new Event("lcdp:fermer-formulaire"));
       main.replaceWith(original);
@@ -70,6 +75,10 @@
       original.scrollTop = scroll;
       juridiqueEnCours = false;
       precedent?.focus({ preventScroll: true });
+    }
+    main.querySelector("[data-lcdp-juridique-retour]").addEventListener("click", event => {
+      event.preventDefault();
+      retourner();
     });
     wrapper.classList.remove("lcdp-app-wriper--sans");
     original.replaceWith(main);
@@ -79,11 +88,11 @@
       await chargerObjet("/JSBASE/03-formulaire-protege.js", "LCDP_brancherFormulaireProtege");
       if (ferme) return;
       const champs = [
-        { type:"text", id:"nom-juridique", name:"nom", label:"Nom", maxlength:120, autocomplete:"family-name" },
-        { type:"text", id:"prenom-juridique", name:"prenom", label:"Prénom", maxlength:120, autocomplete:"given-name" },
-        { type:"email", id:"email-juridique", name:"email", label:"Email", maxlength:254, autocomplete:"email" },
-        { type:"text", id:"objet-juridique", name:"objet", label:"Objet", maxlength:120 },
-        { type:"textarea", id:"motif-juridique", name:"motif", label:"Votre demande", maxlength:3000 }
+        { type:"text", id:"nom-juridique", name:"nom", label:"Nom", placeholder:"Nom", maxlength:120, autocomplete:"family-name" },
+        { type:"text", id:"prenom-juridique", name:"prenom", label:"Prénom", placeholder:"Prénom", maxlength:120, autocomplete:"given-name" },
+        { type:"email", id:"email-juridique", name:"email", label:"Votre email", placeholder:"Votre email", maxlength:254, autocomplete:"email" },
+        { type:"text", id:"objet-juridique", name:"objet", label:"Objet de votre demande", placeholder:"Objet de votre demande", maxlength:120 },
+        { type:"textarea", id:"motif-juridique", name:"motif", label:"Votre demande", placeholder:"Votre demande (500 caractères maximum)", maxlength:500 }
       ].map(champ => ({ ...champ, required:true, validationNative:true }));
       form = await window.LCDP_creerFormulaire(slot, {
         id:"formulaire-contact-juridique", ariaLabel:"Domaine juridique", validationNative:true,
@@ -92,14 +101,26 @@
         noteHtml:"Les informations sont exclusivement utilisées pour traiter votre demande. Ne transmettez pas de mot de passe ni de données sensibles inutiles."
       });
       if (ferme) return;
+      for (const champ of champs) {
+        const controle = form.elements.namedItem(champ.name);
+        controle.setAttribute("aria-label", champ.label);
+        const zone = controle.closest(".lcdp-box-champ-formulaire")?.querySelector(".lcdp-box-champ-formulaire__label-zone");
+        if (zone) zone.hidden = true;
+      }
       form.elements.namedItem("motif").rows = 5;
+      const actions = form.querySelector(".lcdp-box-formulaire__actions");
+      actions?.classList.add("lcdp-contact-actions");
+      actions?.querySelector('button[type="submit"]')?.classList.add("lcdp-button--formulaire-contact");
       statut.hidden = true;
+      slot.hidden = false;
       await window.LCDP_brancherFormulaireProtege(form, {
-        type:"juridique", endpoint:"https://lacleduparc.fr/api/demande-juridique", champs
+        type:"juridique", endpoint:"https://lacleduparc.fr/api/demande-juridique", champs,
+        onSucces: () => retourner(true)
       });
     } catch (error) {
       if (!ferme) {
         statut.hidden = false;
+        statut.removeAttribute("aria-label");
         statut.textContent = "Le formulaire n’a pas pu être chargé. Retournez aux mentions légales puis réessayez.";
         slot.replaceChildren();
       }
