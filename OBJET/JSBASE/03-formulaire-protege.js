@@ -185,6 +185,7 @@
    if(/^(?:nomresp|prenomresp|nomcoach|prenomcoach|nom|prenom)$/.test(champ.name))field.pattern="[\\p{L}\\p{M}][\\p{L}\\p{M} '\u2019.\\-]*";
   }
   const statut=document.createElement('p');statut.className='lcdp-box-formulaire__note';statut.setAttribute('role','status');form.append(statut);
+  if(juridique)form.querySelector('[data-lcdp-formulaire-actions]')?.before(statut);
   const widget=document.createElement('div');form.querySelector('[data-lcdp-formulaire-actions]')?.before(widget);
   if(!widget.isConnected)bouton.before(widget);
   // Objet CSS d'attente transversal : pas de pictogramme local.

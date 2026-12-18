@@ -44,13 +44,13 @@
     if (!original) throw new Error("Page juridique indisponible.");
     juridiqueEnCours = true;
     const main = element("main", "lcdp-site-main");
-    main.innerHTML = `<section class="lcdp-page-section" aria-label="Domaine juridique">
+    main.innerHTML = `<section class="lcdp-page-section" aria-label="Demande juridique">
       <div class="lcdp-page-container"><div class="lcdp-page-content lcdp-stack-large">
         <div class="lcdp-editorial-page-heading">
           <a class="lcdp-editorial-back-link" href="#" data-lcdp-juridique-retour><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m15 19-7-7 7-7"></path></svg> <span>Retour à la page précédente</span></a>
         </div>
-        <h1 class="lcdp-title-page-center" tabindex="-1">Domaine juridique</h1>
-        <div role="status" aria-live="polite" aria-label="Chargement du formulaire" data-lcdp-juridique-statut>
+        <h1 class="lcdp-title-page-center" tabindex="-1">Demande juridique</h1>
+        <div class="lcdp-actions-centrees" role="status" aria-live="polite" aria-label="Chargement du formulaire" data-lcdp-juridique-statut>
           <div class="lcdp-loading-spinner" aria-hidden="true">
             <svg viewBox="0 0 36 36" class="lcdp-loading-spinner__track"><circle cx="18" cy="18" r="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" /></svg>
             <svg viewBox="0 0 36 36" class="lcdp-loading-spinner__arc"><circle cx="18" cy="18" r="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" /></svg>
@@ -95,20 +95,24 @@
         { type:"textarea", id:"motif-juridique", name:"motif", label:"Votre demande", placeholder:"Votre demande (500 caractères maximum)", maxlength:500 }
       ].map(champ => ({ ...champ, required:true, validationNative:true }));
       form = await window.LCDP_creerFormulaire(slot, {
-        id:"formulaire-contact-juridique", ariaLabel:"Domaine juridique", validationNative:true,
+        id:"formulaire-contact-juridique", ariaLabel:"Demande juridique", validationNative:true,
         reutiliserModeleChamp:true, champs,
-        bouton:{ type:"submit", label:"Envoyer ma demande", style:"lcdp-button-primary", disabled:true },
+        bouton:{ type:"submit", label:"Envoyer", style:"lcdp-button-primary", disabled:true },
         noteHtml:"Les informations sont exclusivement utilisées pour traiter votre demande. Ne transmettez pas de mot de passe ni de données sensibles inutiles."
       });
       if (ferme) return;
       for (const champ of champs) {
         const controle = form.elements.namedItem(champ.name);
         controle.setAttribute("aria-label", champ.label);
+        controle.addEventListener("focus", () => controle.removeAttribute("placeholder"));
+        controle.addEventListener("blur", () => controle.setAttribute("placeholder", champ.placeholder));
         const zone = controle.closest(".lcdp-box-champ-formulaire")?.querySelector(".lcdp-box-champ-formulaire__label-zone");
         if (zone) zone.hidden = true;
       }
       form.elements.namedItem("motif").rows = 5;
       const actions = form.querySelector(".lcdp-box-formulaire__actions");
+      const note = form.querySelector("[data-lcdp-formulaire-note]");
+      if (actions && note) actions.before(note);
       actions?.classList.add("lcdp-contact-actions");
       actions?.querySelector('button[type="submit"]')?.classList.add("lcdp-button--formulaire-contact");
       statut.hidden = true;
