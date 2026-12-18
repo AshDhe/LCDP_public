@@ -185,9 +185,21 @@
    if(/^(?:nomresp|prenomresp|nomcoach|prenomcoach|nom|prenom)$/.test(champ.name))field.pattern="[\\p{L}\\p{M}][\\p{L}\\p{M} '\u2019.\\-]*";
   }
   const statut=document.createElement('p');statut.className='lcdp-box-formulaire__note';statut.setAttribute('role','status');form.append(statut);
-  if(juridique)form.querySelector('[data-lcdp-formulaire-actions]')?.before(statut);
-  const widget=document.createElement('div');form.querySelector('[data-lcdp-formulaire-actions]')?.before(widget);
-  if(!widget.isConnected)bouton.before(widget);
+  const widget=document.createElement('div');
+  if(juridique){
+   const note=form.querySelector('[data-lcdp-formulaire-note]');
+   if(note)bouton.before(note);
+   statut.hidden=true;
+   widget.className='lcdp-box-formulaire__fields';
+   bouton.before(statut,widget);
+  }else{
+   form.querySelector('[data-lcdp-formulaire-actions]')?.before(widget);
+   if(!widget.isConnected)bouton.before(widget);
+  }
+  function afficherStatut(texte){
+   statut.textContent=texte;
+   if(juridique)statut.hidden=!texte;
+  }
   // Objet CSS d'attente transversal : pas de pictogramme local.
   let delaiVerification=null,attenteEnvoi=null;
   const ariaLabelInitial=bouton.getAttribute('aria-label');
@@ -215,7 +227,7 @@
     bouton.setAttribute('aria-busy','true');bouton.setAttribute('aria-label','Vérification du formulaire en cours');
     delaiVerification=setTimeout(()=>{
      afficherAttenteVerification(false);
-     statut.textContent='La vérification prend plus de temps que prévu. Si une case de vérification est affichée, cochez-la. Sinon, rechargez la page pour réessayer.';
+     afficherStatut('La vérification prend plus de temps que prévu. Si une case de vérification est affichée, cochez-la. Sinon, rechargez la page pour réessayer.');
     },30000);
    }else{
     if(ariaBusyInitial===null)bouton.removeAttribute('aria-busy');else bouton.setAttribute('aria-busy',ariaBusyInitial);
@@ -239,7 +251,7 @@
    ferme=true;token='';bouton.disabled=true;clearTimeout(delaiVerification);
    if(widgetId!==null)try{window.turnstile.remove(widgetId);}catch{}
   },{once:true});
-  bouton.disabled=true;statut.textContent=['coach','resparc'].includes(config.type)?'':'Préparation de la vérification…';
+  bouton.disabled=true;afficherStatut(['coach','resparc'].includes(config.type)?'':'Préparation de la vérification…');
   let validationEnCours=false, envoiConfirme=false;
   form.addEventListener('submit',async event=>{
    event.preventDefault();if(ferme||enCours||validationEnCours||envoiConfirme)return;
@@ -252,14 +264,14 @@
      const v=field.validity;
      const detail=v.valueMissing?'Renseignez ce champ.':v.patternMismatch&&/^(?:nomresp|prenomresp|nomcoach|prenomcoach)$/.test(champ.name)?'Saisissez un nom ou un prénom sans chiffre.':v.typeMismatch?'Saisissez une adresse mail valide.':v.tooLong?'Respectez la longueur maximale de '+champ.maxlength+' caractères.':field.validationMessage||'Vérifiez la valeur saisie.';
      const texte=champ.label+' : '+detail;
-     statut.textContent=texte;
+     afficherStatut(texte);
      validationEnCours=true;
      try{await message(texte,{erreur:true,titre:'Information à corriger'});}
      finally{validationEnCours=false;field.focus();}
      return;
     }
    }else if(!form.reportValidity())return;
-   if(!token){statut.textContent='Validez la vérification avant l’envoi.';return;}
+   if(!token){afficherStatut('Validez la vérification avant l’envoi.');return;}
    const donnees={};for(const champ of config.champs){const field=form.elements.namedItem(champ.name);donnees[champ.name]=config.type==='coach' && champ.type==='checkbox'?field?.checked===true:String(field?.value||'').trim();}
    // Le Worker juridique existant enregistre le champ motif : conserver l'objet et la demande.
    if(config.type==='juridique' && Object.hasOwn(donnees,'objet')){
@@ -267,7 +279,7 @@
     delete donnees.objet;
    }
    const contenu=JSON.stringify(donnees);if(empreinte && empreinte!==contenu)id=crypto.randomUUID();empreinte=contenu;
-   enCours=true;bouton.disabled=true;form.setAttribute('aria-busy','true');statut.textContent='Envoi en cours…';afficherAttenteEnvoi(true);
+   enCours=true;bouton.disabled=true;form.setAttribute('aria-busy','true');afficherStatut('Envoi en cours…');afficherAttenteEnvoi(true);
    try{
     const r=await fetch(config.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,donnees,token}),signal:AbortSignal.timeout(45000)});
     const data=await r.json().catch(()=>null);if(!r.ok||data?.ok!==true)throw new Error(data?.message||'Envoi non confirmé. Réessayez.');
@@ -275,7 +287,7 @@
     const confirmation=typeof data.message==='string'&&data.message.trim()?data.message:'Votre demande est enregistrée. Merci.';
     if(juridique){
      envoiConfirme=true;token='';clearTimeout(delaiVerification);
-     statut.textContent=confirmation;
+     afficherStatut(confirmation);
      let dialoguePret=false;
      await message(confirmation,{
       titre:'Votre demande est enregistrée',libelleBouton:'Fermer',boutonUnique:true,sansAlerteNative:true,
@@ -305,7 +317,7 @@
      window.location.replace(destinationContact().href);
      return;
     }
-    form.reset();id=crypto.randomUUID();empreinte='';statut.textContent=confirmation;
+    form.reset();id=crypto.randomUUID();empreinte='';afficherStatut(confirmation);
     await message(confirmation);
    }catch(e){
     if(envoiConfirme){
@@ -314,7 +326,7 @@
      else afficherAttenteEnvoi(false);
      return;
     }
-    statut.textContent=e.name==='TimeoutError'?'Envoi non confirmé. Réessayez avec les mêmes informations.':e.message||'Envoi non confirmé. Réessayez.';
+    afficherStatut(e.name==='TimeoutError'?'Envoi non confirmé. Réessayez avec les mêmes informations.':e.message||'Envoi non confirmé. Réessayez.');
     if(validationContact)await message(statut.textContent,{erreur:true,onPret:()=>afficherAttenteEnvoi(false)});
    }
    finally{
@@ -331,9 +343,9 @@
    await chargerTurnstile();
    if(ferme)return;
    widgetId=window.turnstile.render(widget,{sitekey:data.sitekey,action:config.type,size:'flexible',appearance:validationContact?'interaction-only':'always',
-    callback:value=>{if(envoiConfirme||ferme)return;afficherAttenteVerification(false);token=value;bouton.disabled=enCours;statut.textContent='';},
-    'expired-callback':()=>{if(envoiConfirme||ferme)return;afficherAttenteVerification(true);token='';bouton.disabled=true;statut.textContent='Vérification expirée. Renouvelez-la.';},
-    'error-callback':()=>{if(envoiConfirme||ferme)return;afficherAttenteVerification(false);token='';bouton.disabled=true;statut.textContent='Vérification indisponible. Réessayez.';}});
-  }catch(e){afficherAttenteVerification(false);statut.textContent=e.message||'Formulaire momentanément indisponible. Rechargez la page.';}
+    callback:value=>{if(envoiConfirme||ferme)return;afficherAttenteVerification(false);token=value;bouton.disabled=enCours;afficherStatut('');},
+    'expired-callback':()=>{if(envoiConfirme||ferme)return;afficherAttenteVerification(true);token='';bouton.disabled=true;afficherStatut('Vérification expirée. Renouvelez-la.');},
+    'error-callback':()=>{if(envoiConfirme||ferme)return;afficherAttenteVerification(false);token='';bouton.disabled=true;afficherStatut('Vérification indisponible. Réessayez.');}});
+  }catch(e){afficherAttenteVerification(false);afficherStatut(e.message||'Formulaire momentanément indisponible. Rechargez la page.');}
  };
 })();
