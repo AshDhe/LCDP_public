@@ -1536,17 +1536,17 @@ body.lcdp-page-hello .lcdp-contenu-editorial > .lcdp-editorial-page-heading:firs
 
 @keyframes lcdp-bandeau-image-glisse { to { transform:translateX(-50%); } }
 
-/* Bandeaux des pages publiques hors accueil et accueil membre : même format. */
+/* Bandeaux des pages publiques et des accueils : même format. */
 body:not(.public-home) .lcdp-bandeau-image[data-lcdp-bandeau-image-public],
-body.lcdp-page-accueil-membre .lcdp-bandeau-image[data-lcdp-bandeau-image-public],
-body.lcdp-page-accueil-membre .public-home__bandeau-reserve { --lcdp-bandeau-taille:clamp(50.4px,14.4vw,86.4px); }
+body.public-home .public-home__bandeau-reserve > .lcdp-bandeau-image[data-lcdp-bandeau-image-public],
+body.public-home .public-home__bandeau-reserve { --lcdp-bandeau-taille:clamp(50.4px,14.4vw,86.4px); }
 
 @media(max-height:610px) {
 .lcdp-bandeau-image { --lcdp-bandeau-taille:clamp(32px,9vh,52px); }
 
   body:not(.public-home) .lcdp-bandeau-image[data-lcdp-bandeau-image-public],
-body.lcdp-page-accueil-membre .lcdp-bandeau-image[data-lcdp-bandeau-image-public],
-body.lcdp-page-accueil-membre .public-home__bandeau-reserve { --lcdp-bandeau-taille:clamp(38.4px,10.8vh,62.4px); }
+body.public-home .public-home__bandeau-reserve > .lcdp-bandeau-image[data-lcdp-bandeau-image-public],
+body.public-home .public-home__bandeau-reserve { --lcdp-bandeau-taille:clamp(38.4px,10.8vh,62.4px); }
 }
 
 @media(prefers-reduced-motion:reduce) {
