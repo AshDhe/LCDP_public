@@ -224,10 +224,15 @@
   }
   afficherAttenteVerification(true);
   let token='',id=crypto.randomUUID(),empreinte='',enCours=false,widgetId=null;
+  let ferme=false;
+  if(config.type==='juridique')form.addEventListener('lcdp:fermer-formulaire',()=>{
+   ferme=true;token='';bouton.disabled=true;
+   if(widgetId!==null)try{window.turnstile.remove(widgetId);}catch{}
+  },{once:true});
   bouton.disabled=true;statut.textContent=['coach','resparc'].includes(config.type)?'':'Préparation de la vérification…';
   let validationEnCours=false, envoiConfirme=false;
   form.addEventListener('submit',async event=>{
-   event.preventDefault();if(enCours||validationEnCours||envoiConfirme)return;
+   event.preventDefault();if(ferme||enCours||validationEnCours||envoiConfirme)return;
    if(contactProtege){
     for(const champ of config.champs){
      const field=form.elements.namedItem(champ.name);
@@ -246,6 +251,11 @@
    }else if(!form.reportValidity())return;
    if(!token){statut.textContent='Validez la vérification avant l’envoi.';return;}
    const donnees={};for(const champ of config.champs){const field=form.elements.namedItem(champ.name);donnees[champ.name]=config.type==='coach' && champ.type==='checkbox'?field?.checked===true:String(field?.value||'').trim();}
+   // Le Worker juridique existant enregistre le champ motif : conserver l'objet et la demande.
+   if(config.type==='juridique' && Object.hasOwn(donnees,'objet')){
+    donnees.motif='Objet : '+donnees.objet+'\n\nVotre demande : '+donnees.motif;
+    delete donnees.objet;
+   }
    const contenu=JSON.stringify(donnees);if(empreinte && empreinte!==contenu)id=crypto.randomUUID();empreinte=contenu;
    enCours=true;bouton.disabled=true;form.setAttribute('aria-busy','true');statut.textContent='Envoi en cours…';afficherAttenteEnvoi(true);
    try{
@@ -296,6 +306,7 @@
    const r=await fetch(config.endpoint,{headers:{Accept:'application/json'},cache:'no-store'});const data=await r.json();
    if(!r.ok||data.type!==config.type||!data.sitekey)throw new Error('Formulaire momentanément indisponible.');
    await chargerTurnstile();
+   if(ferme)return;
    widgetId=window.turnstile.render(widget,{sitekey:data.sitekey,action:config.type,size:'flexible',appearance:['coach','resparc'].includes(config.type)?'interaction-only':'always',
     callback:value=>{if(envoiConfirme)return;afficherAttenteVerification(false);token=value;bouton.disabled=enCours;statut.textContent='';},
     'expired-callback':()=>{if(envoiConfirme)return;afficherAttenteVerification(true);token='';bouton.disabled=true;statut.textContent='Vérification expirée. Renouvelez-la.';},
