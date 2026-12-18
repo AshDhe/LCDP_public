@@ -1292,8 +1292,7 @@ module.exports = QRCode;
   function erreurInitialisation(texte, information=false){
     contenu.hidden=true;
     autoriser.disabled=true;
-    terminerInitialisation();
-    informerErreur(texte, information);
+    informerErreur(texte, information, terminerInitialisation);
     statut.textContent=texte;
   }
   const confirmationTelephone=document.getElementById("confirmation-telephone");
@@ -1347,7 +1346,7 @@ module.exports = QRCode;
   let enCours=false;
   let informationNavigateur="";
   let navigateurDemande="";
-  async function ouvrirDialogue(profil,titre,texte,libelle,avantFermeture){
+  async function ouvrirDialogue(profil,titre,texte,libelle,avantFermeture,onAffiche){
     if(dialogueEnCours)return;
     dialogueEnCours=true;
     const avant=document.activeElement;
@@ -1372,7 +1371,6 @@ module.exports = QRCode;
       if(profil==="information" && avantFermeture){messageConfirmation=messageElement;messageElement.textContent=texteConfirmation();}
       slotDialogue.replaceChildren(template.content);
       if(main)main.inert=true;
-      afficherAttente(false);
       await new Promise(resolve=>{
         const fermer=()=>{
           document.removeEventListener("keydown",gererClavier);
@@ -1386,11 +1384,14 @@ module.exports = QRCode;
         };
         bouton.addEventListener("click",fermer,{once:true});
         document.addEventListener("keydown",gererClavier);
+        onAffiche?.();
+        afficherAttente(false);
         titreElement.tabIndex=-1;
         titreElement.focus({preventScroll:true});
       });
     }catch(error){
       console.error("Dialogue de référence indisponible :",error);
+      onAffiche?.();
       afficherAttente(false);
       alert(titre+"\n\n"+texte);
       if(avantFermeture)avantFermeture();
@@ -1403,17 +1404,16 @@ module.exports = QRCode;
       if(!avantFermeture&&avant?.isConnected&&!avant.disabled&&typeof avant.focus==="function")avant.focus({preventScroll:true});
     }
   }
-  async function informerErreur(texte, information=false){
+  async function informerErreur(texte, information=false,onAffiche){
     statut.textContent="";
-    await ouvrirDialogue(information?"information":"erreur",information?"Information":"Erreur",texte,"Fermer");
+    await ouvrirDialogue(information?"information":"erreur",information?"Information":"Erreur",texte,"Fermer",null,onAffiche);
   }
   async function informerParcoursTermine(texte){
     parcoursClos=true;
     flow="";
     contenu.hidden=true;
     autoriser.disabled=true;
-    terminerInitialisation();
-    await informerErreur(texte,true);
+    await informerErreur(texte,true,terminerInitialisation);
     afficherAttente(true,"Ouverture de votre connexion…");
     location.replace(new URL(pageConnexion,location.href).href);
   }
