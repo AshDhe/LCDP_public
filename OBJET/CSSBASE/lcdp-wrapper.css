@@ -304,9 +304,12 @@ body.lcdp-app-page {
   padding-block: 20px;
 }
 
-.lcdp-app-wrapper > .lcdp-site-main > .lcdp-page-section,
-.public-home .public-home__bandeau-reserve {
-  padding-inline: 20px;
+.lcdp-app-wrapper {
+  --lcdp-section-retrait-lateral: 20px;
+}
+
+.lcdp-app-wrapper > .lcdp-site-main > .lcdp-page-section {
+  padding-inline: var(--lcdp-section-retrait-lateral);
 }
 
 .lcdp-app-wrapper .lcdp-page-container,
@@ -350,9 +353,8 @@ body.lcdp-app-page {
 .lcdp-app-wrapper > .lcdp-site-main > .lcdp-page-section {
   padding-block: 14px;
   }
-.lcdp-app-wrapper > .lcdp-site-main > .lcdp-page-section,
-.public-home .public-home__bandeau-reserve {
-  padding-inline: 14px;
+.lcdp-app-wrapper {
+  --lcdp-section-retrait-lateral: 14px;
   }
 }
 
